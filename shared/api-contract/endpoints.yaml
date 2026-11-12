@@ -1,0 +1,79 @@
+# Machine-readable copy of docs/api-specification.md (routes only). A service passes its route-conformance test when the
+# routes in code equal this list (GET /health and GET /ready are added automatically by create_app and ignored here).
+# Professor endpoint names are preserved verbatim; endpoints we added are the ones NOT in the professor's list.
+
+user-service:
+  - POST /auth/login                       # ours
+  - POST /guests/create
+  - POST /guests/get
+  - POST /guests/update
+  - POST /guests/delete
+  - POST /guests/search
+  - POST /hosts/create
+  - POST /hosts/get
+  - POST /hosts/update
+
+property-service:
+  - POST /properties/create
+  - POST /properties/get
+  - POST /properties/update
+  - POST /properties/delete
+  - POST /properties/search
+  - POST /properties/save
+  - POST /properties/availability
+  - POST /properties/saved                 # ours
+  - POST /properties/facets                # ours
+
+booking-service:
+  - POST /bookings/request
+  - POST /bookings/get
+  - POST /bookings/byProperty
+  - POST /bookings/byGuest
+  - POST /bookings/approve
+  - POST /bookings/decline
+  - POST /bookings/cancel
+  - POST /waitlist/join                    # ours (extension E1)
+  - POST /waitlist/leave                   # ours (E1)
+  - POST /waitlist/byGuest                 # ours (E1)
+  - POST /waitlist/accept                  # ours (E1)
+
+messaging-service:
+  - POST /threads/open
+  - POST /threads/get
+  - POST /threads/byUser
+  - POST /messages/list
+  - POST /messages/send
+
+review-service:
+  - POST /reviews/create
+  - POST /reviews/get
+  - POST /reviews/byProperty
+  - POST /reviews/respond
+
+analytics-service:
+  - POST /events/ingest
+  - GET /analytics/properties/top
+  - GET /analytics/funnel
+  - GET /analytics/geo
+  - GET /analytics/host/dashboard
+  - GET /analytics/guest/dashboard
+  - GET /analytics/platform                # ours
+  - GET /analytics/ai                      # ours
+  - GET /analytics/trace/{trace_id}        # ours
+
+ai-service:
+  - POST /ai/requests
+  - GET /ai/tasks/{task_id}
+  - GET /ai/results/{task_id}
+  - WS /ai/tasks/{task_id}/stream
+  - GET /ai/tasks/{task_id}/messages       # ours
+  - POST /ai/tasks/{task_id}/approve       # ours (assumption G2)
+  - POST /ai/tasks/{task_id}/reject        # ours
+  - POST /ai/tasks/{task_id}/feedback      # ours
+  - GET /ai/tasks/{task_id}/why-not/{property_id}   # ours (extension E2)
+  - GET /ai/versions                       # ours
+  - POST /ai/versions/{version_id}/promote # ours
+  - POST /ai/versions/{version_id}/rollback # ours
+
+realtime-gateway:
+  - WS /ws                                 # ours (docs/api-specification.md §9.1)
