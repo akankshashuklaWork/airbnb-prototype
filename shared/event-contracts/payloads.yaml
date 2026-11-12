@@ -1,0 +1,245 @@
+# Payload schemas per event_type, in a tiny DSL (docs/kafka-event-contracts.md §3).
+#   field: <type>[?]       a trailing ? means optional (and may be null)
+# Types:  str | int | int[min..max] | num | num[min..max] | bool | date (YYYY-MM-DD) | ts (UTC ...Z)
+#         obj | arr | arr[str] | enum[A|B|C]          open ranges are written int[1..] or num[..1]
+# Payloads reject unknown fields. AI payloads keep nested structures as obj/arr for now; the owning slice
+# (M4/M5) tightens them with the same DSL (or a full JSON Schema) when the agent output format is final.
+
+# ------------------------------- booking -------------------------------
+booking.requested:
+  reservation_id: str
+  property_id: str
+  guest_id: str
+  check_in: date
+  check_out: date
+  guest_count: int[1..16]
+  guest_message: str?
+  ai_task_id: str?
+
+booking.pending:
+  reservation_id: str
+  property_id: str
+  guest_id: str
+  host_id: str
+  check_in: date
+  check_out: date
+  guest_count: int[1..16]
+  price_breakdown: obj
+  status: enum[PENDING]
+
+booking.rejected:
+  reservation_id: str
+  property_id: str
+  guest_id: str
+  check_in: date
+  check_out: date
+  reason_code: enum[PROPERTY_NOT_FOUND|PROPERTY_INACTIVE|CAPACITY_EXCEEDED|DATES_UNAVAILABLE|DUPLICATE_REQUEST|INVALID_AI_APPROVAL]
+  reason: str
+
+booking.approved:
+  reservation_id: str
+  property_id: str
+  host_id: str
+  guest_id: str
+  check_in: date
+  check_out: date
+  guest_count: int[1..16]
+  total: num[0..]
+  nights: int[1..30]
+  city: str
+  instant_book: bool
+  approved_by: str
+
+booking.declined:
+  reservation_id: str
+  property_id: str
+  guest_id: str
+  host_id: str
+  check_in: date
+  check_out: date
+  reason_code: enum[HOST_DECLINED|DATES_NO_LONGER_AVAILABLE]
+  reason: str?
+
+booking.cancelled:
+  reservation_id: str
+  property_id: str
+  guest_id: str
+  host_id: str
+  check_in: date
+  check_out: date
+  previous_status: enum[PENDING|CONFIRMED]
+  cancelled_by: enum[guest|host]
+  cancellation_reason: str?
+  nights_released: bool
+
+# ------------------------------- property -------------------------------
+property.viewed:
+  property_id: str
+  host_id: str
+  city: str
+  property_type: str
+  viewer_id: str?
+  source: enum[search|detail|ai_recommendation]
+
+property.saved:
+  property_id: str
+  guest_id: str
+  action: enum[saved|unsaved]
+
+property.updated:
+  property_id: str
+  host_id: str
+  city: str
+  changed_fields: arr[str]
+  old: obj?
+  new: obj?
+  row_version: int[1..]
+
+availability.updated:
+  property_id: str
+  city: str
+  action: enum[BLOCK|UNBLOCK|RESERVE|RELEASE]
+  start_date: date
+  end_date: date
+  availability_version: int[0..]
+  reservation_id: str?
+  source: enum[HOST|RESERVATION]
+
+# ------------------------------- messaging / reviews -------------------------------
+message.sent:
+  message_id: str
+  thread_id: str
+  sender_id: str
+  receiver_id: str
+  sender_role: enum[guest|host]
+  property_id: str?
+
+review.created:
+  review_id: str
+  reservation_id: str
+  property_id: str
+  guest_id: str
+  host_id: str
+  rating: int[1..5]
+
+review.responded:
+  review_id: str
+  property_id: str
+  host_id: str
+
+# ------------------------------- waitlist (extension E1) -------------------------------
+waitlist.joined:
+  waitlist_id: str
+  property_id: str
+  guest_id: str
+  check_in: date
+  check_out: date
+
+waitlist.offered:
+  waitlist_id: str
+  property_id: str
+  guest_id: str
+  check_in: date
+  check_out: date
+  offer_expires_at: ts
+  triggered_by_reservation_id: str
+
+waitlist.expired:
+  waitlist_id: str
+  property_id: str
+  guest_id: str
+  reason: enum[OFFER_TIMEOUT|DATES_TAKEN]
+
+# ------------------------------- AI -------------------------------
+ai.requests.created:
+  task_id: str
+  guest_id: str
+  request_text: str
+  max_results: int[1..10]?
+  disable_auditor: bool?
+  inject_fault: str?
+
+ai.requests.parsed:
+  task_id: str
+  requirements: obj
+  pool_id: str
+  pool_size: int[0..]
+  parser: obj
+  warnings: arr?
+
+debate.round.0.opinion:
+  task_id: str
+  round: int[0..0]
+  agent: enum[matcher|risk|value]
+  agent_version: str
+  pool_id: str
+  ranking: arr
+  top1: str
+  reasons: arr[str]
+  confidence: num[0..1]
+  reflection: obj
+
+debate.round.1.challenge:
+  task_id: str
+  round: int[1..1]
+  challenge_id: str
+  to_agent: enum[matcher|risk|value|auditor]
+  kind: enum[DISAGREEMENT|AUDIT]
+  disagreement: obj
+  question: str
+  subject_property_id: str
+  rival_property_id: str?
+  consolidated_ranking: arr
+  evidence_refs: arr
+  respond_by: ts
+
+debate.round.2.response:
+  task_id: str
+  round: int[2..2]
+  challenge_id: str
+  agent: str
+  answer: str
+  evidence_refs: arr
+  factors_considered: obj
+
+debate.round.2.vote:
+  task_id: str
+  round: int[2..2]
+  agent: str
+  vote: enum[KEEP|SWITCH|ABSTAIN]
+  chosen_property_id: str?
+  reason: str
+  evidence_refs: arr
+
+ai.results.final:
+  task_id: str
+  plan_id: str
+  recommended_property_id: str?      # null only when outcome = NO_MATCH
+  runner_up_property_id: str?
+  confidence: num[0..1]
+  outcome: enum[CONSENSUS|RESOLVED_BY_RULE|DEADLOCK_FORCED|PARTIAL|NO_MATCH]
+  rationale: arr
+  risks: arr
+  dissent: arr
+  vote_tally: obj
+  missing_agents: arr
+  limitations: arr
+  decision_rule_applied: str
+  availability_verified_at: ts
+  status: enum[AWAITING_APPROVAL]
+
+ai.results.explained:
+  task_id: str
+  explanation_text: str
+  evidence_facts: arr
+  generated_by: obj
+
+ai.results.approval:
+  task_id: str
+  approval_id: str
+  decision: enum[APPROVED_AS_IS|EDITED|REJECTED]
+  recommended_property_id: str
+  edited_text: str?
+  reason_category: str?
+  reason: str?
+  decided_by: str

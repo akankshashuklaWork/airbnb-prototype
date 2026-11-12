@@ -1,0 +1,98 @@
+"""Kafka consumer loop with MANUAL offset commits (ADR-004).
+
+The offset is committed only after MessageProcessor.process() returns (message handled, duplicate skipped, or safely
+dead-lettered). A crash anywhere before that point means Kafka redelivers the message — and idempotency makes that safe.
+"""
+from __future__ import annotations
+
+import time
+from collections.abc import Callable
+from typing import Any
+
+from .processor import MessageProcessor
+
+
+class ConsumerRunner:
+    def __init__(
+        self,
+        bootstrap_servers: str,
+        group_id: str,
+        topics: list[str],
+        processor: MessageProcessor,
+        *,
+        auto_offset_reset: str = "earliest",
+        poll_timeout: float = 1.0,
+        consumer: Any | None = None,  # injectable for tests
+    ):
+        self.processor = processor
+        self.poll_timeout = poll_timeout
+        self._pending: list[Any] = []
+        self._assigned = False
+        if consumer is None:
+            from confluent_kafka import Consumer  # lazy import (see producer.py)
+
+            consumer = Consumer({
+                "bootstrap.servers": bootstrap_servers,
+                "group.id": group_id,
+                "client.id": f"{group_id}-{id(self) % 10000}",
+                "enable.auto.commit": False,          # we commit manually, after handling
+                "auto.offset.reset": auto_offset_reset,
+                "isolation.level": "read_committed",
+            })
+        self._consumer = consumer
+        self._consumer.subscribe(topics, on_assign=self._on_assign)
+
+    def _on_assign(self, consumer: Any, partitions: list[Any]) -> None:
+        self._assigned = True
+
+    def wait_for_assignment(self, timeout: float = 30.0) -> None:
+        """Join the group and get partitions BEFORE producing test messages (with offset reset 'latest')."""
+        deadline = time.monotonic() + timeout
+        while not self._assigned:
+            if time.monotonic() > deadline:
+                raise TimeoutError("consumer did not receive a partition assignment in time")
+            msg = self._consumer.poll(0.2)
+            if msg is not None and not self._is_error(msg):
+                self._pending.append(msg)
+
+    @staticmethod
+    def _is_error(msg: Any) -> bool:
+        err = msg.error()
+        if err is None:
+            return False
+        from confluent_kafka import KafkaError
+
+        if err.code() == KafkaError._PARTITION_EOF:  # noqa: SLF001 - documented public constant
+            return True
+        raise RuntimeError(f"Kafka consumer error: {err}")
+
+    def _next(self) -> Any | None:
+        if self._pending:
+            return self._pending.pop(0)
+        msg = self._consumer.poll(self.poll_timeout)
+        if msg is None or self._is_error(msg):
+            return None
+        return msg
+
+    def run(self, should_stop: Callable[[], bool], max_messages: int | None = None) -> int:
+        """Process messages until `should_stop()` is true or `max_messages` were handled. Returns the count."""
+        handled = 0
+        while not should_stop() and (max_messages is None or handled < max_messages):
+            msg = self._next()
+            if msg is None:
+                continue
+            self.processor.process(msg)                       # may raise if the DLQ write fails -> no commit
+            self._consumer.commit(message=msg, asynchronous=False)
+            handled += 1
+        return handled
+
+    def committed_offsets(self) -> list[dict[str, int | str]]:
+        """Committed offset per assigned partition (evidence for R-13.2)."""
+        assignment = self._consumer.assignment()
+        return [
+            {"topic": tp.topic, "partition": tp.partition, "offset": tp.offset}
+            for tp in self._consumer.committed(assignment, timeout=10)
+        ]
+
+    def close(self) -> None:
+        self._consumer.close()

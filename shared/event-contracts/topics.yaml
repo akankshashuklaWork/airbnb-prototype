@@ -1,0 +1,39 @@
+# Topic registry — single source of truth (docs/kafka-event-contracts.md §2).
+# `key` says where the Kafka message key comes from:
+#   payload.<field>  -> value of that payload field (per-aggregate ordering, e.g. all events of one property stay in order)
+#   trace_id         -> the envelope's trace_id (all messages of one AI debate stay together, ADR-005)
+# Every consumed topic also has a "<topic>.dlq" dead-letter topic (1 partition).
+defaults:
+  partitions: 3
+  replication_factor: 1
+  retention_ms: 604800000      # 7 days
+dlq:
+  partitions: 1
+
+topics:
+  # ---- property ----
+  property.viewed:        { key: payload.property_id }
+  property.saved:         { key: payload.property_id }
+  property.updated:       { key: payload.property_id }
+  availability.updated:   { key: payload.property_id }
+  # ---- booking ----
+  booking.requested:      { key: payload.property_id }
+  booking.pending:        { key: payload.property_id }
+  booking.rejected:       { key: payload.property_id }
+  booking.approved:       { key: payload.property_id }
+  booking.declined:       { key: payload.property_id }
+  booking.cancelled:      { key: payload.property_id }
+  # ---- messaging / reviews ----
+  message.sent:           { key: payload.thread_id }
+  review.created:         { key: payload.property_id }
+  review.responded:       { key: payload.property_id }
+  # ---- extension E1 (waitlist) ----
+  waitlist.joined:        { key: payload.property_id }
+  waitlist.offered:       { key: payload.property_id }
+  waitlist.expired:       { key: payload.property_id }
+  # ---- AI (all keyed by trace_id) ----
+  ai.requests:            { key: trace_id }
+  debate.round.0:         { key: trace_id }
+  debate.round.1:         { key: trace_id }
+  debate.round.2:         { key: trace_id }
+  ai.results:             { key: trace_id }

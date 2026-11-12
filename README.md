@@ -1,0 +1,42 @@
+# Distributed rental & booking platform (working name: Stayloom)
+
+SJSU Distributed Systems group project — a three-tier, event-driven, Airbnb-*style* (original, not affiliated) rental
+marketplace: React client · REST microservices · Apache Kafka · MySQL + MongoDB + Redis · multi-agent AI recommendation
+debate. **Demo: Wed 2026-11-25.**
+
+> Status: **S0 walking skeleton** (infrastructure, shared event contracts, Kafka failure-handling library). Nothing else
+> is built yet. See `docs/project-progress.md` for what is done **and verified**.
+
+## Documents (start here)
+| Read | For |
+|---|---|
+| `docs/stage-1-requirements-analysis.md` | Scope, plan, risks, decisions |
+| `docs/architecture.md` (+ `architecture-decisions.md`) | How the system works; "ten ideas to understand first" |
+| `docs/kafka-event-contracts.md`, `docs/api-specification.md`, `docs/database-design.md` | The contracts everyone codes against |
+| `docs/requirements.md`, `docs/user-stories.md`, `docs/ui-spec.md` | Requirements, stories/owners, UI direction |
+
+## Quick start (macOS, Docker Desktop with **≥ 16 GB** memory)
+```bash
+cp .env.example .env            # local dev placeholders only
+make venv                       # Python 3.12 virtualenv + dev dependencies (uses uv)
+make up                         # MySQL, MongoDB, Redis, Kafka — waits until healthy
+make topics                     # create the 21 topics + 21 dead-letter topics
+make test                       # unit tests (no Docker needed)
+make smoke                      # S0 evidence against the real broker -> docs/evidence/S0/
+```
+Host ports: MySQL **3307**, Redis **6380**, MongoDB 27017, Kafka 9092 (3306/6379 are often already taken — edit `.env` if needed).
+`make down` stops everything (data kept). `make wipe` **deletes all data volumes**.
+
+## Layout
+```
+shared/event-contracts/   envelope schema, topics.yaml, payloads.yaml, validator  (the contract — change by PR only)
+shared/platform/          validating producer, resilient consumer, retry, DLQ, idempotency, step log
+databases/mysql|mongodb/  creation scripts (run automatically on first container start)
+services/ workers/ frontend/ evaluation/   (empty until each owner's slice lands)
+tests/{unit,integration,concurrency,failure-recovery,performance}/
+docs/                     requirements, design, evidence (docs/evidence/**)
+```
+
+## Rules of the road
+See `CLAUDE.md` (also the working agreement for humans): contracts are frozen; no feature is "done" without evidence;
+small PRs from feature branches; never commit secrets.

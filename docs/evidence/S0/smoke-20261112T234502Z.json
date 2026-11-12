@@ -1,0 +1,192 @@
+{
+  "generated_at_utc": "2026-11-12T23:45:02.967229+00:00",
+  "bootstrap": "localhost:9092",
+  "run_id": "5d9d1220",
+  "consumer_group": "s0-smoke-5d9d1220",
+  "checks": {
+    "messages_consumed_is_5": true,
+    "valid_event_handled_exactly_once": true,
+    "duplicate_skipped": true,
+    "three_dead_letters_received": true,
+    "dead_letter_reasons_expected": true,
+    "transient_failure_used_3_attempts": true,
+    "two_retries_counted": true,
+    "producer_refused_invalid_envelope": true,
+    "transient_dead_letter_kept_original_trace_id": true
+  },
+  "all_passed": true,
+  "processor_stats": {
+    "DLQ": 3,
+    "REJECTED_ENVELOPE": 2,
+    "PROCESSED": 1,
+    "DUPLICATE_SKIPPED": 1,
+    "RETRY": 2
+  },
+  "producer_side_rejection": {
+    "code": "PAYLOAD_RULE",
+    "message": "payload.check_out must be after payload.check_in"
+  },
+  "committed_offsets_after_run": [
+    {
+      "topic": "booking.requested",
+      "partition": 0,
+      "offset": 1
+    },
+    {
+      "topic": "booking.requested",
+      "partition": 1,
+      "offset": 3
+    },
+    {
+      "topic": "booking.requested",
+      "partition": 2,
+      "offset": 1
+    }
+  ],
+  "dead_letter_records": [
+    {
+      "event_type": "booking.requested.dlq",
+      "trace_id": "trace-e86e89f6-e5a4-4be0-b077-acd368b76b58",
+      "timestamp": "2026-11-12T23:45:01.343Z",
+      "actor_id": "svc-smoke-s0",
+      "entity": {
+        "entity_type": "dead_letter",
+        "entity_id": "booking.requested-2-0"
+      },
+      "payload": {
+        "source_topic": "booking.requested",
+        "source_partition": 2,
+        "source_offset": 0,
+        "consumer_group": "s0-smoke-5d9d1220",
+        "attempts": 1,
+        "failure_class": "PERMANENT",
+        "failure_reason": "PAYLOAD_INVALID: payload/(root): 'property_id' is a required property",
+        "original_message": "{\"event_type\": \"booking.requested\", \"trace_id\": \"trace-e86e89f6-e5a4-4be0-b077-acd368b76b58\", \"timestamp\": \"2026-11-12T23:45:01.333Z\", \"actor_id\": \"guest-smoke0001\", \"entity\": {\"entity_type\": \"reservation\", \"entity_id\": \"reservation-6aff28f3-e8b9-4ca9-a9d0-09b08da6660f\"}, \"payload\": {\"reservation_id\": \"reservation-8b332c11-ee76-4fb4-ae25-8f4358c56460\", \"guest_id\": \"guest-smoke0001\", \"check_in\": \"2026-12-02\", \"check_out\": \"2026-12-04\", \"guest_count\": 2}, \"idempotency_key\": \"booking-request-5d9d1220-3\"}"
+      },
+      "idempotency_key": "dlq-booking.requested-2-0"
+    },
+    {
+      "event_type": "booking.requested.dlq",
+      "trace_id": "trace-09b20eb0-0000-4feb-a3a3-15229d689d5d",
+      "timestamp": "2026-11-12T23:45:02.952Z",
+      "actor_id": "svc-smoke-s0",
+      "entity": {
+        "entity_type": "dead_letter",
+        "entity_id": "booking.requested-1-2"
+      },
+      "payload": {
+        "source_topic": "booking.requested",
+        "source_partition": 1,
+        "source_offset": 2,
+        "consumer_group": "s0-smoke-5d9d1220",
+        "attempts": 3,
+        "failure_class": "TRANSIENT_EXHAUSTED",
+        "failure_reason": "TransientError: simulated database timeout",
+        "original_message": "{\"event_type\":\"booking.requested\",\"trace_id\":\"trace-09b20eb0-0000-4feb-a3a3-15229d689d5d\",\"timestamp\":\"2026-11-12T23:45:01.322Z\",\"actor_id\":\"guest-smoke0001\",\"entity\":{\"entity_type\":\"reservation\",\"entity_id\":\"reservation-eb18b04c-9d14-4030-abb0-81dc78c10a55\"},\"payload\":{\"reservation_id\":\"reservation-ecfe8f26-e59b-4c8a-848c-a1a26ef6950c\",\"property_id\":\"property-fail-transient\",\"guest_id\":\"guest-smoke0001\",\"check_in\":\"2026-12-02\",\"check_out\":\"2026-12-04\",\"guest_count\":2},\"idempotency_key\":\"booking-request-5d9d1220-2\"}"
+      },
+      "idempotency_key": "dlq-booking.requested-1-2"
+    },
+    {
+      "event_type": "booking.requested.dlq",
+      "trace_id": "trace-unknown-b28f4c7d-b236-4a23-9c6c-5d383c9b4750",
+      "timestamp": "2026-11-12T23:45:02.956Z",
+      "actor_id": "svc-smoke-s0",
+      "entity": {
+        "entity_type": "dead_letter",
+        "entity_id": "booking.requested-0-0"
+      },
+      "payload": {
+        "source_topic": "booking.requested",
+        "source_partition": 0,
+        "source_offset": 0,
+        "consumer_group": "s0-smoke-5d9d1220",
+        "attempts": 1,
+        "failure_class": "PERMANENT",
+        "failure_reason": "ENVELOPE_NOT_JSON: message is not valid JSON (Expecting value: line 1 column 1 (char 0))",
+        "original_message": "this is not json {{{"
+      },
+      "idempotency_key": "dlq-booking.requested-0-0"
+    }
+  ],
+  "step_log": [
+    {
+      "trace_id": null,
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:01.345Z",
+      "latency_ms": 2.24,
+      "status": "REJECTED_ENVELOPE",
+      "error": "PAYLOAD_INVALID"
+    },
+    {
+      "trace_id": "trace-aeef05b8-b56a-4b92-9a17-6191766034f1",
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:01.353Z",
+      "latency_ms": 0.45,
+      "status": "PROCESSED",
+      "error": null,
+      "attempts": 1,
+      "idempotency_key": "booking-request-5d9d1220-1"
+    },
+    {
+      "trace_id": "trace-aeef05b8-b56a-4b92-9a17-6191766034f1",
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:01.355Z",
+      "latency_ms": 0.6,
+      "status": "DUPLICATE_SKIPPED",
+      "error": null,
+      "idempotency_key": "booking-request-5d9d1220-1"
+    },
+    {
+      "trace_id": "trace-09b20eb0-0000-4feb-a3a3-15229d689d5d",
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:01.357Z",
+      "latency_ms": null,
+      "status": "ATTEMPT_FAILED",
+      "error": "TransientError: simulated database timeout",
+      "attempt": 1
+    },
+    {
+      "trace_id": "trace-09b20eb0-0000-4feb-a3a3-15229d689d5d",
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:01.913Z",
+      "latency_ms": null,
+      "status": "ATTEMPT_FAILED",
+      "error": "TransientError: simulated database timeout",
+      "attempt": 2
+    },
+    {
+      "trace_id": "trace-09b20eb0-0000-4feb-a3a3-15229d689d5d",
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:02.952Z",
+      "latency_ms": null,
+      "status": "ATTEMPT_FAILED",
+      "error": "TransientError: simulated database timeout",
+      "attempt": 3
+    },
+    {
+      "trace_id": "trace-09b20eb0-0000-4feb-a3a3-15229d689d5d",
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:02.954Z",
+      "latency_ms": 1597.34,
+      "status": "DLQ_TRANSIENT_EXHAUSTED",
+      "error": "simulated database timeout",
+      "attempts": 3
+    },
+    {
+      "trace_id": null,
+      "event_type": "booking.requested",
+      "service": "smoke-s0",
+      "timestamp": "2026-11-12T23:45:02.957Z",
+      "latency_ms": 1.56,
+      "status": "REJECTED_ENVELOPE",
+      "error": "ENVELOPE_NOT_JSON"
+    }
+  ]
+}

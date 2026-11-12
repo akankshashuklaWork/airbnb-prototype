@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KafkaEnvelope",
+  "description": "The one shared JSON envelope every Kafka message must use (professor requirement R-6.12). Exactly these seven fields; anything else belongs in `payload`.",
+  "type": "object",
+  "required": ["event_type", "trace_id", "timestamp", "actor_id", "entity", "payload", "idempotency_key"],
+  "additionalProperties": false,
+  "properties": {
+    "event_type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$", "maxLength": 100 },
+    "trace_id": { "type": "string", "pattern": "^trace-[A-Za-z0-9-]{8,64}$" },
+    "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$" },
+    "actor_id": { "type": "string", "minLength": 3, "maxLength": 64 },
+    "entity": {
+      "type": "object",
+      "required": ["entity_type", "entity_id"],
+      "additionalProperties": false,
+      "properties": {
+        "entity_type": {
+          "enum": ["guest", "host", "property", "availability", "reservation", "thread", "message", "review", "waitlist_entry", "ai_task", "plan", "approval", "dead_letter"]
+        },
+        "entity_id": { "type": "string", "minLength": 3, "maxLength": 100 }
+      }
+    },
+    "payload": { "type": "object" },
+    "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 200 }
+  }
+}

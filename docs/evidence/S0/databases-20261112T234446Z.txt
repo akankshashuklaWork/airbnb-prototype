@@ -1,0 +1,79 @@
+=== verify_databases.sh  2026-11-12T23:44:46Z ===
+
+--- MySQL: tables per schema (design: user_db 4, property_db 10, booking_db 7)
+booking_db	7
+property_db	10
+user_db	4
+--- MySQL: seeded amenity vocabulary (16 expected, no pet_friendly)
+16	0
+--- MySQL: per-service users
+booking_svc
+property_svc
+user_svc
+
+--- MySQL: constraint tests (inside a transaction that is rolled back at the end)
+step
+setup: insert a property and a host block covering nights 2026-12-02 and 2026-12-03
+test
+EXPECT ERROR 1062 - DOUBLE BOOKING: a second reservation claims night 2026-12-03
+ERROR 1062 (23000) at line 12: Duplicate entry 'property-t1-2026-12-03' for key 'calendar_nights.PRIMARY'
+test
+EXPECT ERROR 1062 - the same reservation_id cannot own two blocks (idempotent RESERVE)
+ERROR 1062 (23000) at line 15: Duplicate entry 'reservation-t1' for key 'availability_blocks.uq_block_reservation'
+test
+EXPECT ERROR 3819 - block end must be after start
+ERROR 3819 (HY000) at line 19: Check constraint 'chk_block_dates' is violated.
+test
+EXPECT ERROR 3819 - nightly_price must be > 0
+ERROR 3819 (HY000) at line 22: Check constraint 'chk_prop_price' is violated.
+test
+EXPECT ERROR 1452 - image for a property that does not exist
+ERROR 1452 (23000) at line 26: Cannot add or update a child row: a foreign key constraint fails (`property_db`.`property_images`, CONSTRAINT `fk_img_prop` FOREIGN KEY (`property_id`) REFERENCES `properties` (`property_id`) ON DELETE CASCADE)
+test
+EXPECT ERROR 1452 - unknown amenity (vocabulary is controlled)
+ERROR 1452 (23000) at line 29: Cannot add or update a child row: a foreign key constraint fails (`property_db`.`property_amenities`, CONSTRAINT `fk_pa_amen` FOREIGN KEY (`amenity`) REFERENCES `amenities` (`amenity`))
+test
+EXPECT ERROR 1062 - duplicate guest email
+ERROR 1062 (23000) at line 33: Duplicate entry 'a@example.test' for key 'guests.uq_guests_email'
+test
+EXPECT ERROR 3819 - reservation check_out must be after check_in
+ERROR 3819 (HY000) at line 36: Check constraint 'chk_res_dates' is violated.
+test
+EXPECT ERROR 3819 - a host cancellation requires a reason
+ERROR 3819 (HY000) at line 40: Check constraint 'chk_res_host_cancel_reason' is violated.
+test
+EXPECT SUCCESS - a valid reservation, then EXPECT ERROR 1062 for the same idempotency_key (duplicate request)
+ERROR 1062 (23000) at line 46: Duplicate entry 'idem-0003' for key 'reservations.uq_res_idem'
+test
+EXPECT ERROR 1062 - processed_events: the same (consumer_group, idempotency_key) twice
+ERROR 1062 (23000) at line 51: Duplicate entry 'booking-worker-k-1' for key 'processed_events.PRIMARY'
+cleanup	COUNT(*)
+rolled back: rows left behind in property_db.properties =	0
+
+--- MySQL: service-user isolation (each service may only touch its own schema)
+EXPECT SUCCESS: user_svc reads user_db
+0
+EXPECT ERROR 1142: user_svc reads property_db
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'user_svc'@'localhost' for table 'properties'
+EXPECT ERROR 1142: user_svc may not change the schema
+ERROR 1142 (42000) at line 1: DROP command denied to user 'user_svc'@'localhost' for table 'guests'
+
+--- MongoDB: collections, validators, indexes
+collections: 16
+with validators: messages, reviews
+event_log indexes: _id_, idempotency_key_1_topic_1, trace_id_1_timestamp_1, topic_1_timestamp_-1, event_type_1_timestamp_-1, payload.property_id_1_timestamp_-1, payload.host_id_1_timestamp_-1, payload.guest_id_1_timestamp_-1
+step_log TTL index (seconds): 1209600
+
+EXPECT ERROR (document validation): review with rating 9
+rejected: error code 121 - Document failed validation
+EXPECT SUCCESS: valid review
+inserted
+EXPECT ERROR (unique index): second review for the same reservation
+rejected: error code 11000 - E11000 duplicate key error collection: rental_mongo.reviews index: res
+EXPECT ERROR (unique index): duplicate event idempotency_key in event_log
+rejected: error code 11000 - E11000 duplicate key error collection: rental_mongo.event_log index: i
+cleanup done: reviews=0 event_log=0
+
+--- MongoDB: init script is idempotent (run it a second time; must not error)
+rental_mongo init OK: 16 collections
+=== end ===

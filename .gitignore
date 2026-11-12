@@ -1,0 +1,29 @@
+# secrets / local config
+.env
+*.pem
+*.key
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# node / frontend
+node_modules/
+dist/
+.vite/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# generated evidence is committed on purpose (docs/evidence/**), but not scratch output
+*.tmp
+tmp/
+
+# local Claude app settings (machine-specific)
+.claude/

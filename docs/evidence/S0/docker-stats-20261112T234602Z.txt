@@ -1,0 +1,4 @@
+rental-mysql	373.9MiB / 1GiB	0.66%
+rental-mongo	157.9MiB / 1GiB	60.07%
+rental-redis	5.801MiB / 256MiB	7.23%
+rental-kafka	536.4MiB / 1GiB	147.62%

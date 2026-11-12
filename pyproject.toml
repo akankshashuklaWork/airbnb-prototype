@@ -1,0 +1,25 @@
+[project]
+name = "rental-platform"
+version = "0.0.1"
+description = "Distributed Airbnb-style rental platform (SJSU Distributed Systems group project)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+# Lets tests import the shared packages without installing them.
+pythonpath = ["shared/event-contracts/src", "shared/platform/src", "shared/api-contract/src"]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "integration: needs the docker compose stack running (set RUN_INTEGRATION=1)",
+]
+
+[tool.ruff]
+line-length = 125
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests favour compact one-line setups (`env = ...; env["x"] = ...`) and long parametrize rows.
+"tests/**" = ["E501", "E702"]

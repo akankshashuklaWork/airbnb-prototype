@@ -1,0 +1,89 @@
+name: CI
+
+# S0 version: lint + unit tests on every PR, and a real-infrastructure job (MySQL, MongoDB, Redis, Kafka via Docker Compose)
+# that reruns the evidence scripts. Later stages add service image builds and the distributed-systems tests (Stage 13).
+# Deployment is intentionally NOT part of this pipeline (Docker Compose + README is our deliverable).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-unit:
+    name: Lint + unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Unit tests (envelope validation, idempotency, retry/DLQ, API conventions)
+        run: python -m pytest tests/unit -q
+      - name: Guard - no .env or key files committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.pem$|\.key$'; then
+            echo "A secret-looking file is tracked by git. Remove it and rotate the secret."; exit 1
+          fi
+
+  security:
+    name: Dependency vulnerability scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true   # advisory for now; becomes blocking once the dependency set is stable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit && pip-audit -r requirements-dev.txt
+
+  integration:
+    name: Integration (real MySQL, MongoDB, Redis, Kafka)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: lint-and-unit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Start the stack (healthchecks gate readiness)
+        run: docker compose up -d --wait
+      - name: Create Kafka topics from topics.yaml and check them
+        run: |
+          python scripts/create_topics.py
+          python scripts/create_topics.py --check
+      - name: Real-broker test (produce, duplicate, retry, dead-letter)
+        run: RUN_INTEGRATION=1 python -m pytest tests -q
+      - name: Database constraint evidence
+        run: sh scripts/verify_databases.sh | tee docs/evidence/S0/ci-databases.txt
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ github.run_id }}
+          path: docs/evidence/**
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose logs --tail=200
+      - name: Tear down
+        if: always()
+        run: docker compose down -v
