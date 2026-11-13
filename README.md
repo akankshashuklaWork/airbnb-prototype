@@ -1,4 +1,8 @@
-# Distributed rental & booking platform (working name: Stayloom)
+# Airbnb Prototype
+
+*A distributed rental & booking platform — SJSU Distributed Systems course project.*
+
+> **Disclaimer:** this is an educational prototype in the style of a vacation-rental marketplace. It is not affiliated with, endorsed by, or sponsored by Airbnb, Inc. It uses no Airbnb logo, brand assets, photos, code or copy.
 
 SJSU Distributed Systems group project — a three-tier, event-driven, Airbnb-*style* (original, not affiliated) rental
 marketplace: React client · REST microservices · Apache Kafka · MySQL + MongoDB + Redis · multi-agent AI recommendation

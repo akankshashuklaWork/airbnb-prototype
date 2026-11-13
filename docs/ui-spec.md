@@ -130,10 +130,14 @@ Each UI part is built **with** its slice, not afterwards: shell + auth (US-03) �
 ### 7.1 Originality rules (hard rules, checked in PR review)
 | Do | Do not |
 |---|---|
-| Use general marketplace patterns: card grid, segmented search bar, filter chips + drawer, image gallery, sticky booking card | Use Airbnb's name, logo, wordmark, colours as a signature, icons, photos, copy or any copied code |
-| Own brand: **working name "Stayloom"** (placeholder — the team picks the final name and does a quick trademark/web check) with a simple original wordmark/icon drawn by the team | Reproduce an Airbnb screen pixel-for-pixel or its exact text |
+| Use general marketplace patterns: card grid, segmented search bar, filter chips + drawer, image gallery, sticky booking card | Use Airbnb's logo, wordmark or typeface, its signature brand colour, icons, photos, copy or any copied code |
+| **Project name: "Airbnb Prototype"** (team decision 2026-11-12; it matches the professor's assignment title "Airbnb Style Rental and Booking Platform"). It appears as **plain text only** — no Airbnb logo/wordmark styling — next to a simple original icon drawn by the team. Every page footer carries the unaffiliated disclaimer (§7.1a) | Reproduce an Airbnb screen pixel-for-pixel or its exact text |
 | Own accent colour (deep teal, below), own icon set (**Lucide**, ISC licence), own copy | Present the project as affiliated with any real company |
 | Original imagery (§12) | Download/scrape listing photos |
+
+**7.1a Required disclaimer** (footer of every page and in the README): *"Airbnb Prototype is an educational course project. It is not affiliated with, endorsed by, or sponsored by Airbnb, Inc."*
+
+> **Trade-off recorded:** using "Airbnb" in the product name is the team's choice and it matches the assignment title, but it is the one place this spec departs from the earlier "no Airbnb trademarked branding" rule in the team's UI brief. It is mitigated by text-only use, the disclaimer, and no Airbnb visual assets. If the instructor objects, rename in one place (`frontend/src/brand.ts` + README) — the name is deliberately not hard-coded elsewhere.
 
 ### 7.2 Design tokens (Tailwind theme extension; single source `frontend/tailwind.config.ts`)
 | Token | Value | Contrast (computed by script, WCAG) |
@@ -189,7 +193,7 @@ Build with **Radix UI primitives** (accessible behaviour) + Tailwind classes; on
 
 ## 9. Header, navigation and the segmented search
 
-* **Header (sticky, white, 1 px subtle bottom border on scroll):** left = Stayloom wordmark; centre = segmented search pill; right = "Become a host" / "Host console" (role-aware), **Assistant** link, notification dot (live), account menu (avatar → menu: Trips, Saved, Messages, Profile, Dashboard, Log out).
+* **Header (sticky, white, 1 px subtle bottom border on scroll):** left = "Airbnb Prototype" text wordmark with the team's own icon (not Airbnb's logo or typeface); centre = segmented search pill; right = "Become a host" / "Host console" (role-aware), **Assistant** link, notification dot (live), account menu (avatar → menu: Trips, Saved, Messages, Profile, Dashboard, Log out).
 * **Segmented search (desktop ≥ lg):** one pill with five parts — **Where · Check-in · Check-out · Guests · [Search]**. Clicking a segment opens a popover anchored to it (city suggestions from `/properties/facets` · `DateRangePicker` · `GuestStepper`); Tab/Shift-Tab moves between segments, arrow keys inside popovers, Esc closes, selected values summarised in the pill. Roving-tabindex semantics, proper `combobox` pattern for Where.
 * **Compact (< lg):** a single rounded "Where to? · Dates · Guests" pill; tap opens a full-screen sheet with the same fields stacked and a sticky "Search" button.
 * **Mobile navigation:** bottom tab bar (Explore · Saved · Trips · Messages · Profile) for guests; hamburger for host console.

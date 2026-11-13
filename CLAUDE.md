@@ -17,7 +17,7 @@ recommendation debate. Demo **Wed 2026-11-25**. Team: Akanksha, Pragnaya, Kshiti
 5. **Teach while building.** The team must understand every slice (professor's §13.15). Explain the *why*, name the rejected
    alternative, keep the "defend it" card current. Owners write/understand their own slice.
 6. **Secrets never in git.** `.env` is ignored; `.env.example` holds dev placeholders only.
-7. **Frontend:** Airbnb-*inspired*, never copied (own brand, icons, copy, generated images). Before implementing any page
+7. **Frontend:** Airbnb-*inspired*, never copied. The project is named **"Airbnb Prototype"** (plain text only, with the unaffiliated disclaimer); no Airbnb logo, typeface, brand assets, photos or copy — own icon, Lucide icons, own copy, generated images. Before implementing any page
    write its page brief (`docs/ui-spec.md` §10). Accessibility is a release gate.
 8. **Distributed-systems rules:** every Kafka message uses the shared envelope; validate before publish and after consume;
    consumers are idempotent; commit offsets only after handling; poison messages go to `<topic>.dlq`; no direct agent-to-agent HTTP.
