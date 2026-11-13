@@ -139,7 +139,7 @@ Each UI part is built **with** its slice, not afterwards: shell + auth (US-03) â
 
 > **Trade-off recorded:** using "Airbnb" in the product name is the team's choice and it matches the assignment title, but it is the one place this spec departs from the earlier "no Airbnb trademarked branding" rule in the team's UI brief. It is mitigated by text-only use, the disclaimer, and no Airbnb visual assets. If the instructor objects, rename in one place (`frontend/src/brand.ts` + README) â€” the name is deliberately not hard-coded elsewhere.
 
-### 7.2 Design tokens (Tailwind theme extension; single source `frontend/tailwind.config.ts`)
+### 7.2 Design tokens (Tailwind 4 `@theme` block; single source `frontend/src/styles/index.css`)
 | Token | Value | Contrast (computed by script, WCAG) |
 |---|---|---|
 | `text-primary` | `#111827` | 17.7 : 1 on white |
