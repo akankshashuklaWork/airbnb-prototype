@@ -1,6 +1,6 @@
 # UI Specification (Design Pack — Stage 4)
 
-**Status:** DRAFT v1 · **Traces to:** R-3.1, R-5.1, R-5.2, R-7.31, R-8.*, R-13.4 · Stack: React + TypeScript + Tailwind (Vite). **Updated 2026-11-12:** the team wants a polished, Airbnb-*inspired* (not copied) marketplace look — see §7–§17 for the design direction, design system, per-page protocol and the effort consequences. §1–§6 remain the functional spec (routes, flows, components); §7+ governs how it looks and how pages are built.
+**Status:** DRAFT v1 · **Traces to:** R-3.1, R-5.1, R-5.2, R-7.31, R-8.*, R-13.4 · Stack: React + TypeScript + Tailwind (Vite). **Updated 2026-11-12:** the team wants a polished, Airbnb-*inspired* (not copied) marketplace look — see 7–17 for the design direction, design system, per-page protocol and the effort consequences. 1–6 remain the functional spec (routes, flows, components); 7+ governs how it looks and how pages are built.
 
 ## 1. Roles, routes and navigation
 
@@ -110,7 +110,7 @@ Guest: bookings/30 days (bar), status summary (donut), saved activity (line), av
 ## 4. Real-time interaction flows
 
 1. **Booking status:** after `202 PROCESSING` the page subscribes to `user:<guestId>`; events `booking.status` update `StatusTimeline`; if the socket drops, `ConnectionBadge` turns amber and the page refetches `/bookings/get` on reconnect.
-2. **Collaborative availability (§13.4):** `property:<id>` channel pushes `availability.changed`; `AvailabilityCalendar` greys the nights immediately and `ReserveCard` shows the warning; client logs `receive_ts` for latency measurement.
+2. **Collaborative availability (13.4):** `property:<id>` channel pushes `availability.changed`; `AvailabilityCalendar` greys the nights immediately and `ReserveCard` shows the warning; client logs `receive_ts` for latency measurement.
 3. **AI debate:** `useAiStream` opens the WS, receives replayed history then live messages (ordered by `seq`) and updates `PlanStepper`, `AgentStatusRow`, `RoundPanel` incrementally; `state_change AWAITING_APPROVAL` enables `ApprovalBar`; approve/reject posts with an `Idempotency-Key`.
 
 ## 5. States and testability
@@ -119,7 +119,7 @@ Every screen has loading, empty and error states (error shows `error.code` + `tr
 
 ## 6. UI build order (vertical slices)
 
-Each UI part is built **with** its slice, not afterwards: shell + auth (US-03) → listing editor (US-11) → search (US-12) → reserve + trip status (US-19) → host inbox (US-20) → live updates (US-23) → messaging/reviews (US-04/05) → assistant + debate view (US-30/36) → dashboards (US-08/24/38). **Polish ladder (§13):** functional first, then design-system polish on the hero pages.
+Each UI part is built **with** its slice, not afterwards: shell + auth (US-03) → listing editor (US-11) → search (US-12) → reserve + trip status (US-19) → host inbox (US-20) → live updates (US-23) → messaging/reviews (US-04/05) → assistant + debate view (US-30/36) → dashboards (US-08/24/38). **Polish ladder (13):** functional first, then design-system polish on the hero pages.
 
 ---
 
@@ -131,9 +131,9 @@ Each UI part is built **with** its slice, not afterwards: shell + auth (US-03) �
 | Do | Do not |
 |---|---|
 | Use general marketplace patterns: card grid, segmented search bar, filter chips + drawer, image gallery, sticky booking card | Use Airbnb's logo, wordmark or typeface, its signature brand colour, icons, photos, copy or any copied code |
-| **Project name: "Airbnb Prototype"** (team decision 2026-11-12; it matches the professor's assignment title "Airbnb Style Rental and Booking Platform"). It appears as **plain text only** — no Airbnb logo/wordmark styling — next to a simple original icon drawn by the team. Every page footer carries the unaffiliated disclaimer (§7.1a) | Reproduce an Airbnb screen pixel-for-pixel or its exact text |
+| **Project name: "Airbnb Prototype"** (team decision 2026-11-12; it matches the professor's assignment title "Airbnb Style Rental and Booking Platform"). It appears as **plain text only** — no Airbnb logo/wordmark styling — next to a simple original icon drawn by the team. Every page footer carries the unaffiliated disclaimer (7.1a) | Reproduce an Airbnb screen pixel-for-pixel or its exact text |
 | Own accent colour (deep teal, below), own icon set (**Lucide**, ISC licence), own copy | Present the project as affiliated with any real company |
-| Original imagery (§12) | Download/scrape listing photos |
+| Original imagery (12) | Download/scrape listing photos |
 
 **7.1a Required disclaimer** (footer of every page and in the README): *"Airbnb Prototype is an educational course project. It is not affiliated with, endorsed by, or sponsored by Airbnb, Inc."*
 
@@ -171,7 +171,7 @@ Build with **Radix UI primitives** (accessible behaviour) + Tailwind classes; on
 | Inputs | `TextField`, `TextArea`, `Select`, `Checkbox`, `Switch`, `RangeSlider` (price; two thumbs, keyboard + numeric inputs), `DateRangePicker`, `GuestStepper` (adults/children/infants → total), `SearchField` — all with label, hint, `aria-invalid` + `aria-describedby` error text |
 | Filters | `FilterChip` (toggle, `aria-pressed`), `FilterBar`, `FilterDrawer` (side drawer ≥ md, bottom sheet on mobile), `AmenityChecklist`, `ActiveFilterSummary` |
 | Surfaces | `Card`, `PropertyCard`, `Modal` (focus trap, Esc, return focus), `Drawer`, `Popover`, `Tabs`, `Tooltip`, `Accordion` |
-| Feedback | `StatusPill` (§8.1), `Toast` (polite live region; max 1 visible; for rare important events only), `Skeleton` (card, text, chart), `EmptyState`, `ErrorState` (message + retry + copyable `trace_id`), `InlineAlert`, `ProgressStepper` |
+| Feedback | `StatusPill` (8.1), `Toast` (polite live region; max 1 visible; for rare important events only), `Skeleton` (card, text, chart), `EmptyState`, `ErrorState` (message + retry + copyable `trace_id`), `InlineAlert`, `ProgressStepper` |
 | Content | `Avatar`, `Rating` (★ + number + count), `Price` (per night / total), `Badge`, `Gallery` + `Lightbox`, `AvailabilityCalendar`, `SectionHeader`, `MetricCard`, `Sparkline` |
 | Charts | thin wrappers over **Recharts**: `BarChartCard`, `LineChartCard`, `DonutCard`, `FunnelCard`, `TableCard` — light grid, one accent + neutral palette, text alternatives (`<table>` toggle) |
 | Real-time | `ConnectionBadge`, `LiveRegion` (aria-live announcer), `FlashOnChange` (subtle highlight when a value updates) |
@@ -211,7 +211,7 @@ Brief template:
 
 ## 11. Pages, fidelity tiers and responsive behaviour
 
-**Fidelity tiers** — the team wants everything polished; the schedule cannot afford that (§16), so we make the choice explicit:
+**Fidelity tiers** — the team wants everything polished; the schedule cannot afford that (16), so we make the choice explicit:
 * **Hero (full polish):** Home/Search (+ cards, filters), Property detail (gallery + sticky booking card), Booking flow + status, AI Assistant (request → live debate → recommendation → approval).
 * **Standard (design-system components, minimal custom layout):** Trips, Saved, Messages, Profile, Reviews, Host console (listings, reservations, availability calendar), all dashboards.
 
@@ -233,7 +233,7 @@ The professor's Property entity has no image field, but the gallery needs images
 
 ## 13. Effort and the polish ladder
 
-Doing every page at hero polish is **not affordable** next to the mandatory distributed-systems work (see `user-stories.md` §2). Therefore each page is built in three passes, stopping when time runs out:
+Doing every page at hero polish is **not affordable** next to the mandatory distributed-systems work (see `user-stories.md` 2). Therefore each page is built in three passes, stopping when time runs out:
 1. **Functional** (works end to end, built with design-system components, correct states) — required.
 2. **Responsive + accessible** (breakpoints, keyboard, axe clean) — required for hero pages.
 3. **Polish** (animations, image carousel, mosaic gallery, drag-to-block calendar, micro-interactions) — hero pages only, after Core challenges have evidence.
@@ -242,7 +242,7 @@ Doing every page at hero polish is **not affordable** next to the mandatory dist
 Status changes update in place with a 250 ms pill transition and a 1.5 s soft highlight (`FlashOnChange`); no modal alerts. Important events only (new offer, booking confirmed/declined) raise a single non-blocking `Toast`; everything else is silent but announced to screen readers through a polite `LiveRegion`. Reconnect shows `ConnectionBadge` ("Reconnecting…") and refetches state via REST. Respect `prefers-reduced-motion`.
 
 ## 15. Accessibility checklist (release gate)
-Semantic landmarks (`header/nav/main/footer`), one `h1` per page, labelled inputs, visible focus ring on every interactive element, full keyboard operability (including date picker, slider, gallery, chips, tabs), modals/drawers trap focus and restore it, errors announced (`role="alert"` / `aria-describedby`), images have meaningful `alt`, colour never the only signal (icon + text on every status), contrast per §7.2, touch targets ≥ 44 px on mobile, reduced-motion respected. **Verification:** `@axe-core/playwright` on every hero page in CI + a keyboard-only Playwright script for search → detail → booking.
+Semantic landmarks (`header/nav/main/footer`), one `h1` per page, labelled inputs, visible focus ring on every interactive element, full keyboard operability (including date picker, slider, gallery, chips, tabs), modals/drawers trap focus and restore it, errors announced (`role="alert"` / `aria-describedby`), images have meaningful `alt`, colour never the only signal (icon + text on every status), contrast per 7.2, touch targets ≥ 44 px on mobile, reduced-motion respected. **Verification:** `@axe-core/playwright` on every hero page in CI + a keyboard-only Playwright script for search → detail → booking.
 
 ## 16. Added frontend libraries and why (your rule: justify new technology)
 
@@ -256,5 +256,5 @@ Semantic landmarks (`header/nav/main/footer`), one `h1` per page, labelled input
 | `@fontsource/inter` | Self-hosted font (works offline) | Google Fonts CDN (network dependency) |
 | Vitest + Testing Library, Playwright, `@axe-core/playwright` | Component tests, real e2e on the running system, automated a11y | Cypress |
 
-## 17. Brief → requirement mapping (new `REQ-UI-*`, see requirements.md §15)
+## 17. Brief → requirement mapping (new `REQ-UI-*`, see requirements.md 15)
 Header + segmented search → REQ-UI-02 · Home/cards/filters → REQ-UI-03 · Property detail + sticky booking → REQ-UI-04 · Booking flow + status components → REQ-UI-05 · Dashboards look → REQ-UI-06 · Messaging inbox → REQ-UI-07 · AI debate + recommendation UI → REQ-UI-08 · Design system → REQ-UI-01 · Responsive → REQ-UI-09 · Accessibility → REQ-UI-10 · Originality → REQ-UI-11 · Real-time without refresh → REQ-UI-12.

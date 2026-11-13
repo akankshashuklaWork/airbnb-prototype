@@ -8,10 +8,10 @@
 
 | Code | Meaning |
 |---|---|
-| **M** | Mandatory — the document says "must / required / minimum", lists it in a checklist, or it is one of the five core features (§13.14) |
-| **T** | Team-selected — §13 feature that "may be assigned or implemented as extensions"; we must still *document* completed ones with evidence |
+| **M** | Mandatory — the document says "must / required / minimum", lists it in a checklist, or it is one of the five core features (13.14) |
+| **T** | Team-selected — 13 feature that "may be assigned or implemented as extensions"; we must still *document* completed ones with evidence |
 | **O** | Optional — document explicitly says optional |
-| **X** | Team-original extension (§13.14 "three original features") — mandatory to *propose*; content is ours |
+| **X** | Team-original extension (13.14 "three original features") — mandatory to *propose*; content is ours |
 | **P** | Proposed by us — NOT in the professor's document (our stack/tooling choices). Never counts as a requirement |
 
 **Slice legend** (from the 16-slice order): S0 walking skeleton (added by us) · S1 profiles · S2 listings · S3 search · S4 Redis · S5 availability · S6 reservation request · S7 approve/decline/cancel · S8 double-booking · S9 consumer recovery · S10 messaging · S11 reviews · S12 analytics · S13 AI parse+match · S14 debate · S15 human approval+trace UI · S16 harness/reflection/improvement.
@@ -20,9 +20,9 @@
 
 ---
 
-## §1 Overview & §2 Team and Deliverables
+## 1 Overview & 2 Team and Deliverables
 
-| ID | § | Requirement | Class | Stage | Slice | Evidence needed | St |
+| ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-1.1 | 1 | Genuine distributed, service-oriented system — not one app with unrelated endpoints | M | 5, 8, 12 | S0 | Independent service processes/containers; architecture diagram | ⬜ |
 | R-1.2 | 1 | REST = synchronous client interface; Kafka = async domain events + multi-step workflows | M | 5, 7 | S0, S6 | Sequence diagrams; running flows | ⬜ |
@@ -35,9 +35,9 @@
 | R-2.D | 2 | Deliverable D — performance & scalability report with graphs and configuration comparisons | M | 13 | — | `docs/performance-report.md` | ⬜ |
 | R-2.E | 2 | Deliverable E — final presentation + demo (architecture, schema, analytics, AI workflow, performance) | M | 14 | — | Slides + demo checklist | ⬜ |
 
-## §3 System requirements & §4 Entities
+## 3 System requirements & 4 Entities
 
-| ID | § | Requirement | Class | Stage | Slice | Evidence needed | St |
+| ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-3.1 | 3.1 | Tier 1: web UI (React or similar) supporting guest + host journeys | M | 4, 9 | all | Working UI | ⬜ |
 | R-3.2 | 3.1 | Tier 2: REST/gRPC services + Kafka; each service has a clear interface and handles errors/failure states | M | 5, 7 | all | API doc; error-path tests | ⬜ |
@@ -57,9 +57,9 @@
 | R-4.6 | 4 | Review: review_id, reservation_id, property_id, guest_id, host_id, rating, review_text, created_datetime, response_text | M | 6 | S11 | Schema + API | ⬜ |
 | R-4.7 | 4 | Availability block: availability_id, property_id, start_date, end_date, status, source, updated_datetime | M | 6 | S5 | Schema + API | ⬜ |
 
-## §5 Client features
+## 5 Client features
 
-| ID | § | Requirement | Class | Stage | Slice | Evidence needed | St |
+| ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-5.1.1 | 5.1 | Guest: create / update / delete profile | M | 4, 9 | S1 | UI + API tests | ⬜ |
 | R-5.1.2 | 5.1 | Guest: search + filter by location, dates, price range, property type, capacity, amenities, rating, availability | M | 9, 10 | S3 | UI + search tests | ⬜ |
@@ -74,9 +74,9 @@
 | R-5.2.5 | 5.2 | Host: send/receive messages with guests | M | 9 | S10 | UI e2e | ⬜ |
 | R-5.2.6 | 5.2 | Host dashboard: occupancy, revenue, booking funnel, cancellations, ratings, response metrics | M | 9, 14 | S12 | Dashboard on real data | ⬜ |
 
-## §6 Services, Kafka, envelope
+## 6 Services, Kafka, envelope
 
-| ID | § | Requirement | Class | Stage | Slice | Evidence needed | St |
+| ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-6.1 | 6 | User Service: POST /guests/{create,get,update,delete,search}; POST /hosts/{create,get,update} (8 endpoints) | M | 7, 9 | S1 | API doc + tests | ⬜ |
 | R-6.2 | 6 | Property Service: POST /properties/{create,get,update,delete,search,save,availability} (7) | M | 7, 9 | S2–S5 | API doc + tests | ⬜ |
@@ -96,9 +96,9 @@
 | R-6.16 | 6.2 | Report count of rejected messages across load runs | M | 13 | S12 | Platform dashboard + perf report | ⬜ |
 | R-6.17 | 6.2 | Prove validation/negative tests actually ran (a system that never rejects must show negative tests) | M | 13 | S0, S9 | Negative-test logs | ⬜ |
 
-## §7 Agentic AI
+## 7 Agentic AI
 
-| ID | § | Requirement | Class | Stage | Slice | Evidence needed | St |
+| ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-7.1 | 7.1 | Guest Request Parser: NL request → structured search requirements | M | 11 | S13 | Unit tests on sample requests | ⬜ |
 | R-7.2 | 7.1 | Booking Assistant Chair: waits for opinions, asks follow-ups on disagreement, counts votes, publishes final; never privately calls an agent | M | 11 | S14 | Chair state machine + trace | ⬜ |
@@ -124,7 +124,7 @@
 | R-7.22 | 7.3.3 | 3 wrong-system cases traced through round messages | M | 11 | S14 | Case write-ups | ⬜ |
 | R-7.23 | 7.3.3 | 3 cases where the Fairness Auditor changed the outcome (objection, justified?, counterfactual without it) | M | 11 | S14 | Case write-ups | ⬜ |
 | R-7.24 | 7.3.3 | 1 deadlock case with forced resolution, dissent note, evaluation of chair weighting | M | 11 | S14 | Case write-up | ⬜ |
-| R-7.25 | 7.4 | FastAPI endpoints: AI requests, status, result, **approval, rejection** (approve/reject endpoint names are not specified in §6 — see Gap G2) | M | 7, 11 | S15 | API doc + tests | ⬜ |
+| R-7.25 | 7.4 | FastAPI endpoints: AI requests, status, result, **approval, rejection** (approve/reject endpoint names are not specified in 6 — see Gap G2) | M | 7, 11 | S15 | API doc + tests | ⬜ |
 | R-7.26 | 7.4 | WebSocket or server push streams debate progress to UI | M | 11 | S15 | WS latency measurements | ⬜ |
 | R-7.27 | 7.4 | Kafka integration on the five AI topics | M | 11 | S14 | See R-7.12 | ⬜ |
 | R-7.28 | 7.4 | One multi-step workflow coordinated by the chair | M | 11 | S14 | Demo | ⬜ |
@@ -142,9 +142,9 @@
 | R-7.40 | 7.5.4 | Self-improvement: feedback stored with trace_id/recommendation/decision/reason; versioned change (e.g. matcher-v2); eval vs previous version + baseline on fixed set; manual approval to promote; old version kept for rollback; 1 accepted example + 1 rejected-as-unreliable example | M | 11 | S16 | Version registry; eval comparison | ⬜ |
 | R-7.41 | 7.5.5 | Demo: one request through harness (plan → Kafka agents → reflection → chair → human); plan/trace_id/agent status/result in dashboard; deliberate invalid response rejected; deliberate delayed agent → timeout + safe continuation; before/after metric for one improvement; explain actions prohibited without approval | M | 14 | S16 | Demo checklist | ⬜ |
 
-## §8 Analytics, §9 Performance, §10 Reliability, §11 Demo
+## 8 Analytics, 9 Performance, 10 Reliability, 11 Demo
 
-| ID | § | Requirement | Class | Stage | Slice | Evidence needed | St |
+| ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-8.1 | 8 | Guest dashboard: bookings/30d, status summary, saved-property activity, avg match score, recommendation approvals | M | 14 | S12 | Real-data charts | ⬜ |
 | R-8.2 | 8 | Host dashboard: views→booking funnel, occupancy, avg nightly price, revenue trend, cancellations, rating trend, response time | M | 14 | S12 | Real-data charts | ⬜ |
@@ -170,7 +170,7 @@
 | R-10.7 | 10 | Tests: ≥1 service outage, consumer restart, duplicate event, malformed event, unavailable-date conflict | M | 13 | S8, S9 | Automated + manual evidence | ⬜ |
 | R-11.1 | 11 | Recommended demo flow (search → AI request → independent opinions → chair questions → auditor challenge → votes → ai.results → live UI → approve/edit/reject → booking via Kafka → host approves → dashboard with trace) | M (as demo script) | 14 | all | Rehearsed demo | ⬜ |
 
-## §12 Submission checklist (cross-reference — each box maps to rows above)
+## 12 Submission checklist (cross-reference — each box maps to rows above)
 
 | # | Checklist item | Covered by |
 |---|---|---|
@@ -187,9 +187,9 @@
 | 11 | Contributions page mapping every slice to owner + commits | R-2.1 (→ `docs/team-contributions.md`) |
 | 12 | Presentation + demo: architecture, schemas, workflow, dashboards, evaluation, performance, limitations | R-2.E, R-11.1 |
 
-## §13 Human-reasoning features
+## 13 Human-reasoning features
 
-| ID | § | Requirement | Class | Stage | Slice | Evidence needed | St |
+| ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-13.1 | 13.1 | **CORE 1 — Concurrent double-booking prevention.** Two guests, same property+dates, near-simultaneous; at most one valid confirmed reservation. Choose + justify strategy (txn / row lock / optimistic lock / Kafka ordering / holds). Run concurrent test showing success, rejection, DB state, trace IDs. Two confirmed bookings = correctness failure | M | 5, 6, 9, 13 | S8 | Repro script, DB dump, trace IDs, rejected alt + trade-off | ⬜ |
 | R-13.2 | 13.2 | **CORE 2 — Kafka consumer failure & recovery.** Stop booking consumer after Kafka has the event, restart; event still available; no duplicate reservation; show offsets, retry behavior, idempotency records, final DB consistency; explain failure *before* vs *after* DB write | M | 9, 11, 13 | S9 | Repro script; offsets before/after; idempotency table | ⬜ |
@@ -205,14 +205,14 @@
 | R-13.12 | 13.12 | Live instructor change request (e.g. pet-friendly filter, cancellation rule, min host rating, weights): identify affected service/event contract; implement, run test/workflow, explain ripple effects incl. migration, cache invalidation, dashboard | M (prep) | 14 | — | "Change-impact checklist" rehearsed | ⬜ |
 | R-13.13 | 13.13 | Evidence pack: source + automated tests per feature; reproducible command/script for every concurrency/failure/cache/benchmark test; raw Kafka records, offsets, DB queries, logs, trace IDs, screenshots from the real system; design explanation + ≥1 rejected alternative + observed trade-off; live demo of ≥1 failure + ≥1 concurrent case; statement of which features are mandatory vs extensions | M | all | all | `tests/*` + `docs/` evidence folders | ⬜ |
 | R-13.14a | 13.14 | Team proposes **three original** extension features (purpose, user benefit, services/tech, implementation challenges, feasibility) — must not copy the doc's examples | X | 1, 3 | TBD | `docs/extensions-proposal.md` (drafted; team to edit + build E1–E3 minimum depth) | 🟨 |
-| R-13.14b | 13.14 | The five core features (R-13.1, 13.2, 13.9, 13.10, 13.11) are mandatory for every team; other §13 features assignable/extensions but completion must be documented with evidence | M | all | — | Feature-status table in `docs/project-progress.md` | ⬜ |
+| R-13.14b | 13.14 | The five core features (R-13.1, 13.2, 13.9, 13.10, 13.11) are mandatory for every team; other 13 features assignable/extensions but completion must be documented with evidence | M | all | — | Feature-status table in `docs/project-progress.md` | ⬜ |
 | R-13.15 | 13.15 | Verification rule: credit only if team can explain design, reproduce the result, and answer a follow-up on a failure/trade-off; no static screenshots/videos/hard-coded responses | M | all | all | Live demo + every owner able to explain | ⬜ |
 
 ## Items NOT in the professor's document (class P — our choices)
 
 | ID | Item | Status of our proposal |
 |---|---|---|
-| P-1 | **Python 3.12 + FastAPI for all services and workers** (FastAPI is required for the AI service by §7.4; using it everywhere is ours — one language for five beginners; replaces the earlier Node/Express idea) | Keep |
+| P-1 | **Python 3.12 + FastAPI for all services and workers** (FastAPI is required for the AI service by 7.4; using it everywhere is ours — one language for five beginners; replaces the earlier Node/Express idea) | Keep |
 | P-2 | React + TypeScript + Tailwind (React is "recommended or similar") | Keep |
 | P-3 | Docker + Docker Compose | Keep — it is how we satisfy "deployment instructions" (R-2.B) |
 | P-3b | Locust (Python) as the "JMeter or equivalent" load tool (no Java on the team's machine) | Keep — state as equivalent in the performance report |
@@ -226,14 +226,14 @@
 
 ## Gaps / ambiguities found in the professor's document
 
-Resolved with stated assumptions — see `docs/stage-1-requirements-analysis.md` §10 (G1–G11).
+Resolved with stated assumptions — see `docs/stage-1-requirements-analysis.md` 10 (G1–G11).
 
 | ID | Gap |
 |---|---|
 | G1 | Two sections are both numbered 13.14 |
-| G2 | §7.4 requires AI approve/reject endpoints, but the §6 endpoint table only names 3 REST + 1 WS |
+| G2 | 7.4 requires AI approve/reject endpoints, but the 6 endpoint table only names 3 REST + 1 WS |
 | G3 | `payment.completed` is listed as an example topic but no payment feature is specified |
-| G4 | Authentication/authorization not specified, yet §10 requires "unauthorized actions" errors and Host has `access_level` |
+| G4 | Authentication/authorization not specified, yet 10 requires "unauthorized actions" errors and Host has `access_level` |
 | G5 | Reservation lifecycle and "project rules" for approve/decline/cancel are left to us |
 | G6 | The "additional analysis agent" is unspecified; unclear if Fairness Auditor also publishes in Round 0 |
 | G7 | "Mean rank of human top choice" undefined when the top choice isn't in the returned top 10 |

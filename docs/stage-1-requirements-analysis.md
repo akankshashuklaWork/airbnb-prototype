@@ -1,7 +1,7 @@
 # Stage 1 — Requirements Analysis and Project Scope
 
 **Version:** 3 (consolidated 2026-11-12) · **Status:** APPROVED by the team 2026-11-12 (Python-only backend, Design Pack gating, owner mapping, extensions as drafted) — no code, no cloud resources created
-**Source:** professor's `req_doc.docx`, §1–§13.15, read in full (the file has no embedded figures — checked).
+**Source:** professor's `req_doc.docx`, 1–13.15, read in full (the file has no embedded figures — checked).
 **Companion files:** [requirements-traceability.md](requirements-traceability.md) (136 requirement rows + 10 "ours, not required" items) · [extensions-proposal.md](extensions-proposal.md) · [project-progress.md](project-progress.md)
 
 ---
@@ -14,13 +14,13 @@ Turn the professor's brief into (a) an unambiguous scope, (b) a classified list 
 
 | Item | Value / decision |
 |---|---|
-| Team (5) | Akanksha, Pragnaya, Kshitija, Pagya, Apporva |
+| Team (5) | P1, P2, P3, P4, P5 |
 | Today / demo | Thu 2026-11-12 / **Wed 2026-11-25** (13 days) |
-| Skills | Everyone knows the technologies superficially → learning is part of the plan (§17) |
-| AI policy | AI assistance allowed, but the team must understand the project (matches §13.15) |
-| Stack (recommended) | **Python 3.12 + FastAPI for every service and worker**; React + TypeScript + Tailwind frontend; MySQL; MongoDB; Redis; Apache Kafka (single local broker, KRaft, Docker); Docker Compose; Locust for load tests; OpenAPI for the API doc. *Rationale:* one backend language means one Kafka client, one DB-driver stack, one test framework, and one envelope-validation library (Pydantic) — it removes cross-language contract drift and roughly halves tool setup for five beginners. FastAPI is mandatory for the AI service anyway; the professor allows any stack for the rest (§3.1). |
-| LLM | **Local Qwen via Ollama** (`qwen3:8b` and `qwen2:7b` already installed). LLM is used only for (1) Guest Request Parser (output validated by schema, with a rule-based fallback so tests never depend on the model) and (2) Explanation Skill. **All ranking, risk scoring, votes, and the chair's decision rule are deterministic code** → reproducible benchmark; §13.5 ("reproducible from stored messages") and §13.6 ("separate evidence from generated explanation") hold by construction; three concurrent debates don't contend for the model. |
-| Repo | Akanksha creates a private GitHub repo and adds the four others (she runs `gh auth login` herself). Needed for R-2.1 contributions page |
+| Skills | Everyone knows the technologies superficially → learning is part of the plan (17) |
+| AI policy | AI assistance allowed, but the team must understand the project (matches 13.15) |
+| Stack (recommended) | **Python 3.12 + FastAPI for every service and worker**; React + TypeScript + Tailwind frontend; MySQL; MongoDB; Redis; Apache Kafka (single local broker, KRaft, Docker); Docker Compose; Locust for load tests; OpenAPI for the API doc. *Rationale:* one backend language means one Kafka client, one DB-driver stack, one test framework, and one envelope-validation library (Pydantic) — it removes cross-language contract drift and roughly halves tool setup for five beginners. FastAPI is mandatory for the AI service anyway; the professor allows any stack for the rest (3.1). |
+| LLM | **Local Qwen via Ollama** (`qwen3:8b` and `qwen2:7b` already installed). LLM is used only for (1) Guest Request Parser (output validated by schema, with a rule-based fallback so tests never depend on the model) and (2) Explanation Skill. **All ranking, risk scoring, votes, and the chair's decision rule are deterministic code** → reproducible benchmark; 13.5 ("reproducible from stored messages") and 13.6 ("separate evidence from generated explanation") hold by construction; three concurrent debates don't contend for the model. |
+| Repo | P3 creates a private GitHub repo and adds the four others (she runs `gh auth login` herself). Needed for R-2.1 contributions page |
 | Deployment | Docker Compose + README (satisfies "deployment instructions"). AWS / Confluent Cloud / GitHub Actions CD are deferred (not in professor's document) |
 | Gating | Stages 2–7 are produced as **one Design Pack** (lean SRS, architecture + ADRs, DB design, API + Kafka contracts) on Day 2, reviewed once, then straight into vertical slices (13 days cannot afford six separate approval pauses). *Proposed — approving this document approves this change.* |
 
@@ -44,21 +44,21 @@ The other four laptops are unverified: each needs Docker (16 GB allocated), Pyth
 | Deliverables | 5: **A** API design doc · **B** working system + deployment instructions · **C** analytics dashboards · **D** performance & scalability report · **E** presentation + live demo |
 | Team | ≤5; each member owns one end-to-end vertical slice and must explain an integration area |
 | Entities | 7 with minimum attributes: Guest, Host, Property, Reservation, Message/Conversation, Review, Availability block |
-| REST endpoints | **40 named REST endpoints + 1 WebSocket** across 7 services (User 8 · Property 7 · Booking 7 · Messaging 5 · Review 4 · Analytics 6 · AI 3 + WS), plus AI approve/reject (required by §7.4, unnamed) |
+| REST endpoints | **40 named REST endpoints + 1 WebSocket** across 7 services (User 8 · Property 7 · Booking 7 · Messaging 5 · Review 4 · Analytics 6 · AI 3 + WS), plus AI approve/reject (required by 7.4, unnamed) |
 | Kafka | Topic per domain event; consumer groups; one shared 7-field JSON envelope validated before publish and after consume; DLT; retries; idempotency; ≥1 UI→Kafka→DB→UI workflow; rejected-message count reported |
 | AI | 6 mandatory agents/skills (+ optional Travel Coach), 5 AI topics, 3-round debate, FastAPI + WebSocket, human-in-the-loop, harness (plan/reflect/self-improve) |
 | Evaluation | 50-request benchmark (≥4 categories, ≥200 properties), 2 labelers + adjudication, 4 system configs + human ceiling, ≥30 human approval decisions, 3+3+1 qualitative cases |
 | Dashboards | 4 (Guest, Host, Platform, AI) from real DB rows, Kafka events, logs, AI traces; filterable by trace_id |
 | Performance | 6 experiments: search, booking e2e, AI debate, Kafka scaling, DB indexing, failure recovery |
-| Reliability | 7 bullets (§10) incl. one test each: service outage, consumer restart, duplicate event, malformed event, unavailable-date conflict |
-| Extra (§13) | 12 "anti vibe-coding" features (5 mandatory core), evidence pack, verification rule, 3 team-original extensions |
+| Reliability | 7 bullets (10) incl. one test each: service outage, consumer restart, duplicate event, malformed event, unavailable-date conflict |
+| Extra (13) | 12 "anti vibe-coding" features (5 mandatory core), evidence pack, verification rule, 3 team-original extensions |
 
 ## 4. Scope and classification
 
 | Class | Items |
 |---|---|
-| **M — Mandatory** | 3-tier architecture · 7 services with the named endpoints · 7 entities · all guest/host features (§5) · Kafka (topics, groups, envelope, DLT, retries, idempotency) · MySQL + MongoDB with scripts/indexes/samples · Redis cache + invalidation · 6 AI agents + 3-round debate over Kafka · FastAPI + WebSocket · harness · benchmark + approval study + qualitative cases · 4 dashboards · 6 performance experiments · §10 reliability tests · **5 core challenges** · submission checklist · live-change-request readiness |
-| **T — Team-selected** (we do all six, small) | §13.3 availability conflicts · §13.4 real-time booking state · §13.5 disagreement (≈M via §7.2) · §13.6 explainable comparison · §13.7 fairness tests · §13.8 search-strategy experiment |
+| **M — Mandatory** | 3-tier architecture · 7 services with the named endpoints · 7 entities · all guest/host features (5) · Kafka (topics, groups, envelope, DLT, retries, idempotency) · MySQL + MongoDB with scripts/indexes/samples · Redis cache + invalidation · 6 AI agents + 3-round debate over Kafka · FastAPI + WebSocket · harness · benchmark + approval study + qualitative cases · 4 dashboards · 6 performance experiments · 10 reliability tests · **5 core challenges** · submission checklist · live-change-request readiness |
+| **T — Team-selected** (we do all six, small) | 13.3 availability conflicts · 13.4 real-time booking state · 13.5 disagreement (≈M via 7.2) · 13.6 explainable comparison · 13.7 fairness tests · 13.8 search-strategy experiment |
 | **O — Optional** | Travel Coach (not built) |
 | **X — Team-original** | 3 extensions, **to be built at minimum depth** (E1 Waitlist with Auto-Offer, E2 "Why Not This Property?", E3 Live Viewer Presence — see `extensions-proposal.md`) |
 | **P — Ours, not required** | *Keep:* Python/FastAPI, React+TS+Tailwind, Docker, lean CI, OpenAPI, Locust. *Defer:* Confluent Cloud, GitHub Actions CD, AWS deployment/observability |
@@ -69,12 +69,12 @@ The other four laptops are unverified: each needs Docker (16 GB allocated), Pyth
 |---|---|---|
 | **A — never cut** | Five core challenges · booking end-to-end via Kafka + live status (R-6.10) · envelope validation + DLT + retries + idempotency · search + Redis · 3-round debate over Kafka + FastAPI + WebSocket + human approval + persisted traces · benchmark + baseline + ≥30 approvals · 4 dashboards (real data, trace filter) · lean perf experiments · API doc + DB scripts + contributions page | Build first; evidence for each |
 | **B — minimum depth** | Profiles, property CRUD, messaging (send/list only), reviews (create/list/respond), host availability UI, dashboards (one page, 4 tabs, simple charts) | Endpoints work; plain UI |
-| **C — small** | §13.3–13.8 items (fairness: 3 adversarial cases; comparison: one weight change; self-improvement: one accepted + one rejected version; search strategy: MySQL-indexed vs Redis-cached), **extensions E1–E3** | After the related Tier A slice works |
+| **C — small** | 13.3–13.8 items (fairness: 3 adversarial cases; comparison: one weight change; self-improvement: one accepted + one rejected version; search strategy: MySQL-indexed vs Redis-cached), **extensions E1–E3** | After the related Tier A slice works |
 | **D — cut** | Travel Coach · AWS · Confluent Cloud · CD · gRPC · image uploads · mobile polish | List under "limitations" |
 
-**Honest assessment:** the mandatory scope is realistically 6–10 weeks of work for five beginners; in 13 days it works only with depth cuts, one backend language, parallel work from Day 2, and nothing built that isn't traceable to a graded line. Marks sit in **demonstrations and evidence** (§13.13/§13.15), not breadth of CRUD. **Cut order if behind:** Tier C extensions (E3 → E2 → E1) → other Tier C → Tier B depth → third-agent polish. Tier A is never cut.
+**Honest assessment:** the mandatory scope is realistically 6–10 weeks of work for five beginners; in 13 days it works only with depth cuts, one backend language, parallel work from Day 2, and nothing built that isn't traceable to a graded line. Marks sit in **demonstrations and evidence** (13.13/13.15), not breadth of CRUD. **Cut order if behind:** Tier C extensions (E3 → E2 → E1) → other Tier C → Tier B depth → third-agent polish. Tier A is never cut.
 
-## 5. The five mandatory engineering challenges (§13.14)
+## 5. The five mandatory engineering challenges (13.14)
 
 | # | Challenge | What must be *shown* | Candidate approach (final choice recorded as an ADR in the Design Pack) | Rejected alternatives to document |
 |---|---|---|---|---|
@@ -96,7 +96,7 @@ The other four laptops are unverified: each needs Docker (16 GB allocated), Pyth
 - **AI Agent (FastAPI):** POST /ai/requests · GET /ai/tasks/{task_id} · GET /ai/results/{task_id} · WS /ai/tasks/{task_id}/stream · plus `POST /ai/tasks/{task_id}/approve` and `/reject` (names ours; edit = approve with edited text)
 
 ### 6.2 Kafka topics
-- **From the professor:** `property.viewed`, `property.saved`, `booking.requested`, `booking.approved`, `booking.cancelled`, `message.sent`, `review.created` (examples) · `ai.requests`, `debate.round.0`, `debate.round.1`, `debate.round.2`, `ai.results` (mandatory). `payment.completed` is listed as an example but not implemented (see §10, G3).
+- **From the professor:** `property.viewed`, `property.saved`, `booking.requested`, `booking.approved`, `booking.cancelled`, `message.sent`, `review.created` (examples) · `ai.requests`, `debate.round.0`, `debate.round.1`, `debate.round.2`, `ai.results` (mandatory). `payment.completed` is listed as an example but not implemented (see 10, G3).
 - **Likely additions (ours, justified in the Design Pack):** `booking.declined`, `booking.confirmed/rejected`, `property.updated`, `availability.updated`, `<topic>.dlq`, and extension topics (`waitlist.*`).
 
 ### 6.3 Databases
@@ -110,11 +110,11 @@ Property-search + availability cache (R-13.9); viewer presence (E3). Nothing els
 Guest Request Parser · Booking Assistant Chair · Property Matching Agent · Review and Risk Agent · **third analysis agent (ours): Value & Convenience Analyst** (price-per-quality, location/amenity fit — a natural source of disagreement with Matching and Risk) · Fairness and Bias Auditor · Explanation Skill.
 
 ### 6.6 Dashboards / experiments / reliability tests
-See RTM §8, §9, §10 (R-8.*, R-9.*, R-10.*).
+See RTM 8, 9, 10 (R-8.*, R-9.*, R-10.*).
 
-## 7. Team-original extensions (§13.14)
+## 7. Team-original extensions (13.14)
 
-The professor requires three **original** features, each with purpose, user benefit, required services/technologies, implementation challenges, and feasibility — and the team has decided to **build** them. Draft write-ups are in [extensions-proposal.md](extensions-proposal.md): **E1 Waitlist with Auto-Offer** (Pragnaya), **E2 "Why Not This Property?" explainer** (Pagya), **E3 Live Viewer Presence** (Kshitija). The team must edit them into its own words. Alternates are listed there. Build window: Days 9–11, minimum viable depth, each with a repro script and test (R-13.13).
+The professor requires three **original** features, each with purpose, user benefit, required services/technologies, implementation challenges, and feasibility — and the team has decided to **build** them. Draft write-ups are in [extensions-proposal.md](extensions-proposal.md): **E1 Waitlist with Auto-Offer** (P1), **E2 "Why Not This Property?" explainer** (P4), **E3 Live Viewer Presence** (P2). The team must edit them into its own words. Alternates are listed there. Build window: Days 9–11, minimum viable depth, each with a repro script and test (R-13.13).
 
 ## 8. How Redis, Kafka, MySQL, MongoDB, and FastAPI interact
 
@@ -157,7 +157,7 @@ The professor requires three **original** features, each with purpose, user bene
 - **Local single-node Kafka (KRaft, Docker)**: free, reproducible, enough to show groups/offsets/lag.
 - **MySQL = source of truth for reservation/availability state. MongoDB = flexible/append-only records. Redis = disposable** — the system must be correct with Redis down.
 - **Shared contracts package** (`shared/event-contracts`): one JSON Schema + Pydantic model for the envelope and topic registry; the frontend gets generated TypeScript types.
-- **Deterministic core, LLM at the edges** (see §2).
+- **Deterministic core, LLM at the edges** (see 2).
 
 ## 10. Ambiguities in the professor's document and how we resolve them
 
@@ -166,7 +166,7 @@ These resolutions replace asking the instructor; the final report and demo shoul
 | ID | Issue | Our resolution |
 |---|---|---|
 | G1 | Two sections both numbered 13.14 | Cosmetic; ignore |
-| G2 ✱ | §7.4 needs AI approve/reject endpoints; §6 doesn't name them | `POST /ai/tasks/{task_id}/approve`, `/reject` |
+| G2 ✱ | 7.4 needs AI approve/reject endpoints; 6 doesn't name them | `POST /ai/tasks/{task_id}/approve`, `/reject` |
 | G3 ✱ | `payment.completed` example topic, no payment feature | No payments; topic not implemented (optional mock step only if time remains) |
 | G4 | No auth spec; Host has `access_level`; "unauthorized actions" must error | Signed token (JWT) with guest/host roles + ownership checks; no OAuth/password reset |
 | G5 | Reservation lifecycle / cancellation "project rules" undefined | `PENDING → CONFIRMED / DECLINED / CANCELLED / EXPIRED`; many PENDING allowed, **only one CONFIRMED per property-night**; finalised in the Design Pack |
@@ -202,11 +202,11 @@ These resolutions replace asking the instructor; the final report and demo shoul
 
 | Role | Person | Vertical slices | Core challenges / features | Dashboard panel | Extension |
 |---|---|---|---|---|---|
-| **M1 Identity & Communication** | Pragnaya | S1 profiles, S10 messaging, S11 reviews, analytics ingest (`/events/ingest`) | — (supports R-8.6) | Guest dashboard | E1 Waitlist |
-| **M2 Property & Search** | Kshitija | S2 listings, S3 search, S4 Redis, S5 availability | **#4 Redis**, §13.3, §13.8 | Host pricing/rating | E3 Presence |
-| **M3 Booking & Distributed Reliability** | Akanksha | S6 reservation, S7 approve/decline/cancel, S8 double-booking, S9 consumer recovery, realtime gateway; owns `shared/event-contracts` | **#1 double-booking**, **#2 consumer recovery**, §13.4 | Host funnel/occupancy; Platform Kafka panels | — |
-| **M4 AI Debate Core** | Pagya | S13 parser + matching, S14 debate (agents, chair, protocol, WS stream, debate UI) | **#3 concurrent debates**, §13.5, §13.6 | AI timeline/votes | E2 Why-not |
-| **M5 Harness, Evaluation & Quality** | Apporva | S15 approval + trace UI, S16 harness/reflection/self-improvement, benchmark + evaluation, Locust experiments | **#5 timeout**, §13.7 | AI precision/recall/approval | — |
+| **M1 Identity & Communication** | P1 | S1 profiles, S10 messaging, S11 reviews, analytics ingest (`/events/ingest`) | — (supports R-8.6) | Guest dashboard | E1 Waitlist |
+| **M2 Property & Search** | P2 | S2 listings, S3 search, S4 Redis, S5 availability | **#4 Redis**, 13.3, 13.8 | Host pricing/rating | E3 Presence |
+| **M3 Booking & Distributed Reliability** | P3 | S6 reservation, S7 approve/decline/cancel, S8 double-booking, S9 consumer recovery, realtime gateway; owns `shared/event-contracts` | **#1 double-booking**, **#2 consumer recovery**, 13.4 | Host funnel/occupancy; Platform Kafka panels | — |
+| **M4 AI Debate Core** | P4 | S13 parser + matching, S14 debate (agents, chair, protocol, WS stream, debate UI) | **#3 concurrent debates**, 13.5, 13.6 | AI timeline/votes | E2 Why-not |
+| **M5 Harness, Evaluation & Quality** | P5 | S15 approval + trace UI, S16 harness/reflection/self-improvement, benchmark + evaluation, Locust experiments | **#5 timeout**, 13.7 | AI precision/recall/approval | — |
 
 Cross-cutting: M3 owns the Kafka/envelope library; M1 owns docker-compose; M5 owns the perf harness. **Everyone** writes tests for their own slice and must be able to explain one integration area (R-2.1, R-13.15). Commits stay under the person who understands the code — the contributions page maps commits to owners.
 
@@ -246,7 +246,7 @@ Cross-cutting: M3 owns the Kafka/envelope library; M1 owns docker-compose; M5 ow
 
 | ID | Risk | L | I | Mitigation | Early signal |
 |---|---|---|---|---|---|
-| RK1 | **Scope** — 40 endpoints + 4 dashboards + AI + evaluation + 5 core challenges + 3 extensions in 13 days | H | H | Tiers (§4); cut order; freeze Day 12 noon; parallel owners | Milestone 1 slips past Day 8 |
+| RK1 | **Scope** — 40 endpoints + 4 dashboards + AI + evaluation + 5 core challenges + 3 extensions in 13 days | H | H | Tiers (4); cut order; freeze Day 12 noon; parallel owners | Milestone 1 slips past Day 8 |
 | RK2 | Kafka learning curve / local infra instability | M | H | S0 spike; single KRaft broker; health checks; 16 GB Docker | Skeleton not green by Day 3 |
 | RK3 | Double-booking race under some interleavings (gap locks, deadlocks) | M | H | DB-enforced uniqueness + txn + per-property keying; stress test with 50–100 concurrent requests | Spike Day 3 |
 | RK4 | Dual-write inconsistency (DB commit vs Kafka publish) | M | H | Offset commit after DB commit; idempotency in same txn; outbox only if needed | Before/after-write failure drill |
@@ -266,7 +266,7 @@ Cross-cutting: M3 owns the Kafka/envelope library; M1 owns docker-compose; M5 ow
 
 1. **Kafka + envelope + DLT in Python** (RK2, RK4, RK10)
 2. **Double-booking under concurrency in MySQL** (RK3)
-3. **Chair state machine: collect-N-with-deadline, keyed by `trace_id`, three concurrent debates** (RK7, §13.10)
+3. **Chair state machine: collect-N-with-deadline, keyed by `trace_id`, three concurrent debates** (RK7, 13.10)
 4. **Kafka → WebSocket → browser push** (RK9)
 5. **Pilot disagreement: 10 requests × 3 agents on seed data** (RK5)
 6. **Labeling protocol + 5-request dry run** (RK6)
@@ -275,11 +275,11 @@ Cross-cutting: M3 owns the Kafka/envelope library; M1 owns docker-compose; M5 ow
 
 - Each slice gets a **one-page concept brief** (`docs/learning/…`) *before* code — what it is, why the professor wants it, what breaks without it, 3 self-check questions. First briefs: Kafka & consumer groups, idempotency, MySQL transactions/locking, cache-aside.
 - Code is built in small steps with a stated "why"; owners re-explain their slice to the team at the Day 8 and Day 12 checkpoints.
-- Every slice ends with a **"defend it" card**: chosen design, one rejected alternative, the observed trade-off, and the likely professor follow-up (this is what §13.15 grades).
+- Every slice ends with a **"defend it" card**: chosen design, one rejected alternative, the observed trade-off, and the likely professor follow-up (this is what 13.15 grades).
 
 ## 18. Stage 1 completion checklist
 
-- [x] Full document read (§1–§13.15)
+- [x] Full document read (1–13.15)
 - [x] Requirements classified M / T / O / X / P (RTM: 136 rows)
 - [x] Five core challenges with evidence expectations
 - [x] Services, endpoints (40 + WS), topics, DBs, Redis, agents inventoried

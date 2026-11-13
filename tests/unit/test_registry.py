@@ -1,4 +1,4 @@
-"""Topic registry and payload DSL (docs/kafka-event-contracts.md §2–§3)."""
+"""Topic registry and payload DSL (docs/kafka-event-contracts.md 2–3)."""
 from __future__ import annotations
 
 import pytest

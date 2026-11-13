@@ -54,13 +54,13 @@ Every Kafka message value is **one JSON object with exactly these seven fields**
 | # | Rule | Why |
 |---|---|---|
 | E1 | `event_type` **equals the topic name or starts with `<topic>.`** (e.g. topic `debate.round.2` → `debate.round.2.vote`) | R-6.12: "matches the topic naming convention or is derivable from the topic" |
-| E2 | `payload` must validate against the **per-`event_type` payload schema** in §3 (`shared/event-contracts/payloads/<event_type>.schema.json`) | Catches wrong/missing fields, not just wrong envelope |
+| E2 | `payload` must validate against the **per-`event_type` payload schema** in 3 (`shared/event-contracts/payloads/<event_type>.schema.json`) | Catches wrong/missing fields, not just wrong envelope |
 | E3 | `timestamp` is UTC with `Z` | R-6.12 |
 | E4 | `trace_id` is created **once** at the workflow's origin (REST request or AI request) and copied unchanged into every downstream event | R-6.12, R-7.13 |
 | E5 | `actor_id` ∈ `guest-…`, `host-…`, `svc-<service-name>` (e.g. `svc-booking-worker`), `agent-<name>`, `system` | Who is responsible |
 | E6 | Producers validate **before** `produce()`; consumers validate **after** `poll()` and before any side effect | R-6.13 |
-| E7 | Invalid message → never processed; goes to `<topic>.dlq` (see §6); counted as a **rejected envelope** | R-6.14, R-6.16 |
-| E8 | Message **key** is set per topic (§2) | Ordering + trace isolation |
+| E7 | Invalid message → never processed; goes to `<topic>.dlq` (see 6); counted as a **rejected envelope** | R-6.14, R-6.16 |
+| E8 | Message **key** is set per topic (2) | Ordering + trace isolation |
 
 ### 1.3 Headers (not part of the envelope)
 
@@ -269,7 +269,7 @@ Count of DLQ messages and of "rejected envelopes" (`failure_reason` starting wit
 | `booking-ai-approvals` | `ai.results` | 1 | Maintains `ai_approvals` table for booking guard |
 | `analytics-logger` | all topics incl. `.dlq` (regex) | 1 | Writes `event_log` |
 | `realtime-gw-<uuid>` | booking.*, availability/property.updated, message.sent, waitlist.offered | per instance (broadcast) | |
-| `agent-parser`, `agent-chair`, `agent-matcher`, `agent-risk`, `agent-value`, `agent-auditor`, `agent-explainer` | per §2.2 | 1 each | Each its own group ⇒ each sees every message of its topics |
+| `agent-parser`, `agent-chair`, `agent-matcher`, `agent-risk`, `agent-value`, `agent-auditor`, `agent-explainer` | per 2.2 | 1 each | Each its own group ⇒ each sees every message of its topics |
 | `ai-recorder` | all AI topics | 1 | Only writer of `debate_messages` |
 | `ai-ws-<uuid>` | all AI topics | per ai-api instance | Live fan-out to WebSocket |
 

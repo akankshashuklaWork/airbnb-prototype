@@ -1,7 +1,7 @@
 """Common request/response helpers.
 
 Every request body model should extend StrictModel: unknown fields are rejected (REQ-SEC-03) and strings are trimmed.
-Every success response is `{"data": ..., "trace_id": ...}`; lists add a `page` block (docs/api-specification.md §1).
+Every success response is `{"data": ..., "trace_id": ...}`; lists add a `page` block (docs/api-specification.md 1).
 """
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-// MongoDB init for database `rental_mongo` — see docs/database-design.md §6.
+// MongoDB init for database `rental_mongo` — see docs/database-design.md 6.
 // Idempotent: safe to run many times.
 //   First start: executed automatically by the mongo container (docker-entrypoint-initdb.d).
 //   Re-run by hand: make mongo-init   (docker exec rental-mongo mongosh --quiet --file /docker-entrypoint-initdb.d/001_init.js)

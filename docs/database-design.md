@@ -11,7 +11,7 @@
 |---|---|---|---|
 | Guests, hosts, credentials | **MySQL** (`user_db`) | Relational, unique email constraint, strong consistency | Mongo: no benefit; uniqueness/consistency weaker for identity |
 | Properties, amenities, saved properties | **MySQL** (`property_db`) | Filtered/sorted queries need composite indexes; FK to host; price changes must be consistent | Mongo: workable for search, but joins with availability and `NOT EXISTS` date checks are natural in SQL |
-| Availability blocks + per-night ledger | **MySQL** (`property_db`) | **The double-booking guard is a primary-key constraint** (§5); only a transactional store with unique constraints gives this for free | Mongo transactions exist but constraint-based enforcement is the point of the lesson |
+| Availability blocks + per-night ledger | **MySQL** (`property_db`) | **The double-booking guard is a primary-key constraint** (5); only a transactional store with unique constraints gives this for free | Mongo transactions exist but constraint-based enforcement is the point of the lesson |
 | Reservations, status history, waitlist, approvals-guard | **MySQL** (`booking_db`) | Status transitions must be atomic and reconstructable (R-10.6) | — |
 | Outbox, processed_events, API idempotency | **MySQL** (each schema) | Must be written **in the same transaction** as the business write | — |
 | Reviews, threads, messages | **MongoDB** | Flexible, append-heavy, nested documents (review categories, flags); no multi-row transactional invariant | MySQL: would force rigid schema for evolving fields |
@@ -124,7 +124,7 @@ CREATE TABLE properties (
   rating               DECIMAL(3,2)  NOT NULL DEFAULT 0,        -- maintained by property-rating-updater (from review.created)
   review_count         INT UNSIGNED  NOT NULL DEFAULT 0,
   row_version          INT UNSIGNED  NOT NULL DEFAULT 1,        -- bumps on every listing update
-  availability_version INT UNSIGNED  NOT NULL DEFAULT 0,        -- bumps on every availability change (optimistic lock, §13.3)
+  availability_version INT UNSIGNED  NOT NULL DEFAULT 0,        -- bumps on every availability change (optimistic lock, 13.3)
   created_datetime     DATETIME(3)   NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   updated_datetime     DATETIME(3)   NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (property_id),
@@ -147,7 +147,7 @@ CREATE TABLE property_amenities (
   CONSTRAINT fk_pa_amen FOREIGN KEY (amenity)     REFERENCES amenities(amenity)
 ) ENGINE=InnoDB;
 
--- Ours (not in professor's entity list): gallery images. Seed images are original SVGs generated locally (ui-spec §12).
+-- Ours (not in professor's entity list): gallery images. Seed images are original SVGs generated locally (ui-spec 12).
 CREATE TABLE property_images (
   image_id    VARCHAR(48)  NOT NULL,
   property_id VARCHAR(48)  NOT NULL,
@@ -387,7 +387,7 @@ The "host cancellation needs a reason" rule is enforced **twice**: by the servic
 | PENDING | DECLINED | `/bookings/decline`, or auto when another reservation takes the dates | update + history + outbox `booking.declined` |
 | PENDING / CONFIRMED | CANCELLED | `/bookings/cancel` | update + history + outbox `booking.cancelled`; RELEASE nights if CONFIRMED |
 
-Cancellation window: guest may cancel CONFIRMED until `CANCELLATION_WINDOW_HOURS` (default **48**) before check-in; host may cancel CONFIRMED any time but must give a reason. These are constants in one config module (so the live change request "change cancellation rules" touches one place — see §9).
+Cancellation window: guest may cancel CONFIRMED until `CANCELLATION_WINDOW_HOURS` (default **48**) before check-in; host may cancel CONFIRMED any time but must give a reason. These are constants in one config module (so the live change request "change cancellation rules" touches one place — see 9).
 
 ---
 

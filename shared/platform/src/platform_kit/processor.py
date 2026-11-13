@@ -1,4 +1,4 @@
-"""The consumer-side failure contract in one place (docs/kafka-event-contracts.md §9, ADR-004, ADR-014).
+"""The consumer-side failure contract in one place (docs/kafka-event-contracts.md 9, ADR-004, ADR-014).
 
     validate envelope  ->  dedupe  ->  handle (bounded retry)  ->  record idempotency  ->  (caller commits the offset)
 

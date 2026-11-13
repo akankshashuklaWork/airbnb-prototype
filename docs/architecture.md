@@ -93,7 +93,7 @@ flowchart LR
 | **realtime-gateway** | WebSocket push of booking/availability/message/waitlist events; presence (E3 counter) | Redis presence keys | — | booking.*, availability.updated, property.updated, message.sent, waitlist.offered | — | M3 |
 | **frontend** | Guest/host UI, dashboards, debate view | — | — | — | all APIs, both WS | all (shell: M1) |
 
-**Error handling & recovery rules common to all services:** shared lib (`shared/`) provides structured logging with `trace_id`, error→HTTP mapping (§1.1 of API spec), envelope validation, bounded retry, DLQ publisher, outbox relay, idempotency helpers and the `step_log` writer — so five people do not re-invent these five different ways.
+**Error handling & recovery rules common to all services:** shared lib (`shared/`) provides structured logging with `trace_id`, error→HTTP mapping (1.1 of API spec), envelope validation, bounded retry, DLQ publisher, outbox relay, idempotency helpers and the `step_log` writer — so five people do not re-invent these five different ways.
 
 ## 3. Synchronous vs asynchronous boundaries
 
@@ -103,7 +103,7 @@ flowchart LR
 | Booking *request* | **Async (REST 202 → Kafka → worker)** | Required async workflow (R-6.10); serialises per property; absorbs bursts; retry/DLQ |
 | Host approve/decline/cancel | **Sync REST** that commits in one DB transaction and publishes via outbox | Host needs an immediate definitive answer (409 on conflict); the DB constraint is the guard |
 | Booking-worker → property availability | Sync REST (service token) inside the consumer | Needs a definitive yes/no from the ledger owner; failure ⇒ retry/DLQ (service-outage test) |
-| Status updates to UI | **Kafka → gateway → WebSocket** | Real-time without polling (R-6.1, §13.4) |
+| Status updates to UI | **Kafka → gateway → WebSocket** | Real-time without polling (R-6.1, 13.4) |
 | Counters, rating, cache invalidation, analytics, waitlist | **Async consumers** | Not on the user's critical path |
 | AI debate | **100 % Kafka between agents** | R-1.3: no agent-to-agent HTTP. Agents may call *data services* (pool search, availability check) as tool calls — recorded in the trace |
 
@@ -138,7 +138,7 @@ sequenceDiagram
 
 Host approval: `POST /bookings/approve` → RESERVE (409 ⇒ reservation auto-DECLINED) → TXN: `CONFIRMED` + history + auto-decline overlapping PENDING + outbox → 200; events flow as above.
 
-## 5. AI debate flow (Core #3, #5, §7)
+## 5. AI debate flow (Core #3, #5, 7)
 
 ```mermaid
 sequenceDiagram
@@ -174,7 +174,7 @@ sequenceDiagram
   API->>K: ai.results.approval
 ```
 
-Everything on the stream is persisted by `ai-recorder` into `debate_messages` — the debate can be replayed from storage alone (R-7.13, §13.5).
+Everything on the stream is persisted by `ai-recorder` into `debate_messages` — the debate can be replayed from storage alone (R-7.13, 13.5).
 
 ### 5.1 Harness (control layer) — one shared library `ai-service/harness`, used by every agent process and the chair
 
@@ -208,7 +208,7 @@ Each step has `status` ∈ `PENDING|RUNNING|DONE|SKIPPED|FAILED`; the chair star
 - **risk-v1:** `safety = 1 − (0.30·host_cancel_rate + 0.25·cleanliness_complaints_norm + 0.15·missing_amenity_norm + 0.15·price_anomaly + 0.15·unresponsive_host)`; ranks by `0.7·safety + 0.3·constraint_fit`; flags properties with `safety < 0.5` as HIGH risk.
 - **value-v1:** `0.5·(rating_norm / price_norm) + 0.3·amenity_extras_norm + 0.2·review_confidence`.
 - **Disagreement score** = `1 − mean pairwise Jaccard(top-3 sets)`; a challenge is **required** if any two `top1` differ or score ≥ 0.34. The auditor is **always** challenged.
-- **Votes:** deterministic functions of the stored challenge evidence (e.g. SWITCH only if the challenger's evidence shows the leader's `safety < 0.5` and the alternative's own score ≥ 0.8× the agent's best; ABSTAIN if confidence < 0.4 or evidence missing). Same stored messages ⇒ same decision (reproducible, §13.5).
+- **Votes:** deterministic functions of the stored challenge evidence (e.g. SWITCH only if the challenger's evidence shows the leader's `safety < 0.5` and the alternative's own score ≥ 0.8× the agent's best; ABSTAIN if confidence < 0.4 or evidence missing). Same stored messages ⇒ same decision (reproducible, 13.5).
 - **Decision rule:** consensus if one property has > 50 % of non-abstaining votes. Otherwise (**written rule**): among properties within 0.05 of the top consolidated score, exclude `safety < 0.5`, pick highest `safety`, then lowest price — outcome `RESOLVED_BY_RULE` or `DEADLOCK_FORCED` when tied on safety. Rationale: availability and safety outweigh small price differences.
 - **Reflection (≤ 1 cycle):** constraint / evidence / risk / conflict / action checks run by each agent on its own output; may `REVISE` (drop violating items) once; note stored in the opinion.
 - **Timeouts (assumption G9):** parser step 20 s (LLM falls back to rules after 8 s); Round 0 deadline 15 s, quorum ≥ 2 of 3; challenge `respond_by` 10 s; missing vote = `ABSTAIN(TIMEOUT)` and listed in `missing_agents`; whole task 60 s ⇒ `TIMED_OUT`. Late messages are stored but ignored (flagged `late:true`).
@@ -216,7 +216,7 @@ Each step has `status` ∈ `PENDING|RUNNING|DONE|SKIPPED|FAILED`; the chair star
 
 ## 6. Kafka topology
 
-See [kafka-event-contracts.md §2 and §8](kafka-event-contracts.md). Summary: 3-partition topics keyed by `property_id` (domain) or `trace_id` (AI) — ADR-005 — each with a 1-partition `.dlq`; `booking-worker` scalable 1→3 instances (R-9.4); broadcast groups (`realtime-gw-*`, `ai-ws-*`) use one group id per instance.
+See [kafka-event-contracts.md 2 and 8](kafka-event-contracts.md). Summary: 3-partition topics keyed by `property_id` (domain) or `trace_id` (AI) — ADR-005 — each with a 1-partition `.dlq`; `booking-worker` scalable 1→3 instances (R-9.4); broadcast groups (`realtime-gw-*`, `ai-ws-*`) use one group id per instance.
 
 ## 7. Data ownership
 
