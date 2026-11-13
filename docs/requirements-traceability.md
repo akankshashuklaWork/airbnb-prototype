@@ -18,6 +18,18 @@
 
 **Status legend:** ⬜ not started · 🟨 in progress · ✅ verified (only with linked evidence)
 
+**Verified so far (S0, 2026-11-12)** — rows marked ✅ above have these files behind them; 🟨 rows are partly proven (the S0 part) and finish in the slice shown:
+
+| Row | Proof |
+|---|---|
+| R-3.3, R-3.7 | `docs/evidence/S0/databases-20261112T234446Z.txt` (scripts run from scratch on real MySQL 8 and MongoDB 7; 21 tables, 16 collections, 11 constraint violations rejected as designed); justification in `docs/database-design.md` section 1 |
+| R-6.12 | `shared/event-contracts/envelope.schema.json` plus `tests/unit/test_envelope.py` |
+| R-6.13 | `test_producer_rejects_invalid_envelope_and_sends_nothing` (before publishing) and the consume-side tests in `tests/unit/test_processor.py`; `docs/evidence/S0/smoke-20261112T234502Z.json` |
+| R-6.8 🟨 | 21 topics and 21 DLQs created on a real broker; no real producers or consumers yet |
+| R-6.14 🟨 | Three raw dead-letter records with original trace_id and failure reason in the smoke evidence; the booking consumer's DLQ proof (S9) is still to do |
+| R-6.15 🟨 | Duplicate skipped in the smoke run; no real consumer yet |
+| R-6.17 🟨 | Negative cases ran (smoke + unit tests); full negative-test logs come with S9 |
+
 ---
 
 ## 1 Overview & 2 Team and Deliverables
@@ -41,11 +53,11 @@
 |---|---|---|---|---|---|---|---|
 | R-3.1 | 3.1 | Tier 1: web UI (React or similar) supporting guest + host journeys | M | 4, 9 | all | Working UI | ⬜ |
 | R-3.2 | 3.1 | Tier 2: REST/gRPC services + Kafka; each service has a clear interface and handles errors/failure states | M | 5, 7 | all | API doc; error-path tests | ⬜ |
-| R-3.3 | 3.1 | Tier 3: MySQL + MongoDB used appropriately with written justification | M | 6 | S0 | `docs/database-design.md` justification section | ⬜ |
+| R-3.3 | 3.1 | Tier 3: MySQL + MongoDB used appropriately with written justification | M | 6 | S0 | `docs/database-design.md` justification section | ✅ |
 | R-3.4 | 3.1 | Each service has a model + data access layer; entities use the DAL for select/insert/update | M | 5, 9 | all | Code structure per service | ⬜ |
 | R-3.5 | 3.1 | Async workflows: separate API service (accepts request, produces event) from worker (consumes event, updates DB) | M | 5, 9 | S6 | Separate processes; compose file | ⬜ |
 | R-3.6 | 3.2 | Appropriate column names, types, PKs, FKs, indexes, constraints | M | 6 | all | Schema + ER diagram | ⬜ |
-| R-3.7 | 3.2 | Scripts that create MySQL tables and MongoDB collections/indexes | M | 6 | S0 | `databases/mysql/*.sql`, `databases/mongodb/*.js` run from scratch | ⬜ |
+| R-3.7 | 3.2 | Scripts that create MySQL tables and MongoDB collections/indexes | M | 6 | S0 | `databases/mysql/*.sql`, `databases/mongodb/*.js` run from scratch | ✅ |
 | R-3.8 | 3.2 | MySQL for strongly consistent data: users, listings, bookings, status transitions | M | 6 | S1,S2,S6 | Schema; transaction tests | ⬜ |
 | R-3.9 | 3.2 | MongoDB for reviews, event traces, AI reasoning, debate messages | M | 6 | S11,S14 | Collections; sample docs | ⬜ |
 | R-3.10 | 3.2 | Schema diagrams, sample documents, sample rows, DB-assignment justification | M | 6 | — | ER diagram + seed data | ⬜ |
@@ -85,16 +97,16 @@
 | R-6.5 | 6 | Review Service: POST /reviews/{create,get,byProperty,respond} (4) | M | 7, 9 | S11 | API doc + tests | ⬜ |
 | R-6.6 | 6 | Analytics & Logging: POST /events/ingest; GET /analytics/{properties/top,funnel,geo,host/dashboard,guest/dashboard} (6) | M | 7, 9 | S12 | API doc + tests | ⬜ |
 | R-6.7 | 6 | AI Agent Service: POST /ai/requests; GET /ai/tasks/{task_id}; GET /ai/results/{task_id}; WebSocket /ai/tasks/{task_id}/stream (3 REST + 1 WS) | M | 7, 11 | S13–S15 | API doc + tests | ⬜ |
-| R-6.8 | 6.1 | Topic per domain event (e.g. property.viewed, property.saved, booking.requested, booking.approved, booking.cancelled, message.sent, review.created, payment.completed) | M | 7, 11 | S0+ | Topic list + producers/consumers | ⬜ |
+| R-6.8 | 6.1 | Topic per domain event (e.g. property.viewed, property.saved, booking.requested, booking.approved, booking.cancelled, message.sent, review.created, payment.completed) | M | 7, 11 | S0+ | Topic list + producers/consumers | 🟨 |
 | R-6.9 | 6.1 | Consumer groups for scalability + fault tolerance | M | 7, 11 | S6, S9 | Group listing; scaling experiment | ⬜ |
 | R-6.10 | 6.1 | ≥1 end-to-end async workflow: UI → event → Kafka → consumer updates DB → UI notification/status update | M | 9 | S6 | E2E test + recording of real run | ⬜ |
 | R-6.11 | 6.1 | Demonstrate retries and safe recovery from consumer failure | M | 11, 13 | S9 | See R-13.2 | ⬜ |
-| R-6.12 | 6.2 | One shared JSON envelope: event_type (matches/derivable from topic), trace_id (unchanged end to end incl. AI debate), timestamp (UTC), actor_id, entity{entity_type, entity_id}, payload, idempotency_key | M | 7 | S0 | JSON Schema in `shared/event-contracts` | ⬜ |
-| R-6.13 | 6.2 | Validate envelope before publishing AND after consuming | M | 7, 11 | S0 | Unit tests (both directions) | ⬜ |
-| R-6.14 | 6.2 | Malformed message → dead-letter topic (not accepted); DLT keeps original trace_id + failure reason | M | 7, 11 | S0, S9 | Raw DLT records | ⬜ |
-| R-6.15 | 6.2 | Consumers safe under at-least-once delivery (idempotent) | M | 11 | S6, S9 | Duplicate-event test | ⬜ |
+| R-6.12 | 6.2 | One shared JSON envelope: event_type (matches/derivable from topic), trace_id (unchanged end to end incl. AI debate), timestamp (UTC), actor_id, entity{entity_type, entity_id}, payload, idempotency_key | M | 7 | S0 | JSON Schema in `shared/event-contracts` | ✅ |
+| R-6.13 | 6.2 | Validate envelope before publishing AND after consuming | M | 7, 11 | S0 | Unit tests (both directions) | ✅ |
+| R-6.14 | 6.2 | Malformed message → dead-letter topic (not accepted); DLT keeps original trace_id + failure reason | M | 7, 11 | S0, S9 | Raw DLT records | 🟨 |
+| R-6.15 | 6.2 | Consumers safe under at-least-once delivery (idempotent) | M | 11 | S6, S9 | Duplicate-event test | 🟨 |
 | R-6.16 | 6.2 | Report count of rejected messages across load runs | M | 13 | S12 | Platform dashboard + perf report | ⬜ |
-| R-6.17 | 6.2 | Prove validation/negative tests actually ran (a system that never rejects must show negative tests) | M | 13 | S0, S9 | Negative-test logs | ⬜ |
+| R-6.17 | 6.2 | Prove validation/negative tests actually ran (a system that never rejects must show negative tests) | M | 13 | S0, S9 | Negative-test logs | 🟨 |
 
 ## 7 Agentic AI
 

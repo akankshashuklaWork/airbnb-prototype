@@ -1,32 +1,32 @@
 # Project Progress Tracker
 
-_Last updated: 2026-11-12 · Nothing below is marked complete without linked evidence._
+_Last updated: 2026-11-13 · Nothing below is marked complete without linked evidence._
 
 ## Stage status
 
 | Stage | Name | Status | Approved by team? |
 |---|---|---|---|
 | 1 | Requirements analysis & scope (v3: 13-day plan, demo Wed 2026-11-25) | ✅ Approved 2026-11-12 | Yes |
-| 2 | SRS (`docs/requirements.md`, 123 requirements) | 🟨 Drafted — awaiting review | — |
-| 3 | User stories, ownership, sprints (`docs/user-stories.md`) | 🟨 Drafted — **capacity gap flagged** | — |
-| 4 | UI/UX (`docs/ui-spec.md`) | 🟨 Drafted — awaiting review | — |
-| 5 | Architecture (`docs/architecture.md`, `docs/architecture-decisions.md`) | 🟨 Drafted — awaiting review | — |
-| 6 | Database design (`docs/database-design.md`) | 🟨 Drafted — **SQL/JS not yet executed** | — |
-| 7 | REST + Kafka contracts (`docs/api-specification.md`, `docs/kafka-event-contracts.md`) | 🟨 Drafted — awaiting review | — |
-| 8 | Repo & dev environment | ⬜ | — |
+| 2 | SRS (`docs/requirements.md`, 135 requirements) | ✅ Approved | Yes |
+| 3 | User stories, ownership, sprints (`docs/user-stories.md`) | ✅ Approved — **capacity gap still open** (71.0 must-build days vs about 43.5); re-estimate on Day 4 | Yes |
+| 4 | UI/UX (`docs/ui-spec.md`) | ✅ Approved; design system built and tested (PR 3) | Yes |
+| 5 | Architecture (`docs/architecture.md`, `docs/architecture-decisions.md`) | ✅ Approved | Yes |
+| 6 | Database design (`docs/database-design.md`) | ✅ Approved; scripts executed on real MySQL and MongoDB (`docs/evidence/S0/`) | Yes |
+| 7 | REST + Kafka contracts (`docs/api-specification.md`, `docs/kafka-event-contracts.md`) | ✅ Approved; topics and envelope verified on a real broker | Yes |
+| 8 | Repo & dev environment | 🟨 Mostly done: private repo, CI green, `main` protected (0 required approvals), infra, shared libraries, frontend foundation. Still to do: add teammates, raise approvals to 1 | — |
 | 9 | Vertical slices | ⬜ | — |
 | 10 | Redis | ⬜ | — |
 | 11 | Kafka + Agentic AI | ⬜ | — |
 | 12 | Docker | ⬜ | — |
-| 13 | Testing / CI / perf | ⬜ | — |
+| 13 | Testing / CI / perf | 🟨 CI running (lint, unit, integration, advisory security scan); load tests not started | — |
 | 14 | Dashboards / demo (AWS = stretch) | ⬜ | — |
 
 ## Design Pack (Stages 2–7) — submitted for review 2026-11-12
 
 | Document | Verified so far |
 |---|---|
-| `docs/requirements.md` | Row count by script (123); parent-coverage check pending (Day 3) |
-| `docs/user-stories.md` | Estimates summed by script: 62.0 A+B days vs ≈ 42–45 capacity — **gap, see 2** |
+| `docs/requirements.md` | Row count by script (135); parent-coverage check pending (Day 3) |
+| `docs/user-stories.md` | Estimates summed by script: must-build 71.0 days vs ≈ 43.5 capacity — **gap, see user-stories.md; re-estimate on Day 4** |
 | `docs/ui-spec.md` | Reviewed against API routes by hand only |
 | `docs/architecture.md`, `docs/architecture-decisions.md` | Diagrams not rendered/checked yet; measured infra memory added (≈ 1.1 GiB for 4 containers) |
 | `docs/database-design.md` | **Scripts executed on real MySQL 8.0.46 / MongoDB 7 (2026-11-12):** 21 tables, 16 collections, 11 constraint violations rejected as designed, service-user isolation proven — `docs/evidence/S0/databases-*.txt` |
