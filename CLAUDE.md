@@ -2,8 +2,8 @@
 
 ## What this is
 SJSU Distributed Systems group project: Airbnb-style rental platform with Kafka, MySQL, MongoDB, Redis and a multi-agent AI
-recommendation debate. Demo **Wed 2026-11-25**. Team: Akanksha, Pragnaya, Kshitija, Pagya, Apporva (owners M1–M5 in
-`docs/user-stories.md` §4). Source of truth for requirements: the professor's brief, mapped in `docs/requirements-traceability.md`.
+recommendation debate. Demo **Wed 2026-11-25**. Team: P1, P2, P3, P4, P5 (owners M1–M5 in
+`docs/user-stories.md` 4). Source of truth for requirements: the professor's brief, mapped in `docs/requirements-traceability.md`.
 
 ## Working agreements (non-negotiable)
 1. **Git: never add Claude/AI attribution** — no `Co-Authored-By` trailer, no "Generated with…" footer in commits, PR
@@ -14,11 +14,11 @@ recommendation debate. Demo **Wed 2026-11-25**. Team: Akanksha, Pragnaya, Kshiti
 3. **Contracts are frozen** (`docs/api-specification.md`, `docs/kafka-event-contracts.md`, `docs/database-design.md`,
    `shared/event-contracts/`). Change them by PR and tell every owner. Professor endpoint names are preserved verbatim.
 4. **Vertical slices**, small PRs (< 400 lines) from `feature/<slice>-<topic>` branches; one reviewer; no force-push to `main`.
-5. **Teach while building.** The team must understand every slice (professor's §13.15). Explain the *why*, name the rejected
+5. **Teach while building.** The team must understand every slice (professor's 13.15). Explain the *why*, name the rejected
    alternative, keep the "defend it" card current. Owners write/understand their own slice.
 6. **Secrets never in git.** `.env` is ignored; `.env.example` holds dev placeholders only.
 7. **Frontend:** Airbnb-*inspired*, never copied. The project is named **"Airbnb Prototype"** (plain text only, with the unaffiliated disclaimer); no Airbnb logo, typeface, brand assets, photos or copy — own icon, Lucide icons, own copy, generated images. Before implementing any page
-   write its page brief (`docs/ui-spec.md` §10). Accessibility is a release gate.
+   write its page brief (`docs/ui-spec.md` 10). Accessibility is a release gate.
 8. **Distributed-systems rules:** every Kafka message uses the shared envelope; validate before publish and after consume;
    consumers are idempotent; commit offsets only after handling; poison messages go to `<topic>.dlq`; no direct agent-to-agent HTTP.
 

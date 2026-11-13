@@ -24,7 +24,7 @@ _NUM = r"-?\d+(?:\.\d+)?"
 _RANGE = re.compile(rf"^(int|num)\[({_NUM})?\.\.({_NUM})?\]$")
 _ENUM = re.compile(r"^enum\[(.+)\]$")
 
-# Payload of a dead-letter record (docs/kafka-event-contracts.md §6)
+# Payload of a dead-letter record (docs/kafka-event-contracts.md 6)
 DLQ_PAYLOAD_SCHEMA: dict[str, Any] = {
     "type": "object",
     "required": [

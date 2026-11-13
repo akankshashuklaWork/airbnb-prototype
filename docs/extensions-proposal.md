@@ -1,4 +1,4 @@
-# §13.14 Team-Original Platform Extensions — Proposal (DRAFT for the team to edit)
+# 13.14 Team-Original Platform Extensions — Proposal (DRAFT for the team to edit)
 
 > The professor requires that these are **the team's own** features. This is a first draft from the Stage 1 brainstorm: **edit, rename, or replace** anything so it is genuinely your idea and in your words. Each extension will be **built at minimum viable depth** after the Tier A work is stable (scheduled Days 9–11, Nov 20–22), because the requirement asks for feasibility "within the project timeline".
 > Required by the document for each feature: purpose · user benefit · required services/technologies · implementation challenges · why feasible.
@@ -26,7 +26,7 @@ Owners are tentative (see `project-progress.md`). Each extension needs: source +
 | **Purpose** | After a recommendation, the guest picks any property that was *not* recommended and asks why. The system answers using the stored debate and a deterministic re-scoring, and shows what would have to change (e.g. "price $40 lower" or "host response rate above 80 %") for it to win. |
 | **User benefit** | Trust and transparency: guests see the actual trade-offs instead of a black box; also helps hosts understand ranking. |
 | **Services / tech** | AI Agent Service (new `GET /ai/tasks/{task_id}/why-not/{property_id}`), MongoDB debate/trace records, deterministic scoring module (same one the Matching/Risk agents use), Explanation Skill (Qwen) used **only to phrase** the already-computed evidence, React comparison panel. |
-| **Implementation challenges** | (1) Answer must be **grounded in stored evidence** — compute the per-factor score gap deterministically; the LLM may only paraphrase (supports §13.6 "separate measured evidence from generated explanation"). (2) Finding the minimal change that flips the ranking (simple one-factor search over weights/attributes). (3) Handling properties filtered out by hard constraints (dates/capacity) vs. outscored. |
+| **Implementation challenges** | (1) Answer must be **grounded in stored evidence** — compute the per-factor score gap deterministically; the LLM may only paraphrase (supports 13.6 "separate measured evidence from generated explanation"). (2) Finding the minimal change that flips the ranking (simple one-factor search over weights/attributes). (3) Handling properties filtered out by hard constraints (dates/capacity) vs. outscored. |
 | **Why feasible** | No new infrastructure; it reads Mongo records and calls code that already exists. Estimate ≈ 0.5–1 day. |
 | **Demo / evidence** | Pick a runner-up from a real debate → shows factor-by-factor deltas pulled from stored messages, plus the weight/price change that would flip the result; re-run confirms the flip. |
 | **Tentative owner** | M4 (AI Debate Core) |
@@ -36,7 +36,7 @@ Owners are tentative (see `project-progress.md`). Each extension needs: source +
 | | |
 |---|---|
 | **Purpose** | A listing page shows how many guests are viewing it right now and warns "Another guest is viewing these dates" when someone else is in the booking step. |
-| **User benefit** | Guests understand demand and avoid wasted effort on dates likely to be taken; it ties directly into the real-time booking-state feature (§13.4). |
+| **User benefit** | Guests understand demand and avoid wasted effort on dates likely to be taken; it ties directly into the real-time booking-state feature (13.4). |
 | **Services / tech** | Property Service WebSocket endpoint, **Redis** keys with TTL/heartbeats (`presence:{property_id}` sorted set), `property.viewed` Kafka events (already needed for the host funnel), Analytics ingest, React presence badge. |
 | **Implementation challenges** | (1) **Counter drift** when browsers close without a goodbye → heartbeat + TTL expiry. (2) Redis unavailable → degrade gracefully (hide badge, never fail the page). (3) Privacy: only counts, never identities. (4) Not double counting the same guest in two tabs. |
 | **Why feasible** | Redis and WebSocket infrastructure are already built for Core #4 and R-13.4; this adds one sorted-set pattern and a badge. Estimate ≈ 0.5 day. |
@@ -55,7 +55,7 @@ Owners are tentative (see `project-progress.md`). Each extension needs: source +
 
 ## Constraints we applied
 
-- None duplicates the professor's example *changes* (pet-friendly filter, cancellation rules, min host rating, weights) or example features §13.1–13.12.
+- None duplicates the professor's example *changes* (pet-friendly filter, cancellation rules, min host rating, weights) or example features 13.1–13.12.
 - Each extension touches at least two of Kafka / Redis / MySQL / MongoDB / WebSocket so the build also strengthens the evidence for the core challenges.
 - If the schedule slips, cut order for extensions: E3 presence first, E2 second, E1 last (E1 has the strongest distributed-systems story).
 

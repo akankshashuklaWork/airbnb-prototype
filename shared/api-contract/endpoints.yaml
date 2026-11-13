@@ -76,4 +76,4 @@ ai-service:
   - POST /ai/versions/{version_id}/rollback # ours
 
 realtime-gateway:
-  - WS /ws                                 # ours (docs/api-specification.md §9.1)
+  - WS /ws                                 # ours (docs/api-specification.md 9.1)

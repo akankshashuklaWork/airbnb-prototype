@@ -1,4 +1,4 @@
-"""Dead-letter records (docs/kafka-event-contracts.md §6). A DLQ message is itself a valid envelope."""
+"""Dead-letter records (docs/kafka-event-contracts.md 6). A DLQ message is itself a valid envelope."""
 from __future__ import annotations
 
 import json

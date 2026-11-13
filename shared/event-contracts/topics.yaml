@@ -1,4 +1,4 @@
-# Topic registry — single source of truth (docs/kafka-event-contracts.md §2).
+# Topic registry — single source of truth (docs/kafka-event-contracts.md 2).
 # `key` says where the Kafka message key comes from:
 #   payload.<field>  -> value of that payload field (per-aggregate ordering, e.g. all events of one property stay in order)
 #   trace_id         -> the envelope's trace_id (all messages of one AI debate stay together, ADR-005)

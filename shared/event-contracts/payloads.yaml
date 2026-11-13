@@ -1,4 +1,4 @@
-# Payload schemas per event_type, in a tiny DSL (docs/kafka-event-contracts.md §3).
+# Payload schemas per event_type, in a tiny DSL (docs/kafka-event-contracts.md 3).
 #   field: <type>[?]       a trailing ? means optional (and may be null)
 # Types:  str | int | int[min..max] | num | num[min..max] | bool | date (YYYY-MM-DD) | ts (UTC ...Z)
 #         obj | arr | arr[str] | enum[A|B|C]          open ranges are written int[1..] or num[..1]

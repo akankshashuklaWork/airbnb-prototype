@@ -1,6 +1,6 @@
 # User Stories, Ownership and Sprint Plan (Design Pack — Stage 3)
 
-**Status:** DRAFT v1 · Estimates are **person-days of focused work including tests and evidence** (optimistic, AI-assisted, with understanding checkpoints). They get **re-calibrated on Day 4** from real velocity. Owners: M1 Pragnaya · M2 Kshitija · M3 Akanksha · M4 Pagya · M5 Apporva (draft — swap by interest).
+**Status:** DRAFT v1 · Estimates are **person-days of focused work including tests and evidence** (optimistic, AI-assisted, with understanding checkpoints). They get **re-calibrated on Day 4** from real velocity. Owners: M1 P1 · M2 P2 · M3 P3 · M4 P4 · M5 P5 (draft — swap by interest).
 
 **Definition of Done (every story):** code + unit tests · integration test against real containers · acceptance criteria in the linked `REQ-*` verified · evidence file saved in `docs/evidence/<story>/` · PR from a feature branch reviewed by one other person · docs updated (API/Kafka/DB if touched) · owner can answer the story's "defend it" card.
 
@@ -10,7 +10,7 @@
 
 Format: **As a** role **I want** goal **so that** objective. Priority A/B/C = Stage 1 tiers. "Topics" = Kafka topics touched. "DB" = stores touched.
 
-### M1 — Identity, Communication, Analytics, Frontend shell (Pragnaya)
+### M1 — Identity, Communication, Analytics, Frontend shell (P1)
 
 | ID | Story | Pri | Days | REQ (acceptance) | Depends | Services · Topics · DB | Tests |
 |---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Format: **As a** role **I want** goal **so that** objective. Priority A/B/C = St
 | US-09 | As the **team** I want a one-command environment (compose, DB init, CI) so that everyone runs the same system | A | 1.5 | DB-01, REL-04, SEC-02 | — | infra · — · all | Fresh-clone smoke test |
 | US-10 | **E1** As a **guest** I want a waitlist with automatic offers so that I can get cancelled dates | C | 2.0 | EXT-01 | US-20, US-23 | booking-service(waitlist), waitlist-worker · `waitlist.*`, `booking.cancelled` · booking_db | Integration; duplicate cancel; concurrent steal |
 
-### M2 — Property, Search, Availability, Redis (Kshitija)
+### M2 — Property, Search, Availability, Redis (P2)
 
 | ID | Story | Pri | Days | REQ | Depends | Services · Topics · DB | Tests |
 |---|---|---|---|---|---|---|---|
@@ -37,7 +37,7 @@ Format: **As a** role **I want** goal **so that** objective. Priority A/B/C = St
 | US-16 | As the **team** I want measured evidence for cache, indexes and search strategies | A | 1.5 | CACHE-04/05, PERF-01/05 | US-15 | tests/performance · — · MySQL/Redis | Locust CSV + graphs |
 | US-17 | **E3** As a **guest** I want to see how many people are viewing a listing so that I understand demand | C | 1.0 | EXT-03 | US-23 | realtime/property · — · Redis | Two-browser e2e; Redis-down |
 
-### M3 — Booking, Reliability, Real-time, Platform (Akanksha)
+### M3 — Booking, Reliability, Real-time, Platform (P3)
 
 | ID | Story | Pri | Days | REQ | Depends | Services · Topics · DB | Tests |
 |---|---|---|---|---|---|---|---|
@@ -49,7 +49,7 @@ Format: **As a** role **I want** goal **so that** objective. Priority A/B/C = St
 | US-23 | As a **guest** I want live status and live availability without refresh | A | 1.5 | RT-01, MSG-04 (push), GW-03 | US-19 | realtime-gateway · `booking.*`, `availability.updated` · Redis | Two-browser e2e; latency |
 | US-24 | As the **platform** I want every event recorded and a platform dashboard (lag, DLQ, throughput) | A | 1.5 | ANL-03/06, KAF-09 | US-18 | analytics-logger · all + DLQ · Mongo | Counts equal broker offsets |
 
-### M4 — AI debate core (Pagya)
+### M4 — AI debate core (P4)
 
 | ID | Story | Pri | Days | REQ | Depends | Services · Topics · DB | Tests |
 |---|---|---|---|---|---|---|---|
@@ -62,7 +62,7 @@ Format: **As a** role **I want** goal **so that** objective. Priority A/B/C = St
 | US-31 | As the **platform** I want proof of three isolated concurrent debates and replayable decisions | A | 1.0 | AI-19, AI-09 | US-28 | tests/concurrency · AI topics · Mongo | 3 parallel; contamination negative test |
 | US-32 | **E2** As a **guest** I want to know why a property wasn't recommended | C | 1.0 | EXT-02 | US-28 | ai-api · — · Mongo | Flip-confirmation script |
 
-### M5 — AI harness, evaluation, platform quality (Apporva)
+### M5 — AI harness, evaluation, platform quality (P5)
 
 | ID | Story | Pri | Days | REQ | Depends | Services · Topics · DB | Tests |
 |---|---|---|---|---|---|---|---|
@@ -79,7 +79,7 @@ Format: **As a** role **I want** goal **so that** objective. Priority A/B/C = St
 
 ### 1.1 UI design-system and polish stories (added 2026-11-12 from the team's frontend brief)
 
-Owner is explicit in this table. Priority **B/C here means: functional version first (already inside the earlier stories), polish only after Core challenges have evidence** (ui-spec §13 polish ladder).
+Owner is explicit in this table. Priority **B/C here means: functional version first (already inside the earlier stories), polish only after Core challenges have evidence** (ui-spec 13 polish ladder).
 
 | ID | Story | Pri | Days | REQ | Depends | Owner | Tests |
 |---|---|---|---|---|---|---|---|
@@ -100,14 +100,14 @@ Owner is explicit in this table. Priority **B/C here means: functional version f
 
 | Owner | Tier A | Tier B | **A + B (must build)** | Tier C (polish / extras / extensions) |
 |---|---|---|---|---|
-| M1 Pragnaya | 8.5 | 9.0 | **17.5** | 3.5 |
-| M2 Kshitija | 9.5 | 1.5 | **11.0** | 5.5 |
-| M3 Akanksha | 13.0 | 0.0 | **13.0** | 1.0 |
-| M4 Pagya | 11.5 | 1.5 | **13.0** | 1.0 |
-| M5 Apporva | 14.0 | 2.5 | **16.5** | 2.5 |
+| M1 P1 | 8.5 | 9.0 | **17.5** | 3.5 |
+| M2 P2 | 9.5 | 1.5 | **11.0** | 5.5 |
+| M3 P3 | 13.0 | 0.0 | **13.0** | 1.0 |
+| M4 P4 | 11.5 | 1.5 | **13.0** | 1.0 |
+| M5 P5 | 14.0 | 2.5 | **16.5** | 2.5 |
 | **Team** | 56.5 | 14.5 | **71.0** | 13.5 |
 
-**Balance problem:** M1 (Pragnaya) carries 17.5 must-build days versus 11.0 for M2 — the UI foundation landed on the frontend-shell owner. Proposed fix at the Day 4 re-estimate: each owner builds the UI for their own slice from the shared design system (already the vertical-slice rule), US-52 (a11y pass) is shared across all five, and US-51 moves to whoever finishes first. Until then treat the owner column as a draft.
+**Balance problem:** M1 (P1) carries 17.5 must-build days versus 11.0 for M2 — the UI foundation landed on the frontend-shell owner. Proposed fix at the Day 4 re-estimate: each owner builds the UI for their own slice from the shared design system (already the vertical-slice rule), US-52 (a11y pass) is shared across all five, and US-51 moves to whoever finishes first. Until then treat the owner column as a draft.
 
 **Capacity (estimate):** 12 working days (Nov 13–24) × 5 people = 60 person-days gross. Minus ≈ 20 % for learning, reviews, meetings and integration (≈ 12) and ≈ 4–5 for the human work the benchmark requires (each person ≈ 20 label tasks, ≈ 30 approval decisions, evidence capture) ⇒ roughly **42–45 person-days available for building**.
 
@@ -117,7 +117,7 @@ Owner is explicit in this table. Priority **B/C here means: functional version f
 
 **Recommended protection order (decision needed from the team):**
 1. **Never cut:** Core challenges 1–5; booking + search + AI-debate end-to-end; Kafka envelope/DLQ/idempotency; benchmark; real-data dashboards; evidence.
-2. **Design system + hero pages at functional + responsive + accessible level** (ui-spec §13 passes 1–2) — cheap because everything is built from shared components.
+2. **Design system + hero pages at functional + responsive + accessible level** (ui-spec 13 passes 1–2) — cheap because everything is built from shared components.
 3. **Polish (pass 3) and Tier C** only after (1) has evidence: mosaic gallery, drag-to-block calendar, carousel, animations, extensions E1–E3, extras (US-40).
 
 **Levers (apply in this order until demand ≈ capacity):**
@@ -154,11 +154,11 @@ L2–L8 together save ≈ 8.3 days, which still leaves the must-build total arou
 
 | Person | Vertical slice (end to end) | Must be able to explain at the demo | Core challenge ownership |
 |---|---|---|---|
-| Pragnaya (M1) | Identity + communication + analytics ingestion + frontend shell (+ E1 waitlist) | Auth/JWT, messaging, review eligibility, event log & trace view, how the UI gets live updates | — (supports observability) |
-| Kshitija (M2) | Property + search + availability + Redis (+ E3 presence) | Search SQL & indexes, availability ledger constraint, cache-aside + namespace invalidation, outbox | **#4 Redis** |
-| Akanksha (M3) | Booking + reliability + real-time + platform metrics | Reservation state machine, double-booking guard, offsets/commit/idempotency/outbox, DLQ, consumer groups | **#1 double-booking**, **#2 consumer recovery** |
-| Pagya (M4) | AI debate core (+ E2 explainer) | Parser, scoring, disagreement metric, challenges, votes, decision rule, trace isolation | **#3 concurrent debates** |
-| Apporva (M5) | Harness + approval + evaluation + AI/perf dashboards | Harness state/plan/guard, timeouts, benchmark protocol & metrics, fairness, versioning | **#5 timeout/partial results** |
+| P1 (M1) | Identity + communication + analytics ingestion + frontend shell (+ E1 waitlist) | Auth/JWT, messaging, review eligibility, event log & trace view, how the UI gets live updates | — (supports observability) |
+| P2 (M2) | Property + search + availability + Redis (+ E3 presence) | Search SQL & indexes, availability ledger constraint, cache-aside + namespace invalidation, outbox | **#4 Redis** |
+| P3 (M3) | Booking + reliability + real-time + platform metrics | Reservation state machine, double-booking guard, offsets/commit/idempotency/outbox, DLQ, consumer groups | **#1 double-booking**, **#2 consumer recovery** |
+| P4 (M4) | AI debate core (+ E2 explainer) | Parser, scoring, disagreement metric, challenges, votes, decision rule, trace isolation | **#3 concurrent debates** |
+| P5 (M5) | Harness + approval + evaluation + AI/perf dashboards | Harness state/plan/guard, timeouts, benchmark protocol & metrics, fairness, versioning | **#5 timeout/partial results** |
 
 ## 5. Dependency view (critical path)
 

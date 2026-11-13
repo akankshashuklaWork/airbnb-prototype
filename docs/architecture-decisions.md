@@ -1,6 +1,6 @@
 # Architecture Decision Records (Design Pack — Stage 5)
 
-**Status:** DRAFT v1 · Each ADR records: **Decision · Alternatives · Why · Trade-offs · Failure modes · Test · Evidence**. These are also your "defend it" cards (§13.13: design + ≥1 rejected alternative + observed trade-off). **Every ADR marked *to measure* must get real numbers before the demo — do not quote numbers from this file.**
+**Status:** DRAFT v1 · Each ADR records: **Decision · Alternatives · Why · Trade-offs · Failure modes · Test · Evidence**. These are also your "defend it" cards (13.13: design + ≥1 rejected alternative + observed trade-off). **Every ADR marked *to measure* must get real numbers before the demo — do not quote numbers from this file.**
 
 | ADR | Title | Core challenge / req |
 |---|---|---|
@@ -11,11 +11,11 @@
 | 005 | Partition keys and trace isolation | **Core #3**, R-13.11 |
 | 006 | Redis cache-aside with namespace-version invalidation | **Core #4**, R-13.9 |
 | 007 | Database assignment (what lives where) | R-3.3 |
-| 008 | Deterministic agents, LLM only at the edges | R-7.14, §13.5/13.6 |
-| 009 | Debate protocol: disagreement metric, votes, decision rule, deadlines | **Core #5**, §7.2 |
+| 008 | Deterministic agents, LLM only at the edges | R-7.14, 13.5/13.6 |
+| 009 | Debate protocol: disagreement metric, votes, decision rule, deadlines | **Core #5**, 7.2 |
 | 010 | Harness as a shared library + ActionGuard | R-7.32–7.37 |
 | 011 | Auth: JWT roles + service tokens | G4 |
-| 012 | Real-time: broadcast consumer groups → WebSocket gateway with replay | R-6.10, §13.4 |
+| 012 | Real-time: broadcast consumer groups → WebSocket gateway with replay | R-6.10, 13.4 |
 | 013 | Observability: `event_log` via Kafka, `step_log` via direct write | R-8.5–8.7 |
 | 014 | In-process bounded retry + DLQ (no retry topics) | R-10.3–10.4 |
 | 015 | Approve/decline/cancel are synchronous; booking request is asynchronous | R-6.10 |
@@ -56,7 +56,7 @@
   - *Kafka ordering alone* — fails once there are two producers/paths (approve REST + worker) or two partitions' worth of rebalancing.
   - *Single shared DB with ledger inside booking_db* — simpler transaction, but breaks service boundaries and the professor's `/properties/availability` ownership.
 - **Trade-offs:** two-step cross-service flow (property then booking DB) — chosen order makes failures *fail safe*: worst case dates are temporarily unavailable, never double-booked. Cost: an extra REST hop inside the worker.
-- **Failure modes:** crash analysis table in [database-design.md §5](database-design.md). Orphan held nights if both confirm and compensation fail ⇒ optional reaper.
+- **Failure modes:** crash analysis table in [database-design.md 5](database-design.md). Orphan held nights if both confirm and compensation fail ⇒ optional reaper.
 - **Test (`tests/concurrency/`):** (a) 50 concurrent `booking.requested` for the same instant-book property+dates from 50 guests ⇒ exactly **1** `CONFIRMED`, 49 `REJECTED`; (b) 10 concurrent `/bookings/approve` calls on 10 overlapping `PENDING` reservations ⇒ exactly 1 `CONFIRMED`; (c) SQL assertion: no two `CONFIRMED` reservations overlap (`SELECT … self-join` returns 0 rows); (d) same under 3 worker instances.
 - **Evidence:** script output, DB dump of reservations/nights, trace IDs of winner and losers, Kafka offsets.
 
@@ -98,20 +98,20 @@
 
 ## ADR-007 — Database assignment
 
-See [database-design.md §1](database-design.md). Key points: availability ledger + reservations in MySQL (constraints/transactions); reviews, messages, traces, AI records in MongoDB (flexible, append-heavy); Redis only for disposable data. **Messages in Mongo** (not MySQL): conversation documents are append-only with no cross-row invariant. **One MySQL server, three schemas, three DB users** to save RAM while keeping logical ownership.
+See [database-design.md 1](database-design.md). Key points: availability ledger + reservations in MySQL (constraints/transactions); reviews, messages, traces, AI records in MongoDB (flexible, append-heavy); Redis only for disposable data. **Messages in Mongo** (not MySQL): conversation documents are append-only with no cross-row invariant. **One MySQL server, three schemas, three DB users** to save RAM while keeping logical ownership.
 
 ## ADR-008 — Deterministic agents, LLM only at the edges
 
 - **Decision:** Parser and Explainer may call local Qwen; matcher, risk, value, auditor, chair (scoring, votes, tally, rules) are plain code with versioned weights.
 - **Alternatives:** every agent LLM-driven (flexible but non-reproducible, slow, expensive; three concurrent debates would queue on one local model); fully rule-based including parsing (reproducible but weak NL understanding).
-- **Why:** The benchmark must be reproducible; §13.5 requires the final resolution to be reproducible from stored messages; §13.6 requires separating measured evidence from generated explanation; baseline comparison (R-7.18) is meaningful only if agent behaviour is stable.
+- **Why:** The benchmark must be reproducible; 13.5 requires the final resolution to be reproducible from stored messages; 13.6 requires separating measured evidence from generated explanation; baseline comparison (R-7.18) is meaningful only if agent behaviour is stable.
 - **Trade-offs:** "agents" are less impressive than free-form LLM reasoning; mitigated by explicit reasons, evidence refs, and an LLM-written explanation that is *constrained to the evidence list*.
 - **Failure modes:** LLM unavailable/slow ⇒ rule-based parser/template explainer fallback (recorded `method:"rules"/"template"`); LLM hallucinating a property or number ⇒ explainer output validator checks every property id and number against `evidence_facts`.
 - **Test:** parser golden-file tests (20 sample requests, rules fallback must also pass); explainer validator test with a deliberately wrong output.
 
-## ADR-009 — Debate protocol (Core #5, §7.2, §13.5)
+## ADR-009 — Debate protocol (Core #5, 7.2, 13.5)
 
-- **Decision:** Rounds as in [architecture.md §5](architecture.md): R0 independent opinions → disagreement score (`1 − mean pairwise Jaccard` of top-3 sets) → R1 challenges (always one to the auditor; one per agent whose `top1` ≠ consolidated leader; one to the leader's strongest supporter) → R2 responses + votes (`KEEP/SWITCH/ABSTAIN` from deterministic rules over stored evidence) → decision (majority of non-abstaining; else written rule: within 0.05 of top, exclude `safety < 0.5`, highest safety, then lowest price) → availability re-check → `ai.results.final` with dissent.
+- **Decision:** Rounds as in [architecture.md 5](architecture.md): R0 independent opinions → disagreement score (`1 − mean pairwise Jaccard` of top-3 sets) → R1 challenges (always one to the auditor; one per agent whose `top1` ≠ consolidated leader; one to the leader's strongest supporter) → R2 responses + votes (`KEEP/SWITCH/ABSTAIN` from deterministic rules over stored evidence) → decision (majority of non-abstaining; else written rule: within 0.05 of top, exclude `safety < 0.5`, highest safety, then lowest price) → availability re-check → `ai.results.final` with dissent.
 - **Timeouts:** R0 15 s (quorum ≥ 2 of 3), R2 10 s, task 60 s; missing agent ⇒ recorded in `missing_agents` and a `limitations` note; chair never waits indefinitely (deadline events persisted in `ai_tasks.deadlines`, re-armed on chair restart).
 - **Alternatives:** unanimous-or-fail (deadlocks); chair picks by its own opinion (violates "chair coordinates only"); free-text LLM debate (non-reproducible).
 - **Trade-offs:** deterministic votes can feel mechanical; the benefit is full reproducibility and honest dissent notes.
@@ -136,9 +136,9 @@ See [database-design.md §1](database-design.md). Key points: availability ledge
 ## ADR-012 — Real-time delivery
 
 - **Decision:** `realtime-gateway` consumes status topics with a **unique consumer group per instance** (every instance sees every event) and pushes to subscribed WebSocket clients; AI debate stream is served by ai-api the same way and **replays stored messages on connect**. Each push carries `event_ts` and `server_ts` for latency measurement.
-- **Alternatives:** polling (not real-time, can't meet §13.4 measurement); one shared group (each event reaches only one gateway instance ⇒ some clients miss it); Server-Sent Events (fine, but WS requested by the professor).
+- **Alternatives:** polling (not real-time, can't meet 13.4 measurement); one shared group (each event reaches only one gateway instance ⇒ some clients miss it); Server-Sent Events (fine, but WS requested by the professor).
 - **Trade-offs:** `auto.offset.reset=latest` for broadcast groups means missed events while disconnected ⇒ client refetches state via REST on reconnect (documented).
-- **Test:** two browsers; Guest B books ⇒ Guest A's page shows dates unavailable without refresh; measure `event_ts → client receive` p50/p95 over 100 events (§13.4, R-9.3).
+- **Test:** two browsers; Guest B books ⇒ Guest A's page shows dates unavailable without refresh; measure `event_ts → client receive` p50/p95 over 100 events (13.4, R-9.3).
 
 ## ADR-013 — Observability
 
@@ -149,7 +149,7 @@ See [database-design.md §1](database-design.md). Key points: availability ledge
 
 ## ADR-014 — Bounded in-process retry + DLQ (no retry topics)
 
-- **Decision:** transient errors: 3 attempts with 0.5/1/2 s backoff (+jitter) in the consumer; then DLQ. Permanent errors: DLQ immediately. DLQ record is a valid envelope (see Kafka contracts §6).
+- **Decision:** transient errors: 3 attempts with 0.5/1/2 s backoff (+jitter) in the consumer; then DLQ. Permanent errors: DLQ immediately. DLQ record is a valid envelope (see Kafka contracts 6).
 - **Alternatives:** retry topics with delays (`.retry.5s`, `.retry.30s`) — non-blocking, more topics/consumers; infinite retry — blocks the partition (head-of-line blocking).
 - **Trade-offs:** in-process retry blocks that partition for up to ~3.5 s per failing message — acceptable at our volume; stated explicitly. A future improvement is retry topics.
 - **Test:** poison message ⇒ exactly 3 attempts logged, then 1 DLQ record with original `trace_id` and reason; subsequent messages still processed.

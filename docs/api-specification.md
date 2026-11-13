@@ -11,7 +11,7 @@
 |---|---|
 | Base URLs (dev) | user `:8001` · property `:8002` · booking `:8003` · messaging `:8004` · review `:8005` · analytics `:8006` · ai `:8007` · realtime-gateway `:8008` (WebSocket) |
 | Body | `application/json`, UTF-8. Dates `YYYY-MM-DD` (stay end = check-out day, exclusive). Timestamps ISO-8601 UTC with `Z`. Money = JSON number, 2 decimals, USD |
-| IDs | `<prefix>-<uuid4>` strings (see Kafka contracts §1.4) |
+| IDs | `<prefix>-<uuid4>` strings (see Kafka contracts 1.4) |
 | Auth | `Authorization: Bearer <JWT>`; claims `sub` (e.g. `guest-…`), `role` ∈ `guest`,`host`,`service`, `exp` (60 min). Tokens come from `POST /auth/login`. Service-to-service calls use a `role=service` token |
 | Headers | `X-Trace-Id` (optional in, always out); `Idempotency-Key` (required on `/bookings/request`, `/bookings/approve`, `/bookings/decline`, `/bookings/cancel`, `/ai/requests`; optional elsewhere) |
 | Success | `{"data": …, "trace_id": "trace-…"}`; lists add `"page": {"page","page_size","total"}` |
@@ -45,7 +45,7 @@
 | Endpoint | Auth | Request body | Success | Errors |
 |---|---|---|---|---|
 | `POST /auth/login` **[ours]** | public | `email*`, `password*`, `role*` (`guest`/`host`) | 200 `{token, expires_in, user:{id, role}}` | 401 `UNAUTHENTICATED` |
-| `POST /guests/create` | public | `first_name*`, `last_name*`, `email*`, `password*` (≥8), `phone?`, `location?`, `profile_photo_url?`, `preferences?` (object) | 201 guest (all §4 attributes, never the password) | 409 `DUPLICATE_EMAIL`, 422 |
+| `POST /guests/create` | public | `first_name*`, `last_name*`, `email*`, `password*` (≥8), `phone?`, `location?`, `profile_photo_url?`, `preferences?` (object) | 201 guest (all 4 attributes, never the password) | 409 `DUPLICATE_EMAIL`, 422 |
 | `POST /guests/get` | guest (self) · host (public fields only) | `guest_id*` | 200 guest | 403, 404 `GUEST_NOT_FOUND` |
 | `POST /guests/update` | guest (self) | `guest_id*` + any of `first_name,last_name,phone,location,profile_photo_url,preferences` | 200 guest | 403 `NOT_OWNER`, 404, 422 |
 | `POST /guests/delete` | guest (self) | `guest_id*` | 200 `{deleted:true}` (soft delete) | 403, 404 |
@@ -91,7 +91,7 @@ Example — `RESERVE` conflict → `409`:
 | Endpoint | Auth | Request body | Success | Errors |
 |---|---|---|---|---|
 | `POST /bookings/request` | guest · **`Idempotency-Key` required** | `property_id*`, `check_in*`, `check_out*`, `guest_count*`, `guest_message?`, `ai_task_id?` | **202** `{reservation_id, status:"PROCESSING", idempotency_key}` — API only validates the shape, publishes `booking.requested` and returns; the **worker** creates the row | 422 `VALIDATION_ERROR`, 409 `IDEMPOTENCY_KEY_REUSED`, 503 `EVENT_BUS_UNAVAILABLE` |
-| `POST /bookings/get` | guest (own) · host (own property) | `reservation_id*` | 200 reservation (all §4 attributes) + `history[]` (status transitions) | 403, 404 `RESERVATION_NOT_FOUND` (also returned during the brief window before the worker commits — client waits for the WebSocket `booking.status` event or polls) |
+| `POST /bookings/get` | guest (own) · host (own property) | `reservation_id*` | 200 reservation (all 4 attributes) + `history[]` (status transitions) | 403, 404 `RESERVATION_NOT_FOUND` (also returned during the brief window before the worker commits — client waits for the WebSocket `booking.status` event or polls) |
 | `POST /bookings/byProperty` | host (owner) | `property_id*`, `status?` (array), `from?`, `to?`, `page?` | 200 list | 403, 404 |
 | `POST /bookings/byGuest` | guest (self) | `guest_id*`, `status?` (array), `upcoming?` (bool), `page?` | 200 list (booking history, upcoming, cancellations; each item has `review_prompt:true` when completed and not yet reviewed) | 403 |
 | `POST /bookings/approve` | host (owner) · `Idempotency-Key` required | `reservation_id*`, `expected_row_version?` | 200 reservation `CONFIRMED`; emits `booking.approved`; auto-declines overlapping `PENDING` reservations | 403, 404, 409 `INVALID_STATE_TRANSITION`, 409 `DATES_UNAVAILABLE` (reservation becomes `DECLINED`), 409 `STALE_VERSION`, 503 `DEPENDENCY_UNAVAILABLE` (property-service down; state unchanged) |
@@ -169,7 +169,7 @@ Idempotency-Key: 7d9e6c1e-2f3a-4c55-8d90-0a1b2c3d4e5f
 | `POST /ai/tasks/{task_id}/feedback` **[ours]** | guest (owner) | `label*` (`HELPFUL`/`INCORRECT`), `note?` | 200 | 404 |
 | `GET /ai/tasks/{task_id}/why-not/{property_id}` **[ours, E2]** | guest (owner) | — | 200 `{property_id, rank, factor_deltas:[{factor, this, winner, delta}], flipping_change:{factor, needed_change}, explanation_text, measured_evidence[]}` | 404 |
 | `GET /ai/versions`, `POST /ai/versions/{version_id}/promote`, `POST /ai/versions/{version_id}/rollback` **[ours]** | reviewer token | — | 200 version registry / new active version (R-7.5.4: **manual** promotion only) | 403, 404, 409 |
-| `WS /ai/tasks/{task_id}/stream?token=…` | guest (owner) | — | see §9.2 | close 4401 (auth), 4404 (unknown task) |
+| `WS /ai/tasks/{task_id}/stream?token=…` | guest (owner) | — | see 9.2 | close 4401 (auth), 4404 (unknown task) |
 
 A booking created from a recommendation must send `ai_task_id`; the booking worker rejects it (`INVALID_AI_APPROVAL`) unless `ai_approvals` has an `APPROVED_AS_IS`/`EDITED` row for that task — this is the human-approval guard (R-7.36).
 
@@ -213,7 +213,7 @@ On connect the service **replays** every stored message for the task (`"replay":
 | booking worker | stops consuming; resumes from committed offset | transient ⇒ retry ×3 ⇒ DLQ | n/a | transient ⇒ retry ×3 ⇒ DLQ (this is the **service-outage test**, R-10.7) |
 | messaging / review | messaging still stores; event delayed via retry | 503 | n/a | review: reservation facts missing ⇒ 404 `RESERVATION_NOT_FOUND` |
 | analytics | ingest ⇒ 503; queries still served from Mongo | queries ⇒ 503 | n/a | consumer-lag query degrades to `lag:null` |
-| ai-api | `POST /ai/requests` ⇒ 503; GET/WS replay still served | 503 | n/a | agent missing ⇒ timeout handling (§13.10), not an API error |
+| ai-api | `POST /ai/requests` ⇒ 503; GET/WS replay still served | 503 | n/a | agent missing ⇒ timeout handling (13.10), not an API error |
 | realtime gateway | no pushes; clients reconnect and refetch state via REST | n/a | presence hidden | — |
 
 ## 11. Contract tests (R-10.7)

@@ -1,4 +1,4 @@
-"""One error vocabulary for every REST service (docs/api-specification.md §1.1)."""
+"""One error vocabulary for every REST service (docs/api-specification.md 1.1)."""
 from __future__ import annotations
 
 from typing import Any

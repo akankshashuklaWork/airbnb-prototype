@@ -1,4 +1,4 @@
-"""Shared REST conventions (docs/api-specification.md §1): error body, trace ids, validation, health/ready, route conformance.
+"""Shared REST conventions (docs/api-specification.md 1): error body, trace ids, validation, health/ready, route conformance.
 
 Skipped automatically if FastAPI is not installed (S0 core has no FastAPI dependency); CI installs it.
 """

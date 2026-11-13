@@ -1,4 +1,4 @@
-"""Trace-id handling for REST entry points (docs/kafka-event-contracts.md §7)."""
+"""Trace-id handling for REST entry points (docs/kafka-event-contracts.md 7)."""
 from __future__ import annotations
 
 import re
