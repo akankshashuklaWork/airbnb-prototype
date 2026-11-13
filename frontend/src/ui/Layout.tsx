@@ -1,0 +1,47 @@
+import { Home } from "lucide-react";
+import { BRAND } from "../brand";
+
+/** First focusable element: lets keyboard users jump past the header (REQ-UI-10). */
+export function SkipLink() {
+  return (
+    <a
+      href="#content"
+      className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:shadow-md"
+    >
+      Skip to main content
+    </a>
+  );
+}
+
+/** Basic header. The segmented search bar, account menu and mobile tab bar arrive with story US-42. */
+export function Header() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6 lg:px-10">
+        <a href="/" className="inline-flex min-h-11 items-center gap-2 text-h3 font-semibold text-accent">
+          <Home className="size-6" aria-hidden="true" />
+          <span>{BRAND.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul className="flex items-center gap-4 text-small font-medium">
+            <li>
+              <a href="/design" className="inline-flex min-h-11 items-center rounded-md px-3 hover:bg-surface-muted">
+                Design system
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="mt-16 border-t border-line">
+      <div className="mx-auto max-w-7xl px-4 py-8 text-small text-ink-2 md:px-6 lg:px-10">
+        <p>{BRAND.disclaimer}</p>
+      </div>
+    </footer>
+  );
+}
