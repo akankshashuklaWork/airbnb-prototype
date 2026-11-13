@@ -14,6 +14,7 @@ debate. **Demo: Wed 2026-11-25.**
 ## Documents (start here)
 | Read | For |
 |---|---|
+| `docs/onboarding.md` | **New or returning?** How to join, work, and resume; the rules everyone follows |
 | `docs/stage-1-requirements-analysis.md` | Scope, plan, risks, decisions |
 | `docs/architecture.md` (+ `architecture-decisions.md`) | How the system works; "ten ideas to understand first" |
 | `docs/kafka-event-contracts.md`, `docs/api-specification.md`, `docs/database-design.md` | The contracts everyone codes against |
