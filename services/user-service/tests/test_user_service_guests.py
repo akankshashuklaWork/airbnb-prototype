@@ -238,11 +238,11 @@ def spec_routes(app):
 
 
 def test_no_route_is_outside_the_api_spec(app):
-    """Routes in code must be a subset of docs/api-specification.md. Hosts arrive with US-02."""
+    """Every route in docs/api-specification.md for this service exists, and nothing extra does."""
     expected = load_endpoints("user-service")
     actual = spec_routes(app)
     assert not actual - expected, f"routes not in the spec: {sorted(actual - expected)}"
-    assert expected - actual == {("POST", "/hosts/create"), ("POST", "/hosts/get"), ("POST", "/hosts/update")}
+    assert expected == actual, f"spec routes not implemented: {sorted(expected - actual)}"
 
 
 # ------------------------------------------------------------------ update (REQ-GW-01)

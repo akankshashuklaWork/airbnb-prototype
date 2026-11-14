@@ -9,6 +9,7 @@ from api_contract import ApiError, ErrorCode
 
 from ..config import Settings
 from ..models.guest import Guest, GuestCreate, GuestSearch, GuestUpdate
+from ..models.host import Host, HostCreate, HostUpdate
 from ..repository.base import DuplicateEmail, UserRepository
 from .security import Claims, hash_password, issue_token, verify_password
 
@@ -77,3 +78,32 @@ class UserService:
         if guest is None:
             raise ApiError.not_found(ErrorCode.GUEST_NOT_FOUND, "No such guest", {"guest_id": guest_id})
         return guest.to_public() if actor.role == "host" else guest.to_response()
+
+    # ------------------------------------------------------------------ hosts (US-02)
+    def register_host(self, data: HostCreate) -> Host:
+        host = Host(
+            host_id=f"host-{uuid.uuid4()}", name=data.name, email=data.email, phone=data.phone,
+            profile_photo_url=data.profile_photo_url, host_since=datetime.now(UTC).date(),
+        )
+        try:
+            self.repo.create_host(host, hash_password(data.password, self.settings.bcrypt_rounds))
+        except DuplicateEmail as exc:
+            raise ApiError.conflict(ErrorCode.DUPLICATE_EMAIL, "An account with this email already exists") from exc
+        return host
+
+    def get_host(self, actor: Claims, host_id: str) -> dict[str, Any]:
+        host = self.repo.get_host(host_id)
+        if host is None:
+            raise ApiError.not_found(ErrorCode.HOST_NOT_FOUND, "No such host", {"host_id": host_id})
+        is_self = actor.role == "host" and actor.sub == host_id
+        return host.to_response() if is_self else host.to_public()
+
+    def update_host(self, actor: Claims, data: HostUpdate) -> dict[str, Any]:
+        if actor.role != "host":
+            raise ApiError.forbidden("Only the host can update their profile")
+        if actor.sub != data.host_id:
+            raise ApiError.forbidden("You can only update your own profile", ErrorCode.NOT_OWNER)
+        host = self.repo.update_host(data.host_id, data.changes())
+        if host is None:
+            raise ApiError.not_found(ErrorCode.HOST_NOT_FOUND, "No such host", {"host_id": data.host_id})
+        return host.to_response()
