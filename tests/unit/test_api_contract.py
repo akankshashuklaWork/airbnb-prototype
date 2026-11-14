@@ -169,3 +169,75 @@ def test_compare_routes_reports_missing_and_extra():
     assert missing == [("POST", "/things/absent")]
     assert ("POST", "/things/get") in extra
     assert not any(path in ("/health", "/ready") for _, path in extra)
+
+
+def test_routes_added_with_include_router_are_seen():
+    """Regression: with FastAPI 0.162.5 include_router adds one wrapper to app.routes, which the helper used to skip.
+
+    The service template tells every service to use include_router, so this is the normal case, not an edge case.
+    """
+    from api_contract.conformance import app_routes
+    from fastapi import APIRouter, WebSocket
+
+    router = APIRouter(prefix="/v1")
+
+    @router.get("/things/{thing_id}")
+    def get_thing(thing_id: str):
+        return {}
+
+    @router.post("/things", include_in_schema=False)  # OpenAPI would hide this one; the helper must not
+    def create_thing():
+        return {}
+
+    @router.websocket("/live")
+    async def live(ws: WebSocket):
+        await ws.close()
+
+    inner = APIRouter(prefix="/inner")
+
+    @inner.delete("/x")
+    def delete_x():
+        return {}
+
+    router.include_router(inner)  # a router inside a router
+
+    app = create_app("routes-test", readiness_checks={})
+    app.include_router(router, prefix="/api")
+
+    @app.get("/direct")
+    def direct():
+        return {}
+
+    assert app_routes(app) == {
+        ("GET", "/api/v1/things/{thing_id}"),
+        ("POST", "/api/v1/things"),
+        ("WS", "/api/v1/live"),
+        ("DELETE", "/api/v1/inner/x"),
+        ("GET", "/direct"),
+    }
+
+
+def test_compare_routes_works_for_a_router_based_service():
+    from fastapi import APIRouter
+
+    router = APIRouter()
+
+    @router.get("/users/{user_id}")
+    def get_user(user_id: str):
+        return {}
+
+    app = create_app("routes-test", readiness_checks={})
+    app.include_router(router)
+    missing, extra = compare_routes(app, {("GET", "/users/{user_id}"), ("POST", "/users")})
+    assert missing == [("POST", "/users")]
+    assert extra == []
+
+
+def test_helper_fails_loudly_if_fastapi_changes_its_internals():
+    from api_contract import conformance
+
+    class _IncludedRouter:  # stands in for a future FastAPI wrapper that lacks the method we rely on
+        pass
+
+    with pytest.raises(RuntimeError, match="include_router"):
+        conformance._from_included_router(_IncludedRouter())

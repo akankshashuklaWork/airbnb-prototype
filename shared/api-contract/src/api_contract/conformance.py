@@ -26,6 +26,30 @@ def load_endpoints(service: str, path: Path = ENDPOINTS_FILE) -> set[tuple[str, 
     return out
 
 
+def _from_included_router(wrapper: object) -> set[tuple[str, str]]:
+    """Routes added with ``include_router``.
+
+    Newer FastAPI (seen on 0.162.5) no longer copies an included router's routes into ``app.routes``; it adds one
+    ``_IncludedRouter`` wrapper that resolves prefixes lazily. That class is private, so if a later release removes the
+    method we rely on, fail loudly instead of quietly returning fewer routes than the service really has.
+    """
+    contexts = getattr(wrapper, "effective_route_contexts", None)
+    if contexts is None:
+        raise RuntimeError(
+            f"{type(wrapper).__name__} has no effective_route_contexts(); this FastAPI version changed how "
+            "include_router stores routes. Update api_contract.conformance."
+        )
+    found: set[tuple[str, str]] = set()
+    for ctx in contexts():
+        original = ctx.original_route
+        if isinstance(original, APIRoute):
+            for method in ctx.methods - {"HEAD", "OPTIONS"}:
+                found.add((method, ctx.path))
+        elif isinstance(original, APIWebSocketRoute):
+            found.add(("WS", ctx.starlette_route.path))
+    return found
+
+
 def app_routes(app: FastAPI) -> set[tuple[str, str]]:
     found: set[tuple[str, str]] = set()
     for route in app.routes:
@@ -34,6 +58,8 @@ def app_routes(app: FastAPI) -> set[tuple[str, str]]:
                 found.add((method, route.path))
         elif isinstance(route, APIWebSocketRoute):
             found.add(("WS", route.path))
+        elif type(route).__name__ == "_IncludedRouter":
+            found |= _from_included_router(route)
     return found - _OPS
 
 
