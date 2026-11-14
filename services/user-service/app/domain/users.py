@@ -8,7 +8,7 @@ from typing import Any
 from api_contract import ApiError, ErrorCode
 
 from ..config import Settings
-from ..models.guest import Guest, GuestCreate
+from ..models.guest import Guest, GuestCreate, GuestSearch, GuestUpdate
 from ..repository.base import DuplicateEmail, UserRepository
 from .security import Claims, hash_password, issue_token, verify_password
 
@@ -43,6 +43,32 @@ class UserService:
             "expires_in": self.settings.jwt_ttl_seconds,
             "user": {"id": credential.user_id, "role": role},
         }
+
+    def update_guest(self, actor: Claims, data: GuestUpdate) -> dict[str, Any]:
+        self._require_self(actor, data.guest_id, "update")
+        guest = self.repo.update_guest(data.guest_id, data.changes())
+        if guest is None:
+            raise ApiError.not_found(ErrorCode.GUEST_NOT_FOUND, "No such guest", {"guest_id": data.guest_id})
+        return guest.to_response()
+
+    def delete_guest(self, actor: Claims, guest_id: str) -> dict[str, Any]:
+        self._require_self(actor, guest_id, "delete")
+        if not self.repo.soft_delete_guest(guest_id):
+            raise ApiError.not_found(ErrorCode.GUEST_NOT_FOUND, "No such guest", {"guest_id": guest_id})
+        return {"deleted": True}
+
+    def search_guests(self, actor: Claims, query: GuestSearch) -> tuple[list[dict[str, Any]], int]:
+        if actor.role != "host":
+            raise ApiError.forbidden("Only hosts can search guests")
+        guests, total = self.repo.search_guests(query.q, query.location, query.page, query.page_size)
+        return [g.to_public() for g in guests], total
+
+    @staticmethod
+    def _require_self(actor: Claims, guest_id: str, verb: str) -> None:
+        if actor.role != "guest":
+            raise ApiError.forbidden(f"Only the guest can {verb} their profile")
+        if actor.sub != guest_id:
+            raise ApiError.forbidden(f"You can only {verb} your own profile", ErrorCode.NOT_OWNER)
 
     def get_guest(self, actor: Claims, guest_id: str) -> dict[str, Any]:
         if actor.role == "guest" and actor.sub != guest_id:
