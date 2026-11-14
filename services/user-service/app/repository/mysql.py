@@ -13,6 +13,7 @@ from pymysql.cursors import DictCursor
 
 from ..config import USER_DB_NAME, Settings
 from ..models.guest import Guest
+from ..models.host import Host
 from .base import Credential, DuplicateEmail, RepositoryUnavailable
 
 _DUPLICATE_ENTRY = 1062
@@ -140,6 +141,52 @@ class MySQLUserRepository:
         finally:
             conn.close()
         return [g for g in (self.get_guest(i) for i in ids) if g is not None], total
+
+    def create_host(self, host: Host, password_hash: str) -> None:
+        conn = self._connect()
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "INSERT INTO hosts (host_id, name, email, phone, profile_photo_url, host_since)"
+                    " VALUES (%s,%s,%s,%s,%s,%s)",
+                    (host.host_id, host.name, host.email, host.phone, host.profile_photo_url, host.host_since),
+                )
+                cur.execute(
+                    "INSERT INTO credentials (role, user_id, email, password_hash) VALUES ('host', %s, %s, %s)",
+                    (host.host_id, host.email, password_hash),
+                )
+            conn.commit()  # host and credential commit together or not at all
+        except pymysql.err.IntegrityError as exc:
+            conn.rollback()
+            if exc.args and exc.args[0] == _DUPLICATE_ENTRY:
+                raise DuplicateEmail(host.email) from exc
+            raise
+        except pymysql.err.OperationalError as exc:
+            conn.rollback()
+            raise RepositoryUnavailable(str(exc)) from exc
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    def get_host(self, host_id: str) -> Host | None:
+        row = self._fetch_one("SELECT * FROM hosts WHERE host_id = %s AND deleted_at IS NULL", (host_id,))
+        if row is None:
+            return None
+        return Host(
+            host_id=row["host_id"], name=row["name"], email=row["email"], phone=row["phone"],
+            profile_photo_url=row["profile_photo_url"], verification_status=row["verification_status"],
+            response_rate=float(row["response_rate"]), response_time=row["response_time"],
+            host_since=row["host_since"], access_level=row["access_level"],
+        )
+
+    def update_host(self, host_id: str, changes: dict[str, Any]) -> Host | None:
+        columns = {"name", "phone", "profile_photo_url"}
+        assert changes and set(changes) <= columns  # the model only lets these through; never build SQL from client keys
+        sql = "UPDATE hosts SET " + ", ".join(f"{k} = %s" for k in changes) + " WHERE host_id = %s AND deleted_at IS NULL"
+        self._execute(sql, (*changes.values(), host_id))
+        return self.get_host(host_id)
 
     def get_credential(self, role: str, email: str) -> Credential | None:
         row = self._fetch_one("SELECT user_id, password_hash FROM credentials WHERE role = %s AND email = %s", (role, email))

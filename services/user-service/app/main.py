@@ -8,7 +8,7 @@ from __future__ import annotations
 from api_contract import ErrorCode, create_app, error_response
 from fastapi import FastAPI, Request
 
-from .api import auth, guests
+from .api import auth, guests, hosts
 from .config import Settings, load_settings
 from .domain.users import UserService
 from .repository.base import RepositoryUnavailable, UserRepository
@@ -27,6 +27,7 @@ def create_user_app(repo: UserRepository | None = None, settings: Settings | Non
 
     app.include_router(auth.router)
     app.include_router(guests.router)
+    app.include_router(hosts.router)
     return app
 
 
