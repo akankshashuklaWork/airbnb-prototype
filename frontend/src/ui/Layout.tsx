@@ -25,8 +25,8 @@ export function Header({ children }: { children?: ReactNode }) {
         </a>
         <nav aria-label="Main">
           <ul className="flex items-center gap-4 text-small font-medium">
-            <li>
-              <a href="/design" className="inline-flex min-h-11 items-center rounded-md px-3 hover:bg-surface-muted">
+            <li className="hidden sm:block">
+              <a href="/design" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 hover:bg-surface-muted">
                 Design system
               </a>
             </li>

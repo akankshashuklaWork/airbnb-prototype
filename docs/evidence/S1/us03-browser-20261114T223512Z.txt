@@ -1,0 +1,23 @@
+# US-03 REAL BROWSER check: Google Chrome (headless, driven by puppeteer-core) against the real stack
+# Frontend: feature/s3-frontend-wiring dev server (Vite :5173). Backend: real user-service (:8001) on real MySQL 8.0 (:3307). No mocks, no fake fetch.
+# run: 2026-11-14T22:35:12Z  
+# Screenshots of every step: docs/evidence/S1/us03-screens/
+# A first run FAILED one check (header overflowed sideways at 390 px width, the Sign up link was cut off). Fixed in this commit: links stay on one line, 'Design system' and 'Become a host' hide on phones, the connection badge is icon-only on phones. This is the passing run.
+# NOT covered: live updates (the realtime gateway, US-23, does not exist); other browsers; screen-reader testing.
+
+PASS  home shows Log in / Sign up / Become a host when signed out
+PASS  empty login shows both field errors
+PASS  wrong password shows the server message and a trace reference
+PASS  empty guest registration shows field errors
+PASS  focus moves to the first invalid field (given-name)
+PASS  registering a guest signs them in and lands on the home page
+PASS  account page shows the guest's own profile from the API
+PASS  a guest opening /host sees the explanation, not a blank page
+PASS  duplicate email is shown on the email field
+PASS  after logging out, /account redirects to /login (url: http://localhost:5173/login)
+PASS  logging in returns to the page first asked for (/account)
+PASS  registering a host signs them in and lands on the host console
+PASS  account page shows the host profile
+PASS  login has no horizontal scrolling at 390 px width
+PASS  signed-in home has no horizontal scrolling at 390 px
+PASS  account page has no horizontal scrolling at 390 px
