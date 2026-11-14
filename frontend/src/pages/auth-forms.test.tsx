@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { configureAxe } from "vitest-axe";
 import { AuthProvider } from "../auth/AuthContext";
 import { fail, log, server, session } from "../test/helpers";
@@ -137,6 +137,16 @@ describe("Register", () => {
     server({ "/hosts/create": () => fail(422, "VALIDATION_ERROR", "bad", { fields: [{ field: "name", message: "Too long" }] }) });
     await userEvent.click(screen.getByRole("button", { name: "Sign up" }));
     expect(await screen.findByText("Too long")).toBeInTheDocument();
+  });
+
+  it("explains a network failure instead of failing silently", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("down")));
+    app(<Register role="host" />, "/register/host");
+    await type("Name", "Dev");
+    await type("Email", "dev@example.test");
+    await type("Password", "s3cret-pass");
+    await userEvent.click(screen.getByRole("button", { name: "Sign up" }));
+    expect(await screen.findByText(/Cannot reach the server/)).toBeInTheDocument();
   });
 });
 
