@@ -25,6 +25,8 @@ in responses.
 * Raise `ApiError.not_found(ErrorCode.PROPERTY_NOT_FOUND, "...")` etc.; never return ad-hoc error JSON.
 * Return success with `ok(request, data)` (lists: `paged(...)`). Copy `get_trace_id(request)` into every event you publish.
 * Request models extend `StrictModel` (unknown fields are rejected).
+* Routes added with `app.include_router(...)` are checked too (the helper understands FastAPI 0.162's included-router
+  wrapper; if a future FastAPI changes it, the helper raises an error instead of quietly seeing fewer routes).
 * Add your route-conformance test:
 
 ```python

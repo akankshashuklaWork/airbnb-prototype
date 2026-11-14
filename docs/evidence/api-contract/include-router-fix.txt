@@ -1,0 +1,11 @@
+# include_router route visibility: before and after the fix (FastAPI 0.162.5)
+# generated 2026-11-14T00:27:22Z
+
+## BEFORE (old helper, new tests)
+FAILED tests/unit/test_api_contract.py::test_routes_added_with_include_router_are_seen
+FAILED tests/unit/test_api_contract.py::test_compare_routes_works_for_a_router_based_service
+FAILED tests/unit/test_api_contract.py::test_helper_fails_loudly_if_fastapi_changes_its_internals
+3 failed, 19 passed, 1 warning in 0.42s
+
+## AFTER (fixed helper)
+22 passed, 1 warning in 0.40s
