@@ -1,6 +1,7 @@
 """user-service (port 8001, owner M1). Run from this folder:
 
-    (the runnable `app` is wired to MySQL in the repository PR)
+    PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
+      ../../.venv/bin/uvicorn app.main:app --port 8001 --reload
 """
 from __future__ import annotations
 
@@ -11,10 +12,12 @@ from .api import auth, guests
 from .config import Settings, load_settings
 from .domain.users import UserService
 from .repository.base import RepositoryUnavailable, UserRepository
+from .repository.mysql import MySQLUserRepository
 
 
-def create_user_app(repo: UserRepository, settings: Settings | None = None) -> FastAPI:
+def create_user_app(repo: UserRepository | None = None, settings: Settings | None = None) -> FastAPI:
     settings = settings or load_settings()
+    repo = repo or MySQLUserRepository(settings)  # connects per request, so importing this module needs no database
     app = create_app("user-service", readiness_checks={"mysql": repo.ping})
     app.state.service = UserService(repo, settings)
 
@@ -26,3 +29,5 @@ def create_user_app(repo: UserRepository, settings: Settings | None = None) -> F
     app.include_router(guests.router)
     return app
 
+
+app = create_user_app()
