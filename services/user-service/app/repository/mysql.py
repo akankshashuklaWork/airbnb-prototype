@@ -1,6 +1,6 @@
 """MySQL repository for user_db.
 
-UNVERIFIED against a live database until the S1 integration test has run (see docs/evidence/S1/).
+Verified against MySQL 8.0 by tests/test_mysql_integration.py (evidence: docs/evidence/S1/us01-mysql-*.txt).
 """
 from __future__ import annotations
 
