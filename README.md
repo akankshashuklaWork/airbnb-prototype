@@ -23,10 +23,11 @@ debate. **Demo: Wed 2026-11-25.**
 ## Quick start (macOS, Docker Desktop with **≥ 16 GB** memory)
 ```bash
 cp .env.example .env            # local dev placeholders only
-make venv                       # Python 3.12 virtualenv + dev dependencies (uses uv)
+make venv                       # Python 3.12 virtualenv + dev dependencies (uses uv if installed, else python3.12 -m venv)
 make up                         # MySQL, MongoDB, Redis, Kafka — waits until healthy
 make topics                     # create the 21 topics + 21 dead-letter topics
 make test                       # unit tests (no Docker needed)
+make test-services              # each service's tests (database tests skip if the database is not running)
 make smoke                      # S0 evidence against the real broker -> docs/evidence/S0/
 ```
 Host ports: MySQL **3307**, Redis **6380**, MongoDB 27017, Kafka 9092 (3306/6379 are often already taken — edit `.env` if needed).
