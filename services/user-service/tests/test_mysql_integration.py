@@ -145,3 +145,63 @@ def test_unreachable_database_is_503_not_a_crash():
     r = client.post("/guests/create", json=body())
     assert r.status_code == 503 and r.json()["error"]["code"] == "DATABASE_UNAVAILABLE"
     assert client.get("/ready").status_code == 503
+
+
+# ------------------------------------------------------------------ hosts (US-02)
+def host_body(name="h"):
+    return {"name": f"{TAG} {name}", "email": f"{name}-{uuid.uuid4().hex[:6]}@{TAG}.test", "password": "s3cret-pass"}
+
+
+def test_host_register_login_get_update_roundtrip(client):
+    payload = host_body()
+    created = client.post("/hosts/create", json={**payload, "phone": "+14085550100"})
+    assert created.status_code == 201
+    host = created.json()["data"]
+    login = client.post("/auth/login", json={"email": payload["email"], "password": payload["password"], "role": "host"})
+    token = login.json()["data"]["token"]
+    got = client.post("/hosts/get", json={"host_id": host["host_id"]}, headers=auth(token)).json()["data"]
+    assert got["email"] == payload["email"] and got["verification_status"] == "UNVERIFIED" and got["access_level"] == "BASIC"
+    assert got["response_rate"] == 0.0 and got["response_time"] == 0 and got["host_since"] == host["host_since"]
+    change = {"host_id": host["host_id"], "name": "Renamed", "phone": None}
+    upd = client.post("/hosts/update", json=change, headers=auth(token))
+    assert upd.status_code == 200 and upd.json()["data"]["name"] == "Renamed" and upd.json()["data"]["phone"] is None
+    guest = issue_token(SETTINGS, "guest-1", "guest")
+    pub = client.post("/hosts/get", json={"host_id": host["host_id"]}, headers=auth(guest)).json()["data"]
+    assert "email" not in pub and pub["name"] == "Renamed"
+
+
+def test_ten_parallel_host_creates_of_one_email_give_exactly_one_success(repo):
+    from app.domain.users import UserService
+    from app.models.host import HostCreate
+
+    service = UserService(repo, SETTINGS)
+    payload = host_body("race")
+
+    def attempt(_):
+        try:
+            service.register_host(HostCreate(**payload))
+            return "ok"
+        except ApiError as exc:
+            return exc.code
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        results = list(pool.map(attempt, range(10)))
+    assert results.count("ok") == 1 and results.count("DUPLICATE_EMAIL") == 9
+
+
+def test_a_failed_duplicate_host_leaves_no_orphan_rows_and_same_email_works_for_guest_and_host(client, repo):
+    payload = host_body()
+    assert client.post("/hosts/create", json=payload).status_code == 201
+    assert client.post("/hosts/create", json=payload).status_code == 409
+    guest = {"first_name": "G", "last_name": "H", "email": payload["email"], "password": payload["password"]}
+    assert client.post("/guests/create", json=guest).status_code == 201  # same email, other role
+    conn = repo._connect()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT COUNT(*) AS n FROM hosts WHERE email=%s", (payload["email"],))
+            hosts = cur.fetchone()["n"]
+            cur.execute("SELECT COUNT(*) AS n FROM credentials WHERE email=%s AND role='host'", (payload["email"],))
+            creds = cur.fetchone()["n"]
+    finally:
+        conn.close()
+    assert hosts == 1 and creds == 1
