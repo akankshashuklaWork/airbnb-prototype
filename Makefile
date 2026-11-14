@@ -1,11 +1,15 @@
 # Convenience commands. Everything here is a thin wrapper — read the recipe to see exactly what runs.
 PY := .venv/bin/python
 
-.PHONY: venv up down wipe topics topics-check mongo-init test lint smoke logs ps
+.PHONY: venv up down wipe topics topics-check mongo-init test test-services lint smoke logs ps
 
-venv:                ## create .venv (Python 3.12 recommended) and install dev dependencies
-	uv venv --python 3.12 .venv
-	uv pip install --python $(PY) -r requirements-dev.txt
+venv:                ## create .venv (Python 3.12) and install dev dependencies; uses uv when installed, else plain venv
+	@if command -v uv >/dev/null 2>&1; then \
+	  uv venv --python 3.12 .venv && uv pip install --python $(PY) -r requirements-dev.txt; \
+	else \
+	  echo "uv not found: using python3.12 -m venv"; \
+	  python3.12 -m venv .venv && $(PY) -m pip install -r requirements-dev.txt; \
+	fi
 
 up:                  ## start MySQL, MongoDB, Redis, Kafka and wait until healthy
 	docker compose up -d --wait
@@ -27,6 +31,9 @@ mongo-init:          ## re-apply MongoDB collections/indexes (idempotent)
 
 test:                ## unit tests (no Docker needed)
 	$(PY) -m pytest tests/unit -q
+
+test-services:       ## every service's tests (database tests skip themselves unless their database is reachable)
+	PATH="$(CURDIR)/.venv/bin:$$PATH" sh scripts/run_service_tests.sh
 
 lint:
 	$(PY) -m ruff check .
