@@ -1,0 +1,16 @@
+# US-09: fresh clone of branch feature/s0-makefile-setup, new teammate path WITHOUT uv — 2026-11-14T04:48:32Z
+## make venv
+
+[notice] A new release of pip is available: 26.0 -> 26.3
+[notice] To update, run: <fresh clone>/.venv/bin/python -m pip install --upgrade pip
+## make lint
+.venv/bin/python -m ruff check .
+All checks passed!
+## make test
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+107 passed, 1 warning in 1.17s
+## make test-services
+PATH="<fresh clone>/.venv/bin:$PATH" sh scripts/run_service_tests.sh
+no service tests yet
+## make -n up   (dry run only: the stack is not started here, Kafka port is taken by another project)
+docker compose up -d --wait
