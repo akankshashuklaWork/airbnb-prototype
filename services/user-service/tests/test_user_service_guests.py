@@ -238,7 +238,155 @@ def spec_routes(app):
 
 
 def test_no_route_is_outside_the_api_spec(app):
-    """Routes in code must be a subset of docs/api-specification.md (the rest arrive in later PRs)."""
+    """Routes in code must be a subset of docs/api-specification.md. Hosts arrive with US-02."""
     expected = load_endpoints("user-service")
     actual = spec_routes(app)
     assert not actual - expected, f"routes not in the spec: {sorted(actual - expected)}"
+    assert expected - actual == {("POST", "/hosts/create"), ("POST", "/hosts/get"), ("POST", "/hosts/update")}
+
+
+# ------------------------------------------------------------------ update (REQ-GW-01)
+def update(client, token, **body):
+    return client.post("/guests/update", json=body, headers=bearer(token))
+
+
+def test_update_changes_only_the_sent_fields(client):
+    guest_id, token = token_for(client, location="San Jose, CA")
+    r = update(client, token, guest_id=guest_id, first_name="Asha-Rani", phone="+14085550100")
+    assert r.status_code == 200
+    data = r.json()["data"]
+    assert data["first_name"] == "Asha-Rani" and data["phone"] == "+14085550100"
+    assert data["last_name"] == "Rao" and data["location"] == "San Jose, CA"  # untouched
+    again = client.post("/guests/get", json={"guest_id": guest_id}, headers=bearer(token)).json()["data"]
+    assert again["first_name"] == "Asha-Rani"  # persisted
+
+
+def test_update_with_explicit_null_clears_an_optional_field(client):
+    guest_id, token = token_for(client, location="San Jose, CA")
+    data = update(client, token, guest_id=guest_id, location=None).json()["data"]
+    assert data["location"] is None
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {},  # nothing to change
+        {"first_name": None},  # required fields cannot be cleared
+        {"first_name": ""},
+        {"phone": "abc"},
+        {"email": "new@example.test"},  # email is not updatable
+        {"booking_count": 9},  # counters are system-maintained
+    ],
+)
+def test_update_rejects_bad_or_forbidden_fields(client, body):
+    guest_id, token = token_for(client)
+    r = update(client, token, guest_id=guest_id, **body)
+    assert r.status_code == 422 and r.json()["error"]["code"] == "VALIDATION_ERROR"
+
+
+def test_update_someone_elses_profile_is_403_not_owner(client):
+    _, token_a = token_for(client)
+    other_id, _ = token_for(client, email="other@example.test")
+    r = update(client, token_a, guest_id=other_id, first_name="Hacked")
+    assert r.status_code == 403 and r.json()["error"]["code"] == "NOT_OWNER"
+
+
+def test_a_host_cannot_update_a_guest(client):
+    guest_id, _ = token_for(client)
+    host = issue_token(SETTINGS, "host-1", "host")
+    assert update(client, host, guest_id=guest_id, first_name="X").status_code == 403
+
+
+def test_update_needs_a_token(client):
+    assert client.post("/guests/update", json={"guest_id": "guest-x", "first_name": "X"}).status_code == 401
+
+
+# ------------------------------------------------------------------ delete (REQ-GW-01)
+def test_delete_removes_the_profile_and_blocks_login(client):
+    guest_id, token = token_for(client)
+    r = client.post("/guests/delete", json={"guest_id": guest_id}, headers=bearer(token))
+    assert r.status_code == 200 and r.json()["data"] == {"deleted": True}
+    assert login(client).status_code == 401  # subsequent login fails
+    gone = client.post("/guests/get", json={"guest_id": guest_id}, headers=bearer(token))
+    assert gone.status_code == 404 and gone.json()["error"]["code"] == "GUEST_NOT_FOUND"
+
+
+def test_the_email_can_be_reused_after_delete(client):
+    guest_id, token = token_for(client)
+    client.post("/guests/delete", json={"guest_id": guest_id}, headers=bearer(token))
+    assert register(client).status_code == 201
+
+
+def test_deleting_twice_is_404_the_second_time(client):
+    guest_id, token = token_for(client)
+    client.post("/guests/delete", json={"guest_id": guest_id}, headers=bearer(token))
+    again = client.post("/guests/delete", json={"guest_id": guest_id}, headers=bearer(token))
+    assert again.status_code == 404
+
+
+def test_delete_someone_elses_profile_is_403_and_changes_nothing(client):
+    _, token_a = token_for(client)
+    other_id, other_token = token_for(client, email="other@example.test")
+    r = client.post("/guests/delete", json={"guest_id": other_id}, headers=bearer(token_a))
+    assert r.status_code == 403 and r.json()["error"]["code"] == "NOT_OWNER"
+    assert client.post("/guests/get", json={"guest_id": other_id}, headers=bearer(other_token)).status_code == 200
+
+
+# ------------------------------------------------------------------ search (host only)
+def search(client, token, **body):
+    return client.post("/guests/search", json=body, headers=bearer(token))
+
+
+@pytest.fixture
+def host_token():
+    return issue_token(SETTINGS, "host-1", "host")
+
+
+@pytest.fixture
+def three_guests(client):
+    register(client, first_name="Asha", last_name="Rao", email="asha@example.test", location="San Jose, CA")
+    register(client, first_name="Ravi", last_name="Rao", email="ravi@example.test", location="Austin, TX")
+    register(client, first_name="Mei", last_name="Chen", email="mei@example.test", location="San Francisco, CA")
+
+
+def test_search_by_name_prefix_returns_public_fields_in_a_page(client, host_token, three_guests):
+    r = search(client, host_token, q="rav")
+    body = r.json()
+    assert r.status_code == 200 and body["page"] == {"page": 1, "page_size": 20, "total": 1}
+    assert [g["first_name"] for g in body["data"]] == ["Ravi"]
+    assert set(body["data"][0]) == {"guest_id", "first_name", "last_name", "location", "profile_photo_url"}
+
+
+def test_search_matches_first_name_last_name_or_email_prefix(client, host_token, three_guests):
+    assert search(client, host_token, q="ra").json()["page"]["total"] == 2  # last name Rao (twice)
+    assert search(client, host_token, q="mei@").json()["page"]["total"] == 1  # email prefix
+    assert search(client, host_token, q="zzz").json()["page"]["total"] == 0
+
+
+def test_search_by_location_prefix_and_combined_filters(client, host_token, three_guests):
+    assert {g["first_name"] for g in search(client, host_token, location="San").json()["data"]} == {"Asha", "Mei"}
+    assert [g["first_name"] for g in search(client, host_token, q="a", location="San J").json()["data"]] == ["Asha"]
+
+
+def test_search_paginates_and_sorts_by_name(client, host_token, three_guests):
+    first = search(client, host_token, page=1, page_size=2).json()
+    second = search(client, host_token, page=2, page_size=2).json()
+    assert first["page"]["total"] == 3
+    assert [g["last_name"] for g in first["data"]] == ["Chen", "Rao"] and len(second["data"]) == 1
+
+
+def test_search_excludes_deleted_guests(client, host_token):
+    guest_id, token = token_for(client)
+    client.post("/guests/delete", json={"guest_id": guest_id}, headers=bearer(token))
+    assert search(client, host_token).json()["page"]["total"] == 0
+
+
+@pytest.mark.parametrize("body", [{"page_size": 51}, {"page": 0}, {"q": ""}, {"unknown": 1}])
+def test_search_validates_its_input(client, host_token, body):
+    assert search(client, host_token, **body).status_code == 422
+
+
+def test_a_guest_cannot_search_guests(client):
+    _, token = token_for(client)
+    r = search(client, token)
+    assert r.status_code == 403 and r.json()["error"]["code"] == "FORBIDDEN"
