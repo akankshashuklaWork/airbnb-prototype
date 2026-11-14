@@ -1,4 +1,5 @@
 import { Home } from "lucide-react";
+import type { ReactNode } from "react";
 import { BRAND } from "../brand";
 
 /** First focusable element: lets keyboard users jump past the header (REQ-UI-10). */
@@ -14,7 +15,7 @@ export function SkipLink() {
 }
 
 /** Basic header. The segmented search bar, account menu and mobile tab bar arrive with story US-42. */
-export function Header() {
+export function Header({ children }: { children?: ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6 lg:px-10">
@@ -29,6 +30,7 @@ export function Header() {
                 Design system
               </a>
             </li>
+            {children}
           </ul>
         </nav>
       </div>
