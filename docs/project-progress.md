@@ -39,7 +39,7 @@ _Last updated: 2026-11-13 · Nothing below is marked complete without linked evi
 |---|---|---|---|---|---|---|---|---|---|
 | S0 Walking skeleton | P3 + all | R-1.1, R-6.12–6.14 | ✅ **Verified 2026-11-12.** Local: infra healthy; 105 tests pass (85 event/Kafka unit + 19 REST-kit + 1 real-Kafka); 42 topics; DB constraints proven; smoke 9/9; template service answers over real HTTP. **GitHub:** private repo `akankshashuklaWork/airbnb-prototype`; first CI run on `main` **succeeded, 3/3 jobs** (lint + unit, dependency scan, integration with real MySQL/MongoDB/Redis/Kafka; evidence uploaded as an artifact). **Known follow-ups:** CI actions emit a Node.js 20 deprecation warning (bump action versions later); Starlette test-client `httpx2` warning; teammates not yet added; `main` not yet protected; Mongo `step_log` sink and Dockerfiles (Stage 12) still to do |
 | S1 Profiles | P1 | R-4.1, R-4.2, R-5.1.1, R-6.1 | ⬜ | S0 | — | — | — | — | — |
-| S2 Listings | P2 | R-4.3, R-5.2.1–2, R-6.2 | ⬜ | S0, S1 | — | — | — | — | — |
+| S2 Listings | P2 | R-4.3, R-5.2.1–2, R-6.2 | 🟨 **US-11 part 1 (create/get) in review.** property-service with host-only create, public get, vocabulary/range validation, `property.updated` written to the outbox. In-memory repository only | S0, S1 | feature/s2-listings-create | — | 19 unit/contract tests pass | `docs/evidence/S2/us11-part1-unit-*.txt` | Not yet verified: MySQL + outbox in one transaction (part 3); update/delete (part 2); `instant_book` VERIFIED-host rule not enforced |
 | S3 Search | P2 | R-5.1.2, R-9.1, R-9.5, R-13.8 | ⬜ | S2 | — | — | — | — | — |
 | S4 Redis | P2 | R-13.9 | ⬜ | S3 | — | — | — | — | — |
 | S5 Availability | P2 | R-4.7, R-13.3 | ⬜ | S2 | — | — | — | — | — |
