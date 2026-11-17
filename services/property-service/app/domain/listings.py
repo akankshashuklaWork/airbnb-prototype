@@ -1,6 +1,7 @@
 """Business rules for listings (US-11). No HTTP and no SQL here: easy to unit-test (R-3.4)."""
 from __future__ import annotations
 
+import time
 import uuid
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -10,6 +11,7 @@ from api_contract import ApiError, ErrorCode
 from event_contracts import make_envelope, message_key, validate_envelope
 
 from ..models.property import Property, PropertyCreate, PropertyUpdate
+from ..models.search import SearchCriteria, SearchRequest
 from ..repository.base import OutboxEvent, PropertyRepository, StaleVersion
 from .security import Claims
 
@@ -55,6 +57,39 @@ class ListingService:
 
     def get(self, property_id: str) -> dict[str, Any]:
         return self._load(property_id).to_response()
+
+    def search(self, actor: Claims | None, req: SearchRequest) -> tuple[list[dict[str, Any]], int, dict[str, Any]]:
+        """US-12. Guests see ACTIVE listings only; a host filtering on their own host_id also sees DRAFT/INACTIVE."""
+        statuses: tuple[str, ...] = ("ACTIVE",)
+        if req.host_id is not None:
+            if actor is None:
+                raise ApiError.unauthenticated("host_id filter needs the host's token")
+            if actor.role != "host" or actor.sub != req.host_id:
+                raise ApiError.forbidden("You can only filter on your own host_id", ErrorCode.NOT_OWNER)
+            statuses = ("DRAFT", "ACTIVE", "INACTIVE")
+        criteria = SearchCriteria(
+            city=req.city, check_in=req.check_in, check_out=req.check_out, min_price=req.min_price,
+            max_price=req.max_price, property_type=req.property_type, guests=req.guests,
+            amenities=tuple(sorted(set(req.amenities))), min_rating=req.min_rating, host_id=req.host_id,
+            statuses=statuses, sort=req.sort, limit=req.page_size, offset=(req.page - 1) * req.page_size,
+        )
+        started = time.perf_counter()
+        props, total = self.repo.search(criteria)
+        took_ms = round((time.perf_counter() - started) * 1000, 1)
+        rows = [self._search_row(p, req) for p in props]
+        # No cache yet: every search goes to MySQL, so the honest value is BYPASS. US-15 adds HIT/MISS.
+        return rows, total, {"cache": "BYPASS", "took_ms": took_ms, "strategy": "mysql_indexed"}
+
+    @staticmethod
+    def _search_row(p: Property, req: SearchRequest) -> dict[str, Any]:
+        full = p.to_response()
+        row = {k: full[k] for k in ("property_id", "title", "property_type", "city", "state", "nightly_price",
+                                    "cleaning_fee", "capacity", "bedrooms", "bathrooms", "rating", "review_count",
+                                    "amenities")}
+        row["images"] = full["images"][:5]  # spec: up to 5, for the card carousel
+        if req.check_in is not None:
+            row["available_for_dates"] = {"check_in": req.check_in.isoformat(), "check_out": req.check_out.isoformat()}
+        return row
 
     def update(self, actor: Claims, data: PropertyUpdate, trace_id: str) -> dict[str, Any]:
         self._require_owner(actor, data.property_id)

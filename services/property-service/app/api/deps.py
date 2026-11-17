@@ -18,3 +18,8 @@ def get_claims(request: Request) -> Claims:
     if scheme.lower() != "bearer" or not token.strip():
         raise ApiError.unauthenticated("Missing bearer token")
     return decode_token(request.app.state.settings.jwt_secret, token.strip())
+
+
+def get_optional_claims(request: Request) -> Claims | None:
+    """Public routes: no token is fine, but a token that IS sent must be valid."""
+    return get_claims(request) if request.headers.get("authorization") else None

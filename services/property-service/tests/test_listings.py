@@ -49,9 +49,9 @@ def create(client, **overrides):
 def test_routes_match_api_spec_so_far():
     missing, extra = compare_routes(create_property_app(settings=SETTINGS), load_endpoints("property-service"))
     assert extra == []
-    # Shrinks as M2 stories land: search US-12, availability US-13, save/saved US-06, facets US-43.
+    # Shrinks as M2 stories land: availability US-13, save/saved US-06, facets US-43.
     assert [path for _, path in missing] == [
-        "/properties/availability", "/properties/facets", "/properties/save", "/properties/saved", "/properties/search",
+        "/properties/availability", "/properties/facets", "/properties/save", "/properties/saved",
     ]
 
 
