@@ -10,6 +10,7 @@ from fastapi import FastAPI, Request
 
 from .api import properties
 from .config import Settings, load_settings
+from .domain.availability import AvailabilityService
 from .domain.listings import ListingService
 from .repository.base import PropertyRepository, RepositoryUnavailable
 from .repository.mysql import MySQLPropertyRepository
@@ -21,6 +22,7 @@ def create_property_app(repo: PropertyRepository | None = None, settings: Settin
     app = create_app("property-service", readiness_checks={"mysql": repo.ping})
     app.state.settings = settings
     app.state.service = ListingService(repo)
+    app.state.availability = AvailabilityService(repo)
 
     @app.exception_handler(RepositoryUnavailable)
     async def _db_down(request: Request, exc: RepositoryUnavailable):

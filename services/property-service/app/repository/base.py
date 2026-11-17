@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date
 from typing import Any, Protocol
 
 from ..models.property import Property
@@ -26,12 +27,50 @@ class StaleVersion(Exception):
         self.current_version = current_version
 
 
+class DatesUnavailable(Exception):
+    """At least one requested night is already held by another block or reservation."""
+
+    def __init__(self, nights: list[date]) -> None:
+        super().__init__(f"{len(nights)} night(s) taken")
+        self.nights = nights
+
+
+class StaleAvailability(Exception):
+    """`expected_version` did not match properties.availability_version."""
+
+    def __init__(self, current_version: int) -> None:
+        super().__init__(f"current availability_version is {current_version}")
+        self.current_version = current_version
+
+
+class BlockNotFound(Exception):
+    """No availability block with that availability_id / reservation_id on this property."""
+
+
+class NotAHostBlock(Exception):
+    """UNBLOCK was asked for a reservation's nights; those are freed only by cancelling the reservation (RELEASE)."""
+
+
+class ReservationMismatch(Exception):
+    """The reservation_id already holds different nights, or was released: a retry must repeat the same request."""
+
+
+@dataclass(frozen=True)
+class AvailabilityView:
+    version: int
+    blocks: list[dict[str, Any]]  # ACTIVE blocks overlapping the range: availability_id, start_date, end_date, source
+    taken_nights: list[date]  # nights inside the range that are held
+
+
 @dataclass(frozen=True)
 class OutboxEvent:
     topic: str
     msg_key: str
     envelope: dict[str, Any]
 
+
+# Builds availability.updated inside the write transaction: (new availability_version, start, end, reservation_id, source).
+AvailabilityEventBuilder = Callable[[int, date, date, str | None, str], OutboxEvent]
 
 # Builds the event from (row before, row after) inside the write transaction, so it sees the real new row_version.
 EventBuilder = Callable[[Property, Property], OutboxEvent]
@@ -50,6 +89,27 @@ class PropertyRepository(Protocol):
         """Lock the row, check the version, apply the changes, bump row_version, write the outbox row; commit.
 
         Returns the updated listing, None if unknown or DELETED. Raises StaleVersion on a version mismatch.
+        """
+
+    # --- availability ledger (US-13). Every write: lock the property row, check, change, bump availability_version,
+    # --- write the outbox row, commit. calendar_nights' PRIMARY KEY (property_id, night) is the final guarantee.
+
+    def query_availability(self, property_id: str, start: date, end: date) -> AvailabilityView | None:
+        """None if the property is unknown or DELETED."""
+
+    def add_block(self, property_id: str, start: date, end: date, *, source: str, reservation_id: str | None,
+                  expected_version: int | None, make_event: AvailabilityEventBuilder) -> tuple[str, int, bool] | None:
+        """Hold the nights. Returns (availability_id, availability_version, already_held), None if no such property.
+
+        A RESERVATION block is idempotent per reservation_id: the same request again returns already_held=True and
+        writes nothing. Raises DatesUnavailable, StaleAvailability, ReservationMismatch.
+        """
+
+    def remove_block(self, property_id: str, *, availability_id: str | None, reservation_id: str | None,
+                     make_event: AvailabilityEventBuilder) -> int | None:
+        """Free a block's nights (idempotent). Returns availability_version, None if no such property.
+
+        Raises BlockNotFound; NotAHostBlock when availability_id points at a reservation's block.
         """
 
     def search(self, criteria: SearchCriteria) -> tuple[list[Property], int]:
