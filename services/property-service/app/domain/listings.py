@@ -9,8 +9,8 @@ from typing import Any
 from api_contract import ApiError, ErrorCode
 from event_contracts import make_envelope, message_key, validate_envelope
 
-from ..models.property import Property, PropertyCreate
-from ..repository.base import OutboxEvent, PropertyRepository
+from ..models.property import Property, PropertyCreate, PropertyUpdate
+from ..repository.base import OutboxEvent, PropertyRepository, StaleVersion
 from .security import Claims
 
 TOPIC = "property.updated"
@@ -56,6 +56,33 @@ class ListingService:
     def get(self, property_id: str) -> dict[str, Any]:
         return self._load(property_id).to_response()
 
+    def update(self, actor: Claims, data: PropertyUpdate, trace_id: str) -> dict[str, Any]:
+        self._require_owner(actor, data.property_id)
+        changes = data.changes()
+        return self._write(actor, data.property_id, changes, data.expected_row_version, trace_id).to_response()
+
+    def delete(self, actor: Claims, property_id: str, trace_id: str) -> dict[str, Any]:
+        """Soft delete: the row stays (old reservations and reviews still point at it) but it is gone from get/search."""
+        self._require_owner(actor, property_id)
+        self._write(actor, property_id, {"status": "DELETED"}, None, trace_id)
+        return {"property_id": property_id, "status": "DELETED"}
+
+    # --- helpers ---------------------------------------------------------------------------------------------------
+
+    def _write(self, actor: Claims, property_id: str, changes: dict[str, Any], expected: int | None,
+               trace_id: str) -> Property:
+        def make_event(before: Property, after: Property) -> OutboxEvent:
+            return property_updated_event(before, after, sorted(changes), actor, trace_id)
+
+        try:
+            updated = self.repo.update_property(property_id, changes, expected, make_event)
+        except StaleVersion as exc:
+            raise ApiError.conflict(ErrorCode.STALE_VERSION, "The listing was changed by someone else; reload and retry",
+                                    {"current_version": exc.current_version}) from exc
+        if updated is None:  # deleted between the ownership check and the write
+            raise self._not_found(property_id)
+        return updated
+
     def _load(self, property_id: str) -> Property:
         prop = self.repo.get_property(property_id)
         if prop is None:
@@ -70,3 +97,8 @@ class ListingService:
     def _require_host(actor: Claims) -> None:
         if actor.role != "host":
             raise ApiError.forbidden("Only hosts can manage listings")
+
+    def _require_owner(self, actor: Claims, property_id: str) -> None:
+        self._require_host(actor)
+        if self._load(property_id).host_id != actor.sub:
+            raise ApiError.forbidden("You do not own this listing", ErrorCode.NOT_OWNER)
