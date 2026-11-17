@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/srusti/airbnb-prototype/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/srusti/airbnb-prototype
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/integration/test_outbox_relay.py::test_publishes_committed_rows_in_order_and_marks_them PASSED [ 11%]
+tests/integration/test_outbox_relay.py::test_rolled_back_change_is_never_published PASSED [ 22%]
+tests/integration/test_outbox_relay.py::test_kafka_down_marks_nothing_and_next_run_publishes_everything PASSED [ 33%]
+tests/integration/test_outbox_relay.py::test_crash_after_publish_before_commit_republishes_once_more_and_consumer_dedupes PASSED [ 44%]
+tests/integration/test_outbox_relay.py::test_relay_survives_restart_mid_run PASSED [ 55%]
+tests/integration/test_outbox_relay.py::test_two_relays_at_once_still_publish_each_row_once_and_in_order PASSED [ 66%]
+tests/integration/test_outbox_relay.py::test_invalid_row_goes_to_dlq_instead_of_blocking_the_relay PASSED [ 77%]
+tests/integration/test_outbox_relay.py::test_mysql_idempotency_store PASSED [ 88%]
+tests/integration/test_outbox_relay.py::test_relay_to_real_kafka PASSED  [100%]
+
+============================== 9 passed in 4.93s ===============================
