@@ -5,6 +5,7 @@ import threading
 from typing import Any
 
 from ..models.guest import Guest
+from ..models.host import Host
 from .base import Credential, DuplicateEmail
 
 
@@ -12,6 +13,7 @@ class InMemoryUserRepository:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._guests: dict[str, Guest] = {}
+        self._hosts: dict[str, Host] = {}
         self._credentials: dict[tuple[str, str], Credential] = {}
 
     def create_guest(self, guest: Guest, password_hash: str) -> None:
@@ -49,6 +51,24 @@ class InMemoryUserRepository:
         ]
         start = (page - 1) * page_size
         return hits[start:start + page_size], len(hits)
+
+    def create_host(self, host: Host, password_hash: str) -> None:
+        with self._lock:
+            if ("host", host.email) in self._credentials:
+                raise DuplicateEmail(host.email)
+            self._hosts[host.host_id] = host
+            self._credentials[("host", host.email)] = Credential(host.host_id, password_hash)
+
+    def get_host(self, host_id: str) -> Host | None:
+        return self._hosts.get(host_id)
+
+    def update_host(self, host_id: str, changes: dict[str, Any]) -> Host | None:
+        with self._lock:
+            host = self._hosts.get(host_id)
+            if host is None:
+                return None
+            self._hosts[host_id] = host.model_copy(update=changes)
+            return self._hosts[host_id]
 
     def get_credential(self, role: str, email: str) -> Credential | None:
         return self._credentials.get((role, email))
