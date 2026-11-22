@@ -6,7 +6,7 @@ from decimal import Decimal
 from typing import Any, Literal
 
 from api_contract import StrictModel
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 # Same vocabulary as property_db: the ENUM on properties.property_type and the rows seeded into `amenities`.
 PropertyType = Literal["APARTMENT", "HOUSE", "CONDO", "ROOM", "CABIN", "LOFT", "VILLA"]
@@ -15,6 +15,7 @@ Amenity = Literal[
     "workspace", "gym", "ev_charger", "tv", "hot_tub", "bbq", "balcony", "fireplace",
 ]
 EditableStatus = Literal["DRAFT", "ACTIVE", "INACTIVE"]  # DELETED is reached only through /properties/delete
+CLEARABLE_FIELDS = frozenset({"postal_code", "latitude", "longitude"})  # optional columns an explicit null may clear
 
 
 class Image(StrictModel):
@@ -66,6 +67,52 @@ class PropertyCreate(StrictModel):
 
 class PropertyRef(StrictModel):
     property_id: str = Field(min_length=3, max_length=64)
+
+
+class PropertyUpdate(StrictModel):
+    """Same fields as create, all optional; only the ones sent are changed. host_id can never change."""
+
+    property_id: str = Field(min_length=3, max_length=64)
+    expected_row_version: int | None = Field(default=None, ge=1)
+    title: str | None = Field(default=None, min_length=1, max_length=160)
+    description: str | None = Field(default=None, min_length=1, max_length=5000)
+    property_type: PropertyType | None = None
+    address_line: str | None = Field(default=None, min_length=1, max_length=200)
+    city: str | None = Field(default=None, min_length=1, max_length=80)
+    state: str | None = Field(default=None, min_length=1, max_length=40)
+    country: str | None = Field(default=None, min_length=2, max_length=2)
+    postal_code: str | None = Field(default=None, max_length=16)
+    latitude: Decimal | None = Field(default=None, ge=-90, le=90)
+    longitude: Decimal | None = Field(default=None, ge=-180, le=180)
+    capacity: int | None = Field(default=None, ge=1, le=16)
+    bedrooms: int | None = Field(default=None, ge=0, le=20)
+    bathrooms: Decimal | None = Field(default=None, ge=0, le=20)
+    nightly_price: Decimal | None = Field(default=None, ge=1, le=10000, decimal_places=2)
+    cleaning_fee: Decimal | None = Field(default=None, ge=0, le=2000, decimal_places=2)
+    amenities: list[Amenity] | None = Field(default=None, max_length=16)
+    instant_book: bool | None = None
+    images: list[Image] | None = Field(default=None, max_length=20)
+    status: EditableStatus | None = None
+
+    _bath = field_validator("bathrooms")(_check_bathrooms)
+    _amen = field_validator("amenities")(_dedupe)
+
+    @model_validator(mode="after")
+    def _check_changes(self) -> PropertyUpdate:
+        sent = self.changes()
+        if not sent:
+            raise ValueError("provide at least one field to update")
+        cleared = [k for k, v in sent.items() if v is None and k not in CLEARABLE_FIELDS]
+        if cleared:
+            raise ValueError(f"these fields cannot be cleared: {', '.join(sorted(cleared))}")
+        return self
+
+    def changes(self) -> dict[str, Any]:
+        skip = {"property_id", "expected_row_version"}
+        out = {k: getattr(self, k) for k in self.model_fields_set if k not in skip}
+        if "images" in out and out["images"] is not None:
+            out["images"] = [img.model_dump() for img in out["images"]]
+        return out
 
 
 class Property(BaseModel):

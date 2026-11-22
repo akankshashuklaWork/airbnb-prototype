@@ -1,4 +1,4 @@
-"""US-11 part 1 contract tests: create and get listings, auth, validation and the outbox event."""
+"""US-11 parts 1-2 contract tests: create/get/update/delete listings, ownership, validation, versions, outbox events."""
 import time
 
 import jwt
@@ -49,10 +49,9 @@ def create(client, **overrides):
 def test_routes_match_api_spec_so_far():
     missing, extra = compare_routes(create_property_app(settings=SETTINGS), load_endpoints("property-service"))
     assert extra == []
-    # Shrinks as M2 stories land: update/delete US-11 part 2, search US-12, availability US-13, save US-06, facets US-43.
+    # Shrinks as M2 stories land: search US-12, availability US-13, save/saved US-06, facets US-43.
     assert [path for _, path in missing] == [
-        "/properties/availability", "/properties/delete", "/properties/facets", "/properties/save", "/properties/saved",
-        "/properties/search", "/properties/update",
+        "/properties/availability", "/properties/facets", "/properties/save", "/properties/saved", "/properties/search",
     ]
 
 
@@ -94,21 +93,83 @@ def test_get_unknown_property_is_404(client):
     assert r.status_code == 404 and r.json()["error"]["code"] == "PROPERTY_NOT_FOUND"
 
 
+def test_owner_updates_and_row_version_increases(client):
+    pid = create(client)["property_id"]
+    r = client.post("/properties/update", json={"property_id": pid, "nightly_price": 150, "amenities": ["pool"]},
+                    headers=token(HOST, "host"))
+    assert r.status_code == 200
+    data = r.json()["data"]
+    assert data["nightly_price"] == 150.0 and data["amenities"] == ["pool"] and data["row_version"] == 2
+    assert data["title"] == "Sunny loft near downtown"  # untouched fields keep their value
+
+
+@pytest.mark.parametrize("who, role, code", [(OTHER_HOST, "host", "NOT_OWNER"), (GUEST, "guest", "FORBIDDEN")])
+def test_only_the_owner_can_update_or_delete(client, who, role, code):
+    pid = create(client)["property_id"]
+    for path, body in [("/properties/update", {"property_id": pid, "title": "Mine now"}),
+                       ("/properties/delete", {"property_id": pid})]:
+        r = client.post(path, json=body, headers=token(who, role))
+        assert r.status_code == 403 and r.json()["error"]["code"] == code
+    assert client.post("/properties/get", json={"property_id": pid}).json()["data"]["title"] != "Mine now"
+
+
+def test_stale_expected_row_version_is_409_and_changes_nothing(client):
+    pid = create(client)["property_id"]
+    first = client.post("/properties/update", json={"property_id": pid, "title": "A", "expected_row_version": 1},
+                        headers=token(HOST, "host"))
+    assert first.status_code == 200
+    second = client.post("/properties/update", json={"property_id": pid, "title": "B", "expected_row_version": 1},
+                         headers=token(HOST, "host"))
+    assert second.status_code == 409
+    assert second.json()["error"]["code"] == "STALE_VERSION"
+    assert second.json()["error"]["details"]["current_version"] == 2
+    assert client.post("/properties/get", json={"property_id": pid}).json()["data"]["title"] == "A"
+
+
+@pytest.mark.parametrize("body", [{}, {"title": None}, {"nightly_price": None}])
+def test_update_needs_a_real_change(client, body):
+    pid = create(client)["property_id"]
+    r = client.post("/properties/update", json={"property_id": pid, **body}, headers=token(HOST, "host"))
+    assert r.status_code == 422
+
+
+def test_soft_delete_hides_listing_and_blocks_further_edits(client, repo):
+    pid = create(client)["property_id"]
+    r = client.post("/properties/delete", json={"property_id": pid}, headers=token(HOST, "host"))
+    assert r.status_code == 200 and r.json()["data"] == {"property_id": pid, "status": "DELETED"}
+    assert repo.properties[pid].status == "DELETED"  # row kept for old reservations and reviews
+    assert client.post("/properties/get", json={"property_id": pid}).status_code == 404
+    again = client.post("/properties/delete", json={"property_id": pid}, headers=token(HOST, "host"))
+    assert again.status_code == 404
+
+
+def test_every_change_writes_one_valid_property_updated_event(client, repo):
+    pid = create(client)["property_id"]
+    client.post("/properties/update", json={"property_id": pid, "nightly_price": 199.5}, headers=token(HOST, "host"))
+    client.post("/properties/delete", json={"property_id": pid}, headers=token(HOST, "host"))
+    assert [e.topic for e in repo.outbox] == ["property.updated"] * 3
+    for event in repo.outbox:
+        validate_envelope(event.envelope, "property.updated")  # consumers will accept it
+        assert event.msg_key == pid
+    created, priced, deleted = (e.envelope for e in repo.outbox)
+    assert created["idempotency_key"] == f"property.updated-{pid}-v1" and "old" not in created["payload"]
+    assert priced["payload"]["changed_fields"] == ["nightly_price"]
+    assert priced["payload"]["old"] == {"nightly_price": 180.0} and priced["payload"]["new"] == {"nightly_price": 199.5}
+    assert deleted["payload"]["new"] == {"status": "DELETED"} and deleted["payload"]["row_version"] == 3
+
+
 def test_event_carries_the_request_trace_id(client, repo):
     r = client.post("/properties/create", json=listing(), headers={**token(HOST, "host"), "X-Trace-Id": "trace-demo-00001"})
     assert r.json()["trace_id"] == "trace-demo-00001"
     assert repo.outbox[-1].envelope["trace_id"] == "trace-demo-00001"
 
 
-def test_create_writes_one_valid_property_updated_event(client, repo):
+def test_rejected_update_writes_no_event(client, repo):
     pid = create(client)["property_id"]
-    assert len(repo.outbox) == 1
-    event = repo.outbox[0]
-    validate_envelope(event.envelope, "property.updated")  # consumers will accept it
-    assert event.topic == "property.updated" and event.msg_key == pid
-    payload = event.envelope["payload"]
-    assert event.envelope["idempotency_key"] == f"property.updated-{pid}-v1" and "old" not in payload
-    assert payload["row_version"] == 1 and payload["city"] == "San Jose" and payload["new"]["nightly_price"] == 180.0
+    client.post("/properties/update", json={"property_id": pid, "title": "x"}, headers=token(OTHER_HOST, "host"))
+    client.post("/properties/update", json={"property_id": pid, "title": "x", "expected_row_version": 9},
+                headers=token(HOST, "host"))
+    assert len(repo.outbox) == 1  # only the create
 
 
 def test_rejected_create_writes_no_event(client, repo):
