@@ -1,4 +1,4 @@
-"""Listing routes (US-11). Handlers only parse the request, call the domain and shape the response (no SQL)."""
+"""Listing, search and availability routes (US-11/12/13). Handlers parse, call the domain and shape the response."""
 from __future__ import annotations
 
 from typing import Annotated
@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Request, Response
 
 from ..domain.listings import ListingService
 from ..domain.security import Claims
+from ..models.availability import AvailabilityRequest
 from ..models.property import PropertyCreate, PropertyRef, PropertyUpdate
 from ..models.search import SearchRequest
 from .deps import get_claims, get_optional_claims, get_service
@@ -43,3 +44,10 @@ def search_properties(body: SearchRequest, request: Request, response: Response,
     rows, total, meta = service.search(claims, body)
     response.headers["X-Cache"] = meta["cache"]
     return {**paged(request, rows, page=body.page, page_size=body.page_size, total=total), "meta": meta}
+
+
+@router.post("/properties/availability")
+def availability(body: AvailabilityRequest, request: Request, response: Response, claims: MaybeCaller):
+    status, data = request.app.state.availability.handle(claims, body, get_trace_id(request))
+    response.status_code = status  # BLOCK creates a block: 201; everything else 200
+    return ok(request, data)

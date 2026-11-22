@@ -10,7 +10,7 @@ import json
 import uuid
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import UTC
+from datetime import UTC, date, timedelta
 from typing import Any
 
 import pymysql
@@ -19,7 +19,19 @@ from pymysql.cursors import DictCursor
 from ..config import PROPERTY_DB_NAME, Settings
 from ..models.property import Property
 from ..models.search import SearchCriteria
-from .base import EventBuilder, OutboxEvent, RepositoryUnavailable, StaleVersion
+from .base import (
+    AvailabilityEventBuilder,
+    AvailabilityView,
+    BlockNotFound,
+    DatesUnavailable,
+    EventBuilder,
+    NotAHostBlock,
+    OutboxEvent,
+    RepositoryUnavailable,
+    ReservationMismatch,
+    StaleAvailability,
+    StaleVersion,
+)
 
 # Columns of `properties` a request may write. Never build SQL from client keys: changes are checked against this set.
 SCALAR_COLUMNS = (
@@ -85,6 +97,110 @@ class MySQLPropertyRepository:
                 self._replace_children(cur, property_id, changes.get("amenities"), changes.get("images"))
             self._insert_outbox(cur, event)
             return after
+
+    # --- availability ledger (US-13; docs/database-design.md "Reserve operation") -------------------------------
+    #
+    # Every write first locks the property row (SELECT ... FOR UPDATE). Writers for ONE property therefore take turns,
+    # which makes the version check exact and avoids deadlocks between overlapping inserts. Writers for different
+    # properties never wait for each other. calendar_nights PRIMARY KEY (property_id, night) is still the final
+    # guarantee: even code that skipped the lock could not store the same night twice.
+
+    def query_availability(self, property_id: str, start: date, end: date) -> AvailabilityView | None:
+        with self._transaction() as cur:
+            cur.execute("SELECT availability_version, status FROM properties WHERE property_id = %s", (property_id,))
+            row = cur.fetchone()
+            if row is None or row["status"] == "DELETED":
+                return None
+            cur.execute("SELECT availability_id, start_date, end_date, source FROM availability_blocks"
+                        " WHERE property_id = %s AND status = 'ACTIVE' AND start_date < %s AND end_date > %s"
+                        " ORDER BY start_date, availability_id", (property_id, end, start))
+            blocks = [{**b, "start_date": b["start_date"].isoformat(), "end_date": b["end_date"].isoformat()}
+                      for b in cur.fetchall()]
+            return AvailabilityView(row["availability_version"], blocks, self._taken(cur, property_id, start, end))
+
+    def add_block(self, property_id: str, start: date, end: date, *, source: str, reservation_id: str | None,
+                  expected_version: int | None, make_event: AvailabilityEventBuilder) -> tuple[str, int, bool] | None:
+        with self._transaction() as cur:
+            version = self._lock_calendar(cur, property_id, expected_version)
+            if version is None:
+                return None
+            if reservation_id is not None:  # RESERVE is idempotent per reservation_id
+                cur.execute("SELECT availability_id, property_id, start_date, end_date, status FROM availability_blocks"
+                            " WHERE reservation_id = %s", (reservation_id,))
+                held = cur.fetchone()
+                if held is not None:
+                    same = (held["property_id"], held["start_date"], held["end_date"], held["status"]) == (
+                        property_id, start, end, "ACTIVE")
+                    if not same:
+                        raise ReservationMismatch(reservation_id)
+                    return held["availability_id"], version, True  # a retry: nothing new written, no event
+            taken = self._taken(cur, property_id, start, end)
+            if taken:
+                raise DatesUnavailable(taken)
+            availability_id = f"avail-{uuid.uuid4()}"
+            nights = [start + timedelta(days=i) for i in range((end - start).days)]
+            try:
+                cur.execute("INSERT INTO availability_blocks (availability_id, property_id, start_date, end_date, source,"
+                            " reservation_id) VALUES (%s, %s, %s, %s, %s, %s)",
+                            (availability_id, property_id, start, end, source, reservation_id))
+                cur.executemany("INSERT INTO calendar_nights (property_id, night, availability_id) VALUES (%s, %s, %s)",
+                                [(property_id, n, availability_id) for n in nights])
+            except pymysql.err.IntegrityError as exc:  # the primary key caught what the check above did not
+                if exc.args and exc.args[0] == 1062 and "uq_block_reservation" in str(exc):
+                    raise ReservationMismatch(reservation_id) from exc  # same reservation_id held on another property
+                if exc.args and exc.args[0] == 1062:
+                    raise DatesUnavailable(self._taken(cur, property_id, start, end) or nights) from exc
+                raise
+            version = self._bump(cur, property_id, version)
+            self._insert_outbox(cur, make_event(version, start, end, reservation_id, source))
+            return availability_id, version, False
+
+    def remove_block(self, property_id: str, *, availability_id: str | None, reservation_id: str | None,
+                     make_event: AvailabilityEventBuilder) -> int | None:
+        with self._transaction() as cur:
+            version = self._lock_calendar(cur, property_id, None)
+            if version is None:
+                return None
+            column, value = ("availability_id", availability_id) if availability_id else ("reservation_id", reservation_id)
+            cur.execute(f"SELECT availability_id, start_date, end_date, status, source, reservation_id"
+                        f" FROM availability_blocks WHERE property_id = %s AND {column} = %s", (property_id, value))
+            block = cur.fetchone()
+            if block is None:
+                raise BlockNotFound(value)
+            if availability_id and block["source"] != "HOST":
+                raise NotAHostBlock(availability_id)
+            if block["status"] == "RELEASED":
+                return version  # already freed: idempotent, no event
+            cur.execute("UPDATE availability_blocks SET status = 'RELEASED' WHERE availability_id = %s",
+                        (block["availability_id"],))
+            cur.execute("DELETE FROM calendar_nights WHERE availability_id = %s", (block["availability_id"],))
+            version = self._bump(cur, property_id, version)
+            self._insert_outbox(cur, make_event(version, block["start_date"], block["end_date"],
+                                                block["reservation_id"], block["source"]))
+            return version
+
+    @staticmethod
+    def _lock_calendar(cur: Any, property_id: str, expected_version: int | None) -> int | None:
+        cur.execute("SELECT availability_version, status FROM properties WHERE property_id = %s FOR UPDATE",
+                    (property_id,))
+        row = cur.fetchone()
+        if row is None or row["status"] == "DELETED":
+            return None
+        if expected_version is not None and expected_version != row["availability_version"]:
+            raise StaleAvailability(row["availability_version"])
+        return row["availability_version"]
+
+    @staticmethod
+    def _taken(cur: Any, property_id: str, start: date, end: date) -> list[date]:
+        cur.execute("SELECT night FROM calendar_nights WHERE property_id = %s AND night >= %s AND night < %s"
+                    " ORDER BY night", (property_id, start, end))
+        return [r["night"] for r in cur.fetchall()]
+
+    @staticmethod
+    def _bump(cur: Any, property_id: str, version: int) -> int:
+        cur.execute("UPDATE properties SET availability_version = availability_version + 1 WHERE property_id = %s",
+                    (property_id,))
+        return version + 1
 
     # --- reads -----------------------------------------------------------------------------------------------------
 
