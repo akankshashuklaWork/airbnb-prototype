@@ -12,12 +12,12 @@ from .api import properties
 from .config import Settings, load_settings
 from .domain.listings import ListingService
 from .repository.base import PropertyRepository, RepositoryUnavailable
-from .repository.memory import InMemoryPropertyRepository
+from .repository.mysql import MySQLPropertyRepository
 
 
 def create_property_app(repo: PropertyRepository | None = None, settings: Settings | None = None) -> FastAPI:
     settings = settings or load_settings()
-    repo = repo or InMemoryPropertyRepository()  # TODO(US-11 part 2): default to the MySQL repository
+    repo = repo or MySQLPropertyRepository(settings)  # connects per request: importing needs no database
     app = create_app("property-service", readiness_checks={"mysql": repo.ping})
     app.state.settings = settings
     app.state.service = ListingService(repo)
