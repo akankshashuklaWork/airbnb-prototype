@@ -1,0 +1,44 @@
+# US-11 part 1 (create/get listings) — unit and contract tests, in-memory repository
+# Run: 2026-11-17T22:20:12Z  base commit: ae4c954  python: Python 3.12.15
+# Command: python -m pytest services/property-service/tests -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /sessions/rcw-012xclzhmzf1pitfgdq4fb74/venv312/bin/python
+rootdir: /sessions/rcw-012xclzhmzf1pitfgdq4fb74/mnt/airbnb-prototype
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+services/property-service/tests/test_listings.py::test_routes_match_api_spec_so_far PASSED [  5%]
+services/property-service/tests/test_listings.py::test_host_creates_listing_and_anyone_can_get_it PASSED [ 10%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers0-401-UNAUTHENTICATED] PASSED [ 15%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers1-401-UNAUTHENTICATED] PASSED [ 21%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers2-401-TOKEN_EXPIRED] PASSED [ 26%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers3-403-FORBIDDEN] PASSED [ 31%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[amenities-value0] PASSED [ 36%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[property_type-CASTLE] PASSED [ 42%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[nightly_price-0] PASSED [ 47%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[nightly_price-10000.01] PASSED [ 52%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[capacity-17] PASSED [ 57%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[bathrooms-1.25] PASSED [ 63%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[cleaning_fee--1] PASSED [ 68%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[status-DELETED] PASSED [ 73%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[host_id-host-zzz] PASSED [ 78%]
+services/property-service/tests/test_listings.py::test_get_unknown_property_is_404 PASSED [ 84%]
+services/property-service/tests/test_listings.py::test_event_carries_the_request_trace_id PASSED [ 89%]
+services/property-service/tests/test_listings.py::test_create_writes_one_valid_property_updated_event PASSED [ 94%]
+services/property-service/tests/test_listings.py::test_rejected_create_writes_no_event PASSED [100%]
+
+=============================== warnings summary ===============================
+../../venv312/lib/python3.12/site-packages/fastapi/testclient.py:1
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 19 passed, 1 warning in 0.44s =========================
+
+# Command: ruff check services/property-service
+All checks passed!
+
+# Command: python -m pytest tests/unit -q   (existing suite, unchanged)
+107 passed, 1 warning in 0.41s
+
+# NOT verified here: MySQL persistence and the outbox row in a real transaction (US-11 part 3).

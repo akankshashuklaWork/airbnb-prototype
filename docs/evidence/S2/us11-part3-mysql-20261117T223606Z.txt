@@ -1,0 +1,101 @@
+# US-11 part 3 — property-service against a REAL MySQL (MySQLPropertyRepository)
+# Run: 2026-11-17T22:36:06Z  MySQL: 8.0.46-0ubuntu0.24.04.5  schema: databases/mysql/property_db/V001__init.sql (as committed)
+# DB user: property_svc (SELECT/INSERT/UPDATE/DELETE only, as in 99_create_users.sh)  python: Python 3.12.3
+# Environment: Claude's Linux workspace with a native mysqld on 127.0.0.1:3307 (not docker compose; the schema and grants are the same)
+# Command: python -m pytest services/property-service/tests -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/repo
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 34 items
+
+services/property-service/tests/test_listings.py::test_routes_match_api_spec_so_far PASSED [  2%]
+services/property-service/tests/test_listings.py::test_host_creates_listing_and_anyone_can_get_it PASSED [  5%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers0-401-UNAUTHENTICATED] PASSED [  8%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers1-401-UNAUTHENTICATED] PASSED [ 11%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers2-401-TOKEN_EXPIRED] PASSED [ 14%]
+services/property-service/tests/test_listings.py::test_create_requires_a_host_token[headers3-403-FORBIDDEN] PASSED [ 17%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[amenities-value0] PASSED [ 20%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[property_type-CASTLE] PASSED [ 23%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[nightly_price-0] PASSED [ 26%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[nightly_price-10000.01] PASSED [ 29%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[capacity-17] PASSED [ 32%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[bathrooms-1.25] PASSED [ 35%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[cleaning_fee--1] PASSED [ 38%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[status-DELETED] PASSED [ 41%]
+services/property-service/tests/test_listings.py::test_create_rejects_invalid_fields_with_field_path[host_id-host-zzz] PASSED [ 44%]
+services/property-service/tests/test_listings.py::test_get_unknown_property_is_404 PASSED [ 47%]
+services/property-service/tests/test_listings.py::test_owner_updates_and_row_version_increases PASSED [ 50%]
+services/property-service/tests/test_listings.py::test_only_the_owner_can_update_or_delete[host-bbb-host-NOT_OWNER] PASSED [ 52%]
+services/property-service/tests/test_listings.py::test_only_the_owner_can_update_or_delete[guest-ccc-guest-FORBIDDEN] PASSED [ 55%]
+services/property-service/tests/test_listings.py::test_stale_expected_row_version_is_409_and_changes_nothing PASSED [ 58%]
+services/property-service/tests/test_listings.py::test_update_needs_a_real_change[body0] PASSED [ 61%]
+services/property-service/tests/test_listings.py::test_update_needs_a_real_change[body1] PASSED [ 64%]
+services/property-service/tests/test_listings.py::test_update_needs_a_real_change[body2] PASSED [ 67%]
+services/property-service/tests/test_listings.py::test_soft_delete_hides_listing_and_blocks_further_edits PASSED [ 70%]
+services/property-service/tests/test_listings.py::test_every_change_writes_one_valid_property_updated_event PASSED [ 73%]
+services/property-service/tests/test_listings.py::test_event_carries_the_request_trace_id PASSED [ 76%]
+services/property-service/tests/test_listings.py::test_rejected_update_writes_no_event PASSED [ 79%]
+services/property-service/tests/test_listings.py::test_rejected_create_writes_no_event PASSED [ 82%]
+services/property-service/tests/test_mysql_integration.py::test_create_round_trips_every_field_and_writes_one_outbox_row PASSED [ 85%]
+services/property-service/tests/test_mysql_integration.py::test_update_changes_children_bumps_version_and_appends_event PASSED [ 88%]
+services/property-service/tests/test_mysql_integration.py::test_stale_update_rolls_back_completely PASSED [ 91%]
+services/property-service/tests/test_mysql_integration.py::test_concurrent_updates_with_same_expected_version_exactly_one_wins PASSED [ 94%]
+services/property-service/tests/test_mysql_integration.py::test_soft_delete_keeps_row_and_hides_it PASSED [ 97%]
+services/property-service/tests/test_mysql_integration.py::test_database_down_returns_503_and_ready_reports_it PASSED [100%]
+
+=============================== warnings summary ===============================
+../venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 34 passed, 1 warning in 1.83s =========================
+
+# Race test repeated 5 times: python -m pytest ... -k concurrent
+1 passed, 5 deselected, 1 warning in 0.85s
+1 passed, 5 deselected, 1 warning in 0.83s
+1 passed, 5 deselected, 1 warning in 0.85s
+1 passed, 5 deselected, 1 warning in 0.88s
+1 passed, 5 deselected, 1 warning in 0.85s
+
+# Database state after the run (independent SQL, not through the repository)
++-----------------------------------------------+---------+-------------+---------+-------------+
+| property_id                                   | title   | row_version | status  | outbox_rows |
++-----------------------------------------------+---------+-------------+---------+-------------+
+| property-196895a0-19b2-41ac-890d-4878e7248d9c | IT loft |           1 | ACTIVE  |           1 |
+| property-e3b9111c-ade6-42be-a51d-6d2b5bb28db1 | IT loft |           2 | ACTIVE  |           2 |
+| property-31274a7b-0196-4355-b387-a8b4cdab8b82 | first   |           2 | ACTIVE  |           2 |
+| property-94dd7752-561b-43b3-9ede-94306bbf197c | racer 1 |           2 | ACTIVE  |           2 |
+| property-0a099238-880a-4d2b-9222-9af39a14acbc | IT loft |           2 | DELETED |           2 |
+| property-c4b5aecf-9799-4536-8abd-9cc298fc21ef | racer 1 |           2 | ACTIVE  |           2 |
+| property-870d296a-fbcf-4da3-beeb-778a26b9903b | racer 4 |           2 | ACTIVE  |           2 |
+| property-5e8e0a1a-cb95-4546-befa-e6b2f64bd9a4 | racer 0 |           2 | ACTIVE  |           2 |
+| property-ef09758a-ce68-4a5a-af85-5172ac0a414f | racer 0 |           2 | ACTIVE  |           2 |
+| property-51485510-195c-4543-9e26-94f44a3ef7d7 | racer 7 |           2 | ACTIVE  |           2 |
+| property-03169aad-5251-4fbf-80a4-6d3b22df6692 | IT loft |           1 | ACTIVE  |           1 |
+| property-23a5d5e4-72c4-4069-a7bb-eaf38701561f | IT loft |           2 | ACTIVE  |           2 |
+| property-db3db588-6bb2-49af-9055-9d91e307fbef | first   |           2 | ACTIVE  |           2 |
+| property-75d0409c-b3d3-43c9-abd8-15cb3433625f | racer 1 |           2 | ACTIVE  |           2 |
+| property-2f01c564-3e6b-41e8-a077-cb0c333610fd | IT loft |           2 | DELETED |           2 |
+| property-0a2e7b91-7f7d-40da-a3c4-d199bfd09428 | IT loft |           1 | ACTIVE  |           1 |
+| property-8bcf8e91-247d-4f63-ab3b-eaf080a037cb | IT loft |           2 | ACTIVE  |           2 |
+| property-9973e151-5715-49bc-9397-7933c271f66e | first   |           2 | ACTIVE  |           2 |
+| property-6df732c3-7f32-4145-9c53-8f212d2b8ac3 | racer 5 |           2 | ACTIVE  |           2 |
+| property-c6cc84f6-e34b-4696-b84e-f6942b393744 | IT loft |           2 | DELETED |           2 |
+| property-f89e626f-b5ee-4d14-8c39-85acb1aebc9b | racer 0 |           2 | ACTIVE  |           2 |
+| property-fcf1f931-c186-46d6-b0f8-269ae89d122c | racer 3 |           2 | ACTIVE  |           2 |
+| property-69087ee7-82da-489e-8bce-9cfe1be71092 | racer 0 |           2 | ACTIVE  |           2 |
+| property-3d67b5d7-226f-4fd4-b9ca-0a2cc0539efc | racer 0 |           2 | ACTIVE  |           2 |
+| property-01f677c4-91b3-4d8d-a106-95982bf3fac2 | racer 2 |           2 | ACTIVE  |           2 |
++-----------------------------------------------+---------+-------------+---------+-------------+
+
+# Outbox rows for the race-test listing (one create + exactly one winning update):
++----+------------------+-----------------------------------------------+---------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+| id | topic            | msg_key                                       | idempotency_key                                                     | changed                                                                                                                                                                                                                                              | published_at |
++----+------------------+-----------------------------------------------+---------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+|  6 | property.updated | property-94dd7752-561b-43b3-9ede-94306bbf197c | "property.updated-property-94dd7752-561b-43b3-9ede-94306bbf197c-v1" | ["address_line", "amenities", "bathrooms", "bedrooms", "capacity", "city", "cleaning_fee", "country", "description", "images", "instant_book", "latitude", "longitude", "nightly_price", "postal_code", "property_type", "state", "status", "title"] | NULL         |
+|  7 | property.updated | property-94dd7752-561b-43b3-9ede-94306bbf197c | "property.updated-property-94dd7752-561b-43b3-9ede-94306bbf197c-v2" | ["title"]                                                                                                                                                                                                                                            | NULL         |
++----+------------------+-----------------------------------------------+---------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+
+
+# published_at is NULL: publishing outbox rows to Kafka is the relay in US-14 (not part of this PR).

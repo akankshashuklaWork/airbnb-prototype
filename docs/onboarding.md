@@ -41,6 +41,13 @@ If not, stop and ask in the team chat before changing code.
 1. **Pick** one slice from `docs/project-progress.md` that is yours and whose dependencies are done (or stubbed).
 2. **Write a short concept brief** (what, why, what you rejected). For a UI page, write its page brief in `docs/ui-pages/` first.
 3. **Branch** from an up-to-date `main`: `feature/<slice>-<topic>`, for example `feature/s1-profiles-signup`.
+   - **The slice number comes from the slice table in `docs/project-progress.md` (S1 to S16), never from a story number.**
+     Story numbers (US-03) go in the PR title and in evidence file names. A branch called `s3-...` must be search work,
+     not US-03. Use the story-to-slice table in the tracker if you are unsure.
+   - **Always branch from `main` and open the PR against `main`.** Never branch from another feature branch and never
+     point a PR at another feature branch (no stacked PRs): a PR merged into a feature branch is marked "merged" on
+     GitHub but its code never reaches `main`. If your work depends on an unmerged PR, wait for it to land or build
+     against a stub.
 4. **Build a thin vertical path first** (database, API, event, UI stub), then widen it.
    - New service: copy `services/_template/`. It already gives you the standard error body, `X-Trace-Id`, `/health` and `/ready`.
    - Service layers: `api/` (routes), `models/` (validation), `domain/` (rules), `repository/` (data access), `events/` (Kafka).
@@ -80,6 +87,7 @@ Claude Code does not remember earlier sessions by itself, so give it the startin
 ### Git
 - Never push to `main`. Work on `feature/<slice>-<topic>` branches; `main` is protected and merges go through a PR.
 - No force-push to shared branches.
+- No stacked PRs: every PR targets `main` (see part 2, step 3). Before you say "done", check the PR page: it must read "into `main`".
 - Plain commit messages. **No Claude or other AI attribution** in commits, PR descriptions or pushes (no
   `Co-Authored-By` trailer, no "Generated with" footer).
 - Never edit git config on someone else's behalf. Commit under your own identity.
@@ -120,7 +128,8 @@ Claude Code does not remember earlier sessions by itself, so give it the startin
 - Demo: Wed 2026-11-25.
 
 ## 7. Pull request checklist (short form)
-- [ ] Branch is `feature/<slice>-<topic>` and up to date with `main`
+- [ ] Branch is `feature/<slice>-<topic>` (slice from the tracker table) and up to date with `main`
+- [ ] The PR targets `main`, not another feature branch
 - [ ] Under 400 lines, one concern
 - [ ] `make lint` and `make test` pass
 - [ ] Integration test run against the real containers

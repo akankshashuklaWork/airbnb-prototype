@@ -1,6 +1,6 @@
 # Project Progress Tracker
 
-_Last updated: 2026-11-13 · Nothing below is marked complete without linked evidence._
+_Last updated: 2026-11-14 · Nothing below is marked complete without linked evidence._
 
 ## Stage status
 
@@ -38,11 +38,11 @@ _Last updated: 2026-11-13 · Nothing below is marked complete without linked evi
 | Slice | Owner | Requirement IDs | Status | Depends on | PRs | Commits | Tests | Evidence | Blockers |
 |---|---|---|---|---|---|---|---|---|---|
 | S0 Walking skeleton | P3 + all | R-1.1, R-6.12–6.14 | ✅ **Verified 2026-11-12.** Local: infra healthy; 105 tests pass (85 event/Kafka unit + 19 REST-kit + 1 real-Kafka); 42 topics; DB constraints proven; smoke 9/9; template service answers over real HTTP. **GitHub:** private repo `akankshashuklaWork/airbnb-prototype`; first CI run on `main` **succeeded, 3/3 jobs** (lint + unit, dependency scan, integration with real MySQL/MongoDB/Redis/Kafka; evidence uploaded as an artifact). **Known follow-ups:** CI actions emit a Node.js 20 deprecation warning (bump action versions later); Starlette test-client `httpx2` warning; teammates not yet added; `main` not yet protected; Mongo `step_log` sink and Dockerfiles (Stage 12) still to do |
-| S1 Profiles | P1 | R-4.1, R-4.2, R-5.1.1, R-6.1 | ⬜ | S0 | — | — | — | — | — |
-| S2 Listings | P2 | R-4.3, R-5.2.1–2, R-6.2 | ⬜ | S0, S1 | — | — | — | — | — |
-| S3 Search | P2 | R-5.1.2, R-9.1, R-9.5, R-13.8 | ⬜ | S2 | — | — | — | — | — |
+| S1 Profiles | P1 | R-4.1, R-4.2, R-5.1.1, R-6.1 | 🟨 **In progress.** US-01 (guest register, login, get, update, delete, host search) **verified on real MySQL 8.0 (2026-11-14):** 61 service tests pass (54 API tests on an in-memory repo + 7 integration tests on MySQL, incl. 10 parallel creates of one email → exactly 1 success). **US-02 (host register, login, get, update) verified the same way (2026-11-14):** 89 tests pass incl. real-MySQL host round-trip and 10 parallel host creates → 1 success. **Not done:** frontend login/shell (US-03), no browser check yet | S0 | 4 stacked PRs (branches `feature/s1-profiles-foundation` → `-signup` → `-manage` → `-mysql`) | see PRs | 89 (`services/user-service/tests/`) | `docs/evidence/S1/us01-mysql-20261114T021038Z.txt`, `docs/evidence/S1/us02-mysql-20261114T022816Z.txt`, `docs/evidence/S1/us01-unit-*.txt` | Shared `compare_routes` misses routes added with `include_router` on FastAPI 0.162.7 — to report to P3 |
+| S2 Listings | P2 | R-4.3, R-5.2.1–2, R-6.2 | 🟨 **US-11 parts 1–3 in review** (stacked PRs). property-service: host-only create, public get, owner-only update (row lock + `expected_row_version` ⇒ 409 `STALE_VERSION`), soft delete; every change and its `property.updated` outbox row commit in one MySQL transaction. **Verified on real MySQL 8.0.46**: 10-way concurrent edit ⇒ one 200, nine 409; outbox rows = row_version for all 25 test listings | S0, S1 | feature/s2-listings-create, -manage, -mysql | — | 28 unit/contract + 6 MySQL integration tests pass | `docs/evidence/S2/us11-part*-*.txt` | Also verified under `docker compose` on P2's Mac (`docs/evidence/S3/us12-part2-oracle-mysql-*.txt`). Outbox relay to real Kafka verified in US-14. Not yet: `instant_book` VERIFIED-host rule |
+| S3 Search | P2 | R-5.1.2, R-9.1, R-9.5, R-13.8 | 🟨 **US-12 in review** (stacked on S2). `POST /properties/search`: city, dates (no booked night in [check_in, check_out)), price range, type, guests, ALL amenities, min rating, own `host_id` (host token; includes DRAFT/INACTIVE); sorts rating_desc/price_asc/price_desc with stable tie-break; paging ≤ 50; `meta.cache` = BYPASS until US-15 | S2 | feature/s2-search, feature/s2-search-oracle | — | part 1: contract tests; part 2: oracle vs MySQL (docker compose), 21 cases, 0 mismatches | `docs/evidence/S3/` | Not yet: Redis cache (US-15), seed data ≥ 200 (REQ-DB-04), index/no-index comparison (US-16) |
 | S4 Redis | P2 | R-13.9 | ⬜ | S3 | — | — | — | — | — |
-| S5 Availability | P2 | R-4.7, R-13.3 | ⬜ | S2 | — | — | — | — | — |
+| S5 Availability | P2 | R-4.7, R-13.3 | 🟨 **US-13 ready for review** (stacked on S3). `POST /properties/availability` QUERY/BLOCK/UNBLOCK (host owner)/RESERVE/RELEASE (service only). Per-property row lock + `calendar_nights` PRIMARY KEY; RESERVE/RELEASE idempotent per reservation_id; `expected_version` ⇒ 409 `STALE_AVAILABILITY`; every change writes `availability.updated` to the outbox. **Verified on real MySQL:** 50-way same-night RESERVE ⇒ 1×200 + 49×409 (6/6 runs); 40 random overlapping requests never hold a night twice; overlapping BLOCKs one wins, disjoint both win | S2 | feature/s2-availability | — | unit + 7 MySQL race tests | `docs/evidence/S5/` | Also verified on docker compose (P2's Mac, `us13-docker-*.txt`: 115 passed, 0 skipped). To do: booking-service (M3) wires RESERVE/RELEASE |
 | S6 Reservation request | P3 | R-4.4, R-6.3, R-6.10, R-13.4 | ⬜ | S0, S5 | — | — | — | — | — |
 | S7 Approve/decline/cancel | P3 | R-5.2.4, R-10.2, R-10.6 | ⬜ | S6 | — | — | — | — | — |
 | S8 Double-booking | P3 | R-13.1, R-10.5 | ⬜ | S6 | — | — | — | — | — |
@@ -54,6 +54,28 @@ _Last updated: 2026-11-13 · Nothing below is marked complete without linked evi
 | S14 Debate | P4 | R-7.2, R-7.4–7.5, R-7.8–7.14, R-13.5, R-13.11 | ⬜ | S13, S11 | — | — | — | — | — |
 | S15 Approval + trace UI | P5 | R-7.6, R-7.21, R-7.25–7.31, R-13.6 | ⬜ | S14 | — | — | — | — | — |
 | S16 Harness / reflection / improvement | P5 | R-7.32–7.41, R-13.7, R-13.10 | ⬜ | S14 | — | — | — | — | — |
+
+## Story to slice (use the slice number in branch names)
+
+Branch names use the **slice** (S1 to S16 above), not the story number. Derived from the tracker's requirement IDs and owners;
+tell the team if a row is wrong.
+
+| Slice | Stories | Example branch |
+|---|---|---|
+| S0 Walking skeleton | US-09, US-18 | `feature/s0-makefile-setup` |
+| S1 Profiles (with the frontend shell) | US-01, US-02, US-03 | `feature/s1-profiles-signup`, `feature/s1-frontend-forms` |
+| S2 Listings | P2 | R-4.3, R-5.2.1–2, R-6.2 | 🟨 **US-11 parts 1–3 in review** (stacked PRs). property-service: host-only create, public get, owner-only update (row lock + `expected_row_version` ⇒ 409 `STALE_VERSION`), soft delete; every change and its `property.updated` outbox row commit in one MySQL transaction. **Verified on real MySQL 8.0.46**: 10-way concurrent edit ⇒ one 200, nine 409; outbox rows = row_version for all 25 test listings | S0, S1 | feature/s2-listings-create, -manage, -mysql | — | 28 unit/contract + 6 MySQL integration tests pass | `docs/evidence/S2/us11-part*-*.txt` | Also verified under `docker compose` on P2's Mac (`docs/evidence/S3/us12-part2-oracle-mysql-*.txt`). Outbox relay to real Kafka verified in US-14. Not yet: `instant_book` VERIFIED-host rule |
+| S3 Search | P2 | R-5.1.2, R-9.1, R-9.5, R-13.8 | 🟨 **US-12 in review** (stacked on S2). `POST /properties/search`: city, dates (no booked night in [check_in, check_out)), price range, type, guests, ALL amenities, min rating, own `host_id` (host token; includes DRAFT/INACTIVE); sorts rating_desc/price_asc/price_desc with stable tie-break; paging ≤ 50; `meta.cache` = BYPASS until US-15 | S2 | feature/s2-search, feature/s2-search-oracle | — | part 1: contract tests; part 2: oracle vs MySQL (docker compose), 21 cases, 0 mismatches | `docs/evidence/S3/` | Not yet: Redis cache (US-15), seed data ≥ 200 (REQ-DB-04), index/no-index comparison (US-16) |
+| S4 Redis | US-15, US-16 | `feature/s4-redis-cache` |
+| S5 Availability | P2 | R-4.7, R-13.3 | ⬜ | S2 | — | — | — | — | — |
+| S6 to S9 Booking | US-19, US-20, US-21, US-22 | `feature/s6-reservation-request` |
+| S10 Messaging | US-04 | `feature/s10-messaging` |
+| S11 Reviews | US-05 | `feature/s11-reviews` |
+| S12 Analytics | US-07, US-08, US-24 | `feature/s12-analytics-ingest` |
+| S13 to S16 AI | US-25 to US-40 | `feature/s14-debate-chair` |
+
+Stories not listed (for example US-06 saved properties, the frontend polish stories US-41 to US-52) go with the slice of the page
+or service they belong to; ask before inventing a new slice number. Existing branches keep their names: they are already merged.
 
 ## Owners (draft — swap freely) and extensions
 
