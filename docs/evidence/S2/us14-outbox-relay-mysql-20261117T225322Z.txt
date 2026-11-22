@@ -1,0 +1,38 @@
+# US-14 outbox relay + idempotency helpers (shared/platform/src/platform_kit/outbox.py) against a REAL MySQL
+# Run: 2026-11-17T22:53:22Z  MySQL: 8.0.46-0ubuntu0.24.04.5  table: property_db.outbox_events / processed_events (V001__init.sql as committed)
+# Kafka: replaced by RecordingPublisher (validates every envelope like ValidatingProducer). Real-broker test is skipped here.
+# Environment: Claude's Linux workspace, native mysqld on 127.0.0.1:3307, user property_svc (DML only)
+# Command: python -m pytest tests/integration/test_outbox_relay.py -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/repo
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/integration/test_outbox_relay.py::test_publishes_committed_rows_in_order_and_marks_them PASSED [ 11%]
+tests/integration/test_outbox_relay.py::test_rolled_back_change_is_never_published PASSED [ 22%]
+tests/integration/test_outbox_relay.py::test_kafka_down_marks_nothing_and_next_run_publishes_everything PASSED [ 33%]
+tests/integration/test_outbox_relay.py::test_crash_after_publish_before_commit_republishes_once_more_and_consumer_dedupes PASSED [ 44%]
+tests/integration/test_outbox_relay.py::test_relay_survives_restart_mid_run PASSED [ 55%]
+tests/integration/test_outbox_relay.py::test_two_relays_at_once_still_publish_each_row_once_and_in_order PASSED [ 66%]
+tests/integration/test_outbox_relay.py::test_invalid_row_goes_to_dlq_instead_of_blocking_the_relay PASSED [ 77%]
+tests/integration/test_outbox_relay.py::test_mysql_idempotency_store PASSED [ 88%]
+tests/integration/test_outbox_relay.py::test_relay_to_real_kafka SKIPPED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_outbox_relay.py:220: set RUN_INTEGRATION=1 with the compose stack running
+========================= 8 passed, 1 skipped in 2.09s =========================
+
+# Two-relays test repeated 5 times:
+1 passed, 8 deselected in 1.08s
+1 passed, 8 deselected in 1.09s
+1 passed, 8 deselected in 1.19s
+1 passed, 8 deselected in 1.04s
+1 passed, 8 deselected in 0.99s
+
+# Regression: property-service suite (US-11) on the same database
+34 passed, 1 warning in 2.10s
+
+# NOT verified here: publishing to a real Kafka broker (test_relay_to_real_kafka; run with RUN_INTEGRATION=1 and make up).
