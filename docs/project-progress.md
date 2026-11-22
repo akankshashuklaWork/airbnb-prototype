@@ -55,6 +55,28 @@ _Last updated: 2026-11-14 · Nothing below is marked complete without linked evi
 | S15 Approval + trace UI | P5 | R-7.6, R-7.21, R-7.25–7.31, R-13.6 | ⬜ | S14 | — | — | — | — | — |
 | S16 Harness / reflection / improvement | P5 | R-7.32–7.41, R-13.7, R-13.10 | ⬜ | S14 | — | — | — | — | — |
 
+## Story to slice (use the slice number in branch names)
+
+Branch names use the **slice** (S1 to S16 above), not the story number. Derived from the tracker's requirement IDs and owners;
+tell the team if a row is wrong.
+
+| Slice | Stories | Example branch |
+|---|---|---|
+| S0 Walking skeleton | US-09, US-18 | `feature/s0-makefile-setup` |
+| S1 Profiles (with the frontend shell) | US-01, US-02, US-03 | `feature/s1-profiles-signup`, `feature/s1-frontend-forms` |
+| S2 Listings | US-11, US-14 (outbox) | `feature/s2-listings-create` |
+| S3 Search | US-12 | `feature/s3-search` |
+| S4 Redis | US-15, US-16 | `feature/s4-redis-cache` |
+| S5 Availability | US-13 | `feature/s5-availability` |
+| S6 to S9 Booking | US-19, US-20, US-21, US-22 | `feature/s6-reservation-request` |
+| S10 Messaging | US-04 | `feature/s10-messaging` |
+| S11 Reviews | US-05 | `feature/s11-reviews` |
+| S12 Analytics | US-07, US-08, US-24 | `feature/s12-analytics-ingest` |
+| S13 to S16 AI | US-25 to US-40 | `feature/s14-debate-chair` |
+
+Stories not listed (for example US-06 saved properties, the frontend polish stories US-41 to US-52) go with the slice of the page
+or service they belong to; ask before inventing a new slice number. Existing branches keep their names: they are already merged.
+
 ## Owners (draft — swap freely) and extensions
 
 | Role | Person | Slices | Core challenge | Extension to build |
