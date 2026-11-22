@@ -1,0 +1,30 @@
+# US-03 — the calls the Login/Register/Account pages make, sent through the Vite dev proxy (:5173) to the real user-service (:8001) on real MySQL (:3307)
+# NOT a browser test: no UI was rendered. Page behaviour is covered by the component tests.
+# run: 2026-11-14T02:43:06Z
+
+## 1 register guest (expect 201)
+{"data":{"guest_id":"guest-12a3ab83-6e57-44eb-89b5-cc16b52bada5","first_name":"Asha","last_name":"Rao","email":"u6868@example.test","phone":null,"location":null,"profile_photo_url":null,"preferences":null,"saved_properties_count":
+HTTP 201
+## 2 duplicate email (expect 409 DUPLICATE_EMAIL)
+{"error":{"code":"DUPLICATE_EMAIL","message":"An account with this email already exists","details":{},"trace_id":"trace-7023eb58-a44d-4c6d-a17d-d3e199834183"}}
+HTTP 409
+## 3 wrong password (expect 401)
+{"error":{"code":"UNAUTHENTICATED","message":"Email or password is incorrect","details":{},"trace_id":"trace-c4e96a1d-da6c-4b61-a328-815f63d4f63f"}}
+HTTP 401
+## 4 login (expect 200 + token; token shortened here)
+{'token': 'eyJhbGciOiJI...', 'expires_in': 3600, 'user': {'id': 'guest-12a3ab83-6e57-44eb-89b5-cc16b52bada5', 'role': 'guest'}}
+## 5 get own profile with the token (expect 200)
+{"data":{"guest_id":"guest-12a3ab83-6e57-44eb-89b5-cc16b52bada5","first_name":"Asha","last_name":"Rao","email":"u6868@example.test","phone":null,"location":null,"profile_photo_url":null,"preferences":null,"saved_properties_count":0,"booking_count":0,"profile_created_datetime":"2026-11-14T02:43:06.73
+HTTP 200
+## 6 get with no token (expect 401)
+HTTP 401
+## 7 register host, log in, read own host profile (expect 201 / 200 / 200)
+HTTP 201
+host login role: host
+{"data":{"host_id":"host-125bf638-953e-4114-8be5-e53820e1968a","name":"Dev Patel","email":"hu6868@example.test","phone":null,"profile_photo_url":null,"verification_status":"UNVERIFIED","response_rate":0.0,"response_time":0,"host_since":"2026-11-14","access_level":"BASIC"},"trace_id":"trace-657708a0-a81f-46bf-ad80-83c26
+HTTP 200
+## 8 a guest token cannot update a host profile (expect 403)
+{"error":{"code":"FORBIDDEN","message":"Only the host can update their profile","details":{},"trace_id":"trace-122b76ef-f0f7-4728-8375-1b1242d75e83"}}
+HTTP 403
+## 9 the password appears in no response body
+none contain the password
