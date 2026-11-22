@@ -1,6 +1,6 @@
 # Project Progress Tracker
 
-_Last updated: 2026-11-13 · Nothing below is marked complete without linked evidence._
+_Last updated: 2026-11-14 · Nothing below is marked complete without linked evidence._
 
 ## Stage status
 
@@ -38,7 +38,7 @@ _Last updated: 2026-11-13 · Nothing below is marked complete without linked evi
 | Slice | Owner | Requirement IDs | Status | Depends on | PRs | Commits | Tests | Evidence | Blockers |
 |---|---|---|---|---|---|---|---|---|---|
 | S0 Walking skeleton | P3 + all | R-1.1, R-6.12–6.14 | ✅ **Verified 2026-11-12.** Local: infra healthy; 105 tests pass (85 event/Kafka unit + 19 REST-kit + 1 real-Kafka); 42 topics; DB constraints proven; smoke 9/9; template service answers over real HTTP. **GitHub:** private repo `akankshashuklaWork/airbnb-prototype`; first CI run on `main` **succeeded, 3/3 jobs** (lint + unit, dependency scan, integration with real MySQL/MongoDB/Redis/Kafka; evidence uploaded as an artifact). **Known follow-ups:** CI actions emit a Node.js 20 deprecation warning (bump action versions later); Starlette test-client `httpx2` warning; teammates not yet added; `main` not yet protected; Mongo `step_log` sink and Dockerfiles (Stage 12) still to do |
-| S1 Profiles | P1 | R-4.1, R-4.2, R-5.1.1, R-6.1 | ⬜ | S0 | — | — | — | — | — |
+| S1 Profiles | P1 | R-4.1, R-4.2, R-5.1.1, R-6.1 | 🟨 **In progress.** US-01 (guest register, login, get, update, delete, host search) **verified on real MySQL 8.0 (2026-11-14):** 61 service tests pass (54 API tests on an in-memory repo + 7 integration tests on MySQL, incl. 10 parallel creates of one email → exactly 1 success). **US-02 (host register, login, get, update) verified the same way (2026-11-14):** 89 tests pass incl. real-MySQL host round-trip and 10 parallel host creates → 1 success. **Not done:** frontend login/shell (US-03), no browser check yet | S0 | 4 stacked PRs (branches `feature/s1-profiles-foundation` → `-signup` → `-manage` → `-mysql`) | see PRs | 89 (`services/user-service/tests/`) | `docs/evidence/S1/us01-mysql-20261114T021038Z.txt`, `docs/evidence/S1/us02-mysql-20261114T022816Z.txt`, `docs/evidence/S1/us01-unit-*.txt` | Shared `compare_routes` misses routes added with `include_router` on FastAPI 0.162.7 — to report to P3 |
 | S2 Listings | P2 | R-4.3, R-5.2.1–2, R-6.2 | 🟨 **US-11 parts 1–2 in review** (stacked PRs). property-service: host-only create, public get, owner-only update (optimistic `expected_row_version` ⇒ 409 `STALE_VERSION`) and soft delete; every change writes `property.updated` to the outbox. In-memory repository only | S0, S1 | feature/s2-listings-create, feature/s2-listings-manage | — | 28 unit/contract tests pass | `docs/evidence/S2/us11-part*-unit-*.txt` | Not yet verified: MySQL + outbox in one transaction (part 3); `instant_book` VERIFIED-host rule not enforced |
 | S3 Search | P2 | R-5.1.2, R-9.1, R-9.5, R-13.8 | ⬜ | S2 | — | — | — | — | — |
 | S4 Redis | P2 | R-13.9 | ⬜ | S3 | — | — | — | — | — |
