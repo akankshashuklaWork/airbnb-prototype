@@ -1,0 +1,75 @@
+# US-03 frontend: typecheck + vitest (component tests incl. axe accessibility) + production build
+# run: 2026-11-14T02:44:44Z  node v24.21.0
+## npx tsc --noEmit
+ok, no errors
+## npx vitest run --reporter=verbose
+ ✓ src/lib/api.test.ts > api client > sends JSON, the bearer token and the idempotency key, and returns data + trace id + page 12ms
+ ✓ src/lib/api.test.ts > api client > turns an error envelope into an ApiError with code, message and trace id 2ms
+ ✓ src/lib/api.test.ts > api client > calls onUnauthorized on a 401, except for the login route itself 2ms
+ ✓ src/lib/api.test.ts > api client > reports an unreachable server as NETWORK_ERROR, and a non-JSON failure by its status 2ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > subscribes to every channel when it opens and delivers parsed messages 28ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > reconnects with backoff, resubscribes and calls onReconnect 6ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > says 'unavailable' when the gateway was never reachable, and keeps retrying quietly 5ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > stays idle when signed out (url null) and closes on unmount 5ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > shows the guest's own profile fetched with their token 58ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > shows a host profile, and an error with retry when the API fails 87ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > shows login/sign-up when signed out, and role-aware links with log out when signed in 34ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > keeps guests out of the host console 9ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > turns only important pushes into friendly toasts, never raw status values 1ms
+ ✓ src/auth/auth.test.tsx > AuthProvider > logs in, keeps the session in sessionStorage and sends the token on later calls 101ms
+ ✓ src/auth/auth.test.tsx > AuthProvider > restores an unexpired session on load and ignores an expired one 10ms
+ ✓ src/auth/auth.test.tsx > AuthProvider > logout clears the stored session; a failed login leaves the user signed out 26ms
+ ✓ src/auth/auth.test.tsx > AuthProvider > signs out by itself when the token expires 49ms
+ ✓ src/auth/auth.test.tsx > AuthProvider > signs the user out when any API call comes back 401 17ms
+ ✓ src/auth/auth.test.tsx > guards > sends a signed-out visitor to /login 11ms
+ ✓ src/auth/auth.test.tsx > guards > lets a signed-in user through, and blocks the wrong role with an explanation (not a blank page) 18ms
+ ✓ src/auth/auth.test.tsx > guards > lets a host into the host page 4ms
+ ✓ src/ui/ui.test.tsx > Button > is disabled and busy while loading 64ms
+ ✓ src/ui/ui.test.tsx > Button > calls onClick when enabled 27ms
+ ✓ src/ui/ui.test.tsx > IconButton > exposes its required label as the accessible name 3ms
+ ✓ src/ui/shell.test.tsx > Toast > announces politely, shows one toast at a time, can be dismissed and auto-hides 138ms
+ ✓ src/ui/shell.test.tsx > Toast > has no accessibility violations while showing an error toast 61ms
+ ✓ src/ui/ui.test.tsx > TextField > links label, hint and error for assistive technology 9ms
+ ✓ src/ui/ui.test.tsx > TextField > is not marked invalid without an error 2ms
+ ✓ src/ui/ui.test.tsx > FilterChip > reports and toggles its pressed state 10ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation PROCESSING renders a friendly label 2ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation PENDING renders a friendly label 2ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation CONFIRMED renders a friendly label 2ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation DECLINED renders a friendly label 2ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation REJECTED renders a friendly label 2ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation CANCELLED renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation EXPIRED renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent WAITING renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent PROCESSING renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent COMPLETED renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent TIMED_OUT renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent FAILED renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > covers the five required booking labels and five agent labels 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > turns rejection reason codes into plain language 0ms
+ ✓ src/ui/ui.test.tsx > Rating and price > gives a text alternative for the star rating 2ms
+ ✓ src/ui/ui.test.tsx > Rating and price > shows New when there are no reviews 2ms
+ ✓ src/ui/ui.test.tsx > Rating and price > formats whole and fractional prices 1ms
+ ✓ src/ui/ui.test.tsx > PropertyCard > shows location, price and a link to the listing 9ms
+ ✓ src/ui/ui.test.tsx > PropertyCard > toggles saved state with an accessible, pressed-aware heart 12ms
+ ✓ src/ui/ui.test.tsx > PropertyCard > offers removal when already saved 4ms
+ ✓ src/ui/ui.test.tsx > ErrorState > offers retry and shows the trace id 13ms
+ ✓ src/ui/shell.test.tsx > ErrorBoundary > replaces a crashing page with a friendly retry instead of a blank screen 31ms
+ ✓ src/ui/shell.test.tsx > ConnectionBadge > is hidden while connected or connecting and explains the other states in words 5ms
+ ✓ src/pages/auth-forms.test.tsx > Login > signs a guest in and lands on the guest home; a host lands on the host console 244ms
+ ✓ src/ui/ui.test.tsx > Accessibility scan sanity check > really detects problems: an unlabeled icon-only button and an unlabeled input are flagged 45ms
+ ✓ src/ui/ui.test.tsx > Design showcase page > has exactly one h1 and no automated accessibility violations 221ms
+ ✓ src/pages/auth-forms.test.tsx > Login > sends role=host when Host is chosen and lands on /host 139ms
+ ✓ src/pages/auth-forms.test.tsx > Login > checks the form before calling the server, then shows the server's message with its reference 112ms
+ ✓ src/pages/auth-forms.test.tsx > Login > returns to the page the visitor first asked for 111ms
+ ✓ src/pages/auth-forms.test.tsx > Register > registers a guest, then signs them in 150ms
+ ✓ src/pages/auth-forms.test.tsx > Register > registers a host with the single name field 133ms
+ ✓ src/pages/auth-forms.test.tsx > Register > validates before sending: required names, email format and password length, focusing the first problem 53ms
+ ✓ src/pages/auth-forms.test.tsx > Register > shows a duplicate email on the email field, and maps server validation errors onto fields 130ms
+ ✓ src/pages/auth-forms.test.tsx > Register > explains a network failure instead of failing silently 127ms
+ ✓ src/pages/auth-forms.test.tsx > accessibility > login form has no axe violations, including with errors showing 104ms
+ ✓ src/pages/auth-forms.test.tsx > accessibility > guest registration form has no axe violations, including with errors showing 62ms
+ ✓ src/pages/auth-forms.test.tsx > accessibility > host registration form has no axe violations, including with errors showing 53ms
+ Test Files  7 passed (7)
+      Tests  66 passed (66)
+## npm run build
+✓ built in 314ms
