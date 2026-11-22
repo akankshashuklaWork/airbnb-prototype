@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from ..models.property import Property
+from ..models.search import SearchCriteria
 
 
 class RepositoryUnavailable(Exception):
@@ -50,6 +51,9 @@ class PropertyRepository(Protocol):
 
         Returns the updated listing, None if unknown or DELETED. Raises StaleVersion on a version mismatch.
         """
+
+    def search(self, criteria: SearchCriteria) -> tuple[list[Property], int]:
+        """One page of matching listings in the requested order, plus the total number of matches."""
 
     def ping(self) -> None:
         """Raises if the database is unreachable (used by /ready)."""
