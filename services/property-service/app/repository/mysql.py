@@ -20,11 +20,13 @@ from ..config import PROPERTY_DB_NAME, Settings
 from ..models.property import Property
 from ..models.search import SearchCriteria
 from .base import (
+    MAX_CITIES,
     AvailabilityEventBuilder,
     AvailabilityView,
     BlockNotFound,
     DatesUnavailable,
     EventBuilder,
+    Facets,
     NotAHostBlock,
     OutboxEvent,
     RepositoryUnavailable,
@@ -239,6 +241,25 @@ class MySQLPropertyRepository:
                         " LIMIT %s OFFSET %s", [*params, c.limit, c.offset])
             ids = [r["property_id"] for r in cur.fetchall()]
             return self._load_page(cur, ids), total
+
+    def facets(self, city_prefix: str | None) -> Facets:
+        """Counts over ACTIVE listings. The typed text is a bound LIKE prefix with its wildcards escaped."""
+        where, params = "status = 'ACTIVE'", []
+        if city_prefix is not None:
+            escaped = city_prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            where += " AND city LIKE %s"
+            params.append(escaped + "%")
+        with self._transaction() as cur:
+            cur.execute(f"SELECT city, state, COUNT(*) AS n FROM properties WHERE {where}"
+                        " GROUP BY city, state ORDER BY n DESC, city, state LIMIT %s", [*params, MAX_CITIES])
+            cities = [(r["city"], r["state"], r["n"]) for r in cur.fetchall()]
+            cur.execute(f"SELECT property_type, COUNT(*) AS n FROM properties WHERE {where}"
+                        " GROUP BY property_type ORDER BY n DESC, property_type", params)
+            types = [(r["property_type"], r["n"]) for r in cur.fetchall()]
+            cur.execute(f"SELECT MIN(nightly_price) AS lo, MAX(nightly_price) AS hi, MAX(capacity) AS cap"
+                        f" FROM properties WHERE {where}", params)
+            row = cur.fetchone()
+            return Facets(cities, types, (row["lo"], row["hi"]) if row["lo"] is not None else None, row["cap"])
 
     def ping(self) -> None:
         with self._transaction() as cur:
