@@ -1,4 +1,4 @@
-"""Route dependencies: the signed-in guest, the Idempotency-Key header and the service on app.state."""
+"""Route dependencies: the signed-in guest, the Idempotency-Key header and the services on app.state."""
 from __future__ import annotations
 
 import re
@@ -9,6 +9,7 @@ from fastapi import Header, Request
 
 from ..domain.requests import RequestService
 from ..domain.security import Caller, decode_token
+from ..store.tasks import TaskStore
 
 _KEY = re.compile(r"^[A-Za-z0-9_\-:.]{8,128}$")
 
@@ -36,3 +37,6 @@ def idempotency_key(key: Annotated[str | None, Header(alias="Idempotency-Key")] 
 def get_requests(request: Request) -> RequestService:
     return request.app.state.requests
 
+
+def get_tasks(request: Request) -> TaskStore:
+    return request.app.state.tasks

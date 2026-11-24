@@ -1,11 +1,15 @@
-"""In-memory stand-ins (FakeKafka sits behind the real ValidatingProducer, so what it records passed the contract)."""
+"""In-memory stand-ins so the unit tests need no Kafka or Mongo."""
 from __future__ import annotations
 
 import json
 from typing import Any
 
+from app.store.tasks import DuplicateTask
+
 
 class FakeKafka:
+    """Records what would have been sent. Sits behind the real ValidatingProducer, so every event passed the contract."""
+
     def __init__(self):
         self.sent, self.fail = [], False
 
@@ -26,10 +30,23 @@ class MemoryTaskStore:
         self.rows: dict[str, dict[str, Any]] = {}
         self.down = False
 
-    def insert(self, task):
+    def _check(self):
         if self.down:
             raise RuntimeError("mongo is down")
+
+    def insert(self, task):
+        self._check()
+        if self.find_by_key(task["guest_id"], task["idempotency_key"]):
+            raise DuplicateTask("dup")
         self.rows[task["task_id"]] = dict(task)
+
+    def find_by_key(self, guest_id, key):
+        self._check()
+        return next((dict(t) for t in self.rows.values() if (t["guest_id"], t["idempotency_key"]) == (guest_id, key)), None)
+
+    def get(self, task_id):
+        self._check()
+        return dict(self.rows[task_id]) if task_id in self.rows else None
 
     def mark_published(self, task_id):
         self.rows[task_id]["published"] = True
