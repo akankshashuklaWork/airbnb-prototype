@@ -14,6 +14,7 @@ class Settings:
     mongo_timeout_ms: int = 2000
     ws_poll_seconds: float = 0.5  # how often a stream looks for newly recorded messages
     ws_ping_seconds: float = 20.0
+    task_timeout_s: float = 60.0  # an unfinished task is closed as TIMED_OUT after this long (assumption G9)
     fault_injection: bool = False  # AI_FAULT_INJECTION=1 lets a request carry `inject_fault` (benchmarks and drills only)
 
 
@@ -25,4 +26,5 @@ def load_settings() -> Settings:
         mongo_url=os.getenv("MONGO_URL", d.mongo_url),
         mongo_db=os.getenv("MONGO_DB", d.mongo_db),
         fault_injection=os.getenv("AI_FAULT_INJECTION") == "1",
+        task_timeout_s=float(os.getenv("TASK_TIMEOUT_S", d.task_timeout_s)),
     )
