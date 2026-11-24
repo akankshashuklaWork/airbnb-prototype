@@ -12,6 +12,8 @@ class Settings:
     mongo_url: str = "mongodb://127.0.0.1:27017"
     mongo_db: str = "rental_mongo"
     mongo_timeout_ms: int = 2000
+    ws_poll_seconds: float = 0.5  # how often a stream looks for newly recorded messages
+    ws_ping_seconds: float = 20.0
     fault_injection: bool = False  # AI_FAULT_INJECTION=1 lets a request carry `inject_fault` (benchmarks and drills only)
 
 

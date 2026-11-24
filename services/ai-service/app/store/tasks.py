@@ -15,11 +15,13 @@ class TaskStore(Protocol):
     def find_by_key(self, guest_id: str, key: str) -> dict[str, Any] | None: ...
     def get(self, task_id: str) -> dict[str, Any] | None: ...
     def mark_published(self, task_id: str) -> None: ...
+    def messages(self, task_id: str, round: int | None = None) -> list[dict[str, Any]]: ...
+    def messages_after(self, task_id: str, seq: int) -> list[dict[str, Any]]: ...
 
 
 class MongoTaskStore:
     def __init__(self, database):
-        self.tasks = database["ai_tasks"]
+        self.tasks, self.messages_col = database["ai_tasks"], database["debate_messages"]
 
     @classmethod
     def connect(cls, settings: Settings) -> MongoTaskStore:
@@ -52,3 +54,11 @@ class MongoTaskStore:
 
     def mark_published(self, task_id: str) -> None:
         self.tasks.update_one({"task_id": task_id}, {"$set": {"published": True}})
+
+    def messages(self, task_id: str, round: int | None = None) -> list[dict[str, Any]]:
+        """Stored debate messages, oldest first by the time they were sent (Kafka does not order across topics)."""
+        query = {"task_id": task_id} | ({} if round is None else {"round": round})
+        return list(self.messages_col.find(query, {"_id": 0}).sort([("timestamp", 1), ("seq", 1)]))
+
+    def messages_after(self, task_id: str, seq: int) -> list[dict[str, Any]]:
+        return list(self.messages_col.find({"task_id": task_id, "seq": {"$gt": seq}}, {"_id": 0}).sort("seq", 1))

@@ -28,6 +28,7 @@ class FakeKafka:
 class MemoryTaskStore:
     def __init__(self):
         self.rows: dict[str, dict[str, Any]] = {}
+        self.stored: list[dict[str, Any]] = []
         self.down = False
 
     def _check(self):
@@ -50,6 +51,15 @@ class MemoryTaskStore:
 
     def mark_published(self, task_id):
         self.rows[task_id]["published"] = True
+
+    def messages(self, task_id, round=None):
+        self._check()
+        rows = [m for m in self.stored if m["task_id"] == task_id and round in (None, m.get("round"))]
+        return sorted(rows, key=lambda m: (m["timestamp"], m["seq"]))
+
+    def messages_after(self, task_id, seq):
+        self._check()
+        return sorted((m for m in self.stored if m["task_id"] == task_id and m["seq"] > seq), key=lambda m: m["seq"])
 
 
 class MemoryRecorderStore:

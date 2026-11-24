@@ -11,7 +11,7 @@ from api_contract import create_app
 from fastapi import FastAPI
 from platform_kit.steplog import Sink, StepLogger
 
-from .api import tasks
+from .api import results, stream, tasks
 from .config import Settings, load_settings
 from .domain.requests import RequestService
 from .events.publisher import EventPublisher, KafkaEventPublisher
@@ -40,4 +40,6 @@ def create_ai_app(
     app.state.requests = RequestService(publisher, store, StepLogger("ai-service", step_sink),
                                         fault_injection=settings.fault_injection)
     app.include_router(tasks.router)
+    app.include_router(results.router)
+    app.include_router(stream.router)
     return app

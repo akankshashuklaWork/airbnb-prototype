@@ -40,3 +40,16 @@ def get_requests(request: Request) -> RequestService:
 
 def get_tasks(request: Request) -> TaskStore:
     return request.app.state.tasks
+
+
+def owned_task(tasks: TaskStore, task_id: str, guest_sub: str) -> dict:
+    """The task if it exists and belongs to this guest, else the 503 / 404 / 403 the spec names."""
+    try:
+        task = tasks.get(task_id)
+    except Exception as exc:
+        raise ApiError.unavailable(ErrorCode.DATABASE_UNAVAILABLE, "Task store unavailable") from exc
+    if task is None:
+        raise ApiError.not_found(ErrorCode.TASK_NOT_FOUND, "Unknown task")
+    if task["guest_id"] != guest_sub:
+        raise ApiError.forbidden("This task belongs to another guest", ErrorCode.NOT_OWNER)
+    return task
