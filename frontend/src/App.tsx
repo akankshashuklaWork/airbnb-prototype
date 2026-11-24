@@ -7,6 +7,7 @@ import { DesignShowcase } from "./pages/DesignShowcase";
 import { Home, HostConsole } from "./pages/Home";
 import { Login } from "./pages/Login";
 import { Register } from "./pages/Register";
+import { HeaderSearch } from "./search/HeaderSearch";
 import { ErrorBoundary, Footer, Header, SkipLink, ToastProvider } from "./ui";
 
 /** Routes are added by each slice's story (ui-spec 1). */
@@ -16,7 +17,7 @@ export default function App() {
       <AuthProvider>
         <ToastProvider>
           <SkipLink />
-          <Header>
+          <Header search={<HeaderSearch />}>
             <AccountNav />
           </Header>
           <main id="content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-10">

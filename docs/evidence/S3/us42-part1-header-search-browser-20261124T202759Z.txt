@@ -1,0 +1,49 @@
+US-42 part 1 (desktop segmented search) in real Google Chrome driven by playwright-core, against the Vite dev server, 2026-11-24T20:27:59Z
+Reproduce: npm i playwright-core; node us42.mjs <folder> (script kept next to this file as us42-browser-check.mjs)
+
+1280px: search bar visible: true | segments: [
+  'Where: Anywhere',
+  'Check-in: Add date',
+  'Check-out: Add date',
+  'Guests: Add guests',
+  'Search'
+]
+Tab reached the Where segment: Where: Anywhere
+Enter opened the Where panel, focus is in: Where
+Enter in Where moved focus to: Check-in date
+Esc closed the panel (dialogs open: 0), focus back on: Check-in: Add date
+Tab x2 reached: Guests: Add guests (Check-in -> Check-out -> next is Guests)
+picking check-in advanced to the check-out panel: true
+picking check-out advanced to the guests panel: true
+Search wrote the address: /?city=San+Jose&check_in=2026-12-04&check_out=2026-12-07&guests=3
+pill now reads: [
+  'Where: San Jose',
+  'Check-in: Dec 4',
+  'Check-out: Dec 7',
+  'Guests: 3 guests'
+]
+after a reload the search is still there: [
+  'Where: San Jose',
+  'Check-in: Dec 4',
+  'Check-out: Dec 7',
+  'Guests: 3 guests'
+]
+same-day dates show the problem: Check-out must be after check-in. | address unchanged: true
+horizontal scroll at 1280: false
+1024px: search bar visible=true | page overflows sideways=false | header height=81px
+768px: search bar visible=false | page overflows sideways=false | header height=65px
+390px: search bar visible=false | page overflows sideways=false | header height=65px
+375px: search bar visible=false | page overflows sideways=false | header height=65px
+
+== signed-in header widths
+guest signed in at 1024px: sideways overflow=false | gaps {"searchToNav":77,"brandToSearch":77}
+guest signed in at 1100px: sideways overflow=false | gaps {"searchToNav":115,"brandToSearch":115}
+guest signed in at 1280px: sideways overflow=false | gaps {"searchToNav":119,"brandToSearch":119}
+host signed in at 1024px: sideways overflow=false | gaps {"searchToNav":16,"brandToSearch":16}
+host signed in at 1100px: sideways overflow=false | gaps {"searchToNav":51,"brandToSearch":51}
+host signed in at 1280px: sideways overflow=false | gaps {"searchToNav":55,"brandToSearch":55}
+
+== Notes
+- The first run of this script found two real problems that are fixed in this PR: the header had lost its fixed height (it was 45 px, then wrapped to 89 px at 375 px), and at 1024 px the page scrolled sideways (search bar plus links did not fit). Fixes: fixed header height again, tighter segments below xl, and the 'Design system' link now shows from xl up instead of sm.
+- Screenshots: us42-desktop-closed.png, us42-desktop-open.png, us42-desktop-searched.png, us42-1024.png in this folder.
+- Below 1024 px the search bar is not shown yet: the compact version for phones is the next PR.
