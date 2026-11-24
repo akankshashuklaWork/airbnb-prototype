@@ -14,18 +14,19 @@ export function SkipLink() {
   );
 }
 
-/** Basic header. The segmented search bar, account menu and mobile tab bar arrive with story US-42. */
-export function Header({ children }: { children?: ReactNode }) {
+/** Sticky header: brand, the search in the middle (large screens) and the links on the right. */
+export function Header({ children, search }: { children?: ReactNode; search?: ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-x-4 px-4 md:px-6 lg:h-20 lg:px-10">
         <a href="/" className="inline-flex min-h-11 items-center gap-2 text-h3 font-semibold text-accent">
           <Home className="size-6" aria-hidden="true" />
           <span>{BRAND.name}</span>
         </a>
+        {search && <div>{search}</div>}
         <nav aria-label="Main">
           <ul className="flex items-center gap-4 text-small font-medium">
-            <li className="hidden sm:block">
+            <li className="hidden xl:block">
               <a href="/design" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 hover:bg-surface-muted">
                 Design system
               </a>
