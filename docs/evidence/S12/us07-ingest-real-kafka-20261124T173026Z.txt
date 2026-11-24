@@ -1,0 +1,23 @@
+# US-07 part 1 (anonymous event ingest) against a REAL Kafka broker (rental-kafka) — 2026-11-24T17:30:27Z
+# analytics-service (real uvicorn, real ValidatingProducer, real broker). Topic property.viewed has 3 partitions; end offsets before: {0: 0, 1: 0, 2: 3}
+  valid view, session A: HTTP 202 {'published': True, 'topic': 'property.viewed', 'trace_id': 'trace-1827c4c6-0415-49c6-8294-769f9d425185'}
+  same view again, same session, same minute: HTTP 202 {'published': True, 'topic': 'property.viewed', 'trace_id': 'trace-37e62b42-b6ca-4296-8fbc-5ffbfec2ebef'}
+  valid view, session B: HTTP 202 {'published': True, 'topic': 'property.viewed', 'trace_id': 'trace-7f8f6aa4-4d62-4a99-bee6-d3b79e8e45c9'}
+  missing city: HTTP 422 ENVELOPE_INVALID / PAYLOAD_INVALID
+  bad source value: HTTP 422 ENVELOPE_INVALID / PAYLOAD_INVALID
+  extra payload field: HTTP 422 ENVELOPE_INVALID / PAYLOAD_INVALID
+  property_id is a number: HTTP 422 ENVELOPE_INVALID / PAYLOAD_INVALID
+  event type clients may not send: HTTP 422 ENVELOPE_INVALID / EVENT_TYPE_NOT_ALLOWED
+# end offsets after: {0: 0, 1: 0, 2: 6}  -> messages added to the topic: 3  (expected 3: the 5 invalid events added nothing)
+# read back 3 message(s) from the broker:
+  partition 2 offset 3 key=property-e2e-1 actor=guest-anonymous idem=view-sess-A-property-e2e-1-202611241730 trace=trace-1827c4c6-041... headers={'schema_version': '1', 'source_service': 'analytics-service'}
+  partition 2 offset 4 key=property-e2e-1 actor=guest-anonymous idem=view-sess-A-property-e2e-1-202611241730 trace=trace-37e62b42-b6c... headers={'schema_version': '1', 'source_service': 'analytics-service'}
+  partition 2 offset 5 key=property-e2e-1 actor=guest-anonymous idem=view-sess-B-property-e2e-1-202611241730 trace=trace-7f8f6aa4-4d6... headers={'schema_version': '1', 'source_service': 'analytics-service'}
+# the two events from session A share one idempotency key, session B differs (a consumer will dedupe): True
+# RESULT: PASS
+
+## Broker outage (rental-kafka stopped), same service process still running
+{"error":{"code":"EVENT_BUS_UNAVAILABLE","message":"Event bus unavailable; the event was not sent","details":{},"trace_id":"trace-e347f1fd-fc09-43c8-af52-236d0e61c41d"}}
+HTTP 503
+answered in 2.0 s (flush timeout is 2 s)
+# RESULT: the client is told the event was NOT sent (503 EVENT_BUS_UNAVAILABLE) instead of a false 202
