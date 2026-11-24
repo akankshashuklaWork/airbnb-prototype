@@ -1,0 +1,31 @@
+US-34 part 4 real run 2026-11-24T20:09:02Z: ai-service + recorder + stand-in matcher + WATCHDOG (task deadline 20 s, sweeps every 5 s) + real Kafka + real MongoDB :27018 (fresh db us34p3)
+S = stuck (nothing ever answers), F = its plan will stop at step 6, N = a normal task that reaches the chair's result in time
+plan STOPPED
+== 6 s in:      S: WAITING | matcher WAITING | missing [] | last: None
+                F: FAILED | matcher WAITING | missing [] | last: plan stopped at step 6: availability service down
+                N: AWAITING_APPROVAL | matcher COMPLETED | missing [] | last: chair decided
+== 41 s in:     S: TIMED_OUT | matcher TIMED_OUT | missing ['parser', 'matcher', 'risk', 'value', 'auditor', 'chair'] | last: no result within 20s
+                F: FAILED | matcher WAITING | missing [] | last: plan stopped at step 6: availability service down
+                N: AWAITING_APPROVAL | matcher COMPLETED | missing [] | last: chair decided
+== a stand-in parser answers S now, far too late (the matcher must drop it, the recorder must not revive S)
+   S: TIMED_OUT | matcher TIMED_OUT | missing ['parser', 'matcher', 'risk', 'value', 'auditor', 'chair'] | last: no result within 20s
+   matcher harness log for S:
+      DROPPED | ai.requests.parsed | task is TIMED_OUT
+== the guest cannot approve a timed-out or failed task
+   INVALID_STATE_TRANSITION - The task is TIMED_OUT, not AWAITING_APPROVAL
+   INVALID_STATE_TRANSITION - The task is FAILED, not AWAITING_APPROVAL
+== what the stream of S showed (the live state change):
+S-stream +0.19s replay=True type=state_change WAITING seq=None
+S-stream +0.19s replay=True type=debate_message ai.requests.created seq=1
+S-stream +20.44s replay=False type=state_change TIMED_OUT seq=None
+S-stream +20.44s replay=None type=ping ping seq=None
+== watchdog log:
+2026-11-24T20:09:09.659099+00:00 task-0942c0ff-b3c4-4228-a7f2-fbfc5dda9605 -> FAILED
+2026-11-24T20:09:24.694719+00:00 task-2bc3f3f9-4515-4adb-b740-f1619585f537 -> TIMED_OUT
+
+== Notes
+- A first attempt at this run failed because I started the processes without the Python path set (the API never came up, so every line was an error). That output is not kept; this is the second run.
+- The deadline was set to 20 s (TASK_TIMEOUT_S=20) so the run is short; the default is 60 s. Everything here is a stand-in: the matcher is a stub, the "parser" a script, the plan of task F was driven by a script, and there is no chair. Task N reached AWAITING_APPROVAL because a script published a hand-made debate up to the chair's result.
+- S was closed by the watchdog about 20 s after it was created (not at 41 s; the 41 s line is when it was looked at again). The WebSocket client of S saw the TIMED_OUT state change live.
+- missing_agents on a timed-out task lists every agent that had not reported. For S that is all six, because nothing ever answered.
+- F: the plan was stopped with a safe stop; the watchdog saw it within one sweep (5 s) and closed the task FAILED with the plan's own reason.
