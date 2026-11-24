@@ -1,9 +1,9 @@
-"""ai-service (port 8007). Run from this folder:
+"""ai-service (port 8007: AI request intake and task status). Run from this folder:
 
     PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
       ../../.venv/bin/uvicorn app.main:create_ai_app --factory --port 8007 --reload
 
-A factory (not a module-level `app`) so importing it never opens a Kafka or Mongo connection.
+A factory (not a module-level `app`) so that importing this module never opens a Kafka or Mongo connection.
 """
 from __future__ import annotations
 
@@ -31,8 +31,13 @@ def create_ai_app(
         publisher = KafkaEventPublisher(ValidatingProducer(settings.kafka_bootstrap, "ai-service"))
     if store is None:
         store = MongoTaskStore.connect(settings)
+        try:
+            store.ensure_indexes()
+        except Exception:  # Mongo not up yet: the first request will say so (503); indexes are retried at next start
+            pass
     app = create_app("ai-service", readiness_checks={})
     app.state.settings, app.state.tasks = settings, store
-    app.state.requests = RequestService(publisher, store, StepLogger("ai-service", step_sink))
+    app.state.requests = RequestService(publisher, store, StepLogger("ai-service", step_sink),
+                                        fault_injection=settings.fault_injection)
     app.include_router(tasks.router)
     return app

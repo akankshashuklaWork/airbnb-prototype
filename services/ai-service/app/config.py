@@ -7,11 +7,12 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Settings:
-    jwt_secret: str = "change-me-dev-only"  # must equal user-service's JWT_SECRET
+    jwt_secret: str = "change-me-dev-only"  # must equal user-service's JWT_SECRET (tokens are verified, never issued, here)
     kafka_bootstrap: str = "127.0.0.1:9092"
     mongo_url: str = "mongodb://127.0.0.1:27017"
     mongo_db: str = "rental_mongo"
     mongo_timeout_ms: int = 2000
+    fault_injection: bool = False  # AI_FAULT_INJECTION=1 lets a request carry `inject_fault` (benchmarks and drills only)
 
 
 def load_settings() -> Settings:
@@ -21,4 +22,5 @@ def load_settings() -> Settings:
         kafka_bootstrap=os.getenv("KAFKA_BOOTSTRAP", d.kafka_bootstrap),
         mongo_url=os.getenv("MONGO_URL", d.mongo_url),
         mongo_db=os.getenv("MONGO_DB", d.mongo_db),
+        fault_injection=os.getenv("AI_FAULT_INJECTION") == "1",
     )

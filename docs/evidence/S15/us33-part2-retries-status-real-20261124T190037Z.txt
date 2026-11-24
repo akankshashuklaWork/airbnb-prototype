@@ -1,0 +1,24 @@
+US-33 part 2 real run 2026-11-24T19:00:42Z: ai-service :8007 + real Kafka + real MongoDB :27018 (fresh db us33_evidence)
+== 1 POST
+{"data":{"task_id":"task-94728b16-07b0-4478-9bb0-a1ed23edef52","trace_id":"trace-163c0928-2f6f-4a22-9dd2-ff6953eeff10","state":"WAITING","stream_url":"/ai/tasks/task-94728b16-07b0-4478-9bb0-a1ed23edef
+== 2 same key and body again (same task_id expected)
+{"data":{"task_id":"task-94728b16-07b0-4478-9bb0-a1ed23edef52","trace_id":"trace-163c0928-2f6f-4a22-9dd2-ff6953eeff10","
+== 3 same key, different body (409)
+IDEMPOTENCY_KEY_REUSED HTTP 409
+== 4 GET task: owner / other guest / unknown / no token
+{'state': 'WAITING', 'round': 0, 'result_available': False} ['auditor', 'chair', 'matcher', 'parser', 'risk', 'value']
+HTTP 000
+HTTP 000
+HTTP 401
+== 5 messages on ai.requests for this task: expect 1 despite the replay
+matching messages: 1
+== 6 stop Kafka, request with a NEW key (503), then start Kafka and retry the SAME key
+HTTP 503
+{"data":{"task_id":"task-c31bd11d-efa3-4d9c-8451-0aedddacd098","trace_id":"trace-98b002bf-70ae-4944-895e-3707e7e6a5c7","
+{"idempotency_key":"evidence-key-0001","published":true}
+{"idempotency_key":"evidence-key-0005","published":true}
+(2 tasks only: the replay and the retry did not create extras; both published:true)
+
+== 4b (re-run: the loop in step 4 printed HTTP 000 for the next two lines because of a bug in my shell script, not the service; same checks done properly on a fresh task)
+other guest reads the task: NOT_OWNER HTTP 403
+unknown task: TASK_NOT_FOUND HTTP 404
