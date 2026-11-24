@@ -1,0 +1,16 @@
+US-07 part 3 real run 2026-11-24T18:21:29Z: analytics-service :8006 + real Kafka :9092 + real MongoDB :27018
+== 1. POST a view
+{"data":{"published":true,"topic":"property.viewed","trace_id":"trace-e96bdc24-e17b-4229-ada6-d1656e283900"},"trace_id":"trace-e96bdc24-e17b-4229-ada6-d1656e283900"}
+== 2. GET trace (no token)
+HTTP 401
+== 3. GET trace (guest token)
+{"data":{"trace_id":"trace-e96bdc24-e17b-4229-ada6-d1656e283900","count":1,"timeline":[{"source":"step_log","timestamp":"2026-11-24T18:21:29.178Z","event_type":"property.viewed","service":"analytics-service","status":"PUBLISHED","latency_ms":33.47,"error":null}]},"trace_id":"trace-c5ee7439-b187-4fca-8ba2-f8ad77f596a4"}
+== 4. row in Mongo step_log (timestamp type)
+object true PUBLISHED
+== 5. stop Mongo
+trace:
+{"error":{"code":"DATABASE_UNAVAILABLE","message":"Trace store unavailable","details":{},"trace_id":"trace-f23e44aa-12cb-4224-b77e-1bb2e402bea9"}} HTTP 503
+ingest still works:
+HTTP 202
+== 6. start Mongo again
+{"data":{"trace_id":"trace-e96bdc24-e17b-4229-ada6-d1656e283900","count":1,"timeline":[{"source":"step_log","timestamp":"2026-11-24T18:21:29.178Z","event_type":"property.viewed","service":"analytics-s

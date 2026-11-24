@@ -20,6 +20,7 @@ from app.config import Settings  # noqa: E402
 from app.events.publisher import KafkaEventPublisher  # noqa: E402
 from app.main import create_analytics_app  # noqa: E402
 from event_contracts import sample_envelope  # noqa: E402
+from fakes import MemoryStore  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from platform_kit.producer import ValidatingProducer  # noqa: E402
 
@@ -54,9 +55,9 @@ def bearer(sub, role, **kw):
     return {"Authorization": f"Bearer {token(sub, role, **kw)}"}
 
 
-def make_app(kafka, steps):
+def make_app(kafka, steps, store=None):
     publisher = KafkaEventPublisher(ValidatingProducer("unused", "analytics-service", producer=kafka))
-    return create_analytics_app(publisher, SETTINGS, steps.append)
+    return create_analytics_app(publisher, SETTINGS, steps.append if store is None else None, store or MemoryStore())
 
 
 @pytest.fixture
