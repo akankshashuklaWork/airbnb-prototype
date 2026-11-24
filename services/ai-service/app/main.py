@@ -1,0 +1,38 @@
+"""ai-service (port 8007). Run from this folder:
+
+    PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
+      ../../.venv/bin/uvicorn app.main:create_ai_app --factory --port 8007 --reload
+
+A factory (not a module-level `app`) so importing it never opens a Kafka or Mongo connection.
+"""
+from __future__ import annotations
+
+from api_contract import create_app
+from fastapi import FastAPI
+from platform_kit.steplog import Sink, StepLogger
+
+from .api import tasks
+from .config import Settings, load_settings
+from .domain.requests import RequestService
+from .events.publisher import EventPublisher, KafkaEventPublisher
+from .store.tasks import MongoTaskStore, TaskStore
+
+
+def create_ai_app(
+    publisher: EventPublisher | None = None,
+    settings: Settings | None = None,
+    store: TaskStore | None = None,
+    step_sink: Sink | None = None,
+) -> FastAPI:
+    settings = settings or load_settings()
+    if publisher is None:
+        from platform_kit.producer import ValidatingProducer
+
+        publisher = KafkaEventPublisher(ValidatingProducer(settings.kafka_bootstrap, "ai-service"))
+    if store is None:
+        store = MongoTaskStore.connect(settings)
+    app = create_app("ai-service", readiness_checks={})
+    app.state.settings, app.state.tasks = settings, store
+    app.state.requests = RequestService(publisher, store, StepLogger("ai-service", step_sink))
+    app.include_router(tasks.router)
+    return app
