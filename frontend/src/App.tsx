@@ -5,6 +5,8 @@ import { BottomTabBar } from "./auth/BottomTabBar";
 import { UnseenProvider } from "./auth/Unseen";
 import { ProtectedRoute, RoleGuard } from "./auth/guards";
 import { Account } from "./pages/Account";
+import { AssistantPage } from "./assistant/AssistantPage";
+import { TaskPage } from "./assistant/TaskPage";
 import { ComingSoon } from "./pages/ComingSoon";
 import { DesignShowcase } from "./pages/DesignShowcase";
 import { Home, HostConsole } from "./pages/Home";
@@ -38,7 +40,10 @@ export default function App() {
                     <Route path="/saved" element={<ComingSoon title="Saved" story="story US-06" />} />
                     <Route path="/messages" element={<ComingSoon title="Messages" story="story US-04" />} />
                     <Route path="/dashboard" element={<ComingSoon title="Dashboard" story="story US-08" />} />
-                    <Route path="/assistant" element={<ComingSoon title="Assistant" story="the AI screens (US-30)" />} />
+                    <Route element={<RoleGuard role="guest" />}>
+                      <Route path="/assistant" element={<AssistantPage />} />
+                      <Route path="/assistant/:taskId" element={<TaskPage />} />
+                    </Route>
                     <Route element={<RoleGuard role="host" />}>
                       <Route path="/host" element={<HostConsole />} />
                     </Route>

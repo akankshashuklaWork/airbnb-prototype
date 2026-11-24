@@ -1,0 +1,90 @@
+US-30 part 2 (the Assistant screens) in real Google Chrome (desktop 1280 and a touch phone 390) via the Vite proxy, against the real ai-service + recorder + Kafka + MongoDB, 2026-11-24T21:02:47Z
+Scripts: docs/evidence/S15/us30-browser-check-screen.mjs and us30-stand-in-agents.py (the debate publisher)
+
+
+=== desktop 1280 ===
+form page: heading = Assistant | overflow: false
+too short -> Please write at least 10 characters so the agents have something to work with.
+asked -> went to /assistant/task-f16eb9fa-70d5-45ff-ab20-587ea0a96b0d
+right after asking: Connecting… | agents waiting: 0
+status line over time: Waiting to start [0 opinions, 0 challenges, 0 votes]  >  Reading your request [0 opinions, 0 challenges, 0 votes]  >  The agents are debating [1 opinions, 0 challenges, 0 votes]  >  The agents are debating [2 opinions, 0 challenges, 0 votes]  >  The agents are debating [3 opinions, 0 challenges, 0 votes]  >  The agents are debating [3 opinions, 1 challenges, 0 votes]  >  The agents are debating [3 opinions, 2 challenges, 0 votes]  >  The agents are debating [3 opinions, 2 challenges, 1 votes]  >  The agents are debating [3 opinions, 2 challenges, 2 votes]  >  The agents are debating [3 opinions, 2 challenges, 3 votes]  >  A recommendation is ready [3 opinions, 2 challenges, 3 votes]
+agents: [
+  'Request reader Completed',
+  'Matcher Completed',
+  'Risk checker Completed',
+  'Value analyst Completed',
+  'Fairness auditor Completed',
+  'Chair Completed'
+]
+chips: [
+  'city: San Jose',
+  'guests: 2',
+  'max price: 250',
+  'amenities: parking, kitchen',
+  'min rating: 4.5'
+]
+opinions: [
+  'Matcher Prefers property-0001, 82% sure Price is under the budget Has parking and a kitchen',
+  'Risk checker Prefers property-0002, 64% sure Host cancels rarely Fewer cleanliness complaints',
+  'Value analyst Prefers property-0001, 71% sure Best rating for the price'
+]
+challenges: [
+  'Disagreement · to Risk checker · disagreement 50% You rank property-0002 first. Why is it better than property-0001? About property-0002, against property-0001 Risk checker answered: Its host has cancelled 1% of stays; the other 12%.',
+  'Fairness check · to Fairness auditor Does the ranking treat all hosts the same way? About property-0001'
+]
+votes: [
+  'Matcher: Switch → property-0002 Safety outweighs a small price gap',
+  'Value analyst: Keep the leader Still the better value',
+  'Fairness auditor: Abstain Not enough evidence either way'
+]
+raw codes on screen: false | sideways overflow: false
+after a refresh the whole debate is back: 3 opinions, 2 challenges, 3 votes | status: A recommendation is ready
+unknown task -> We can't find that request / It may belong to someone else, or it does not exist.
+
+=== phone 390 ===
+form page: heading = Assistant | overflow: false
+too short -> Please write at least 10 characters so the agents have something to work with.
+asked -> went to /assistant/task-4006cfa0-6f2e-4fec-b8bc-9b3debb39222
+right after asking: Connecting… | agents waiting: 0
+status line over time: Waiting to start [0 opinions, 0 challenges, 0 votes]  >  Reading your request [0 opinions, 0 challenges, 0 votes]  >  The agents are debating [1 opinions, 0 challenges, 0 votes]  >  The agents are debating [2 opinions, 0 challenges, 0 votes]  >  The agents are debating [3 opinions, 0 challenges, 0 votes]  >  The agents are debating [3 opinions, 1 challenges, 0 votes]  >  The agents are debating [3 opinions, 2 challenges, 0 votes]  >  The agents are debating [3 opinions, 2 challenges, 1 votes]  >  The agents are debating [3 opinions, 2 challenges, 2 votes]  >  The agents are debating [3 opinions, 2 challenges, 3 votes]  >  A recommendation is ready [3 opinions, 2 challenges, 3 votes]
+agents: [
+  'Request reader Completed',
+  'Matcher Completed',
+  'Risk checker Completed',
+  'Value analyst Completed',
+  'Fairness auditor Completed',
+  'Chair Completed'
+]
+chips: [
+  'city: San Jose',
+  'guests: 2',
+  'max price: 250',
+  'amenities: parking, kitchen',
+  'min rating: 4.5'
+]
+opinions: [
+  'Matcher Prefers property-0001, 82% sure Price is under the budget Has parking and a kitchen',
+  'Risk checker Prefers property-0002, 64% sure Host cancels rarely Fewer cleanliness complaints',
+  'Value analyst Prefers property-0001, 71% sure Best rating for the price'
+]
+challenges: [
+  'Disagreement · to Risk checker · disagreement 50% You rank property-0002 first. Why is it better than property-0001? About property-0002, against property-0001 Risk checker answered: Its host has cancelled 1% of stays; the other 12%.',
+  'Fairness check · to Fairness auditor Does the ranking treat all hosts the same way? About property-0001'
+]
+votes: [
+  'Matcher: Switch → property-0002 Safety outweighs a small price gap',
+  'Value analyst: Keep the leader Still the better value',
+  'Fairness auditor: Abstain Not enough evidence either way'
+]
+raw codes on screen: false | sideways overflow: false
+after a refresh the whole debate is back: 3 opinions, 2 challenges, 3 votes | status: A recommendation is ready
+
+host opens /assistant -> This page is for guests
+
+== Notes
+- The debate is made of hand-made events from a script (no agents or chair exist yet). The 'status line over time' shows the screen filling in one message at a time as they arrive (the script publishes one every 1.2 s and the page is watched meanwhile).
+- A first run of this script could not show that: it published the debate with a call that froze the watcher, so the log only had the last state. It was fixed to publish without blocking and re-run; the file is the re-run.
+- The agent rows all read 'Completed' at the end because every agent sent something (the auditor by voting, the chair by the final result).
+- The recommendation (the chair's final result) is sent but NOT shown yet: that card is the next PR. Until then the screen ends at the votes.
+- The small icon next to the account button in the screenshots is the header's 'live updates unavailable' badge: the realtime gateway (US-23) is not running.
+- Screenshots: us30-desktop-form.png, us30-desktop-debate.png, us30-phone-form.png, us30-phone-debate.png (full-page captures draw the fixed tab bar in the middle; that is an artifact of the capture).
