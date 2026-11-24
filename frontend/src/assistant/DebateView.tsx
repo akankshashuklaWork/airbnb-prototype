@@ -1,6 +1,6 @@
 import { StatusPill } from "../ui";
 import { AGENTS, type Debate } from "../lib/debate";
-import { AGENT_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
+import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
 
 const CARD = "rounded-lg border border-line bg-surface p-4";
 const H2 = "text-h3 font-semibold";
@@ -90,5 +90,43 @@ export function Rounds({ debate }: { debate: Debate }) {
         )}
       </section>
     </div>
+  );
+}
+
+function List({ title, items }: { title: string; items: unknown[] }) {
+  return items.length === 0 ? null : (
+    <div className="mt-3"><p className="text-small font-medium">{title}</p><ul className="list-disc pl-5 text-small text-ink-2">{items.map((x, i) => <li key={i}>{words(x)}</li>)}</ul></div>
+  );
+}
+
+/** The chair's result. Measured facts and the generated explanation are kept apart (REQ-UI-08). */
+export function Verdict({ debate }: { debate: Debate }) {
+  const { final, explained, approval, taskState } = debate;
+  if (!final) return null;
+  return (
+    <section aria-labelledby="verdict-h" className="rounded-lg border-2 border-accent p-5">
+      <h2 id="verdict-h" className="text-h2 font-semibold">The recommendation</h2>
+      <p className="mt-1 text-small text-ink-2">{OUTCOME_TEXT[final.outcome] ?? "Decided"}</p>
+      <p className="mt-3 text-h3">{final.recommended_property_id ? <>We recommend <span className="font-semibold">{final.recommended_property_id}</span></> : "No place to recommend"}
+        <span className="text-body text-ink-2"> · {percent(final.confidence)} confident</span></p>
+      {final.runner_up_property_id && <p className="text-small text-ink-2">Runner-up: {final.runner_up_property_id}</p>}
+      <List title="Why" items={final.rationale ?? []} />
+      <List title="Risks" items={final.risks ?? []} />
+      <List title="Dissent" items={(final.dissent ?? []).map((d: any) => (d?.agent ? `${agentName(d.agent)}${d.reason ? `: ${d.reason}` : " disagreed"}` : d))} />
+      <List title="Limitations" items={final.limitations ?? []} />
+      {(final.missing_agents ?? []).length > 0 && <List title="Did not answer in time" items={final.missing_agents.map(agentName)} />}
+      {explained && (
+        <div className="mt-4 rounded-md bg-surface-muted p-4">
+          <p className="text-small font-medium">Explanation <span className="font-normal text-ink-3">(written for you, not a measurement)</span></p>
+          <p className="mt-1 text-body">{explained.explanation_text}</p>
+          {(explained.evidence_facts ?? []).length > 0 && <List title="Measured evidence" items={explained.evidence_facts.map((f: any) => f.fact ?? f)} />}
+        </div>
+      )}
+      {approval ? (
+        <p className="mt-4 text-small font-medium">You {approval.decision === "REJECTED" ? "rejected this recommendation" : approval.decision === "EDITED" ? "approved it with changes" : "approved it"}.</p>
+      ) : taskState === "AWAITING_APPROVAL" ? (
+        <p className="mt-4 text-small text-ink-2">Approving, editing or rejecting this recommendation is the next screen to be built.</p>
+      ) : null}
+    </section>
   );
 }
