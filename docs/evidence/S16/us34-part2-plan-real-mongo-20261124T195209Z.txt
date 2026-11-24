@@ -1,0 +1,13 @@
+US-34 part 2 real run 2026-11-24T19:52:10.287458+00:00: plan store on REAL MongoDB :27018 (db us34p2), read back through the real GET /ai/tasks API
+(the task document is inserted by hand and the API is called in-process; no Kafka, no recorder, no agents involved)
+1 created        : plan ACTIVE | 1:PENDING 2:PENDING 3:PENDING 4:PENDING 5:PENDING 6:PENDING 7:PENDING | changes: []
+2 steps 1-2 done : plan ACTIVE | 1:DONE 2:DONE 3:PENDING 4:PENDING 5:PENDING 6:PENDING 7:PENDING | changes: []
+3 step 3 partial : plan ACTIVE | 1:DONE 2:DONE 3:DONE 4:PENDING 5:PENDING 6:PENDING 7:PENDING | changes: [(3, 'COMPLETED_PARTIAL')]
+4 step 5 retry   : plan ACTIVE | 1:DONE 2:DONE 3:DONE 4:DONE 5:PENDING 6:PENDING 7:PENDING | changes: [(3, 'COMPLETED_PARTIAL'), (5, 'RETRY')]
+   action after the 2nd failure of step 5: SKIP
+5 step 5 skipped : plan ACTIVE | 1:DONE 2:DONE 3:DONE 4:DONE 5:SKIPPED 6:PENDING 7:PENDING | changes: [(3, 'COMPLETED_PARTIAL'), (5, 'RETRY'), (5, 'SKIPPED_AFTER_FAILURE')]
+   action when step 6 fails (not skippable), retry spent: ['RETRY', 'STOP']
+6 safe stop      : plan STOPPED | 1:DONE 2:DONE 3:DONE 4:DONE 5:SKIPPED 6:FAILED 7:PENDING | changes: [(3, 'COMPLETED_PARTIAL'), (5, 'RETRY'), (5, 'SKIPPED_AFTER_FAILURE'), (6, 'RETRY'), (6, 'SAFE_STOP')]
+ready steps after the stop: []
+a stale writer is refused: PlanConflict
+version in Mongo: 7
