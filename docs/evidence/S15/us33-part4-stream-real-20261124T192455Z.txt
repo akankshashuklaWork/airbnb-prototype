@@ -1,0 +1,54 @@
+US-33 part 4 real run 2026-11-24T19:24:55Z: ai-service :8007 (uvicorn, real WebSocket) + recorder + real Kafka + real MongoDB :27018 (fresh db us33p4)
+== 1 results before any decision
+RESULT_NOT_READY HTTP 409
+== 2 open the stream (client A), then 'agents' publish the debate 3 s later
+sent 10 valid events + 1 garbage message
+A +0.14s replay=True type=state_change WAITING seq=None
+A +0.14s replay=True type=debate_message ai.requests.created seq=1
+A +3.68s replay=False type=debate_message debate.round.2.vote seq=2
+A +3.68s replay=False type=debate_message debate.round.2.vote seq=3
+A +3.68s replay=False type=debate_message debate.round.2.vote seq=4
+A +3.68s replay=False type=final ai.results.final seq=5
+A +3.68s replay=False type=explained ai.results.explained seq=6
+A +3.68s replay=False type=debate_message ai.results.approval seq=7
+A +3.68s replay=False type=debate_message ai.requests.parsed seq=8
+A +3.68s replay=False type=debate_message debate.round.0.opinion seq=9
+A +3.68s replay=False type=debate_message debate.round.0.opinion seq=10
+A +3.68s replay=False type=debate_message debate.round.1.challenge seq=11
+A +3.68s replay=False type=debate_message debate.round.1.challenge seq=12
+A +3.68s replay=False type=state_change AWAITING_APPROVAL seq=None
+A +3.68s replay=False type=state_change COMPLETED seq=None
+A +20.35s replay=None type=ping ping seq=None
+== 3 a browser refresh: client B connects now and must get EVERYTHING again (replay=True), time-ordered
+B +0.08s replay=True type=state_change WAITING seq=None
+B +0.08s replay=True type=debate_message ai.requests.created seq=1
+B +0.08s replay=True type=debate_message ai.requests.parsed seq=8
+B +0.08s replay=True type=debate_message debate.round.0.opinion seq=9
+B +0.08s replay=True type=debate_message debate.round.0.opinion seq=10
+B +0.08s replay=True type=debate_message debate.round.1.challenge seq=11
+B +0.08s replay=True type=debate_message debate.round.1.challenge seq=12
+B +0.08s replay=True type=debate_message debate.round.2.vote seq=2
+B +0.08s replay=True type=debate_message debate.round.2.vote seq=3
+B +0.08s replay=True type=debate_message debate.round.2.vote seq=4
+B +0.08s replay=True type=final ai.results.final seq=5
+B +0.08s replay=True type=state_change AWAITING_APPROVAL seq=None
+B +0.08s replay=True type=explained ai.results.explained seq=6
+B +0.08s replay=True type=debate_message ai.results.approval seq=7
+B +0.08s replay=True type=state_change COMPLETED seq=None
+== 4 close codes: bad token, other guest's task, unknown task
+bad-token closed 4401
+other-guest closed 4404
+unknown-task closed 4404
+== 5 REST views of the same debate
+results: final outcome CONSENSUS | explanation True | approval APPROVED_AS_IS
+messages?round=2: 3 ['debate.round.2.vote', 'debate.round.2.vote', 'debate.round.2.vote']
+== 6 stop MongoDB while a stream is open: client gets an error message and a close, not a hang
+C +0.06s replay=True type=debate_message ai.results.approval seq=7
+C +0.06s replay=True type=state_change COMPLETED seq=None
+C +7.59s replay=None type=error error seq=None
+
+== Findings the run showed
+- Live order: client A got the burst in recording (seq) order, so the votes arrived before ai.requests.parsed, while client B's replay is time-ordered. Both carry the envelope `timestamp`; a client should sort by it. (Same cause as in the part 3 run: Kafka does not order across topics.)
+- First update: events were published about 3.0 s in and client A had the first of them at +3.68 s (Kafka + recorder + a 0.5 s poll); one run, not a latency test.
+- In step 6 the error message reached the client about 7.6 s after MongoDB was stopped (database selection timeout plus the next poll).
+- uvicorn could not serve a WebSocket at all until the `websockets` package was installed; it is now in requirements-dev.txt.
