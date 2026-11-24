@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useWebSocket } from "../lib/useWebSocket";
 import { ConnectionBadge, useToast } from "../ui";
 import { useAuth } from "./AuthContext";
+import { useUnseen } from "./Unseen";
 
 const GATEWAY = import.meta.env.VITE_WS_URL ?? "ws://127.0.0.1:8008/ws";
 
@@ -27,12 +28,13 @@ export function toastFor(message: any): { title: string; description?: string } 
 export function LiveUpdates() {
   const { session } = useAuth();
   const toast = useToast();
+  const { note } = useUnseen();
   const onMessage = useCallback(
     (message: unknown) => {
       const t = toastFor(message);
-      if (t) toast.show({ ...t, tone: "success" });
+      if (t) (toast.show({ ...t, tone: "success" }), note());
     },
-    [toast],
+    [toast, note],
   );
   const state = useWebSocket({
     url: session ? `${GATEWAY}?token=${encodeURIComponent(session.token)}` : null,

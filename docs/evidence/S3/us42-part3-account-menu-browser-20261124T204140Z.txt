@@ -1,0 +1,32 @@
+US-42 part 3 (account menu, bottom tab bar, role-aware links, live dot) in real Google Chrome (phone with touch, and desktop) driven by playwright-core against the Vite dev server, 2026-11-24T20:41:40Z
+Script: docs/evidence/S3/us42-browser-check-account.mjs
+
+guest, 390x844: header height 121 px (was 185 px at 375 before the menu) | sideways overflow: false
+tab bar: tabs = [ 'Explore', 'Saved', 'Trips', 'Messages', 'Profile' ] | sits at the bottom edge: bottom=844 of 844 | tab height 65px
+tab bar: current tab marked: page
+tab touch heights: [ 64, 64, 64, 64, 64 ]
+tap Trips -> /trips | marked: page | page says: Trips / This page arrives with the booking stories (US-19, US-20).
+scrolled to the end: footer is not hidden behind the tab bar: true
+menu on a phone: [ 'Trips', 'Saved', 'Messages', 'Profile', 'Dashboard', 'Assistant' ] + Log out: true
+menu is on screen: right edge 374 of 390, left 150
+Esc closed the menu, focus back on the button: true Account menu
+Log out from the menu: header now shows Log in Sign up | tab bar gone: true
+host, 375px: header height 121 px | tab bar present: false | overflow: false
+host menu: [ 'Host console', 'Messages', 'Profile', 'Dashboard' ]
+guest, 1280px: header height 81 px | header links: [ 'Design system', 'Assistant' ] | tab bar visible: false
+  menu items: [ 'Trips', 'Saved', 'Messages', 'Profile', 'Dashboard' ]
+host, 1280px: header height 81 px | header links: [ 'Design system', 'Host console' ] | tab bar visible: false
+  menu items: [ 'Messages', 'Profile', 'Dashboard' ]
+1023px guest: tab bar visible = true | search = compact | overflow false | header 121px
+1024px guest: tab bar visible = false | search = segmented | overflow false | header 81px
+live dot: before any push, dot shown = false
+a pushed 'new message' shows the dot; the button now says: Account menu, new updates
+toast "You have a new message" sits above the tab bar: toast bottom 764 <= bar top 779: true
+opening the menu clears the dot: true
+
+== Notes
+- Fixes the open problem from part 2: signed in on a 375 px phone the header was 185 px tall; with the account menu it is 121 px (two rows: brand and menu, then the search pill).
+- The live push in the last block comes from a stand-in for the realtime gateway (the browser's WebSocket is intercepted by the test and sends one 'message.new'); the real gateway, US-23, does not exist yet.
+- The toasts used to sit at the bottom edge and would have covered the tab bar; they now sit above it on small screens (the run above checks it).
+- Trips, Saved, Messages, Dashboard and Assistant open a 'Coming soon' page naming the story that builds them.
+- Screenshots: us42-guest-phone.png, us42-guest-menu.png, us42-guest-desktop-menu.png, us42-live-dot.png.
