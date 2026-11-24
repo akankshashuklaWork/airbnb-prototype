@@ -4,7 +4,7 @@ Written by this service: step_log. Written by the analytics logger (US-24): even
 """
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any, Protocol
 
 from ..config import Settings
@@ -13,6 +13,7 @@ from ..config import Settings
 class TraceStore(Protocol):
     def write_step(self, record: dict[str, Any]) -> None: ...
     def timeline(self, trace_id: str) -> list[dict[str, Any]]: ...
+    def window(self, now: datetime, minutes: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]: ...
 
 
 def to_datetime(value: Any) -> datetime:
@@ -67,3 +68,10 @@ class MongoStore:
         events = list(self.event_log.find({"trace_id": trace_id}, {"_id": 0, "payload": 0}))
         steps = list(self.step_log.find({"trace_id": trace_id}, {"_id": 0}))
         return merge_timeline(events, steps)
+
+    def window(self, now: datetime, minutes: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Rows of the last `minutes`, only the fields the dashboard uses. Fine for a prototype; a pipeline would scale."""
+        since = {"timestamp": {"$gte": now - timedelta(minutes=minutes)}}
+        events = list(self.event_log.find(since, {"_id": 0, "topic": 1, "timestamp": 1}))
+        steps = list(self.step_log.find(since, {"_id": 0, "status": 1, "latency_ms": 1, "timestamp": 1}))
+        return events, steps

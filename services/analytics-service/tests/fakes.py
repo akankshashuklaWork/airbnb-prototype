@@ -15,9 +15,24 @@ class MemoryStore:
     def write_step(self, record):
         self.steps.append(record)
 
+    def window(self, now, minutes):
+        if self.down:
+            raise RuntimeError("mongo is down")
+        return self.events, self.steps
+
     def timeline(self, trace_id):
         if self.down:
             raise RuntimeError("mongo is down")
         return merge_timeline(
             [e for e in self.events if e["trace_id"] == trace_id], [s for s in self.steps if s["trace_id"] == trace_id]
         )
+
+
+class FakeKafkaStats:
+    def __init__(self, lag=None, dlq=0):
+        self.lag, self.dlq, self.down = lag or [], dlq, False
+
+    def snapshot(self):
+        if self.down:
+            raise RuntimeError("kafka is down")
+        return {"consumer_lag": self.lag, "dlq_count": self.dlq}

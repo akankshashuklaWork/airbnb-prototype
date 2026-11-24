@@ -1,0 +1,20 @@
+US-24 part 2 real run 2026-11-24T18:42:06Z: analytics-service :8006 + real Kafka :9092 + real MongoDB :27018
+Setup: group us24-lag-demo on booking.requested; 9 messages published, 5 read and committed after joining (so lag should be 4).
+== kafka-consumer-groups --describe (Kafka's own answer)
+Consumer group 'us24-lag-demo' has no active members.
+GROUP           TOPIC             PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+us24-lag-demo   booking.requested 0          15              19              4               -               -               -
+== GET /analytics/platform?minutes=60 (consumer_lag rows for that group, dlq_count, everything else)
+[{'group': 'us24-lag-demo', 'topic': 'booking.requested', 'lag': 4}]
+{'window_minutes': 60, 'events_by_topic': {}, 'throughput_per_min': '60 points, sum=0', 'retry_count': 0, 'rejected_envelopes': 0, 'avg_workflow_latency_ms': 33.47, 'dlq_count': 6, 'kafka_available': True}
+== DLQ topics end offsets per Kafka (kafka-get-offsets), summed
+ai.requests.dlq:0:0
+ai.results.dlq:0:0
+availability.updated.dlq:0:0
+== no token
+HTTP 401
+== stop Kafka: broker numbers become null, rest still answers
+{'consumer_lag': None, 'dlq_count': None, 'kafka_available': False, 'retry_count': 0, 'rejected_envelopes': 0}
+sum of DLQ end offsets (kafka-get-offsets, all .dlq topics) = 6
+Match check: API dlq_count was 6.
+Note: events_by_topic was empty in this run because the event logger (US-24 part 1) was not running; those numbers come from event_log and are covered by the unit and real-Mongo window tests.

@@ -7,13 +7,17 @@ A factory (not a module-level `app`) so that importing this module never opens a
 """
 from __future__ import annotations
 
+from collections.abc import Callable
+from datetime import UTC, datetime
+
 from api_contract import create_app
 from fastapi import FastAPI
 from platform_kit.steplog import Sink, StepLogger
 
-from .api import events, trace
+from .api import events, platform, trace
 from .config import Settings, load_settings
 from .domain.ingest import IngestService
+from .events.kafka_stats import ConfluentKafkaStats, KafkaStats
 from .events.publisher import EventPublisher, KafkaEventPublisher
 from .store.mongo import MongoStore, TraceStore
 
@@ -23,6 +27,8 @@ def create_analytics_app(
     settings: Settings | None = None,
     step_sink: Sink | None = None,
     store: TraceStore | None = None,
+    kafka_stats: KafkaStats | None = None,
+    clock: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> FastAPI:
     settings = settings or load_settings()
     if publisher is None:
@@ -34,7 +40,10 @@ def create_analytics_app(
     app = create_app("analytics-service", readiness_checks={})
     app.state.settings = settings
     app.state.store = store
+    app.state.kafka_stats = kafka_stats or ConfluentKafkaStats(settings.kafka_bootstrap)
+    app.state.clock = clock
     app.state.ingest = IngestService(publisher, StepLogger("analytics-service", step_sink))
     app.include_router(events.router)
     app.include_router(trace.router)
+    app.include_router(platform.router)
     return app
