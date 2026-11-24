@@ -1,0 +1,21 @@
+US-30 part 1 (stream client and debate view-model) in real Google Chrome via the Vite dev proxy, against the real ai-service + recorder + Kafka + MongoDB, 2026-11-24T20:49:49Z
+Script: docs/evidence/S15/us30-browser-check-stream.mjs (imports the real src/lib code from the dev server into the page)
+
+1. submitRequest through the Vite proxy -> {"task_id":"task-4f65d770-0d44-458f-8ee8-c5d8f3eaef2a","trace_id":"trace-73831f9a-ff3c-469d-9779-b03ca2400e01","state":"WAITING","stream_url":"/ai/tasks/task-4f65d770-0d44-458f-8ee8-c5d8f3eaef2a/stream"}
+2. frames seen by a real browser WebSocket through the proxy: 16 | first: state_change(replay), debate_message, debate_message
+   buildDebate on them -> task state: AWAITING_APPROVAL | history: WAITING > PLANNING > IN_DEBATE > AWAITING_APPROVAL
+   agents: {"parser":"COMPLETED","matcher":"COMPLETED","risk":"COMPLETED","value":"COMPLETED","auditor":"WAITING","chair":"COMPLETED"}
+   opinions: matcher->property-0001@0, risk->property-0002@0, value->property-0001@0
+   challenges: DISAGREEMENT:matcher, AUDIT:matcher | votes: matcher:KEEP, risk:SWITCH, value:ABSTAIN
+   final outcome: CONSENSUS | dissent: [{"agent":"risk"}] | explained: true | requirements: {}
+3. a refresh (new connection): replay flags ["true"] | same opinions/votes/final: true | state: AWAITING_APPROVAL
+4. bad token: close code 4401
+4. host token: close code 4401
+4. someone else's task: close code 4404
+4. unknown task: close code 4404
+
+== Notes
+- The debate is made of hand-made events published by a script (no agents or chair exist yet), so confidences are 0 (the sample payload) and 'requirements' is empty. The recorder, the stream, the proxy and the browser are real.
+- There is no screen yet: this PR is the data layer the screen will use (next PR). The run drives the real client code in the page, not a user interface.
+- Step 4 shows the four close codes arriving in the browser through the proxy: 4401 (bad or non-guest token), 4404 (someone else's or unknown task).
+- The dev server proxies /ai to the ai-service (port 8007) including WebSockets; the services do not enable CORS, so the browser must go through it.
