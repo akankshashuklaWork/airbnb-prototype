@@ -4,6 +4,11 @@ export const STATE_TEXT: Record<string, string> = {
   AWAITING_APPROVAL: "A recommendation is ready", COMPLETED: "Decided", FAILED: "This request could not finish",
   TIMED_OUT: "This request took too long",
 };
+export const OUTCOME_TEXT: Record<string, string> = {
+  CONSENSUS: "The agents agreed", RESOLVED_BY_RULE: "Decided by the written rule after a disagreement",
+  DEADLOCK_FORCED: "The agents could not agree, so the rule picked one", PARTIAL: "A partial result: an agent was missing",
+  NO_MATCH: "No suitable place was found",
+};
 export const AGENT_TEXT = {
   parser: "Request reader", matcher: "Matcher", risk: "Risk checker", value: "Value analyst", auditor: "Fairness auditor", chair: "Chair",
 } as const;

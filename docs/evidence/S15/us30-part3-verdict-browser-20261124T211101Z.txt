@@ -1,0 +1,25 @@
+US-30 part 3 (the recommendation card) in real Google Chrome (desktop 1280 and a touch phone 390) via the Vite proxy, against the real ai-service + recorder + Kafka + MongoDB, 2026-11-24T21:11:01Z
+Script: docs/evidence/S15/us30-browser-check-verdict.mjs (agents: us30-stand-in-agents.py plus us30-stand-in-explanation.py)
+
+
+=== desktop 1280 ===
+before the chair decides: recommendation card present = false
+card after the chair's result: The recommendation Decided by the written rule after a disagreement We recommend property-0002 · 70% confident Dissent Value analyst: preferred the cheaper place Approving, editing or rejecting this recommendation is the next screen to be built.
+after the explanation arrived: The recommendation Decided by the written rule after a disagreement We recommend property-0002 · 70% confident Dissent Value analyst: preferred the cheaper place Explanation (written for you, not a measurement) We recommend property-0002. Two of three agents first preferred property-0001, but the risk checker showed its host cancels far more often, and the matcher switched its vote. The cheaper place stays the runner-up. Measured evidence Host of property-0001 cancelled 12% of stays Host of property-0002 cancelled 1% of stays Approving, editing or rejecting this recommendation is the next screen to be built.
+approve through the real API: HTTP 200
+the card now says: You approved it. | page status line: Decided | the 'next screen to be built' note gone: true
+raw codes on screen: false | sideways overflow: false
+
+=== phone 390 ===
+before the chair decides: recommendation card present = false
+card after the chair's result: The recommendation Decided by the written rule after a disagreement We recommend property-0002 · 70% confident Dissent Value analyst: preferred the cheaper place Approving, editing or rejecting this recommendation is the next screen to be built.
+after the explanation arrived: The recommendation Decided by the written rule after a disagreement We recommend property-0002 · 70% confident Dissent Value analyst: preferred the cheaper place Explanation (written for you, not a measurement) We recommend property-0002. Two of three agents first preferred property-0001, but the risk checker showed its host cancels far more often, and the matcher switched its vote. The cheaper place stays the runner-up. Measured evidence Host of property-0001 cancelled 12% of stays Host of property-0002 cancelled 1% of stays Approving, editing or rejecting this recommendation is the next screen to be built.
+approve through the real API: HTTP 200
+the card now says: You approved it. | page status line: Decided | the 'next screen to be built' note gone: true
+raw codes on screen: false | sideways overflow: false
+
+== Notes
+- The chair's result and the explanation are hand-made events from scripts (no agents or chair exist yet), so the text is invented; the recommendation has no 'Why' or 'Risks' lines because the stand-in result left them empty.
+- The approval at the end is real: the browser calls POST /ai/tasks/{id}/approve, the service publishes ai.results.approval, the recorder stores it and the stream brings it back to the open page, which then says 'You approved it.' and drops the 'next screen' note.
+- The decision buttons (Approve, Edit, Reject) are not in this PR (US-50): the guest can only see the recommendation here; the approve call in this run was made by the script.
+- Screenshots: us30-desktop-verdict-card.png, us30-desktop-verdict.png, us30-phone-verdict-card.png, us30-phone-verdict.png.

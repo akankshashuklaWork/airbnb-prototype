@@ -1,0 +1,44 @@
+import { chromium } from "playwright-core";
+import { exec, execSync } from "node:child_process";
+import { promisify } from "node:util";
+const run = promisify(exec);
+const [S, out] = process.argv.slice(2);
+const root = "/Users/ritchit/Desktop/Agentic AI Project /airbnb-prototype";
+const mk = (sub, role) => execSync(`cd "${root}" && .venv/bin/python -W ignore -c "import jwt,time,sys;print(jwt.encode({'sub':sys.argv[1],'role':sys.argv[2],'exp':int(time.time())+1800},'change-me-dev-only',algorithm='HS256'))" ${sub} ${role} 2>/dev/null`).toString().trim();
+const guest = mk("guest-demo", "guest");
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
+const log = (...a) => console.log(...a);
+const flat = (t) => t.replace(/\s+/g, " ").trim();
+for (const [label, vp, touch] of [["desktop 1280", { width: 1280, height: 900 }, false], ["phone 390", { width: 390, height: 844 }, true]]) {
+  const tag = label.startsWith("desktop") ? "desktop" : "phone";
+  const ctx = await browser.newContext({ viewport: vp, isMobile: touch, hasTouch: touch });
+  await ctx.addInitScript((s) => sessionStorage.setItem("airbnb-prototype.session", JSON.stringify(s)), { token: guest, expiresAt: Date.now() + 1800000, user: { id: "guest-demo", role: "guest" } });
+  const page = await ctx.newPage();
+  log(`\n=== ${label} ===`);
+  await page.goto("http://localhost:5173/assistant");
+  await page.getByLabel("Your request").fill("Two nights in San Jose for two, under $250, parking and a kitchen, rating 4.5+");
+  await page.getByRole("button", { name: "Ask the agents" }).click();
+  await page.waitForURL(/\/assistant\/task-/);
+  const id = page.url().split("/").pop();
+  const trace = execSync(`cd "${root}" && .venv/bin/python -W ignore -c "import pymongo;print(pymongo.MongoClient('mongodb://127.0.0.1:27018')['us30'].ai_tasks.find_one({'task_id':'${id}'})['trace_id'])"`).toString().trim();
+  log("before the chair decides: recommendation card present =", (await page.locator("#verdict-h").count()) > 0);
+  await run(`cd "${root}" && PYTHONPATH=shared/event-contracts/src:shared/platform/src .venv/bin/python ${S}/debate4.py ${id} ${trace}`);
+  await page.locator("#verdict-h").waitFor();
+  const card = page.locator("section[aria-labelledby=verdict-h]");
+  log("card after the chair's result:", flat(await card.innerText()));
+  await run(`cd "${root}" && PYTHONPATH=shared/event-contracts/src:shared/platform/src .venv/bin/python ${S}/debate5.py ${id} ${trace}`);
+  await page.getByText(/written for you, not a measurement/).waitFor();
+  log("after the explanation arrived:", flat(await card.innerText()).replace(/^.*?Limitations?/, "…").slice(0, 700));
+  await page.screenshot({ path: `${out}/us30-${tag}-verdict.png`, fullPage: false });
+  await card.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${out}/us30-${tag}-verdict-card.png` });
+  // the guest approves through the real API; the recorder and the stream bring the decision back to this page
+  const res = await page.evaluate(async ({ token, id }) => (await fetch(`/ai/tasks/${id}/approve`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, "Idempotency-Key": `ev-approve-${id}` }, body: "{}" })).status, { token: guest, id });
+  log("approve through the real API: HTTP", res);
+  await page.getByText("You approved it.").waitFor({ timeout: 15000 });
+  log("the card now says:", await page.getByText(/^You approved/).innerText(), "| page status line:", await page.locator("main p[role=status]").innerText(), "| the 'next screen to be built' note gone:", (await page.getByText(/next screen to be built/).count()) === 0);
+  const raw = /RESOLVED_BY_RULE|CONSENSUS|AWAITING_APPROVAL|APPROVED_AS_IS|DISAGREEMENT|ABSTAIN|SWITCH|NO_MATCH/.test(await page.locator("main").innerText());
+  log("raw codes on screen:", raw, "| sideways overflow:", await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth));
+  await ctx.close();
+}
+await browser.close();

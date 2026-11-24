@@ -7,7 +7,7 @@ import { AuthProvider } from "../auth/AuthContext";
 import { RoleGuard } from "../auth/guards";
 import { buildDebate, type StateChange, type StreamMessage } from "../lib/debate";
 import { AssistantPage } from "./AssistantPage";
-import { AgentRows, Requirements, Rounds } from "./DebateView";
+import { AgentRows, Requirements, Rounds, Verdict } from "./DebateView";
 import { TaskPage } from "./TaskPage";
 import { words } from "./labels";
 
@@ -74,8 +74,31 @@ describe("pieces of the debate screen", () => {
     expect(screen.getByText("No votes yet.")).toBeInTheDocument();
   });
 
+  it("shows the verdict with its reasons, dissent and limits, and keeps the generated explanation apart from measured evidence", () => {
+    render(<Verdict debate={FULL} />);
+    expect(screen.getByText("Decided by the written rule after a disagreement")).toBeInTheDocument();
+    expect(screen.getByText("property-0002")).toBeInTheDocument();
+    expect(screen.getByText(/70% confident/)).toBeInTheDocument();
+    expect(screen.getByText("Runner-up: property-0001")).toBeInTheDocument();
+    expect(screen.getByText("Matcher: preferred the cheaper one")).toBeInTheDocument();
+    expect(screen.getByText("Value analyst")).toBeInTheDocument(); // did not answer in time
+    expect(screen.getByText("We picked the safer place.")).toBeInTheDocument();
+    expect(screen.getByText(/written for you, not a measurement/)).toBeInTheDocument();
+    expect(screen.getByText("Host cancels 12% of stays")).toBeInTheDocument();
+    expect(screen.getByText(/next screen to be built/)).toBeInTheDocument();
+  });
+
+  it("says so when there is nothing to recommend, and what the guest decided", () => {
+    const none = buildDebate([msg("ai.results.final", 1, { outcome: "NO_MATCH", confidence: 0, missing_agents: [] })], []);
+    render(<Verdict debate={none} />);
+    expect(screen.getByText("No place to recommend")).toBeInTheDocument();
+    const decided = buildDebate([...DEBATE, msg("ai.results.approval", 20, { decision: "EDITED" })], [change("COMPLETED", 20)]);
+    render(<Verdict debate={decided} />);
+    expect(screen.getByText("You approved it with changes.")).toBeInTheDocument();
+  });
+
   it("shows no raw codes anywhere and has no accessibility violations", async () => {
-    const { container } = render(<main><Requirements requirements={FULL.requirements} /><AgentRows agents={FULL.agents} /><Rounds debate={FULL} /></main>);
+    const { container } = render(<main><Requirements requirements={FULL.requirements} /><AgentRows agents={FULL.agents} /><Rounds debate={FULL} /><Verdict debate={FULL} /></main>);
     expect(container.textContent).not.toMatch(CODES);
     expect((await axe(container)).violations).toEqual([]);
   });
@@ -157,7 +180,7 @@ describe("live task page", () => {
     for (const m of DEBATE.slice(2)) Sock.all[0].send(m);
     Sock.all[0].send(change("AWAITING_APPROVAL", 11));
     expect(screen.getByRole("status")).toHaveTextContent("A recommendation is ready");
-    expect(screen.getByText("Round 3: votes")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The recommendation" })).toBeInTheDocument();
   });
 
   it("tells the guest when the connection drops, and that nothing will be missed", async () => {
