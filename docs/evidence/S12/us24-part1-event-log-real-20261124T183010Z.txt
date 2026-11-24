@@ -1,0 +1,13 @@
+US-24 part 1 real run 2026-11-24T18:30:10Z: app.logger.run (the real process) + real Kafka :9092 + real MongoDB :27018, fresh database us24_evidence
+Logger started, killed with kill -9 after 6s (24 rows stored), restarted, ran 15 s, stopped with Ctrl+C. Then per-topic counts vs broker (end - start offsets, all partitions):
+topic                         broker event_log
+booking.requested                  4         4 
+property.updated                   6         6 
+property.viewed                   16        12   <-- differs
+property.viewed.dlq                2         2 
+TOTAL broker=28 event_log=24 topics_differing=1
+dupe-key rows? unique index present: True
+
+property.viewed differs because the broker holds 16 messages but only 12 DISTINCT idempotency keys (checked by reading the topic):
+same session + property + minute publishes the same key by design (US-07), and the unique index (idempotency_key, topic) keeps one row per key.
+So rows == distinct keys on every topic; rows == broker offsets whenever keys are unique. Every other topic matches exactly.
