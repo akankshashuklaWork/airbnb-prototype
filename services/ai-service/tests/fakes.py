@@ -100,3 +100,17 @@ class MemoryRecorderStore:
 
     def count_messages(self, task_id, event_type):
         return sum(1 for m in self.messages if m["task_id"] == task_id and m["event_type"] == event_type)
+
+
+class MemoryApprovalStore:
+    def __init__(self):
+        self.rows: dict[str, dict[str, Any]] = {}
+
+    def claim(self, approval):
+        return self.rows.setdefault(approval["task_id"], dict(approval))
+
+    def get(self, task_id):
+        return dict(self.rows[task_id]) if task_id in self.rows else None
+
+    def mark_published(self, approval_id):
+        next(a for a in self.rows.values() if a["approval_id"] == approval_id)["published"] = True

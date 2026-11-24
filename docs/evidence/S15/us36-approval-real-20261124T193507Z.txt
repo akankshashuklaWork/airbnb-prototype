@@ -1,0 +1,32 @@
+US-36 real run 2026-11-24T19:35:07Z: ai-service :8007 + recorder + real Kafka + real MongoDB :27018 (fresh db us36)
+%4|1795548908.867|GETPID|evidence-agents#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker localhost:9092/1: Broker: Coordinator load in progress: retrying
+== 0 four tasks after stand-in agents reached a final result: AWAITING_APPROVAL AWAITING_APPROVAL AWAITING_APPROVAL AWAITING_APPROVAL 
+== 1 approve task 1 as is
+{"data":{"approval_id":"approval-3b7aedca-2c03-4965-b3df-1ff5fafca0a0","decision":"APPROVED_AS_IS"},}  HTTP 200
+== 2 edit task 2 with a reason
+{"data":{"approval_id":"approval-32629944-f09d-4942-9db2-5c82e9796344","decision":"EDITED"},}  HTTP 200
+== 3 reject task 3 (reason category)
+{"data":{"approval_id":"approval-410c065d-6a3e-4de7-b76c-d1b53c2f8caf","decision":"REJECTED"},}  HTTP 200
+== 3b reject without a category (422)
+HTTP 422
+== 4 same call again for task 1 (same answer expected)
+{"data":{"approval_id":"approval-3b7aedca-2c03-4965-b3df-1ff5fafca0a0","decision":"APPROVED_AS_IS"},}  HTTP 200
+== 5 a different decision on task 1 (409 expected)
+INVALID_STATE_TRANSITION HTTP 409
+== 6 task states a moment later (recorder saw the approval events): COMPLETED COMPLETED COMPLETED AWAITING_APPROVAL 
+== 7 results for task 2 show the approval
+{'decision': 'EDITED', 'edited_text': 'Same place, but a ground-floor room', 'reason': 'I cannot climb stairs', 'decided_by': 'guest-demo'}
+== 8 approvals stored in Mongo
+APPROVED_AS_IS published=true
+EDITED published=true
+REJECTED published=true
+== 9 stop Kafka, decide task 4 => 503, restart, same key => 200
+HTTP 503
+{"data":{"approval_id":"approval-fb14f0ae-9417-4ccd-b2ec-f5f99c83adf1","decision":"APPROVED_AS_IS"},}  HTTP 200
+task 4 state: COMPLETED
+
+== Notes
+- This is the second run. In the first run the four tasks were still WAITING after 15 s (the freshly started recorder had not joined its consumer group yet), so every decision correctly got 409 INVALID_STATE_TRANSITION ("The task is WAITING"). That was my script not waiting long enough; this run waits until all four tasks are AWAITING_APPROVAL. Only this second run is kept as evidence.
+- The 'agents' that produced each task's debate are a script of hand-made events (no real agents exist yet).
+- Step 6 shows task 4 still AWAITING_APPROVAL on purpose (no decision was made on it until step 9).
+- The state flips to COMPLETED a moment after the answer, when the recorder reads the approval event, not inside the request.
