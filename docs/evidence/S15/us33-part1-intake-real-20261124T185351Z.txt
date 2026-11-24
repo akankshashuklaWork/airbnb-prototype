@@ -1,0 +1,16 @@
+US-33 part 1 (intake only, the version in this PR) real run 2026-11-24T18:53:57Z: ai-service :8007 + real Kafka + real MongoDB :27018, fresh db us33_evidence
+== 1 POST /ai/requests (guest)
+{"data":{"task_id":"task-de19c3a0-f5b8-42d3-a574-5e319f1ff8fe","trace_id":"trace-ca3c077a-53eb-4059-a4d6-d18b44a11488","state":"WAITING","stream_url":"/ai/tasks/task-de19c3a0-f5b8-42d3-a574-5e319f1ff8fe/stream"},"trace_id":"trace-a0ebf939-77ff-4c18-9381-dd2db3d89c2c"}  HTTP 202
+== 2 host token / no token / short text
+HTTP 403
+HTTP 401
+HTTP 422
+== 3 message on topic ai.requests for this task
+count 0   <-- WRONG PROBE: the first check gave up before it had joined the consumer group (Kafka had just been started). Re-checked below.
+== 4 task row in Mongo
+{"task_id":"task-de19c3a0-f5b8-42d3-a574-5e319f1ff8fe","guest_id":"guest-demo","state":"WAITING","published":true}
+== 5 stop Kafka: new request => 503, nothing sent
+{"error":{"code":"EVENT_BUS_UNAVAILABLE","message":"Event bus unavailable; the event was not sent","details":{},"trace_id":"..."}}  HTTP 503
+== 6 re-check of step 3 with a longer wait (Kafka restarted, fresh consumer group, read from the start)
+ai.requests.created | key==trace_id: True | max_results: 5 | actor: guest-demo
+messages seen on topic 15 | matching this task 1
