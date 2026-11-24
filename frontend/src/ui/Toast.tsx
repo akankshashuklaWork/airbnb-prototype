@@ -29,7 +29,7 @@ export function ToastProvider({ children, durationMs = 6000 }: { children: React
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div role="status" aria-live="polite" className="fixed inset-x-4 bottom-4 z-50 sm:inset-x-auto sm:right-6 sm:w-96">
+      <div role="status" aria-live="polite" className="fixed inset-x-4 bottom-20 z-50 sm:inset-x-auto sm:right-6 sm:w-96 lg:bottom-6">
         {current && (
           <div
             data-testid="toast"

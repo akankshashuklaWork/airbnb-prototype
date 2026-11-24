@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AccountNav } from "../auth/AccountNav";
 import { AuthProvider } from "../auth/AuthContext";
+import { UnseenProvider } from "../auth/Unseen";
 import { toastFor } from "../auth/LiveUpdates";
 import { ProtectedRoute, RoleGuard } from "../auth/guards";
 import { fail, log, ok, server } from "../test/helpers";
@@ -44,8 +45,9 @@ describe("Account, header and live updates", () => {
     out.unmount();
     signedIn("host");
     vi.stubGlobal("WebSocket", class { onopen = null; onclose = null; onmessage = null; send() {} close() {} });
-    render(<AuthProvider><ToastProvider><MemoryRouter><ul><AccountNav /></ul></MemoryRouter></ToastProvider></AuthProvider>);
+    render(<AuthProvider><ToastProvider><UnseenProvider><MemoryRouter><ul><AccountNav /></ul></MemoryRouter></UnseenProvider></ToastProvider></AuthProvider>);
     expect(await screen.findByRole("link", { name: "Host console" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Account menu" }));
     await userEvent.click(screen.getByRole("button", { name: "Log out" }));
     await waitFor(() => expect(screen.getByRole("link", { name: "Log in" })).toBeInTheDocument());
   });

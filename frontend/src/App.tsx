@@ -1,8 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AccountNav } from "./auth/AccountNav";
 import { AuthProvider } from "./auth/AuthContext";
+import { BottomTabBar } from "./auth/BottomTabBar";
+import { UnseenProvider } from "./auth/Unseen";
 import { ProtectedRoute, RoleGuard } from "./auth/guards";
 import { Account } from "./pages/Account";
+import { ComingSoon } from "./pages/ComingSoon";
 import { DesignShowcase } from "./pages/DesignShowcase";
 import { Home, HostConsole } from "./pages/Home";
 import { Login } from "./pages/Login";
@@ -16,29 +19,37 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <ToastProvider>
-          <SkipLink />
-          <Header search={<HeaderSearch />}>
-            <AccountNav />
-          </Header>
-          <main id="content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-10">
-            <ErrorBoundary>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/register/guest" element={<Register role="guest" />} />
-                <Route path="/register/host" element={<Register role="host" />} />
-                <Route path="/design" element={<DesignShowcase />} />
-                <Route element={<ProtectedRoute />}>
-                  <Route path="/account" element={<Account />} />
-                  <Route element={<RoleGuard role="host" />}>
-                    <Route path="/host" element={<HostConsole />} />
+          <UnseenProvider>
+            <SkipLink />
+            <Header search={<HeaderSearch />}>
+              <AccountNav />
+            </Header>
+            <main id="content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-10">
+              <ErrorBoundary>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register/guest" element={<Register role="guest" />} />
+                  <Route path="/register/host" element={<Register role="host" />} />
+                  <Route path="/design" element={<DesignShowcase />} />
+                  <Route element={<ProtectedRoute />}>
+                    <Route path="/account" element={<Account />} />
+                    <Route path="/trips" element={<ComingSoon title="Trips" story="the booking stories (US-19, US-20)" />} />
+                    <Route path="/saved" element={<ComingSoon title="Saved" story="story US-06" />} />
+                    <Route path="/messages" element={<ComingSoon title="Messages" story="story US-04" />} />
+                    <Route path="/dashboard" element={<ComingSoon title="Dashboard" story="story US-08" />} />
+                    <Route path="/assistant" element={<ComingSoon title="Assistant" story="the AI screens (US-30)" />} />
+                    <Route element={<RoleGuard role="host" />}>
+                      <Route path="/host" element={<HostConsole />} />
+                    </Route>
                   </Route>
-                </Route>
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </ErrorBoundary>
-          </main>
-          <Footer />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </ErrorBoundary>
+            </main>
+            <Footer />
+            <BottomTabBar />
+          </UnseenProvider>
         </ToastProvider>
       </AuthProvider>
     </BrowserRouter>
