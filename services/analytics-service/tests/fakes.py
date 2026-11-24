@@ -10,6 +10,7 @@ class MemoryStore:
     def __init__(self):
         self.steps: list[dict[str, Any]] = []
         self.events: list[dict[str, Any]] = []
+        self.ai_messages, self.ai_approvals, self.ai_run = [], [], None
         self.down = False
 
     def write_step(self, record):
@@ -19,6 +20,11 @@ class MemoryStore:
         if self.down:
             raise RuntimeError("mongo is down")
         return self.events, self.steps
+
+    def ai_window(self, now, days):
+        if self.down:
+            raise RuntimeError("mongo is down")
+        return self.ai_messages, self.ai_approvals, self.ai_run
 
     def timeline(self, trace_id):
         if self.down:
