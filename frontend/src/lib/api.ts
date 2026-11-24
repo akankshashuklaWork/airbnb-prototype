@@ -31,19 +31,21 @@ export function configureApi(next: Config): void {
   config = next;
 }
 
-export async function post<T>(
-  path: string,
-  body: unknown = {},
-  options: { idempotencyKey?: string; signal?: AbortSignal } = {},
-): Promise<ApiResult<T>> {
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
+type Options = { idempotencyKey?: string; signal?: AbortSignal };
+
+export const post = <T>(path: string, body: unknown = {}, options: Options = {}) => call<T>("POST", path, body, options);
+/** The AI and analytics services have a few plain GET routes (docs/api-specification.md 7 and 8). */
+export const get = <T>(path: string, options: Options = {}) => call<T>("GET", path, undefined, options);
+
+async function call<T>(method: "GET" | "POST", path: string, body: unknown, options: Options): Promise<ApiResult<T>> {
+  const headers: Record<string, string> = method === "POST" ? { "Content-Type": "application/json" } : {};
   const token = config.getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
   if (options.idempotencyKey) headers["Idempotency-Key"] = options.idempotencyKey;
 
   let response: Response;
   try {
-    response = await fetch(path, { method: "POST", headers, body: JSON.stringify(body), signal: options.signal });
+    response = await fetch(path, { method, headers, body: method === "POST" ? JSON.stringify(body) : undefined, signal: options.signal });
   } catch (cause) {
     if (cause instanceof DOMException && cause.name === "AbortError") throw cause;
     throw new ApiError(0, "NETWORK_ERROR", "Cannot reach the server. Check your connection and try again.");
