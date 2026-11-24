@@ -14,7 +14,7 @@ from api_contract import create_app
 from fastapi import FastAPI
 from platform_kit.steplog import Sink, StepLogger
 
-from .api import events, platform, trace
+from .api import ai, events, platform, trace
 from .config import Settings, load_settings
 from .domain.ingest import IngestService
 from .events.kafka_stats import ConfluentKafkaStats, KafkaStats
@@ -46,4 +46,5 @@ def create_analytics_app(
     app.include_router(events.router)
     app.include_router(trace.router)
     app.include_router(platform.router)
+    app.include_router(ai.router)
     return app

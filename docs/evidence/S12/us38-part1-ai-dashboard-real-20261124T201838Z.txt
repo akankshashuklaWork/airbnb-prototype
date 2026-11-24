@@ -1,0 +1,37 @@
+US-38 part 1 real run 2026-11-24T20:18:38Z: ai-service + recorder + analytics-service :8006 + real Kafka + real MongoDB :27018 (fresh db us38). Debates are hand-made events (no agents exist yet); the recorder, the approvals and the dashboard are real.
+three debates recorded; states: AWAITING_APPROVAL AWAITING_APPROVAL AWAITING_APPROVAL 
+guest approves debate 1, rejects debate 2 (WRONG_PROPERTY), leaves debate 3
+== GET /analytics/ai?days=7
+  window_days: 7
+  challenge_count: 6
+  votes: {'KEEP': 5, 'SWITCH': 2, 'ABSTAIN': 2}
+  dissent_rate: 0.6667
+  disagreement_size: {'challenged_debates': 3, 'avg_distinct_top1': 2.0, 'avg_score': 0.5}
+  precision_at_10: None
+  recall_at_10: None
+  approval_categories: {'decisions': {'APPROVED_AS_IS': 1, 'EDITED': 0, 'REJECTED': 1}, 'rejection_reasons': {'WRONG_PROPERTY': 1}}
+  agent_timeline:
+     guest ai.results.approval n=2 median=20.111s max=24.243s
+     matcher debate.round.0.opinion n=3 median=3.586s max=4.147s
+     matcher debate.round.2.vote n=3 median=5.627s max=6.194s
+     risk debate.round.0.opinion n=3 median=3.997s max=4.558s
+     risk debate.round.2.vote n=3 median=6.037s max=6.604s
+     system ai.requests.parsed n=3 median=2.675s max=3.224s
+     system ai.results.explained n=3 median=7.263s max=7.825s
+     system ai.results.final n=3 median=6.852s max=7.415s
+     system debate.round.1.challenge n=6 median=5.208s max=5.785s
+     value debate.round.0.opinion n=3 median=4.402s max=4.967s
+     value debate.round.2.vote n=3 median=6.444s max=7.011s
+== the same numbers straight from MongoDB (mongosh aggregation, not the service's code)
+  challenge_count: 6
+  votes: {"KEEP":5,"ABSTAIN":2,"SWITCH":2}
+  dissent_rate: 2/3
+  decisions: {"APPROVED_AS_IS":1,"REJECTED":1} rejection reasons: ["WRONG_PROPERTY"]
+  matcher opinions: 3
+
+== Notes
+- The three debates are hand-made events (no agents or chair exist yet); the recorder, the guest's approve/reject, MongoDB and the dashboard are real. So the timeline numbers are the pace of a script, not of agents.
+- The counts match the mongosh aggregation on challenges (6), votes (KEEP 5, SWITCH 2, ABSTAIN 2), dissent (2 of 3), decisions and rejection reasons. The match on the agent timeline (medians) was checked in the unit and real-MongoDB tests, not here.
+- precision_at_10 / recall_at_10 are null because no evaluation run exists yet (US-37).
+- The "guest ai.results.approval" row measures how long the guest took to decide, counted from the request.
+- A first version of this run showed the guest's id as a label in the timeline (approval messages are sent under the guest's id). The dashboard is open to any signed-in user, so labels are now only agent names, "guest" or "system"; a unit test covers it. This file is the run after that fix.

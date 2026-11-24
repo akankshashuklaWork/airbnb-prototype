@@ -9,11 +9,14 @@ from typing import Any, Protocol
 
 from ..config import Settings
 
+AiRows = tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any] | None]  # messages, decisions, newest eval run
+
 
 class TraceStore(Protocol):
     def write_step(self, record: dict[str, Any]) -> None: ...
     def timeline(self, trace_id: str) -> list[dict[str, Any]]: ...
     def window(self, now: datetime, minutes: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]: ...
+    def ai_window(self, now: datetime, days: int) -> AiRows: ...
 
 
 def to_datetime(value: Any) -> datetime:
@@ -75,3 +78,15 @@ class MongoStore:
         events = list(self.event_log.find(since, {"_id": 0, "topic": 1, "timestamp": 1}))
         steps = list(self.step_log.find(since, {"_id": 0, "status": 1, "latency_ms": 1, "timestamp": 1}))
         return events, steps
+
+    def ai_window(self, now: datetime, days: int) -> AiRows:
+        """Debate messages and guest decisions of the last `days`, and the newest evaluation run (None if there is none)."""
+        since = now - timedelta(days=days)
+        db = self.event_log.database
+        fields = {"_id": 0, "task_id": 1, "event_type": 1, "timestamp": 1, "producer": 1, "payload.agent": 1,
+                  "payload.vote": 1, "payload.dissent": 1, "payload.kind": 1, "payload.disagreement": 1}
+        messages = list(db["debate_messages"].find({"timestamp": {"$gte": since}}, fields))
+        approvals = list(db["approvals"].find({"created_datetime": {"$gte": since}},
+                                              {"_id": 0, "decision": 1, "fields.reason_category": 1}))
+        run = db["eval_runs"].find_one({}, {"_id": 0}, sort=[("_id", -1)])
+        return messages, approvals, run
