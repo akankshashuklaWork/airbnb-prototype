@@ -25,6 +25,7 @@ class ConsumerRunner:
         consumer: Any | None = None,  # injectable for tests
     ):
         self.processor = processor
+        self._reset = auto_offset_reset
         self.poll_timeout = poll_timeout
         self._pending: list[Any] = []
         self._assigned = False
@@ -43,7 +44,25 @@ class ConsumerRunner:
         self._consumer.subscribe(topics, on_assign=self._on_assign)
 
     def _on_assign(self, consumer: Any, partitions: list[Any]) -> None:
+        if self._reset == "latest":
+            self._pin_to_end(consumer, partitions)
         self._assigned = True
+
+    @staticmethod
+    def _pin_to_end(consumer: Any, partitions: list[Any]) -> None:
+        """Start a NEW group at the end of each partition, decided now, at assignment.
+
+        With only `auto.offset.reset=latest` the consumer works out "the end" lazily, on its first fetch, which can come
+        AFTER the caller has started producing: messages produced right after wait_for_assignment() were then silently
+        skipped (seen on CI and reproduced locally: about 1 run in 8 lost everything). A group that already has a
+        committed offset keeps it.
+        """
+        from confluent_kafka import OFFSET_INVALID
+
+        for tp, committed in zip(partitions, consumer.committed(partitions, timeout=10), strict=True):
+            if committed.offset == OFFSET_INVALID or committed.offset < 0:
+                tp.offset = consumer.get_watermark_offsets(tp, timeout=10)[1]
+        consumer.assign(partitions)
 
     def wait_for_assignment(self, timeout: float = 30.0) -> None:
         """Join the group and get partitions BEFORE producing test messages (with offset reset 'latest')."""
