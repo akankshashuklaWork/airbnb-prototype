@@ -1,0 +1,28 @@
+US-42 part 2 (compact search for phones) in real Google Chrome (touch, phone-sized screens) driven by playwright-core against the Vite dev server, 2026-11-24T20:34:05Z
+Script: docs/evidence/S3/us42-browser-check-compact.mjs
+
+390px: compact pill visible: true | text: Where to? · Any dates · Guests | size 358x44 px
+390px: desktop bar hidden: true
+390px: header height: 121 px | brand and links on row 1, pill on row 2 (top of pill below top row: true )
+tap opens a sheet that covers the screen: 390x844 at (0,0) | aria-modal: true
+focus starts in: Where
+touch target heights (px, 44 is the minimum): [["Close search",44],["Where",44],["Check-in",44],["Check-out",44],["Guests",44],["Search",48]]
+Shift+Tab twice from the first field lands on: Search (wrapped to the last control)
+Tab from the last control wraps to: Close search
+same-day dates keep the sheet open and say: Check-out must be after check-in.
+search wrote the address: ?city=Lisbon&check_in=2026-12-04&check_out=2026-12-06&guests=2 | sheet closed: true
+pill now reads: Lisbon · Dec 4 – Dec 6 · 2 guests
+after a reload the pill still reads: Lisbon · Dec 4 – Dec 6 · 2 guests
+Esc closes the sheet and focus returns to the pill: true | true
+320x568 (iPhone SE size): Search button fully on screen: true (bottom edge 552 of 568) | sideways overflow: false
+375px: compact pill=true | segmented bar=false | sideways overflow=false | header height=121px
+768px: compact pill=true | segmented bar=false | sideways overflow=false | header height=121px
+1023px: compact pill=true | segmented bar=false | sideways overflow=false | header height=121px
+1024px: compact pill=false | segmented bar=true | sideways overflow=false | header height=81px
+guest signed in at 375px: sideways overflow=false | header height=185px
+host signed in at 375px: sideways overflow=false | header height=185px
+
+== Notes
+- The first run of this script found a real bug the unit tests cannot see: the 'full-screen' sheet measured 390x120 px. The header has a blur effect, and a fixed element inside a blurred parent is positioned against that parent, not the screen. The sheet is now rendered on the page body (a portal); this file is the run after the fix, and a unit test keeps it there.
+- Open problem seen here and NOT fixed in this PR: signed in at 375 px the header is 185 px tall, because the links (live badge, Host console, Account, Log out) wrap onto several lines and the header is sticky. The account menu in the next PR is meant to replace those links.
+- Screenshots: us42-mobile-pill.png, us42-mobile-sheet.png, us42-mobile-searched.png.

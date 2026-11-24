@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { configureAxe } from "vitest-axe";
+import { CompactSearch } from "./CompactSearch";
 import { HeaderSearch } from "./HeaderSearch";
 import { SearchBar } from "./SearchBar";
 import { EMPTY, MAX_NIGHTS, readSearch, summary, toQuery, validate, type Search } from "./params";
@@ -124,6 +125,68 @@ describe("desktop SearchBar", () => {
     const { container } = render(<SearchBar value={EMPTY} onSearch={() => {}} />);
     expect((await axe(container)).violations).toEqual([]);
     await user.click(screen.getByRole("button", { name: /Where/ }));
+    expect((await axe(container)).violations).toEqual([]);
+  });
+});
+
+describe("compact search", () => {
+  it("is one pill; tapping it opens a full-screen sheet with the fields stacked and focus inside", async () => {
+    const user = userEvent.setup();
+    render(<CompactSearch value={EMPTY} onSearch={() => {}} />);
+    const pill = screen.getByRole("button", { name: /Where to\?/ });
+    expect(pill).toHaveTextContent("Where to? · Any dates · Guests");
+    await user.click(pill);
+    const sheet = screen.getByRole("dialog", { name: "Search stays" });
+    expect(sheet).toHaveAttribute("aria-modal", "true");
+    expect(within(sheet).getByLabelText("Where")).toHaveFocus();
+    for (const name of ["Where", "Check-in", "Check-out", "Guests"]) expect(within(sheet).getByLabelText(name)).toBeInTheDocument();
+    expect(within(sheet).getByRole("button", { name: "Search" })).toBeInTheDocument();
+  });
+
+  it("renders the sheet on the page itself, not inside the header (whose blur would shrink a fixed sheet to the header)", async () => {
+    const user = userEvent.setup();
+    render(<header><CompactSearch value={EMPTY} onSearch={() => {}} /></header>);
+    await user.click(screen.getByRole("button", { name: /Where to\?/ }));
+    expect(screen.getByRole("dialog", { name: "Search stays" }).parentElement).toBe(document.body);
+  });
+
+  it("keeps Tab inside the sheet and Esc closes it and returns focus to the pill", async () => {
+    const user = userEvent.setup();
+    render(<CompactSearch value={EMPTY} onSearch={() => {}} />);
+    await user.click(screen.getByRole("button", { name: /Where to\?/ }));
+    await user.tab({ shift: true });
+    expect(screen.getByRole("button", { name: "Close search" })).toHaveFocus();
+    await user.tab({ shift: true }); // from the first control: wraps to the last one, not out of the sheet
+    expect(screen.getByRole("button", { name: "Search" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Close search" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Where to\?/ })).toHaveFocus();
+  });
+
+  it("searches, closes the sheet and shows the search in the pill; a bad range shows the problem and stays open", async () => {
+    const user = userEvent.setup();
+    const onSearch = vi.fn();
+    render(<CompactSearch value={EMPTY} onSearch={onSearch} />);
+    await user.click(screen.getByRole("button", { name: /Where to\?/ }));
+    await user.type(screen.getByLabelText("Where"), "Oslo");
+    fireEvent.change(screen.getByLabelText("Check-in"), { target: { value: IN } });
+    await user.click(screen.getByRole("button", { name: "Search" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("both");
+    expect(onSearch).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText("Check-out"), { target: { value: OUT } });
+    await user.type(screen.getByLabelText("Guests"), "2");
+    await user.click(screen.getByRole("button", { name: "Search" }));
+    expect(onSearch).toHaveBeenCalledWith({ city: "Oslo", checkIn: IN, checkOut: OUT, guests: 2 });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("shows the current search in the pill and has no accessibility violations open", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<CompactSearch value={{ city: "Paris", checkIn: IN, checkOut: OUT, guests: 2 }} onSearch={() => {}} />);
+    expect(screen.getByRole("button", { name: /Paris/ })).toHaveTextContent("Paris · Jan 10 – Jan 12 · 2 guests");
+    await user.click(screen.getByRole("button", { name: /Paris/ }));
     expect((await axe(container)).violations).toEqual([]);
   });
 });
