@@ -1,8 +1,8 @@
-"""Rules for POST /events/ingest, client mode (api-specification 7). No HTTP and no Kafka client here.
+"""Rules for POST /events/ingest. No HTTP and no Kafka client here: easy to unit-test.
 
-The envelope is built here from a visitor's event and validated BEFORE anything is published. A rejected input is
-never sent and is counted as a rejected envelope in the step log (REQ-ANL-02); every step writes the 7 step-log
-fields (REQ-OBS-01).
+Two modes (api-specification 7): client mode builds the envelope here; envelope mode validates a ready-made one.
+Every input is validated BEFORE anything is published. A rejected input is never sent and is counted as a
+rejected envelope in the step log (REQ-ANL-02); every step writes the 7 step-log fields (REQ-OBS-01).
 """
 from __future__ import annotations
 
@@ -18,10 +18,12 @@ from platform_kit.steplog import StepLogger
 
 from ..events.publisher import EventPublisher
 from ..models.ingest import IngestRequest
+from .security import Caller
 
 CLIENT_EVENT_TYPES = frozenset({"property.viewed"})  # what any visitor may send; other types need a service token
 ANONYMOUS = "guest-anonymous"
 NOT_ALLOWED = "EVENT_TYPE_NOT_ALLOWED"
+_ANON = Caller(sub=ANONYMOUS, role="guest")  # stands in for "no token" when the sensitive-type rule is checked
 
 
 @dataclass(frozen=True)
@@ -46,27 +48,43 @@ class IngestService:
         self.registry = registry or get_registry()
         self.now = now  # injectable so tests can pin the minute bucket
 
-    def ingest(self, request: IngestRequest, trace_id: str) -> tuple[str, str]:
+    def ingest(self, caller: Caller | None, request: IngestRequest, trace_id: str) -> tuple[str, str]:
         """Returns (topic, trace_id) of the published event."""
-        return self._client_mode(request, trace_id, time.perf_counter())
+        started = time.perf_counter()
+        if request.envelope is not None:
+            return self._envelope_mode(caller, request.envelope, trace_id, started)
+        return self._client_mode(caller, request, trace_id, started)
 
     # ------------------------------------------------------------------ client mode
-    def _client_mode(self, request: IngestRequest, trace_id: str, started: float) -> tuple[str, str]:
+    def _client_mode(self, caller: Caller | None, request: IngestRequest, trace_id: str, started: float) -> tuple[str, str]:
         event_type = str(request.event_type)
         ctx = _Ctx(trace_id, event_type, started)
         if event_type not in CLIENT_EVENT_TYPES:
             self._reject(ctx, EnvelopeError(NOT_ALLOWED, f"{event_type!r} cannot be sent by clients"))
-        payload = dict(request.payload)
-        payload.pop("viewer_id", None)  # never trust an identity the client claims; signed-in viewers arrive in the next PR
+        payload = dict(request.payload or {})
+        payload.pop("viewer_id", None)  # never trust a client-supplied identity: it comes from the token or is absent
+        if caller is not None:
+            payload["viewer_id"] = caller.sub
         pid = payload["property_id"] if isinstance(payload.get("property_id"), str) else "unknown"
         minute = self.now().strftime("%Y%m%d%H%M")
         envelope = make_envelope(
             event_type, "property", pid, payload,
-            actor_id=ANONYMOUS,
+            actor_id=caller.sub if caller else ANONYMOUS,
             idempotency_key=f"view-{request.session_id}-{pid}-{minute}",  # same session + property + minute = one event
             trace_id=trace_id,
         )
         return self._validate_and_publish(ctx, envelope)
+
+    # ------------------------------------------------------------------ envelope mode
+    def _envelope_mode(
+        self, caller: Caller | None, envelope: dict[str, Any], trace_id: str, started: float
+    ) -> tuple[str, str]:
+        raw_type, raw_trace = envelope.get("event_type"), envelope.get("trace_id")
+        event_type = raw_type if isinstance(raw_type, str) else "unknown"
+        ctx = _Ctx(raw_trace if isinstance(raw_trace, str) else trace_id, event_type, started)
+        if not isinstance(raw_type, str):
+            self._reject(ctx, EnvelopeError("ENVELOPE_SCHEMA", "event_type must be a string"))
+        return self._validate_and_publish(ctx, envelope, restrict_to=caller or _ANON)
 
     # ------------------------------------------------------------------ shared
     def _topic(self, ctx: _Ctx) -> str:
@@ -75,12 +93,19 @@ class IngestService:
             self._reject(ctx, EnvelopeError("ENVELOPE_UNKNOWN_EVENT_TYPE", f"no topic for {ctx.event_type!r}"))
         return topic
 
-    def _validate_and_publish(self, ctx: _Ctx, envelope: dict[str, Any]) -> tuple[str, str]:
+    def _validate_and_publish(
+        self, ctx: _Ctx, envelope: dict[str, Any], restrict_to: Caller | None = None
+    ) -> tuple[str, str]:
         topic = self._topic(ctx)
         try:
             validate_envelope(envelope, topic, registry=self.registry)
         except EnvelopeError as exc:
             self._reject(ctx, exc)
+        # A valid envelope of a sensitive type (booking.approved ...) may only come from a trusted service.
+        # Validation comes first, so a malformed envelope is always a counted 422, whoever sends it.
+        if restrict_to is not None and ctx.event_type not in CLIENT_EVENT_TYPES and restrict_to.role != "service":
+            self._step(ctx, "FORBIDDEN", "service token required")
+            raise ApiError.forbidden(f"Only services may publish {ctx.event_type!r} events")
         try:
             self.publisher.publish(topic, envelope)
         except ApiError as exc:
