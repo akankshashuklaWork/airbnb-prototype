@@ -1,0 +1,26 @@
+US-34 part 3 real run 2026-11-24T19:59:03Z: ai-service (AI_FAULT_INJECTION=1) + recorder + a STAND-IN matcher process on the harness + real Kafka + real MongoDB :27018 (fresh db us34p3)
+stand-in parser published ai.requests.parsed for 3 tasks: A = normal, B = inject_fault invalid:matcher, C = inject_fault delay:matcher:20 (the matcher's deadline is 15 s)
+== task A
+   API says: matcher = COMPLETED | state = IN_DEBATE
+   opinions stored:
+1
+   matcher harness log:
+      PUBLISHED | debate.round.0.opinion | None
+== task B
+   API says: matcher = WAITING | state = PLANNING
+   opinions stored:
+0
+   matcher harness log:
+      INVALID_OUTPUT | debate.round.0.opinion | TASK_MISMATCH
+== task C
+   API says: matcher = WAITING | state = PLANNING
+   opinions stored:
+0
+   matcher harness log:
+      LATE_DROPPED | debate.round.0.opinion | took longer than 15s
+
+== Notes
+- The agent here is a STAND-IN matcher written for this run (it ranks the pool alphabetically); the real matcher is US-26. The "parser" is a script that publishes ai.requests.parsed. There is no chair, so the evidence stops at "the matcher's opinion was or was not sent and recorded"; "the chair proceeds without it" is not shown.
+- Task B: the harness caught the injected fault (the message no longer belonged to its task), logged INVALID_OUTPUT and sent nothing; the API still shows matcher = WAITING and no opinion is stored.
+- Task C: the injected 20 s delay passed the 15 s deadline, so the late output was dropped (LATE_DROPPED), not sent. The spec says late messages should be stored and flagged late:true; the payload contract rejects extra fields, so a late message is dropped and logged instead.
+- The pool id is taken from the ai.requests.parsed message itself, because the task row only learns it when the recorder processes that message a moment later.
