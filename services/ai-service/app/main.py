@@ -11,10 +11,13 @@ from api_contract import create_app
 from fastapi import FastAPI
 from platform_kit.steplog import Sink, StepLogger
 
+from .api import approvals as approvals_api
 from .api import results, stream, tasks
 from .config import Settings, load_settings
+from .domain.approvals import ApprovalService
 from .domain.requests import RequestService
 from .events.publisher import EventPublisher, KafkaEventPublisher
+from .store.approvals import ApprovalStore, MongoApprovalStore
 from .store.tasks import MongoTaskStore, TaskStore
 
 
@@ -23,6 +26,7 @@ def create_ai_app(
     settings: Settings | None = None,
     store: TaskStore | None = None,
     step_sink: Sink | None = None,
+    approvals: ApprovalStore | None = None,
 ) -> FastAPI:
     settings = settings or load_settings()
     if publisher is None:
@@ -31,15 +35,20 @@ def create_ai_app(
         publisher = KafkaEventPublisher(ValidatingProducer(settings.kafka_bootstrap, "ai-service"))
     if store is None:
         store = MongoTaskStore.connect(settings)
+        approvals = approvals or MongoApprovalStore(store.tasks.database)
         try:
             store.ensure_indexes()
+            approvals.ensure_indexes()
         except Exception:  # Mongo not up yet: the first request will say so (503); indexes are retried at next start
             pass
     app = create_app("ai-service", readiness_checks={})
     app.state.settings, app.state.tasks = settings, store
     app.state.requests = RequestService(publisher, store, StepLogger("ai-service", step_sink),
                                         fault_injection=settings.fault_injection)
+    steps = StepLogger("ai-service", step_sink)
+    app.state.approvals = ApprovalService(publisher, store, approvals, steps)
     app.include_router(tasks.router)
+    app.include_router(approvals_api.router)
     app.include_router(results.router)
     app.include_router(stream.router)
     return app
