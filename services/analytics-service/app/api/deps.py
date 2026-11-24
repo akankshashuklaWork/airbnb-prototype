@@ -25,3 +25,14 @@ def get_optional_caller(request: Request) -> Caller | None:
 
 def trace_id_of(request: Request) -> str:
     return get_trace_id(request)
+
+
+def get_caller(request: Request) -> Caller:
+    caller = get_optional_caller(request)
+    if caller is None:
+        raise ApiError.unauthenticated()
+    return caller
+
+
+def get_store(request: Request):
+    return request.app.state.store

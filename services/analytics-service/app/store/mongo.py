@@ -1,0 +1,69 @@
+"""MongoDB access: the step_log writer and the trace timeline reader (database-design: event_log, step_log).
+
+Written by this service: step_log. Written by the analytics logger (US-24): event_log. This service only reads that one.
+"""
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from typing import Any, Protocol
+
+from ..config import Settings
+
+
+class TraceStore(Protocol):
+    def write_step(self, record: dict[str, Any]) -> None: ...
+    def timeline(self, trace_id: str) -> list[dict[str, Any]]: ...
+
+
+def to_datetime(value: Any) -> datetime:
+    """Accept a BSON date or an ISO-8601 string (event_log may hold either). Always returns an aware UTC datetime."""
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00")).astimezone(UTC)
+
+
+def to_iso(value: Any) -> str:
+    return to_datetime(value).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def merge_timeline(events: list[dict[str, Any]], steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One ordered list. Payloads are left out on purpose: a trace shows what happened and when, not guest data."""
+    rows = [
+        {
+            "source": "event_log", "timestamp": to_iso(e["timestamp"]), "event_type": e.get("event_type"),
+            "topic": e.get("topic"), "actor_id": e.get("actor_id"), "entity": e.get("entity"),
+            "idempotency_key": e.get("idempotency_key"),
+        }
+        for e in events
+    ] + [
+        {
+            "source": "step_log", "timestamp": to_iso(s["timestamp"]), "event_type": s.get("event_type"),
+            "service": s.get("service"), "status": s.get("status"), "latency_ms": s.get("latency_ms"),
+            "error": s.get("error"),
+        }
+        for s in steps
+    ]
+    return sorted(rows, key=lambda r: (to_datetime(r["timestamp"]), r["source"] != "event_log"))
+
+
+class MongoStore:
+    def __init__(self, database):
+        self.step_log = database["step_log"]
+        self.event_log = database["event_log"]
+
+    @classmethod
+    def connect(cls, settings: Settings) -> MongoStore:
+        from pymongo import MongoClient
+
+        # Lazy: constructing the client does not connect, so importing/creating the app never needs a database.
+        client = MongoClient(settings.mongo_url, serverSelectionTimeoutMS=settings.mongo_timeout_ms, tz_aware=True)
+        return cls(client[settings.mongo_db])
+
+    def write_step(self, record: dict[str, Any]) -> None:
+        # Stored as a real date so the 14-day TTL index on step_log.timestamp can expire it (it ignores strings).
+        self.step_log.insert_one({**record, "timestamp": to_datetime(record["timestamp"])})
+
+    def timeline(self, trace_id: str) -> list[dict[str, Any]]:
+        events = list(self.event_log.find({"trace_id": trace_id}, {"_id": 0, "payload": 0}))
+        steps = list(self.step_log.find({"trace_id": trace_id}, {"_id": 0}))
+        return merge_timeline(events, steps)
