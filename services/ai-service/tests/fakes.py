@@ -50,3 +50,43 @@ class MemoryTaskStore:
 
     def mark_published(self, task_id):
         self.rows[task_id]["published"] = True
+
+
+class MemoryRecorderStore:
+    """Same behaviour as MongoRecorderStore; test_recorder.py runs every check on both."""
+
+    def __init__(self, tasks=None):
+        self.tasks = tasks or {}
+        self.messages: list[dict[str, Any]] = []
+
+    def add_message(self, row):
+        if any(m["idempotency_key"] == row["idempotency_key"] for m in self.messages):
+            return False
+        task = self.tasks.get(row["task_id"])
+        if task:
+            task["message_seq"] = task.get("message_seq", 0) + 1
+        self.messages.append({**row, "seq": task["message_seq"] if task else None})
+        return True
+
+    def advance(self, task_id, state, at, reason):
+        from app.recorder.store import ORDER
+
+        task = self.tasks.get(task_id)
+        if task and task["state"] in ORDER[: ORDER.index(state)]:
+            task["state"] = state
+            task["state_history"].append({"state": state, "at": at.isoformat(), "reason": reason})
+
+    def update_task(self, task_id, fields, maximum=None):
+        task = self.tasks.get(task_id)
+        if not task:
+            return
+        for path, value in fields.items():
+            target = task
+            for part in path.split(".")[:-1]:
+                target = target.setdefault(part, {})
+            target[path.split(".")[-1]] = value
+        for key, value in (maximum or {}).items():
+            task[key] = max(task.get(key, value), value)
+
+    def count_messages(self, task_id, event_type):
+        return sum(1 for m in self.messages if m["task_id"] == task_id and m["event_type"] == event_type)

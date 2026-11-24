@@ -1,0 +1,49 @@
+US-33 part 3 real run 2026-11-24T19:12:11Z: ai-service :8007 + app.recorder.run + real Kafka + real MongoDB :27018 (fresh db us33p3)
+ai.results.dlq messages before: 1
+== 1 guest asks (real API)
+task right after asking:
+state: WAITING | round: 0 | challenges: 0 | votes: 0 | missing: [] | result_available: False
+agents: {'parser': 'WAITING', 'matcher': 'WAITING', 'risk': 'WAITING', 'value': 'WAITING', 'auditor': 'WAITING', 'chair': 'WAITING'}
+history: ['WAITING']
+== 2 stand-in agents publish a whole debate (hand-made events: no real agents exist yet) + one garbage message
+sent 10 valid events + 1 garbage message
+== 3 the SAME API call now
+state: COMPLETED | round: 2 | challenges: 2 | votes: 3 | missing: ['value'] | result_available: True
+agents: {'parser': 'COMPLETED', 'matcher': 'COMPLETED', 'risk': 'COMPLETED', 'value': 'TIMED_OUT', 'auditor': 'COMPLETED', 'chair': 'COMPLETED'}
+history: ['WAITING', 'IN_DEBATE', 'AWAITING_APPROVAL', 'COMPLETED']
+== 4 stored messages for the task, in the order the recorder numbered them (seq, event_type, envelope timestamp minute)
+1 ai.requests.created
+2 debate.round.1.challenge
+3 debate.round.1.challenge
+4 debate.round.2.vote
+5 debate.round.2.vote
+6 debate.round.2.vote
+7 ai.results.final
+8 ai.results.explained
+9 ai.results.approval
+10 ai.requests.parsed
+11 debate.round.0.opinion
+12 debate.round.0.opinion
+== 5 the garbage message
+ai.results.dlq messages after: 2  (before: 1)
+== 6 kill -9 the recorder, publish one more challenge and one more vote while it is down, restart it
+after restart (expect challenges 3, votes 4, nothing doubled):
+state: COMPLETED | round: 2 | challenges: 2 | votes: 3 | missing: ['value'] | result_available: True
+agents: {'parser': 'COMPLETED', 'matcher': 'COMPLETED', 'risk': 'COMPLETED', 'value': 'TIMED_OUT', 'auditor': 'COMPLETED', 'chair': 'COMPLETED'}
+history: ['WAITING', 'IN_DEBATE', 'AWAITING_APPROVAL', 'COMPLETED']
+stored messages: 
+12 rows, 12 distinct seq
+
+== 6b (added by hand after the run: the 15 s wait in step 6 was too short)
+A killed consumer's seat is only released when its session times out (about 45 s by default), so the restarted recorder
+started working about a minute after the restart. The recorder log shows both late events as PROCESSED at 19:13:21Z.
+Checked again once it had caught up:
+14 rows, 14 distinct seq
+challenges 3 votes 4 state COMPLETED history ["WAITING","IN_DEBATE","AWAITING_APPROVAL","COMPLETED"]
+
+== Findings the run showed
+- Cross-topic order: Kafka keeps order only inside one topic. In step 4 the recorder numbered the messages by the order it
+  READ them, so ai.requests.parsed and the opinions got seq 10 to 12 although they were published first. The final task
+  state is right (it can only move forward), but state_history skipped PLANNING because the parsed message arrived after
+  the later ones. The messages carry their own timestamps, so replay/trace order should sort by envelope timestamp, not seq.
+- The agent status for auditor and chair is set from their round-2 vote and the final result.
