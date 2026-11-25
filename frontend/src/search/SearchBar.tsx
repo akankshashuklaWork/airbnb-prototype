@@ -2,11 +2,11 @@ import { Minus, Plus, Search as SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../lib/cn";
 import { DateRangePicker } from "../ui";
+import { CityCombobox } from "./CityCombobox";
 import { MAX_GUESTS, MAX_NIGHTS, summary, today, validate, type Search } from "./params";
 
 type Part = "where" | "in" | "out" | "guests";
 const NEXT: Record<Part, Part | null> = { where: "in", in: "out", out: "guests", guests: null };
-const INPUT = "min-h-11 w-full rounded-md border border-line-input bg-surface px-3 text-body text-ink";
 
 /** Desktop segmented search: Where, Check-in, Check-out, Guests, Search (ui-spec 9). Each part opens a small panel under
  *  it. Tab moves between the parts, Enter on a field moves to the next one, Esc closes the panel and gives focus back. */
@@ -89,9 +89,7 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
         </button>
       </div>
       {dialog("where", "Where", (
-        <input aria-label="Where" className={INPUT} placeholder="City" maxLength={80} value={draft.city}
-          onChange={(e) => setDraft({ ...draft, city: e.target.value })}
-          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), advance("where"))} />
+        <CityCombobox label="Where" value={draft.city} onChange={(city) => setDraft({ ...draft, city })} onDone={() => advance("where")} />
       ))}
       {(open === "in" || open === "out") && (
         <div id="search-dates" ref={panel} role="dialog" aria-label="Dates"

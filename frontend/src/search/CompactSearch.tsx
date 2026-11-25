@@ -2,6 +2,7 @@ import { Search as SearchIcon, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { Button, IconButton, TextField } from "../ui";
+import { CityCombobox } from "./CityCombobox";
 import { MAX_GUESTS, summary, today, validate, type Search } from "./params";
 
 /** Small screens: one rounded pill ("Where to? · Dates · Guests") that opens a full-screen sheet with the same fields
@@ -56,8 +57,10 @@ export function CompactSearch({ value, onSearch }: { value: Search; onSearch: (s
           </div>
           <form onSubmit={(e) => (e.preventDefault(), submit())} className="flex flex-1 flex-col">
             <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
-              <TextField label="Where" placeholder="City" maxLength={80} value={draft.city}
-                onChange={(e) => setDraft({ ...draft, city: e.target.value })} />
+              <div className="flex flex-col gap-1.5">
+                <span className="text-small font-medium text-ink">Where</span>
+                <CityCombobox label="Where" value={draft.city} onChange={(city) => setDraft({ ...draft, city })} />
+              </div>
               <TextField label="Check-in" type="date" min={today()} value={draft.checkIn}
                 onChange={(e) => setDraft({ ...draft, checkIn: e.target.value, checkOut: draft.checkOut > e.target.value ? draft.checkOut : "" })} />
               <TextField label="Check-out" type="date" min={draft.checkIn || today()} value={draft.checkOut}

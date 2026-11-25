@@ -1,13 +1,15 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ok, server } from "../test/helpers";
 import { configureAxe } from "vitest-axe";
 import { CompactSearch } from "./CompactSearch";
 import { HeaderSearch } from "./HeaderSearch";
 import { SearchBar } from "./SearchBar";
 import { EMPTY, MAX_NIGHTS, readSearch, summary, toQuery, validate, type Search } from "./params";
 
+beforeEach(() => server({ "/properties/facets": () => ok({ cities: [] }) })); // these tests are not about suggestions
 const axe = configureAxe({ rules: { region: { enabled: false } } });
 const IN = "2099-01-10";
 const OUT = "2099-01-12";
@@ -57,7 +59,7 @@ describe("desktop SearchBar", () => {
     expect(where).toHaveFocus();
     await user.keyboard("{Enter}");
     expect(where).toHaveAttribute("aria-expanded", "true");
-    const input = screen.getByRole("textbox", { name: "Where" });
+    const input = screen.getByRole("combobox", { name: "Where" });
     expect(input).toHaveFocus();
     await user.keyboard("Lisbon{Enter}");
     expect(screen.getByRole("dialog", { name: "Dates" })).toBeInTheDocument();
@@ -202,7 +204,7 @@ describe("HeaderSearch", () => {
     expect(within(bar).getByRole("button", { name: /Where: Paris/ })).toBeInTheDocument();
     expect(within(bar).getByRole("button", { name: /Guests: 3 guests/ })).toBeInTheDocument();
     await user.click(within(bar).getByRole("button", { name: /Where/ }));
-    await user.clear(screen.getByRole("textbox", { name: "Where" }));
+    await user.clear(screen.getByRole("combobox", { name: "Where" }));
     await user.keyboard("Rome");
     await user.click(within(bar).getByRole("button", { name: "Search" }));
     expect(screen.getByTestId("where")).toHaveTextContent("/?city=Rome&guests=3");
