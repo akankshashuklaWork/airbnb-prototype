@@ -1,7 +1,8 @@
 import { Minus, Plus, Search as SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../lib/cn";
-import { MAX_GUESTS, summary, today, validate, type Search } from "./params";
+import { DateRangePicker } from "../ui";
+import { MAX_GUESTS, MAX_NIGHTS, summary, today, validate, type Search } from "./params";
 
 type Part = "where" | "in" | "out" | "guests";
 const NEXT: Record<Part, Part | null> = { where: "in", in: "out", out: "guests", guests: null };
@@ -20,7 +21,8 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
 
   useEffect(() => setDraft(value), [value]); // the address changed (back button, new search elsewhere)
   useEffect(() => {
-    panel.current?.querySelector<HTMLElement>("input, button")?.focus();
+    const p = panel.current;
+    (p?.querySelector<HTMLElement>('[tabindex="0"]') ?? p?.querySelector<HTMLElement>("input, button"))?.focus();
   }, [open]);
   useEffect(() => {
     const away = (e: MouseEvent) => !root.current?.contains(e.target as Node) && setOpen(null);
@@ -51,7 +53,7 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
       aria-label={`${name}: ${text}`}
       aria-haspopup="dialog"
       aria-expanded={open === part}
-      aria-controls={open === part ? `search-${part}` : undefined}
+      aria-controls={open === part ? `search-${part === "in" || part === "out" ? "dates" : part}` : undefined}
       onClick={() => setOpen(open === part ? null : part)}
       className={cn(
         "flex min-h-12 flex-col justify-center rounded-full px-3 text-left hover:bg-surface-muted xl:px-4",
@@ -91,15 +93,13 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
           onChange={(e) => setDraft({ ...draft, city: e.target.value })}
           onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), advance("where"))} />
       ))}
-      {dialog("in", "Check-in", (
-        <input aria-label="Check-in date" type="date" className={INPUT} min={today()} value={draft.checkIn}
-          onChange={(e) => (setDraft({ ...draft, checkIn: e.target.value, checkOut: draft.checkOut > e.target.value ? draft.checkOut : "" }),
-            e.target.value && setOpen("out"))} />
-      ))}
-      {dialog("out", "Check-out", (
-        <input aria-label="Check-out date" type="date" className={INPUT} min={draft.checkIn || today()} value={draft.checkOut}
-          onChange={(e) => (setDraft({ ...draft, checkOut: e.target.value }), e.target.value && setOpen("guests"))} />
-      ))}
+      {(open === "in" || open === "out") && (
+        <div id="search-dates" ref={panel} role="dialog" aria-label="Dates"
+          className="absolute left-0 top-full z-50 mt-2 rounded-xl border border-line bg-surface p-4 shadow-lg">
+          <DateRangePicker start={draft.checkIn} end={draft.checkOut} min={today()} maxNights={MAX_NIGHTS}
+            onChange={(checkIn, checkOut) => (setDraft({ ...draft, checkIn, checkOut }), setOpen(checkOut ? "guests" : "out"))} />
+        </div>
+      )}
       {dialog("guests", "Guests", (
         <div role="group" aria-label="Number of guests" className="flex items-center justify-between">
           <span className="text-body text-ink">Guests</span>

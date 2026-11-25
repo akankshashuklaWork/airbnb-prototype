@@ -1,0 +1,19 @@
+US-42 calendar (DateRangePicker) in real Google Chrome, desktop 1280 and a touch phone 390, 2026-11-25T01:43:04Z
+Scripts: docs/evidence/S3/us42-browser-check-calendar.mjs (the walk-through below) and frontend/e2e/header-search.e2e.mjs (npm run e2e, with assertions)
+
+Check-in opens the Dates panel: true | heading: November 2026 | focus on: Wednesday, November 25, 2026
+panel on screen: x 286..608 of 1280, y bottom 435 of 800 | past days disabled: true
+Enter on a day -> status: Check-in Dec 2. Now choose check-out.
+   still the Dates panel, focus on a day: true | Wednesday, December 2, 2026, check-in
+second Enter picks the check-out -> the Guests panel opened: true | pill: Check-in: Dec 2 / Check-out: Dec 5
+Search wrote: ?check_in=2026-12-02&check_out=2026-12-05
+after a reload the calendar shows the chosen stay: Dec 2 to Dec 5, 3 nights
+Next month -> January 2027
+two months later, a day more than 30 nights away is disabled with its reason: Sunday, January 31, 2027, unavailable: more than 30 nights
+sideways overflow: false
+phone sheet date fields are native date inputs: null 2
+
+== Notes
+- Clicking Check-in while the Dates panel is open closes it (the same toggle as the other parts). My first run of this script clicked twice and mistook that for a bug in the calendar.
+- On the phone the sheet keeps the browser's own date fields (two native date inputs): the system date picker is the better control on a phone.
+- Screenshots: us42-calendar.png, us42-calendar-range.png (a month where every day is beyond 30 nights from the chosen check-in).
