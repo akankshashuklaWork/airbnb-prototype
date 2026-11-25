@@ -97,13 +97,13 @@ def one_run(case: str, messages: int) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--messages", type=int, default=3000)
-    ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     runs = []
-    for case in CASES:
-        for _ in range(args.repeats):
+    for _ in range(args.repeats):  # the cases take turns, so warm-up and drift do not favour whichever runs last
+        for case in CASES:
             run = one_run(case, args.messages)
             runs.append(run)
             print({k: v for k, v in run.items() if k != "series"}, flush=True)
