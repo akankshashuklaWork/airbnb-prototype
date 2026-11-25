@@ -15,6 +15,10 @@ Sort = Literal["rating_desc", "price_asc", "price_desc"]
 MAX_NIGHTS = 30
 
 
+class FacetsRequest(StrictModel):
+    city: str | None = Field(default=None, min_length=1, max_length=80)  # what the guest has typed so far (a prefix)
+
+
 class SearchRequest(StrictModel):
     city: str | None = Field(default=None, min_length=1, max_length=80)
     check_in: date | None = None

@@ -10,7 +10,7 @@ from ..domain.listings import ListingService
 from ..domain.security import Claims
 from ..models.availability import AvailabilityRequest
 from ..models.property import PropertyCreate, PropertyRef, PropertyUpdate
-from ..models.search import SearchRequest
+from ..models.search import FacetsRequest, SearchRequest
 from .deps import get_claims, get_optional_claims, get_service
 
 router = APIRouter(tags=["properties"])
@@ -44,6 +44,11 @@ def search_properties(body: SearchRequest, request: Request, response: Response,
     rows, total, meta = service.search(claims, body)
     response.headers["X-Cache"] = meta["cache"]
     return {**paged(request, rows, page=body.page, page_size=body.page_size, total=total), "meta": meta}
+
+
+@router.post("/properties/facets")
+def facets(body: FacetsRequest, request: Request, service: Service):
+    return ok(request, service.facets(body))  # public: search suggestions and filter bounds
 
 
 @router.post("/properties/availability")

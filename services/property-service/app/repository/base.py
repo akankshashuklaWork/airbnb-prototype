@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
+from decimal import Decimal
 from typing import Any, Protocol
 
 from ..models.property import Property
@@ -53,6 +54,19 @@ class NotAHostBlock(Exception):
 
 class ReservationMismatch(Exception):
     """The reservation_id already holds different nights, or was released: a retry must repeat the same request."""
+
+
+MAX_CITIES = 20  # suggestions, not a directory
+
+
+@dataclass(frozen=True)
+class Facets:
+    """What exists among the ACTIVE listings, for search suggestions and filter bounds (docs/api-specification.md 3)."""
+
+    cities: list[tuple[str, str, int]]  # city, state, how many listings; most listings first
+    types: list[tuple[str, int]]
+    price: tuple[Decimal, Decimal] | None  # lowest and highest nightly price, None when nothing matches
+    capacity_max: int | None
 
 
 @dataclass(frozen=True)
@@ -114,6 +128,8 @@ class PropertyRepository(Protocol):
 
     def search(self, criteria: SearchCriteria) -> tuple[list[Property], int]:
         """One page of matching listings in the requested order, plus the total number of matches."""
+
+    def facets(self, city_prefix: str | None) -> Facets: ...
 
     def ping(self) -> None:
         """Raises if the database is unreachable (used by /ready)."""

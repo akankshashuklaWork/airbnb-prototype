@@ -5,13 +5,13 @@ import time
 import uuid
 from datetime import UTC, datetime
 from decimal import Decimal
-from typing import Any
+from typing import Any, get_args
 
 from api_contract import ApiError, ErrorCode
 from event_contracts import make_envelope, message_key, validate_envelope
 
-from ..models.property import Property, PropertyCreate, PropertyUpdate
-from ..models.search import SearchCriteria, SearchRequest
+from ..models.property import Amenity, Property, PropertyCreate, PropertyUpdate
+from ..models.search import FacetsRequest, SearchCriteria, SearchRequest
 from ..repository.base import OutboxEvent, PropertyRepository, StaleVersion
 from .security import Claims
 
@@ -79,6 +79,17 @@ class ListingService:
         rows = [self._search_row(p, req) for p in props]
         # No cache yet: every search goes to MySQL, so the honest value is BYPASS. US-15 adds HIT/MISS.
         return rows, total, {"cache": "BYPASS", "took_ms": took_ms, "strategy": "mysql_indexed"}
+
+    def facets(self, req: FacetsRequest) -> dict[str, Any]:
+        """Public. The guest's typed text narrows the lists; the amenity vocabulary is always the whole one."""
+        f = self.repo.facets(req.city)
+        return {
+            "cities": [{"city": c, "state": st, "count": n} for c, st, n in f.cities],
+            "property_types": [{"type": t, "count": n} for t, n in f.types],
+            "amenities": list(get_args(Amenity)),
+            "price": {"min": float(f.price[0]), "max": float(f.price[1])} if f.price else None,
+            "capacity": {"max": f.capacity_max},
+        }
 
     @staticmethod
     def _search_row(p: Property, req: SearchRequest) -> dict[str, Any]:

@@ -3,17 +3,20 @@ from __future__ import annotations
 
 import threading
 import uuid
+from collections import Counter
 from datetime import date, timedelta
 from typing import Any
 
 from ..models.property import Property
 from ..models.search import SearchCriteria
 from .base import (
+    MAX_CITIES,
     AvailabilityEventBuilder,
     AvailabilityView,
     BlockNotFound,
     DatesUnavailable,
     EventBuilder,
+    Facets,
     NotAHostBlock,
     OutboxEvent,
     ReservationMismatch,
@@ -144,6 +147,18 @@ class InMemoryPropertyRepository:
             c.min_rating is None or p.rating >= c.min_rating,
             c.host_id is None or p.host_id == c.host_id,
         ))
+
+    def facets(self, city_prefix: str | None) -> Facets:
+        live = [p for p in self.properties.values() if p.status == "ACTIVE"
+                and (city_prefix is None or p.city.casefold().startswith(city_prefix.casefold()))]
+        cities = Counter((p.city, p.state) for p in live)
+        types = Counter(p.property_type for p in live)
+        return Facets(
+            cities=sorted(((c, st, n) for (c, st), n in cities.items()), key=lambda r: (-r[2], r[0], r[1]))[:MAX_CITIES],
+            types=sorted(types.items(), key=lambda r: (-r[1], r[0])),
+            price=(min(p.nightly_price for p in live), max(p.nightly_price for p in live)) if live else None,
+            capacity_max=max((p.capacity for p in live), default=None),
+        )
 
     def ping(self) -> None:
         return None
