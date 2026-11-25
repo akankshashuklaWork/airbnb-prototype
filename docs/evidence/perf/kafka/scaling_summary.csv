@@ -1,0 +1,4 @@
+case,runs,median_msgs_per_s_after_first,median_seconds_total,median_seconds_to_first_message
+1 consumer,3,256,12.75,1.02
+"3 consumers, one group",3,1071,3.58,0.78
+"2 groups, 1 consumer each",3,528,6.45,0.78
