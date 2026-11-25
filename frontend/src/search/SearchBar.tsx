@@ -1,6 +1,7 @@
 import { Minus, Plus, Search as SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "../lib/cn";
+import { CityCombobox } from "./CityCombobox";
 import { MAX_GUESTS, summary, today, validate, type Search } from "./params";
 
 type Part = "where" | "in" | "out" | "guests";
@@ -87,9 +88,7 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
         </button>
       </div>
       {dialog("where", "Where", (
-        <input aria-label="Where" className={INPUT} placeholder="City" maxLength={80} value={draft.city}
-          onChange={(e) => setDraft({ ...draft, city: e.target.value })}
-          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), advance("where"))} />
+        <CityCombobox label="Where" value={draft.city} onChange={(city) => setDraft({ ...draft, city })} onDone={() => advance("where")} />
       ))}
       {dialog("in", "Check-in", (
         <input aria-label="Check-in date" type="date" className={INPUT} min={today()} value={draft.checkIn}

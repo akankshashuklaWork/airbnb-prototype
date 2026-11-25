@@ -1,0 +1,38 @@
+US-42 city suggestions (Where combobox) in real Google Chrome (desktop 1280 and a touch phone 390) via the Vite proxy, against the real property-service (with the new POST /properties/facets) on real MySQL, 2026-11-24T23:24:08Z
+Script: docs/evidence/S3/us42-browser-check-where.mjs
+
+desktop: focus in Where, no typing yet -> [
+  'Oracle City 5d9c347c, CA 52 places',
+  'Oracle City 5e2438ae, CA 52 places',
+  'San Jose, CA 23 places',
+  'San Francisco, CA 2 places',
+  'Austin, CA 1 place',
+  'Santa Cruz, CA 1 place'
+]
+   the list is on top of the page (not covered): true
+   typed 'san f' -> [ 'San Francisco, CA 2 places' ]
+   ArrowDown: active option = San Francisco, CA 2 places | aria-activedescendant set: true
+   Enter: pill reads Where: San Francisco | focus moved to: Check-in date
+   Esc #1: list closed = true | panel still open = true
+   Esc #2: panel closed = true | focus back on: Where: San Francisco
+   keyboard-only search -> ?city=Oracle+City+5e2438ae&check_in=2026-12-04&check_out=2026-12-06
+suggestions endpoint down: typing still works, Enter moves on -> Check-in date | list shown: false | pill: Where: Lisbon
+
+phone sheet: Where suggestions -> [
+  'Oracle City 5d9c347c, CA 52 places',
+  'Oracle City 5e2438ae, CA 52 places',
+  'San Jose, CA 23 places',
+  'San Francisco, CA 2 places',
+  'Austin, CA 1 place',
+  'Santa Cruz, CA 1 place'
+]
+   the list is fully on top and inside the screen: true | last option bottom 420 of 844
+   tap Santa Cruz -> field = Santa Cruz | list closed: true | sheet still open: true
+   Esc #1 closes only the list (sheet open): true
+   Esc #2 closes the sheet: true
+sideways overflow: false
+
+== Notes
+- The city list is the local development database: the 'Oracle City ...' rows are leftovers of earlier test runs, and 4 demo listings were added for this run and deleted afterwards.
+- The facets endpoint is a separate PR (feature/s3-facets); this run used its code. Merged without it the search bar still works: the field is then a plain text box (the 'endpoint down' line above shows that case).
+- Screenshots: us42-where-list.png, us42-where-list-phone.png.

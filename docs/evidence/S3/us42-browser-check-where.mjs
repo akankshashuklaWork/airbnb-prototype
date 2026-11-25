@@ -1,0 +1,76 @@
+import { chromium } from "playwright-core";
+const out = process.argv[2];
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
+const log = (...a) => console.log(...a);
+const opts = (p) => p.getByRole("option").allInnerTexts().then((a) => a.map((t) => t.replace(/\s+/g, " ")));
+const future = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const active = (p) => p.evaluate(() => document.activeElement?.getAttribute("aria-label"));
+const onTop = (p, locator) => locator.evaluate((el) => { const r = el.getBoundingClientRect(); const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return el === hit || el.contains(hit); });
+
+// ---------------- desktop
+let ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+let page = await ctx.newPage();
+await page.goto("http://localhost:5173/");
+await page.getByRole("button", { name: /^Where/ }).click();
+await page.getByRole("option").first().waitFor();
+log("desktop: focus in Where, no typing yet ->", await opts(page));
+log("   the list is on top of the page (not covered):", await onTop(page, page.getByRole("option").first()));
+await page.screenshot({ path: `${out}/us42-where-list.png`, clip: { x: 0, y: 0, width: 1280, height: 420 } });
+await page.keyboard.type("san f");
+await page.waitForFunction(() => document.querySelectorAll('[role=option]').length === 1);
+log("   typed 'san f' ->", await opts(page));
+await page.keyboard.press("ArrowDown");
+log("   ArrowDown: active option =", await page.getByRole("option", { selected: true }).innerText().then((t) => t.replace(/\s+/g, " ")), "| aria-activedescendant set:", !!(await page.getByRole("combobox", { name: "Where" }).getAttribute("aria-activedescendant")));
+await page.keyboard.press("Enter");
+log("   Enter: pill reads", await page.getByRole("button", { name: /^Where/ }).getAttribute("aria-label"), "| focus moved to:", await active(page));
+await page.getByRole("button", { name: /^Where/ }).click();
+await page.getByRole("option").first().waitFor();
+await page.keyboard.press("Escape");
+log("   Esc #1: list closed =", (await page.getByRole("option").count()) === 0, "| panel still open =", await page.getByRole("dialog", { name: "Where" }).isVisible());
+await page.keyboard.press("Escape");
+log("   Esc #2: panel closed =", (await page.getByRole("dialog").count()) === 0, "| focus back on:", await active(page));
+// keyboard only, start to finish
+await page.reload();
+for (let i = 0; i < 6 && !(await active(page))?.startsWith("Where"); i++) await page.keyboard.press("Tab");
+await page.keyboard.press("Enter");
+await page.getByRole("option").first().waitFor();
+await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowDown"); await page.keyboard.press("Enter");
+await page.getByLabel("Check-in date").fill(future(10));
+await page.getByLabel("Check-out date").fill(future(12));
+await page.keyboard.press("Escape");
+await page.getByRole("button", { name: "Search", exact: true }).click();
+await page.waitForURL(/city=/);
+log("   keyboard-only search ->", new URL(page.url()).search);
+await ctx.close();
+// failure: the suggestions endpoint is down
+ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+page = await ctx.newPage();
+await page.route("**/properties/facets", (r) => r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: { code: "DATABASE_UNAVAILABLE", message: "down" } }) }));
+await page.goto("http://localhost:5173/");
+await page.getByRole("button", { name: /^Where/ }).click();
+await page.keyboard.type("Lisbon");
+await page.waitForTimeout(500);
+await page.keyboard.press("Enter");
+log("suggestions endpoint down: typing still works, Enter moves on ->", await active(page), "| list shown:", (await page.getByRole("option").count()) > 0, "| pill:", await page.getByRole("button", { name: /^Where/ }).getAttribute("aria-label"));
+await ctx.close();
+
+// ---------------- phone sheet
+ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+page = await ctx.newPage();
+await page.goto("http://localhost:5173/");
+await page.getByRole("button", { name: /Where to\?/ }).tap();
+await page.getByRole("option").first().waitFor();
+log("\nphone sheet: Where suggestions ->", await opts(page));
+log("   the list is fully on top and inside the screen:", await onTop(page, page.getByRole("option").first()), "| last option bottom", Math.round((await page.getByRole("option").last().boundingBox()).y + (await page.getByRole("option").last().boundingBox()).height), "of 844");
+await page.screenshot({ path: `${out}/us42-where-list-phone.png` });
+await page.getByRole("option", { name: /Santa Cruz/ }).tap();
+log("   tap Santa Cruz -> field =", await page.getByRole("combobox", { name: "Where" }).inputValue(), "| list closed:", (await page.getByRole("option").count()) === 0, "| sheet still open:", await page.getByRole("dialog").isVisible());
+await page.getByRole("combobox", { name: "Where" }).fill("");
+await page.getByRole("combobox", { name: "Where" }).focus();
+await page.getByRole("option").first().waitFor();
+await page.keyboard.press("Escape");
+log("   Esc #1 closes only the list (sheet open):", await page.getByRole("dialog").isVisible());
+await page.keyboard.press("Escape");
+log("   Esc #2 closes the sheet:", (await page.getByRole("dialog").count()) === 0);
+log("sideways overflow:", await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth));
+await browser.close();
