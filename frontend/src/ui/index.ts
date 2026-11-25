@@ -11,6 +11,7 @@ export {
   type AgentStatus,
 } from "./StatusPill";
 export { Rating, Price, formatUsd } from "./RatingPrice";
+export { DateRangePicker } from "./DateRangePicker";
 export { Skeleton, PropertyCardSkeleton, EmptyState, ErrorState } from "./States";
 export { PropertyCard, type PropertyCardProps } from "./PropertyCard";
 export { SkipLink, Header, Footer } from "./Layout";

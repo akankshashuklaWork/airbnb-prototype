@@ -126,14 +126,14 @@ describe("CityCombobox", () => {
 });
 
 describe("in the search bars", () => {
-  it("desktop: picking a suggestion fills Where and moves on to Check-in, and Esc after the list closes the panel", async () => {
+  it("desktop: picking a suggestion fills Where and opens the dates, and Esc after the list closes the panel", async () => {
     const user = userEvent.setup();
     const onSearch = vi.fn();
     render(<SearchBar value={EMPTY} onSearch={onSearch} />);
     await user.click(screen.getByRole("button", { name: /Where/ }));
     await waitFor(() => expect(options()).toHaveLength(3));
     await user.keyboard("{ArrowDown}{Enter}");
-    expect(screen.getByLabelText("Check-in date")).toHaveFocus();
+    expect(screen.getByRole("dialog", { name: "Dates" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Where: San Jose" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Where/ }));
     await waitFor(() => expect(options().length).toBeGreaterThan(0));

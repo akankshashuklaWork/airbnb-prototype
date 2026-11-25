@@ -1,0 +1,40 @@
+{
+  "when": "2026-11-25T01:16:18Z",
+  "seconds_per_level": 15,
+  "active_listings_matching_no_filter": 2127,
+  "workload": [
+    {
+      "city": "San Jose"
+    },
+    {
+      "city": "San Francisco",
+      "min_price": 80,
+      "max_price": 250,
+      "property_type": "APARTMENT"
+    },
+    {
+      "city": "San Jose",
+      "check_in": "2026-12-08",
+      "check_out": "2026-12-11",
+      "guests": 2
+    },
+    {
+      "amenities": [
+        "wifi",
+        "kitchen"
+      ],
+      "min_rating": 4,
+      "sort": "price_asc"
+    },
+    {
+      "page": 3,
+      "page_size": 20
+    }
+  ],
+  "machine": {
+    "platform": "macOS-15.8.1-x86_64-i386-64bit",
+    "python": "3.12.13",
+    "cpus": 16
+  },
+  "note": "service: uvicorn, one worker, no cache (US-15 not built); MySQL 8 in Docker; client on the same machine"
+}

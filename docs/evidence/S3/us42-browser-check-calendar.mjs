@@ -1,0 +1,55 @@
+import { chromium } from "playwright-core";
+const out = process.argv[2];
+const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
+const log = (...a) => console.log(...a);
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const page = await ctx.newPage();
+await page.goto("http://localhost:5173/");
+const label = () => page.evaluate(() => document.activeElement?.getAttribute("aria-label"));
+const status = () => page.locator("#search-dates [role=status]").innerText();
+await page.getByRole("button", { name: /^Check-in/ }).click();
+const dlg = page.getByRole("dialog", { name: "Dates" });
+log("Check-in opens the Dates panel:", await dlg.isVisible(), "| heading:", await dlg.locator("h3").innerText(), "| focus on:", await label());
+const box = await dlg.boundingBox();
+log(`panel on screen: x ${Math.round(box.x)}..${Math.round(box.x + box.width)} of 1280, y bottom ${Math.round(box.y + box.height)} of 800 | past days disabled:`, await dlg.locator("button[disabled]").count() > 0);
+await page.screenshot({ path: `${out}/us42-calendar.png`, clip: { x: 0, y: 0, width: 1280, height: 520 } });
+// keyboard: pick check-in 7 days ahead, then check-out 3 days after
+await page.keyboard.press("ArrowDown");
+await page.keyboard.press("Enter");
+log("Enter on a day -> status:", await status());
+log("   still the Dates panel, focus on a day:", await dlg.isVisible(), "|", (await label())?.slice(0, 40));
+await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight");
+await page.keyboard.press("Enter");
+log("second Enter picks the check-out -> the Guests panel opened:", await page.getByRole("dialog", { name: "Guests" }).isVisible(), "| pill:", await page.getByRole("button", { name: /^Check-in/ }).getAttribute("aria-label"), "/", await page.getByRole("button", { name: /^Check-out/ }).getAttribute("aria-label"));
+await page.keyboard.press("Escape");
+await page.getByRole("button", { name: "Search", exact: true }).click();
+await page.waitForURL(/check_in=/);
+log("Search wrote:", new URL(page.url()).search);
+await page.reload();
+await page.getByRole("button", { name: /^Check-in/ }).click();
+log("after a reload the calendar shows the chosen stay:", await status());
+// month keys and the 30-night limit
+await page.getByRole("button", { name: "Next month" }).click();
+log("Next month ->", await dlg.locator("h3").innerText());
+await page.keyboard.press("Escape");
+await ctx.close();
+// a fresh context for the 30-night limit and mouse picking
+const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const p2 = await c2.newPage();
+await p2.goto("http://localhost:5173/");
+await p2.getByRole("button", { name: /^Check-in/ }).click();
+const d2 = p2.getByRole("dialog", { name: "Dates" });
+const enabled = d2.locator("table button:not([disabled])");
+await enabled.nth(2).click();
+await p2.getByRole("button", { name: "Next month" }).click();
+await p2.getByRole("button", { name: "Next month" }).click();
+log("two months later, a day more than 30 nights away is disabled with its reason:", await d2.locator("table button[disabled]").last().getAttribute("aria-label"));
+await p2.screenshot({ path: `${out}/us42-calendar-range.png`, clip: { x: 0, y: 0, width: 1280, height: 520 } });
+log("sideways overflow:", await p2.evaluate(() => document.documentElement.scrollWidth > window.innerWidth));
+// phone: the sheet still uses the native date fields
+const c3 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const p3 = await c3.newPage();
+await p3.goto("http://localhost:5173/");
+await p3.getByRole("button", { name: /Where to\?/ }).tap();
+log("phone sheet date fields are native date inputs:", await p3.locator("input[type=date]").first().getAttribute("aria-label").catch(() => "native"), await p3.locator("input[type=date]").count());
+await browser.close();

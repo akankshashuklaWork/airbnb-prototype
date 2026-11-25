@@ -1,0 +1,80 @@
+=== 1 city / with indexes
+-> Limit: 20 row(s)  (cost=1025 rows=20) (actual time=18.1..18.1 rows=20 loops=1)
+    -> Sort: p.rating DESC, p.nightly_price, limit input to 20 row(s) per chunk  (cost=1025 rows=10033) (actual time=18.1..18.1 rows=20 loops=1)
+        -> Index lookup on p using idx_prop_search (status='ACTIVE', city='San Jose'), with index condition: (p.`status` = 'ACTIVE')  (cost=1025 rows=10033) (actual time=0.173..15.5 rows=5966 loops=1)
+
+
+=== 1 city / without indexes
+-> Limit: 20 row(s)  (cost=2014 rows=20) (actual time=24.7..24.7 rows=20 loops=1)
+    -> Sort: p.rating DESC, p.nightly_price, limit input to 20 row(s) per chunk  (cost=2014 rows=20066) (actual time=24.7..24.7 rows=20 loops=1)
+        -> Filter: ((p.city = 'San Jose') and (p.`status` = 'ACTIVE'))  (cost=2014 rows=20066) (actual time=0.0833..22.3 rows=5966 loops=1)
+            -> Table scan on p  (cost=2014 rows=20066) (actual time=0.0732..18.3 rows=20185 loops=1)
+
+
+=== 2 city+price+type / with indexes
+-> Limit: 20 row(s)  (cost=184 rows=20) (actual time=2.39..2.4 rows=20 loops=1)
+    -> Sort: p.rating DESC, p.nightly_price, limit input to 20 row(s) per chunk  (cost=184 rows=408) (actual time=2.39..2.39 rows=20 loops=1)
+        -> Index range scan on p using idx_prop_search over (status = 'ACTIVE' AND city = 'San Francisco' AND property_type = 'APARTMENT' AND 80.00 <= nightly_price <= 250.00), with index condition: ((p.property_type = 'APARTMENT') and (p.city = 'San Francisco') and (p.`status` = 'ACTIVE') and (p.nightly_price between 80 and 250))  (cost=184 rows=408) (actual time=0.294..2.14 rows=408 loops=1)
+
+
+=== 2 city+price+type / without indexes
+-> Limit: 20 row(s)  (cost=2078 rows=20) (actual time=40.5..40.5 rows=20 loops=1)
+    -> Sort: p.rating DESC, p.nightly_price, limit input to 20 row(s) per chunk  (cost=2078 rows=20059) (actual time=40.5..40.5 rows=20 loops=1)
+        -> Filter: ((p.property_type = 'APARTMENT') and (p.city = 'San Francisco') and (p.`status` = 'ACTIVE') and (p.nightly_price between 80 and 250))  (cost=2078 rows=20059) (actual time=0.755..39.5 rows=408 loops=1)
+            -> Table scan on p  (cost=2078 rows=20059) (actual time=0.132..33.6 rows=20185 loops=1)
+
+
+=== 3 city+dates+guests / with indexes
+-> Limit: 20 row(s)  (cost=6837 rows=20) (actual time=83.7..84 rows=20 loops=1)
+    -> Nested loop antijoin  (cost=6837 rows=52808) (actual time=83.7..84 rows=20 loops=1)
+        -> Sort: p.rating DESC, p.nightly_price  (cost=551 rows=10029) (actual time=83.6..83.6 rows=21 loops=1)
+            -> Filter: (p.capacity >= 2)  (cost=551 rows=10029) (actual time=0.234..63.2 rows=5396 loops=1)
+                -> Index lookup on p using idx_prop_search (status='ACTIVE', city='San Jose'), with index condition: (p.`status` = 'ACTIVE')  (cost=551 rows=10029) (actual time=0.232..62.5 rows=5966 loops=1)
+        -> Filter: ((n.night >= '2026-12-08') and (n.night < '2026-12-11'))  (cost=1.58 rows=5.27) (actual time=0.0173..0.0173 rows=0.0476 loops=21)
+            -> Covering index lookup on n using PRIMARY (property_id=p.property_id)  (cost=1.58 rows=5.27) (actual time=0.016..0.0167 rows=0.952 loops=21)
+
+
+=== 3 city+dates+guests / without indexes
+-> Limit: 20 row(s)  (cost=12646 rows=20) (actual time=24.7..24.8 rows=20 loops=1)
+    -> Nested loop antijoin  (cost=12646 rows=105622) (actual time=24.7..24.8 rows=20 loops=1)
+        -> Sort: p.rating DESC, p.nightly_price  (cost=2078 rows=20059) (actual time=24.6..24.6 rows=21 loops=1)
+            -> Filter: ((p.city = 'San Jose') and (p.`status` = 'ACTIVE') and (p.capacity >= 2))  (cost=2078 rows=20059) (actual time=0.0963..21 rows=5396 loops=1)
+                -> Table scan on p  (cost=2078 rows=20059) (actual time=0.0858..16.8 rows=20185 loops=1)
+        -> Filter: ((n.night >= '2026-12-08') and (n.night < '2026-12-11'))  (cost=1.74 rows=5.27) (actual time=0.00949..0.00949 rows=0.0476 loops=21)
+            -> Covering index lookup on n using PRIMARY (property_id=p.property_id)  (cost=1.74 rows=5.27) (actual time=0.00874..0.00912 rows=0.952 loops=21)
+
+
+=== 4 amenities+rating / with indexes
+-> Limit: 20 row(s)  (cost=551 rows=20) (actual time=113..113 rows=20 loops=1)
+    -> Sort: p.nightly_price, limit input to 20 row(s) per chunk  (cost=551 rows=10029) (actual time=113..113 rows=20 loops=1)
+        -> Filter: ((p.rating >= 4.00) and ((select #2) = 2))  (cost=551 rows=10029) (actual time=0.274..113 rows=441 loops=1)
+            -> Index lookup on p using idx_prop_search (status='ACTIVE'), with index condition: (p.`status` = 'ACTIVE')  (cost=551 rows=10029) (actual time=0.153..34.9 rows=20127 loops=1)
+            -> Select #2 (subquery in condition; dependent)
+                -> Aggregate: count(0)  (cost=0.386 rows=1) (actual time=0.00706..0.00708 rows=1 loops=10107)
+                    -> Filter: (a.amenity in ('wifi','kitchen'))  (cost=0.343 rows=0.433) (actual time=0.00658..0.00688 rows=0.379 loops=10107)
+                        -> Covering index lookup on a using PRIMARY (property_id=p.property_id)  (cost=0.343 rows=3.37) (actual time=0.00574..0.00648 rows=3.02 loops=10107)
+
+
+=== 4 amenities+rating / without indexes
+-> Limit: 20 row(s)  (cost=2078 rows=20) (actual time=123..123 rows=20 loops=1)
+    -> Sort: p.nightly_price, limit input to 20 row(s) per chunk  (cost=2078 rows=20059) (actual time=123..123 rows=20 loops=1)
+        -> Filter: ((p.`status` = 'ACTIVE') and (p.rating >= 4.00) and ((select #2) = 2))  (cost=2078 rows=20059) (actual time=0.118..123 rows=441 loops=1)
+            -> Table scan on p  (cost=2078 rows=20059) (actual time=0.0617..13.6 rows=20185 loops=1)
+            -> Select #2 (subquery in condition; dependent)
+                -> Aggregate: count(0)  (cost=0.386 rows=1) (actual time=0.00955..0.00958 rows=1 loops=10107)
+                    -> Filter: (a.amenity in ('wifi','kitchen'))  (cost=0.343 rows=0.433) (actual time=0.00888..0.00929 rows=0.379 loops=10107)
+                        -> Covering index lookup on a using PRIMARY (property_id=p.property_id)  (cost=0.343 rows=3.37) (actual time=0.00771..0.00874 rows=3.02 loops=10107)
+
+
+=== 5 no filter / with indexes
+-> Limit: 20 row(s)  (cost=1220 rows=20) (actual time=70.4..70.4 rows=20 loops=1)
+    -> Sort: p.rating DESC, p.nightly_price, limit input to 20 row(s) per chunk  (cost=1220 rows=10029) (actual time=70.4..70.4 rows=20 loops=1)
+        -> Index lookup on p using idx_prop_search (status='ACTIVE'), with index condition: (p.`status` = 'ACTIVE')  (cost=1220 rows=10029) (actual time=0.184..64.5 rows=20127 loops=1)
+
+
+=== 5 no filter / without indexes
+-> Limit: 20 row(s)  (cost=2078 rows=20) (actual time=19.8..19.8 rows=20 loops=1)
+    -> Sort: p.rating DESC, p.nightly_price, limit input to 20 row(s) per chunk  (cost=2078 rows=20059) (actual time=19.8..19.8 rows=20 loops=1)
+        -> Filter: (p.`status` = 'ACTIVE')  (cost=2078 rows=20059) (actual time=0.0477..14.9 rows=20127 loops=1)
+            -> Table scan on p  (cost=2078 rows=20059) (actual time=0.0458..12.3 rows=20185 loops=1)
+

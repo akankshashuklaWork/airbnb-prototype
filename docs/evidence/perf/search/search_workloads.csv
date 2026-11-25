@@ -1,0 +1,6 @@
+workload,request,client_p50_ms,service_query_p50_ms,total_matches
+1,"{""city"": ""San Jose""}",63.5,56.0,577
+2,"{""city"": ""San Francisco"", ""min_price"": 80, ""max_price"": 250, ""property_type"": ""APARTMENT""}",59.9,52.5,28
+3,"{""city"": ""San Jose"", ""check_in"": ""2026-12-08"", ""check_out"": ""2026-12-11"", ""guests"": 2}",47.6,42.5,511
+4,"{""amenities"": [""wifi"", ""kitchen""], ""min_rating"": 4, ""sort"": ""price_asc""}",63.8,58.3,55
+5,"{""page"": 3, ""page_size"": 20}",42.9,37.3,2127

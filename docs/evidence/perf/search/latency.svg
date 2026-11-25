@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="white"/>
+<text x="360.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">Search latency</text>
+<line x1="70" y1="360.0" x2="570" y2="360.0" stroke="#e5e7eb"/>
+<text x="62" y="364.0" text-anchor="end">0</text>
+<line x1="70" y1="298.0" x2="570" y2="298.0" stroke="#e5e7eb"/>
+<text x="62" y="302.0" text-anchor="end">608</text>
+<line x1="70" y1="236.0" x2="570" y2="236.0" stroke="#e5e7eb"/>
+<text x="62" y="240.0" text-anchor="end">1,216</text>
+<line x1="70" y1="174.0" x2="570" y2="174.0" stroke="#e5e7eb"/>
+<text x="62" y="178.0" text-anchor="end">1,824</text>
+<line x1="70" y1="112.0" x2="570" y2="112.0" stroke="#e5e7eb"/>
+<text x="62" y="116.0" text-anchor="end">2,432</text>
+<line x1="70" y1="50.0" x2="570" y2="50.0" stroke="#e5e7eb"/>
+<text x="62" y="54.0" text-anchor="end">3,040</text>
+<text x="70.0" y="380" text-anchor="middle">1</text>
+<text x="170.0" y="380" text-anchor="middle">5</text>
+<text x="270.0" y="380" text-anchor="middle">10</text>
+<text x="370.0" y="380" text-anchor="middle">25</text>
+<text x="470.0" y="380" text-anchor="middle">50</text>
+<text x="570.0" y="380" text-anchor="middle">100</text>
+<text x="320.0" y="406" text-anchor="middle">virtual users</text>
+<text x="16" y="210.0" transform="rotate(-90 16 210.0)" text-anchor="middle">milliseconds</text>
+<polyline points="70.0,354.7 170.0,352.4 270.0,348.3 370.0,331.2 470.0,282.0 570.0,161.7" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="70.0" cy="354.7" r="3.5" fill="#0f766e"/>
+<circle cx="170.0" cy="352.4" r="3.5" fill="#0f766e"/>
+<circle cx="270.0" cy="348.3" r="3.5" fill="#0f766e"/>
+<circle cx="370.0" cy="331.2" r="3.5" fill="#0f766e"/>
+<circle cx="470.0" cy="282.0" r="3.5" fill="#0f766e"/>
+<circle cx="570.0" cy="161.7" r="3.5" fill="#0f766e"/>
+<rect x="584" y="50" width="12" height="12" fill="#0f766e"/>
+<text x="602" y="61">p50</text>
+<polyline points="70.0,347.5 170.0,344.7 270.0,338.0 370.0,301.3 470.0,233.7 570.0,112.9" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="70.0" cy="347.5" r="3.5" fill="#1d4ed8"/>
+<circle cx="170.0" cy="344.7" r="3.5" fill="#1d4ed8"/>
+<circle cx="270.0" cy="338.0" r="3.5" fill="#1d4ed8"/>
+<circle cx="370.0" cy="301.3" r="3.5" fill="#1d4ed8"/>
+<circle cx="470.0" cy="233.7" r="3.5" fill="#1d4ed8"/>
+<circle cx="570.0" cy="112.9" r="3.5" fill="#1d4ed8"/>
+<rect x="584" y="68" width="12" height="12" fill="#1d4ed8"/>
+<text x="602" y="79">p95</text>
+<polyline points="70.0,342.7 170.0,339.6 270.0,332.4 370.0,274.7 470.0,226.5 570.0,78.2" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+<circle cx="70.0" cy="342.7" r="3.5" fill="#b91c1c"/>
+<circle cx="170.0" cy="339.6" r="3.5" fill="#b91c1c"/>
+<circle cx="270.0" cy="332.4" r="3.5" fill="#b91c1c"/>
+<circle cx="370.0" cy="274.7" r="3.5" fill="#b91c1c"/>
+<circle cx="470.0" cy="226.5" r="3.5" fill="#b91c1c"/>
+<circle cx="570.0" cy="78.2" r="3.5" fill="#b91c1c"/>
+<rect x="584" y="86" width="12" height="12" fill="#b91c1c"/>
+<text x="602" y="97">p99</text>
+</svg>
