@@ -1,0 +1,16 @@
+case,messages,stored,seconds_total,seconds_to_first_message,msgs_per_s_after_first
+1 consumer,3000,3000,17.5,1.04,182
+"3 consumers, one group",3000,3000,5.93,1.03,613
+"2 groups, 1 consumer each",3000,3000,12.05,0.78,266
+1 consumer,3000,3000,13.51,0.77,235
+"3 consumers, one group",3000,3000,3.33,1.03,1304
+"2 groups, 1 consumer each",3000,3000,13.3,0.78,239
+1 consumer,3000,3000,9.52,1.56,377
+"3 consumers, one group",3000,3000,4.64,2.54,1430
+"2 groups, 1 consumer each",3000,3000,5.13,0.77,687
+1 consumer,3000,3000,4.58,0.77,788
+"3 consumers, one group",3000,3000,5.43,1.04,683
+"2 groups, 1 consumer each",3000,3000,4.87,0.77,732
+1 consumer,3000,3000,4.33,0.77,841
+"3 consumers, one group",3000,3000,2.29,0.77,1966
+"2 groups, 1 consumer each",3000,3000,4.87,0.78,732

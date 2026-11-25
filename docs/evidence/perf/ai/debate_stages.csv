@@ -1,0 +1,11 @@
+debate,first_opinion_after_request_ms,first_opinion_publish_to_browser_ms,first_challenge_after_request_ms,first_challenge_publish_to_browser_ms,first_verdict_after_request_ms,first_verdict_publish_to_browser_ms
+0,567,195,1590,302,2095,500
+1,521,203,1528,298,2033,497
+2,523,204,1532,301,2036,501
+3,523,203,1531,298,2036,500
+4,523,200,1532,299,2037,500
+5,523,206,1533,304,2039,507
+6,522,204,1531,300,2034,500
+7,521,205,1530,301,2034,503
+8,521,203,1533,305,2038,506
+9,525,204,1533,302,2036,502

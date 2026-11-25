@@ -1,0 +1,25 @@
+{
+  "when": "2026-11-25T01:34:25Z",
+  "debates": 10,
+  "median_stage_ms": {
+    "first_opinion_after_request_ms": 523.0,
+    "first_opinion_publish_to_browser_ms": 203.5,
+    "first_challenge_after_request_ms": 1532.0,
+    "first_challenge_publish_to_browser_ms": 301.0,
+    "first_verdict_after_request_ms": 2036.0,
+    "first_verdict_publish_to_browser_ms": 500.5
+  },
+  "event_latency": {
+    "events": 100,
+    "p50_ms": 270.5,
+    "p95_ms": 486.0,
+    "max_ms": 509.9,
+    "min_ms": 12.0
+  },
+  "machine": {
+    "platform": "macOS-15.8.1-x86_64-i386-64bit",
+    "python": "3.12.13",
+    "cpus": 16
+  },
+  "note": "stand-in agents (zero think time); everything on one machine; the stream polls MongoDB every 0.5 s"
+}
