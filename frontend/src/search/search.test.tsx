@@ -60,7 +60,8 @@ describe("desktop SearchBar", () => {
     const input = screen.getByRole("textbox", { name: "Where" });
     expect(input).toHaveFocus();
     await user.keyboard("Lisbon{Enter}");
-    expect(screen.getByLabelText("Check-in date")).toHaveFocus();
+    expect(screen.getByRole("dialog", { name: "Dates" })).toBeInTheDocument();
+    expect(document.activeElement).toHaveAttribute("aria-label", expect.stringMatching(/, \d{4}$|\d{4}$/)); // a day of the calendar
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Check-in/ })).toHaveFocus();
@@ -80,13 +81,14 @@ describe("desktop SearchBar", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("picking a check-in moves to check-out, and a check-out before the new check-in is cleared", async () => {
+  it("picking a check-in moves to check-out, and picking the check-out moves on to guests", async () => {
     const user = userEvent.setup();
-    render(<SearchBar value={{ ...EMPTY, checkIn: IN, checkOut: OUT }} onSearch={() => {}} />);
+    render(<SearchBar value={{ ...EMPTY, checkIn: IN }} onSearch={() => {}} />);
     await user.click(screen.getByRole("button", { name: /Check-in/ }));
-    fireEvent.change(screen.getByLabelText("Check-in date"), { target: { value: "2099-02-01" } });
-    expect(screen.getByLabelText("Check-out date")).toHaveValue("");
-    expect(screen.getByLabelText("Check-out date")).toHaveAttribute("min", "2099-02-01");
+    expect(screen.getByText(/Now choose check-out/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /January 12, 2099/ }));
+    expect(screen.getByRole("dialog", { name: "Guests" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Check-out: Jan 12" })).toBeInTheDocument();
   });
 
   it("keeps guests between 1 and 16 with the stepper", async () => {
@@ -101,20 +103,14 @@ describe("desktop SearchBar", () => {
     expect(screen.getByRole("status")).toHaveTextContent("1");
   });
 
-  it("searches with what was chosen, and shows the problem instead when the dates are wrong", async () => {
+  it("searches with what was chosen, with the dates from the calendar", async () => {
     const user = userEvent.setup();
     const onSearch = vi.fn();
-    render(<SearchBar value={EMPTY} onSearch={onSearch} />);
+    render(<SearchBar value={{ ...EMPTY, checkIn: IN }} onSearch={onSearch} />);
     await user.click(screen.getByRole("button", { name: /Where/ }));
     await user.keyboard("  Rome  ");
-    await user.click(screen.getByRole("button", { name: /Check-in/ }));
-    fireEvent.change(screen.getByLabelText("Check-in date"), { target: { value: IN } });
-    fireEvent.change(screen.getByLabelText("Check-out date"), { target: { value: IN } });
-    await user.click(screen.getByRole("button", { name: "Search" }));
-    expect(screen.getByRole("alert")).toHaveTextContent("after check-in");
-    expect(onSearch).not.toHaveBeenCalled();
     await user.click(screen.getByRole("button", { name: /Check-out/ }));
-    fireEvent.change(screen.getByLabelText("Check-out date"), { target: { value: OUT } });
+    await user.click(screen.getByRole("button", { name: /January 12, 2099/ }));
     await user.click(screen.getByRole("button", { name: "Search" }));
     expect(onSearch).toHaveBeenCalledWith({ city: "Rome", checkIn: IN, checkOut: OUT, guests: 0 });
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
