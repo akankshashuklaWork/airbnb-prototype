@@ -1,0 +1,11 @@
+query,case,rows_in_table,p50_ms,p95_ms
+1 city,with indexes,20185,22.76,35.88
+1 city,without indexes,20185,17.73,21.75
+2 city+price+type,with indexes,20185,4.28,8.91
+2 city+price+type,without indexes,20185,18.58,45.18
+3 city+dates+guests,with indexes,20185,27.99,77.94
+3 city+dates+guests,without indexes,20185,31.0,63.53
+4 amenities+rating,with indexes,20185,165.47,309.41
+4 amenities+rating,without indexes,20185,94.35,126.15
+5 no filter,with indexes,20185,55.8,101.79
+5 no filter,without indexes,20185,20.59,27.87
