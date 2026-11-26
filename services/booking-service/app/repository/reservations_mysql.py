@@ -110,6 +110,71 @@ class MySQLReservationRepository:
                 (outcome.event_topic, outcome.property_id, json.dumps(outcome.event)),
             )
 
+    # --- reads (US-20 part A) ----------------------------------------------------------------------------------
+    def get_reservation(self, reservation_id: str) -> dict[str, Any] | None:
+        with self._transaction() as cur:
+            cur.execute("SELECT * FROM reservations WHERE reservation_id = %s", (reservation_id,))
+            return cur.fetchone()
+
+    def get_history(self, reservation_id: str) -> list[dict[str, Any]]:
+        with self._transaction() as cur:
+            cur.execute(
+                "SELECT from_status, to_status, changed_by, reason, changed_at FROM reservation_status_history "
+                "WHERE reservation_id = %s ORDER BY changed_at, history_id",
+                (reservation_id,),
+            )
+            return list(cur.fetchall())
+
+    def list_by_guest(
+        self, guest_id: str, statuses: list[str] | None, upcoming: bool | None, today: date, limit: int, offset: int
+    ) -> tuple[list[dict[str, Any]], int]:
+        where, args = ["guest_id = %s"], [guest_id]
+        self._add_statuses(where, args, statuses)
+        if upcoming is True:
+            where.append("check_out > %s")
+            args.append(today)
+        elif upcoming is False:
+            where.append("check_out <= %s")
+            args.append(today)
+        return self._page(where, args, "booking_datetime DESC, reservation_id", limit, offset)
+
+    def list_by_property(
+        self,
+        property_id: str,
+        statuses: list[str] | None,
+        date_from: date | None,
+        date_to: date | None,
+        limit: int,
+        offset: int,
+    ) -> tuple[list[dict[str, Any]], int]:
+        where, args = ["property_id = %s"], [property_id]
+        self._add_statuses(where, args, statuses)
+        if date_from:
+            where.append("check_out > %s")  # the stay ends after the window opens...
+            args.append(date_from)
+        if date_to:
+            where.append("check_in < %s")  # ...and starts before it closes
+            args.append(date_to)
+        return self._page(where, args, "check_in, reservation_id", limit, offset)
+
+    @staticmethod
+    def _add_statuses(where: list[str], args: list[Any], statuses: list[str] | None) -> None:
+        if statuses:  # values are checked against the status enum by the request model; they still go in as parameters
+            where.append(f"status IN ({', '.join(['%s'] * len(statuses))})")
+            args.extend(statuses)
+
+    def _page(
+        self, where: list[str], args: list[Any], order: str, limit: int, offset: int
+    ) -> tuple[list[dict[str, Any]], int]:
+        clause = " AND ".join(where)
+        with self._transaction() as cur:
+            cur.execute(f"SELECT COUNT(*) AS n FROM reservations WHERE {clause}", args)
+            total = int(cur.fetchone()["n"])
+            cur.execute(
+                f"SELECT * FROM reservations WHERE {clause} ORDER BY {order} LIMIT %s OFFSET %s", [*args, limit, offset]
+            )
+            return list(cur.fetchall()), total
+
     def guest_has_overlapping_reservation(
         self, guest_id: str, property_id: str, check_in: date, check_out: date, idempotency_key: str
     ) -> bool:

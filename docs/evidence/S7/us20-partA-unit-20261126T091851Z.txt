@@ -1,0 +1,46 @@
+# US-20 part A: read endpoints, unit tests (in-memory repository, fake property directory), 20261126T091851Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_reads.py -v
+test_reads.py::test_the_guest_who_booked_sees_the_reservation_with_its_history PASSED [  4%]
+test_reads.py::test_the_host_who_owns_the_property_sees_it_too PASSED [  8%]
+test_reads.py::test_nobody_else_can_read_it[who0] PASSED [ 13%]
+test_reads.py::test_nobody_else_can_read_it[who1] PASSED [ 17%]
+test_reads.py::test_nobody_else_can_read_it[who2] PASSED [ 21%]
+test_reads.py::test_nobody_else_can_read_it[who3] PASSED [ 26%]
+test_reads.py::test_unknown_reservation_is_404_and_no_token_is_401 PASSED [ 30%]
+test_reads.py::test_a_malformed_body_is_422 PASSED [ 34%]
+test_reads.py::test_a_guest_lists_only_their_own_newest_first PASSED [ 39%]
+test_reads.py::test_by_guest_filters_by_status_and_by_upcoming PASSED [ 43%]
+test_reads.py::test_a_finished_confirmed_stay_carries_a_review_prompt PASSED [ 47%]
+test_reads.py::test_by_guest_pages PASSED [ 52%]
+test_reads.py::test_by_guest_is_for_the_guest_themselves[who0-body0] PASSED [ 56%]
+test_reads.py::test_by_guest_is_for_the_guest_themselves[who1-body1] PASSED [ 60%]
+test_reads.py::test_by_guest_validates_its_input[over0] PASSED [ 65%]
+test_reads.py::test_by_guest_validates_its_input[over1] PASSED [ 69%]
+test_reads.py::test_by_guest_validates_its_input[over2] PASSED [ 73%]
+test_reads.py::test_by_guest_validates_its_input[over3] PASSED [ 78%]
+test_reads.py::test_by_guest_validates_its_input[over4] PASSED [ 82%]
+test_reads.py::test_the_owner_lists_a_propertys_reservations_by_stay_date PASSED [ 86%]
+test_reads.py::test_by_property_filters_by_status_and_overlap_window PASSED [ 91%]
+test_reads.py::test_by_property_errors PASSED [ 95%]
+test_reads.py::test_all_four_booking_read_routes_are_in_the_spec_and_nothing_extra_is_exposed PASSED [100%]
+======================== 23 passed, 1 warning in 0.52s =========================
+
+# Mutation checks over test_reads.py + test_reads_mysql.py (files restored after each)
+## mutation 1: skip the ownership check in /bookings/get
+FAILED services/booking-service/tests/test_reads.py::test_nobody_else_can_read_it[who0]
+FAILED services/booking-service/tests/test_reads.py::test_nobody_else_can_read_it[who1]
+FAILED services/booking-service/tests/test_reads.py::test_nobody_else_can_read_it[who2]
+FAILED services/booking-service/tests/test_reads.py::test_nobody_else_can_read_it[who3]
+FAILED services/booking-service/tests/test_reads_mysql.py::test_get_returns_the_saved_reservation_and_its_history
+5 failed, 24 passed, 1 warning in 1.18s
+## mutation 2: /bookings/byGuest no longer checks that guest_id is the caller
+FAILED services/booking-service/tests/test_reads.py::test_by_guest_is_for_the_guest_themselves[who0-body0]
+1 failed, 28 passed, 1 warning in 1.15s
+## mutation 3: MySQL date window inclusive at the edge (check_out >= from)
+FAILED services/booking-service/tests/test_reads_mysql.py::test_by_property_lists_for_the_owner_inside_a_date_window
+1 failed, 28 passed, 1 warning in 1.14s
+## mutation 4: MySQL byGuest forgets to filter by guest (found by the first version of these tests; test added)
+FAILED services/booking-service/tests/test_reads_mysql.py::test_by_guest_never_shows_another_guests_reservations
+1 failed, 28 passed, 1 warning in 1.12s
+## restored
+29 passed, 1 warning in 1.12s
