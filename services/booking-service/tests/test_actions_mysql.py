@@ -199,7 +199,7 @@ def test_approving_auto_declines_the_overlapping_pending_requests(mysql_repo, id
     assert reasons == [{"reason": "DATES_NO_LONGER_AVAILABLE", "changed_by": "system-auto-decline"}]
 
 
-def test_a_failure_part_way_through_rolls_back_every_change_and_frees_the_nights(mysql_repo, ids):
+def test_a_failure_part_way_through_rolls_back_every_change_and_keeps_the_hold_for_the_retry(mysql_repo, ids):
     winner, a, b = book(mysql_repo, ids, 1), book(mysql_repo, ids, 2), book(mysql_repo, ids, 3)
     before = {r: status_of(r) for r in (winner, a, b)}
     events_before = len(sql("SELECT 1 FROM outbox_events WHERE msg_key=%s", (ids["property"],)))
@@ -246,13 +246,10 @@ def test_a_failure_part_way_through_rolls_back_every_change_and_frees_the_nights
     assert {x: status_of(x) for x in (winner, a, b)} == before  # nothing confirmed, nothing declined
     assert len(sql("SELECT 1 FROM outbox_events WHERE msg_key=%s", (ids["property"],))) == events_before
     assert len(sql("SELECT 1 FROM reservation_status_history WHERE reservation_id=%s", (winner,))) == 1
-    assert ledger.release_calls == [winner] and ledger.held == {}  # the compensation freed the nights
-    assert (
-        act(
-            app_client(mysql_repo, ids, FakeLedger()), "approve", {"reservation_id": winner}, (ids["host"], "host")
-        ).status_code
-        == 200
-    )
+    assert ledger.release_calls == [] and set(ledger.held.values()) == {winner}  # the hold stays for the retry
+    retry = act(app_client(mysql_repo, ids, ledger), "approve", {"reservation_id": winner}, (ids["host"], "host"))
+    assert retry.status_code == 200 and status_of(winner) == "CONFIRMED"  # RESERVE was idempotent: it simply went on
+    assert [status_of(x) for x in (a, b)] == ["DECLINED", "DECLINED"]
 
 
 def test_decline_writes_one_history_row_and_one_event(mysql_repo, ids):

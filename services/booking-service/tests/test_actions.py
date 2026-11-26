@@ -324,7 +324,7 @@ def test_a_second_approval_with_a_new_key_is_refused_and_keeps_the_nights(client
     assert ledger.release_calls == [] and all(ledger.holder_of(n) == rid for n in FakeLedger.nights(STAY_IN, STAY_OUT))
 
 
-def test_a_commit_failure_releases_the_nights_so_nothing_stays_held(client, repo, ledger):
+def test_a_commit_failure_keeps_the_hold_so_the_retry_simply_continues(client, repo, ledger):
     rid = add(repo, 1)
     original = repo.transaction
 
@@ -352,7 +352,25 @@ def test_a_commit_failure_releases_the_nights_so_nothing_stays_held(client, repo
     r = act(client, "approve", {"reservation_id": rid})
     assert r.status_code == 500
     assert repo.rows[rid]["status"] == "PENDING" and not repo.outbox  # rolled back
-    assert ledger.release_calls == [rid] and ledger.held == {}  # the compensation freed the nights
+    # The hold is KEPT. The real property-service never lets a released reservation_id reserve again, so releasing here
+    # would make every retry fail; RESERVE is idempotent per reservation, so the retry just goes on.
+    assert ledger.release_calls == [] and set(ledger.held.values()) == {rid}
+    repo.transaction = original  # the database is back
+    retry = act(client, "approve", {"reservation_id": rid})
+    assert retry.status_code == 200 and repo.rows[rid]["status"] == "CONFIRMED" and ledger.reserve_calls == 2
+
+
+def test_if_only_the_version_moved_meanwhile_it_is_a_stale_409_and_the_hold_is_kept(client, repo, ledger):
+    rid = add(repo, 1)
+
+    def bump_version(reservation_id):  # something edited the row while RESERVE was in flight; it is still PENDING
+        repo.rows[reservation_id]["row_version"] = 7
+
+    ledger.on_reserve = bump_version
+    r = act(client, "approve", {"reservation_id": rid, "expected_row_version": 1})
+    assert r.status_code == 409 and r.json()["error"]["code"] == "STALE_VERSION"
+    assert r.json()["error"]["details"]["current_version"] == 7
+    assert ledger.release_calls == [] and set(ledger.held.values()) == {rid}  # a PENDING reservation keeps its hold
 
 
 def test_if_an_earlier_copy_confirmed_it_in_the_meantime_the_nights_are_not_released(client, repo, ledger):

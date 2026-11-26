@@ -8,8 +8,11 @@ APPROVE is a saga across two databases (docs/database-design.md 5, "saga-lite"):
          property-service down -> 503, nothing changed
     3. ONE booking_db transaction: CONFIRMED + history + booking.approved + every overlapping PENDING -> DECLINED
          (+ their booking.declined events)
-    4. if step 3 fails or finds the row no longer PENDING -> RELEASE the nights (unless it is CONFIRMED by an earlier
-         copy of the same approval: releasing then would free a confirmed stay)
+    4. if step 3 fails (a database error) the hold is KEPT: the reservation is still PENDING and the host's retry runs
+         RESERVE again, which is idempotent per reservation and simply goes on (the documented crash row "after RESERVE,
+         before the reservation commit"). Releasing here would be wrong: property-service never lets a released
+         reservation_id reserve again, so the retry could never succeed. The nights are RELEASED only when the
+         reservation turned out to be dead (declined, cancelled, expired): no retry will ever come for it.
 
 DECLINE only touches booking_db. Both are idempotent on the Idempotency-Key, like the request endpoint.
 """
@@ -112,11 +115,10 @@ class BookingActions:
         try:
             self._run(confirm)
         except _NoLongerPending as exc:
-            self._release_unless_confirmed(row)
+            self._release_if_dead(row)
+            if exc.row is not None and exc.row["status"] == "PENDING":
+                raise _stale_error(exc.row) from exc  # still PENDING, only the version moved: the host reloads and retries
             raise _changed(exc.row) from exc
-        except Exception:
-            self._release_unless_confirmed(row)  # the commit failed: do not leave the nights held for nothing
-            raise
         return self._finish(key, endpoint, claims.sub, body_hash, reservation_id)
 
     # ------------------------------------------------------------------------------------------------- decline
@@ -224,14 +226,16 @@ class BookingActions:
                 time.sleep(0.02 * attempt)
         raise AssertionError("unreachable")
 
-    def _release_unless_confirmed(self, row: dict[str, Any]) -> None:
+    def _release_if_dead(self, row: dict[str, Any]) -> None:
+        """Free the nights only if this reservation can never be confirmed (a PENDING one keeps them for the retry, a
+        CONFIRMED one is a real stay)."""
         try:
             now = self._repo.get_reservation(row["reservation_id"])
-            if now is not None and now["status"] == "CONFIRMED":
-                return  # an earlier copy of this approval won: those nights belong to a confirmed stay
+            if now is not None and now["status"] in ("PENDING", "CONFIRMED"):
+                return
             self._ledger.release(row["property_id"], row["reservation_id"])
         except Exception as exc:  # noqa: BLE001 - best effort; an orphan hold is over-restrictive, never a double booking
-            log.error("could not RELEASE nights of %s after a failed approve: %s", row["reservation_id"], exc)
+            log.error("could not RELEASE nights of %s: %s", row["reservation_id"], exc)
 
     def _finish(self, key: str, endpoint: str, actor: str, body_hash: str, reservation_id: str) -> dict[str, Any]:
         row = self._repo.get_reservation(reservation_id)

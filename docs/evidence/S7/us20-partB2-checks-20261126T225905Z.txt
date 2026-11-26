@@ -1,0 +1,31 @@
+# US-20 part B2: stability of the race on the real ledger, and deliberate-bug checks, 20261126T225905Z
+
+## stability: the two ten-way tests (same nights, sliding window; 3 rounds each) on the REAL property-service, repeated 10 times
+10 runs: 10 passed, 0 failed
+
+## deliberate bugs over test_actions.py + test_actions_mysql.py + test_approve_e2e.py (files restored after each)
+### mutation 1: release the hold after a failed commit (the first design; the real ledger then refuses the retry)
+FAILED services/booking-service/tests/test_actions.py::test_a_commit_failure_keeps_the_hold_so_the_retry_simply_continues
+FAILED services/booking-service/tests/test_actions_mysql.py::test_a_failure_part_way_through_rolls_back_every_change_and_keeps_the_hold_for_the_retry
+FAILED services/booking-service/tests/test_approve_e2e.py::test_a_failed_commit_keeps_the_hold_in_the_real_calendar_and_the_retry_goes_through
+3 failed, 49 passed, 1 warning in 12.11s
+### mutation 2: never ask the ledger to hold the nights (no RESERVE)
+FAILED services/booking-service/tests/test_actions.py::test_approve_confirms_holds_the_nights_and_publishes_booking_approved
+FAILED services/booking-service/tests/test_actions.py::test_if_the_nights_were_just_taken_the_request_is_declined_and_the_host_gets_409
+FAILED services/booking-service/tests/test_actions.py::test_property_service_down_is_503_and_nothing_changes
+FAILED services/booking-service/tests/test_actions.py::test_the_same_key_replays_the_answer_without_asking_the_ledger_again
+FAILED services/booking-service/tests/test_actions.py::test_a_second_approval_with_a_new_key_is_refused_and_keeps_the_nights
+FAILED services/booking-service/tests/test_actions.py::test_a_commit_failure_keeps_the_hold_so_the_retry_simply_continues
+FAILED services/booking-service/tests/test_actions.py::test_if_only_the_version_moved_meanwhile_it_is_a_stale_409_and_the_hold_is_kept
+FAILED services/booking-service/tests/test_actions.py::test_if_an_earlier_copy_confirmed_it_in_the_meantime_the_nights_are_not_released
+### mutation 3: a refused RESERVE does not decline the request
+FAILED services/booking-service/tests/test_actions.py::test_if_the_nights_were_just_taken_the_request_is_declined_and_the_host_gets_409
+FAILED services/booking-service/tests/test_approve_e2e.py::test_when_the_host_blocked_a_night_meanwhile_the_request_is_declined_by_the_real_ledger
+2 failed, 50 passed, 1 warning in 11.22s
+### mutation 4: approving does not auto-decline overlapping requests
+FAILED services/booking-service/tests/test_actions.py::test_approving_auto_declines_overlapping_pending_requests_only
+FAILED services/booking-service/tests/test_actions_mysql.py::test_approving_auto_declines_the_overlapping_pending_requests
+FAILED services/booking-service/tests/test_actions_mysql.py::test_a_failure_part_way_through_rolls_back_every_change_and_keeps_the_hold_for_the_retry
+3 failed, 49 passed, 1 warning in 12.71s
+### restored
+52 passed, 1 warning in 12.29s
