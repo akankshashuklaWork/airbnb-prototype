@@ -1,0 +1,95 @@
+# US-19 part 2b: END-TO-END on real property-service (child process), real MySQL 8 and real Kafka, 20261126T083441Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_e2e.py -v -s
+# the JSON lines are the services' own step logs; the RAW ... records are read back off the real topics
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /Users/akanksha/Documents/agentic ai project final
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+services/booking-service/tests/test_e2e.py::test_a_request_becomes_pending_and_booking_pending_reaches_kafka {"trace_id":"trace-a72c14d3-0509-4bdd-b2b4-94167b0037bb","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:44.712Z","latency_ms":68.88,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"booking-request-e2e-57a7fd2c-653e-4ed0-a7c6-fb2b84059a07"}
+{"trace_id":null,"event_type":"outbox.relay","service":"booking-worker","timestamp":"2026-11-26T08:34:44.968Z","latency_ms":50.6,"status":"PUBLISHED","error":null,"rows":1,"first_id":107,"last_id":107}
+
+RAW KAFKA RECORD topic=booking.pending partition=1 offset=0 key=property-446c74cf-054a-47d3-ab25-2a5b1452f6b8
+{
+  "entity": {
+    "entity_id": "reservation-44b94758-1b36-5276-9604-09e380e1b05c",
+    "entity_type": "reservation"
+  },
+  "payload": {
+    "status": "PENDING",
+    "host_id": "host-e2e-20923c5c",
+    "check_in": "2027-01-25",
+    "guest_id": "guest-e2e-f8040038",
+    "check_out": "2027-01-27",
+    "guest_count": 2,
+    "property_id": "property-446c74cf-054a-47d3-ab25-2a5b1452f6b8",
+    "reservation_id": "reservation-44b94758-1b36-5276-9604-09e380e1b05c",
+    "price_breakdown": {
+      "total": 289.0,
+      "nights": 2,
+      "currency": "USD",
+      "subtotal": 240.0,
+      "service_fee": 24.0,
+      "cleaning_fee": 25.0,
+      "nightly_price": 120.0
+    }
+  },
+  "actor_id": "svc-booking-worker",
+  "trace_id": "trace-a72c14d3-0509-4bdd-b2b4-94167b0037bb",
+  "timestamp": "2026-11-26T08:34:44.701Z",
+  "event_type": "booking.pending",
+  "idempotency_key": "booking.pending-reservation-44b94758-1b36-5276-9604-09e380e1b05c"
+}
+PASSED
+services/booking-service/tests/test_e2e.py::test_blocked_dates_are_rejected_and_booking_rejected_reaches_kafka {"trace_id":"trace-eec271db-afb6-46e9-8966-eeace9c9d6fa","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:45.766Z","latency_ms":48.09,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"booking-request-e2e-34f8a331-c59e-4471-8a34-032b74899be4"}
+{"trace_id":null,"event_type":"outbox.relay","service":"booking-worker","timestamp":"2026-11-26T08:34:46.026Z","latency_ms":57.4,"status":"PUBLISHED","error":null,"rows":1,"first_id":108,"last_id":108}
+
+RAW KAFKA RECORD topic=booking.rejected partition=0 offset=1 key=property-777e0d40-ab7f-4994-9bca-356720dc383b
+{
+  "entity": {
+    "entity_id": "reservation-656210cf-7e33-58b2-8063-e33ad08e0e86",
+    "entity_type": "reservation"
+  },
+  "payload": {
+    "reason": "These dates are not available",
+    "check_in": "2027-02-15",
+    "guest_id": "guest-e2e-f8040038",
+    "check_out": "2027-02-17",
+    "property_id": "property-777e0d40-ab7f-4994-9bca-356720dc383b",
+    "reason_code": "DATES_UNAVAILABLE",
+    "reservation_id": "reservation-656210cf-7e33-58b2-8063-e33ad08e0e86"
+  },
+  "actor_id": "svc-booking-worker",
+  "trace_id": "trace-eec271db-afb6-46e9-8966-eeace9c9d6fa",
+  "timestamp": "2026-11-26T08:34:45.757Z",
+  "event_type": "booking.rejected",
+  "idempotency_key": "booking.rejected-reservation-656210cf-7e33-58b2-8063-e33ad08e0e86"
+}
+PASSED
+services/booking-service/tests/test_e2e.py::test_the_same_kafka_message_delivered_twice_makes_one_reservation {"trace_id":"trace-00e92067-b334-44d2-9a35-88e80b68842b","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:47.819Z","latency_ms":58.99,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"booking-request-e2e-3b55fc3d-0262-4048-b323-08238d913552"}
+{"trace_id":"trace-00e92067-b334-44d2-9a35-88e80b68842b","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:48.006Z","latency_ms":10.91,"status":"DUPLICATE_SKIPPED","error":null,"idempotency_key":"booking-request-e2e-3b55fc3d-0262-4048-b323-08238d913552"}
+PASSED
+services/booking-service/tests/test_e2e.py::test_property_service_outage_retries_then_dead_letters_and_a_replay_succeeds {"trace_id":"trace-67de1624-3f86-458b-8665-47ed2d3c42c9","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:48.521Z","latency_ms":null,"status":"ATTEMPT_FAILED","error":"TransientError: property-service unreachable: ConnectError: [Errno 61] Connection refused","attempt":1}
+{"trace_id":"trace-67de1624-3f86-458b-8665-47ed2d3c42c9","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:49.106Z","latency_ms":null,"status":"ATTEMPT_FAILED","error":"TransientError: property-service unreachable: ConnectError: [Errno 61] Connection refused","attempt":2}
+{"trace_id":"trace-67de1624-3f86-458b-8665-47ed2d3c42c9","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:50.239Z","latency_ms":null,"status":"ATTEMPT_FAILED","error":"TransientError: property-service unreachable: ConnectError: [Errno 61] Connection refused","attempt":3}
+{"trace_id":"trace-67de1624-3f86-458b-8665-47ed2d3c42c9","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:50.246Z","latency_ms":1734.71,"status":"DLQ_TRANSIENT_EXHAUSTED","error":"property-service unreachable: ConnectError: [Errno 61] Connection refused","attempts":3}
+
+RAW DLQ RECORD topic=booking.requested.dlq partition=0 offset=14
+{
+  "source_topic": "booking.requested",
+  "attempts": 3,
+  "failure_class": "TRANSIENT_EXHAUSTED",
+  "failure_reason": "TransientError: property-service unreachable: ConnectError: [Errno 61] Connection refused"
+}
+{"trace_id":"trace-67de1624-3f86-458b-8665-47ed2d3c42c9","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-11-26T08:34:52.305Z","latency_ms":57.27,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"booking-request-e2e-57fa5be5-eb61-4efc-b076-dd4ac9271507"}
+PASSED
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 4 passed, 1 warning in 10.64s =========================
