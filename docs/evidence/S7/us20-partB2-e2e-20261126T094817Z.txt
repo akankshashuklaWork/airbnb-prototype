@@ -1,0 +1,56 @@
+# US-20 part B2: approve/decline END-TO-END on the REAL property-service ledger, real MySQL 8 and real Kafka, 20261126T094817Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_approve_e2e.py -v -s
+# the RAW lines are read back off the real topic; the JSON lines are the services' own step logs
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /Users/akanksha/Documents/agentic ai project final
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+services/booking-service/tests/test_approve_e2e.py::test_approve_holds_the_nights_in_the_real_calendar_and_publishes_to_kafka {"trace_id":null,"event_type":"outbox.relay","service":"booking-worker","timestamp":"2026-11-26T09:48:19.626Z","latency_ms":61.0,"status":"PUBLISHED","error":null,"rows":2,"first_id":7287,"last_id":7288}
+
+RAW KAFKA RECORD topic=booking.approved partition=2 offset=1 key=property-9bda3752-209e-4824-adda-fdc9b23668d5
+{
+  "entity": {
+    "entity_id": "reservation-2ab15195-31a3-4c09-8b99-ebe3e38859cc",
+    "entity_type": "reservation"
+  },
+  "payload": {
+    "city": "San Jose",
+    "total": 421.0,
+    "nights": 3,
+    "host_id": "host-e2e-53de9061",
+    "check_in": "2026-12-26",
+    "guest_id": "guest-b2-809827c6-1",
+    "check_out": "2026-12-29",
+    "approved_by": "host-e2e-53de9061",
+    "guest_count": 2,
+    "property_id": "property-9bda3752-209e-4824-adda-fdc9b23668d5",
+    "instant_book": false,
+    "reservation_id": "reservation-2ab15195-31a3-4c09-8b99-ebe3e38859cc"
+  },
+  "actor_id": "host-e2e-53de9061",
+  "trace_id": "trace-682db291-e65f-42e0-ad5c-188afd11f92c",
+  "timestamp": "2026-11-26T09:48:19.505Z",
+  "event_type": "booking.approved",
+  "idempotency_key": "booking.approved-reservation-2ab15195-31a3-4c09-8b99-ebe3e38859cc"
+}
+PASSED
+services/booking-service/tests/test_approve_e2e.py::test_when_the_host_blocked_a_night_meanwhile_the_request_is_declined_by_the_real_ledger {"trace_id":null,"event_type":"outbox.relay","service":"booking-worker","timestamp":"2026-11-26T09:48:20.545Z","latency_ms":56.1,"status":"PUBLISHED","error":null,"rows":2,"first_id":7289,"last_id":7290}
+PASSED
+services/booking-service/tests/test_approve_e2e.py::test_ten_simultaneous_approvals_on_the_real_ledger_never_double_book[same nights] PASSED
+services/booking-service/tests/test_approve_e2e.py::test_ten_simultaneous_approvals_on_the_real_ledger_never_double_book[sliding window] PASSED
+services/booking-service/tests/test_approve_e2e.py::test_property_service_down_gives_503_with_nothing_changed_then_a_retry_works PASSED
+services/booking-service/tests/test_approve_e2e.py::test_a_hold_left_by_a_crashed_approval_is_picked_up_by_the_retry PASSED
+services/booking-service/tests/test_approve_e2e.py::test_a_failed_commit_keeps_the_hold_in_the_real_calendar_and_the_retry_goes_through PASSED
+services/booking-service/tests/test_approve_e2e.py::test_decline_never_touches_the_calendar PASSED
+services/booking-service/tests/test_approve_e2e.py::test_no_property_in_these_tests_ever_has_two_overlapping_confirmed_stays PASSED
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 9 passed, 1 warning in 9.35s =========================
