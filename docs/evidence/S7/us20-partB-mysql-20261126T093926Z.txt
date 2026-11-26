@@ -1,0 +1,17 @@
+# US-20 part B: approve/decline against REAL MySQL 8 (port 3307), 20261126T093926Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_actions_mysql.py -v
+test_actions_mysql.py::test_approve_writes_confirmed_history_and_event_in_one_transaction PASSED [ 16%]
+test_actions_mysql.py::test_approving_auto_declines_the_overlapping_pending_requests PASSED [ 33%]
+test_actions_mysql.py::test_a_failure_part_way_through_rolls_back_every_change_and_frees_the_nights PASSED [ 50%]
+test_actions_mysql.py::test_decline_writes_one_history_row_and_one_event PASSED [ 66%]
+test_actions_mysql.py::test_ten_concurrent_approvals_never_confirm_two_overlapping_stays[same nights] PASSED [ 83%]
+test_actions_mysql.py::test_ten_concurrent_approvals_never_confirm_two_overlapping_stays[sliding window] PASSED [100%]
+========================= 6 passed, 1 warning in 3.04s =========================
+
+# Stability: the two concurrency tests (10 simultaneous approvals; same nights and sliding window; 3 rounds each), repeated 20 times
+# The first version of this code deadlocked in MySQL (InnoDB 'LATEST DETECTED DEADLOCK' 2026-11-26 09:33:34: two approvals locking rows through different indexes in opposite orders). Fixed by locking through the PRIMARY key in key order, READ COMMITTED, and a bounded retry.
+20 runs: 20 passed, 0 failed
+latest InnoDB deadlock record at the end of this file's run:
+2026-11-26 09:38:50 281472963440384
+finished (UTC): 2026-11-26 09:40:28
+# Note: the 09:38:50 deadlock record above was produced by deliberate-bug check 5 (the row lock removed), run minutes before this stability loop. The 20 runs above started at 09:39:26, after that record, and the record did not change while they ran: no deadlock occurred with the fixed code.

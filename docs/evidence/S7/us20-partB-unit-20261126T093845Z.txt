@@ -1,0 +1,67 @@
+# US-20 part B: approve and decline, unit tests (in-memory repository + fake availability ledger), 20261126T093845Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_actions.py -v
+test_actions.py::test_approve_confirms_holds_the_nights_and_publishes_booking_approved PASSED [  2%]
+test_actions.py::test_approving_auto_declines_overlapping_pending_requests_only PASSED [  5%]
+test_actions.py::test_if_the_nights_were_just_taken_the_request_is_declined_and_the_host_gets_409 PASSED [  8%]
+test_actions.py::test_property_service_down_is_503_and_nothing_changes PASSED [ 11%]
+test_actions.py::test_the_property_lookup_failing_is_also_503 PASSED [ 13%]
+test_actions.py::test_only_the_owning_host_may_approve[who0-403-NOT_OWNER] PASSED [ 16%]
+test_actions.py::test_only_the_owning_host_may_approve[who1-403-FORBIDDEN] PASSED [ 19%]
+test_actions.py::test_only_the_owning_host_may_approve[None-401-None] PASSED [ 22%]
+test_actions.py::test_unknown_reservation_is_404 PASSED [ 25%]
+test_actions.py::test_only_a_pending_reservation_can_be_approved[CONFIRMED] PASSED [ 27%]
+test_actions.py::test_only_a_pending_reservation_can_be_approved[DECLINED] PASSED [ 30%]
+test_actions.py::test_only_a_pending_reservation_can_be_approved[REJECTED] PASSED [ 33%]
+test_actions.py::test_only_a_pending_reservation_can_be_approved[CANCELLED] PASSED [ 36%]
+test_actions.py::test_only_a_pending_reservation_can_be_approved[EXPIRED] PASSED [ 38%]
+test_actions.py::test_a_stale_row_version_is_refused_and_the_current_one_works PASSED [ 41%]
+test_actions.py::test_the_same_key_replays_the_answer_without_asking_the_ledger_again PASSED [ 44%]
+test_actions.py::test_the_same_key_for_a_different_request_is_409 PASSED [ 47%]
+test_actions.py::test_a_missing_or_malformed_idempotency_key_is_422[None] PASSED [ 50%]
+test_actions.py::test_a_missing_or_malformed_idempotency_key_is_422[short] PASSED [ 52%]
+test_actions.py::test_a_missing_or_malformed_idempotency_key_is_422[has spaces in it!] PASSED [ 55%]
+test_actions.py::test_a_second_approval_with_a_new_key_is_refused_and_keeps_the_nights PASSED [ 58%]
+test_actions.py::test_a_commit_failure_releases_the_nights_so_nothing_stays_held PASSED [ 61%]
+test_actions.py::test_if_an_earlier_copy_confirmed_it_in_the_meantime_the_nights_are_not_released PASSED [ 63%]
+test_actions.py::test_if_the_host_declined_it_in_the_meantime_the_nights_are_released PASSED [ 66%]
+test_actions.py::test_ten_hosts_approving_overlapping_requests_at_once_confirm_exactly_one PASSED [ 69%]
+test_actions.py::test_decline_marks_it_declined_with_the_reason_and_publishes PASSED [ 72%]
+test_actions.py::test_decline_without_a_reason_still_works PASSED [ 75%]
+test_actions.py::test_only_the_owning_host_may_decline[who0-403] PASSED [ 77%]
+test_actions.py::test_only_the_owning_host_may_decline[who1-403] PASSED [ 80%]
+test_actions.py::test_only_the_owning_host_may_decline[None-401] PASSED [ 83%]
+test_actions.py::test_only_a_pending_reservation_can_be_declined[CONFIRMED] PASSED [ 86%]
+test_actions.py::test_only_a_pending_reservation_can_be_declined[DECLINED] PASSED [ 88%]
+test_actions.py::test_only_a_pending_reservation_can_be_declined[CANCELLED] PASSED [ 91%]
+test_actions.py::test_decline_is_idempotent_on_its_key PASSED [ 94%]
+test_actions.py::test_the_approve_and_decline_routes_are_in_the_api_spec PASSED [ 97%]
+test_actions.py::test_the_status_history_stays_ordered_after_a_decline PASSED [100%]
+======================== 36 passed, 1 warning in 0.72s =========================
+
+# Mutation checks over test_actions.py + test_actions_mysql.py (files restored after each)
+## mutation 1: approve never asks the ledger to hold the nights (no RESERVE)
+FAILED services/booking-service/tests/test_actions.py::test_approve_confirms_holds_the_nights_and_publishes_booking_approved
+FAILED services/booking-service/tests/test_actions.py::test_if_the_nights_were_just_taken_the_request_is_declined_and_the_host_gets_409
+FAILED services/booking-service/tests/test_actions.py::test_property_service_down_is_503_and_nothing_changes
+FAILED services/booking-service/tests/test_actions.py::test_the_same_key_replays_the_answer_without_asking_the_ledger_again
+FAILED services/booking-service/tests/test_actions.py::test_a_second_approval_with_a_new_key_is_refused_and_keeps_the_nights
+FAILED services/booking-service/tests/test_actions.py::test_if_an_earlier_copy_confirmed_it_in_the_meantime_the_nights_are_not_released
+FAILED services/booking-service/tests/test_actions.py::test_if_the_host_declined_it_in_the_meantime_the_nights_are_released
+FAILED services/booking-service/tests/test_actions.py::test_ten_hosts_approving_overlapping_requests_at_once_confirm_exactly_one
+## mutation 2: approving does not auto-decline the overlapping PENDING requests
+                                raise RuntimeError("the database failed on the third event")
+FAILED services/booking-service/tests/test_actions.py::test_approving_auto_declines_overlapping_pending_requests_only
+FAILED services/booking-service/tests/test_actions_mysql.py::test_approving_auto_declines_the_overlapping_pending_requests
+FAILED services/booking-service/tests/test_actions_mysql.py::test_a_failure_part_way_through_rolls_back_every_change_and_frees_the_nights
+3 failed, 39 passed, 1 warning in 3.35s
+## mutation 3: after a failed approve the nights are released even if an earlier copy already CONFIRMED it
+FAILED services/booking-service/tests/test_actions.py::test_if_an_earlier_copy_confirmed_it_in_the_meantime_the_nights_are_not_released
+1 failed, 41 passed, 1 warning in 3.33s
+## mutation 4: a refused RESERVE (dates taken) does not decline the request
+FAILED services/booking-service/tests/test_actions.py::test_if_the_nights_were_just_taken_the_request_is_declined_and_the_host_gets_409
+1 failed, 41 passed, 1 warning in 3.30s
+## mutation 5: the transaction does not lock the reservation row (no FOR UPDATE)
+FAILED services/booking-service/tests/test_actions_mysql.py::test_ten_concurrent_approvals_never_confirm_two_overlapping_stays[sliding window]
+1 failed, 41 passed, 1 warning in 2.70s
+## restored
+42 passed, 1 warning in 3.34s
