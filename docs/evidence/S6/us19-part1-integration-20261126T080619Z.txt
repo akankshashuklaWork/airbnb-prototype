@@ -1,0 +1,58 @@
+# US-19 part 1: integration tests against REAL MySQL 8 (port 3307) and REAL Kafka (port 9092), 20261126T080619Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_integration.py -v -s
+# the librdkafka FAIL lines come from the deliberate unreachable-broker test (127.0.0.1:1)
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /Users/akanksha/Documents/agentic ai project final
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+services/booking-service/tests/test_integration.py::test_mysql_round_trip_returns_exactly_what_was_saved PASSED
+services/booking-service/tests/test_integration.py::test_mysql_ten_parallel_saves_of_one_key_exactly_one_wins PASSED
+services/booking-service/tests/test_integration.py::test_request_is_published_to_real_kafka_once_even_when_replayed 
+RAW KAFKA RECORD topic=booking.requested partition=1 offset=18 key=property-it-0001
+{
+  "event_type": "booking.requested",
+  "trace_id": "trace-daab428d-ac75-43ab-8cd4-f29a9bd0c1c2",
+  "timestamp": "2026-11-26T08:06:20.412Z",
+  "actor_id": "guest-it-3e1b7d34-2693-42c2-ad4d-729b09461c95",
+  "entity": {
+    "entity_type": "reservation",
+    "entity_id": "reservation-8a7c1ac5-9519-574f-9c13-b2f4c024c179"
+  },
+  "payload": {
+    "reservation_id": "reservation-8a7c1ac5-9519-574f-9c13-b2f4c024c179",
+    "guest_id": "guest-it-3e1b7d34-2693-42c2-ad4d-729b09461c95",
+    "property_id": "property-it-0001",
+    "check_in": "2027-01-05",
+    "check_out": "2027-01-07",
+    "guest_count": 2
+  },
+  "idempotency_key": "booking-request-it-5f9f1fce-9ebb-4b70-b912-98e765baca57"
+}
+PASSED
+services/booking-service/tests/test_integration.py::test_unreachable_broker_gives_503_and_saves_nothing %3|1795680382.179|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680382.236|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680382.296|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680382.500|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680382.680|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680382.877|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680383.183|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680383.239|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680383.550|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680383.687|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680384.185|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680384.242|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680384.556|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680384.693|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1795680385.190|FAIL|booking-service#producer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+PASSED
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 4 passed, 1 warning in 5.32s =========================
