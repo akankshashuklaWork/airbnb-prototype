@@ -17,6 +17,7 @@ import {
   type AgentStatus,
   type ReservationStatus,
 } from "../ui";
+import { BarChartCard } from "../ui/charts";
 
 const SWATCHES: ReadonlyArray<{ name: string; token: string; hex: string; note: string }> = [
   { name: "Ink", token: "ink", hex: "#111827", note: "text 17.7:1" },
@@ -179,6 +180,28 @@ export function DesignShowcase() {
             />
           ))}
           <PropertyCardSkeleton />
+        </div>
+      </Section>
+
+      <Section id="charts" title="Charts">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <BarChartCard
+            title="Bookings, last 7 days"
+            categoryLabel="Day"
+            categories={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]}
+            series={[{ name: "Bookings", values: [12, 18, 9, 22, 31, 44, 27] }]}
+          />
+          <BarChartCard
+            title="Requests by outcome"
+            description="Sample data for the design page"
+            categoryLabel="City"
+            categories={["San Jose", "Oakland", "Santa Cruz", "Palo Alto"]}
+            series={[
+              { name: "Approved", values: [40, 26, 15, 21] },
+              { name: "Declined", values: [6, 9, 3, 4] },
+              { name: "Cancelled", values: [3, 2, 5, 1] },
+            ]}
+          />
         </div>
       </Section>
 
