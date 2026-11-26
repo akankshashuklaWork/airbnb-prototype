@@ -9,20 +9,27 @@ its own process (app.worker.run); approve, decline and cancel come in later PRs.
 
 from __future__ import annotations
 
+from typing import cast
+
 from api_contract import ErrorCode, create_app, error_response
 from fastapi import FastAPI, Request
 from platform_kit import ValidatingProducer
 
+from .api import actions as actions_api
 from .api import bookings
 from .api import reservations as reservations_api
 from .clients.property_client import HttpPropertyDirectory
+from .clients.service_token import make_service_token
 from .config import Settings, load_settings
+from .domain.actions import BookingActions
 from .domain.bookings import BookingService, Publisher
+from .domain.ledger import AvailabilityLedger
 from .domain.queries import ReservationQueries
 from .domain.worker import PropertyDirectory
 from .repository.base import IdempotencyRepository, RepositoryUnavailable
 from .repository.mysql import MySQLIdempotencyRepository
 from .repository.reads import ReservationReader
+from .repository.reservations import TransactionalReservations
 from .repository.reservations_mysql import MySQLReservationRepository
 
 
@@ -32,6 +39,7 @@ def create_booking_app(
     settings: Settings | None = None,
     reservations: ReservationReader | None = None,
     directory: PropertyDirectory | None = None,
+    ledger: AvailabilityLedger | None = None,
 ) -> FastAPI:
     settings = settings or load_settings()
     repo = repo or MySQLIdempotencyRepository(settings)  # connects per request, so importing this module needs no database
@@ -47,9 +55,14 @@ def create_booking_app(
     app = create_app("booking-service", readiness_checks={"mysql": repo.ping})
     app.state.settings = settings
     app.state.service = BookingService(repo, get_publisher)
-    app.state.queries = ReservationQueries(
-        reservations or MySQLReservationRepository(settings),
-        directory or HttpPropertyDirectory(settings.property_service_url),
+    store = reservations or MySQLReservationRepository(settings)
+    property_http = HttpPropertyDirectory(
+        settings.property_service_url, service_token=lambda: make_service_token(settings.jwt_secret)
+    )
+    directory = directory or property_http
+    app.state.queries = ReservationQueries(store, directory)
+    app.state.actions = BookingActions(
+        store, cast(TransactionalReservations, store), repo, directory, ledger or property_http
     )
 
     @app.exception_handler(RepositoryUnavailable)
@@ -58,6 +71,7 @@ def create_booking_app(
 
     app.include_router(bookings.router)
     app.include_router(reservations_api.router)
+    app.include_router(actions_api.router)
     return app
 
 

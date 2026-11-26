@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import copy
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, date, datetime
 from typing import Any
 
@@ -18,7 +21,7 @@ class InMemoryReservationRepository:
         self.approvals: set[tuple[str, str]] = set()  # (task_id, property_id) with an approved decision
         self.rows: dict[str, dict[str, Any]] = {}  # what the read endpoints see, in the same shape as the MySQL rows
         self.history_rows: dict[str, list[dict[str, Any]]] = {}
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()  # also held for a whole transaction (a coarse stand-in for row locks)
 
     def save_outcome(self, outcome: Outcome, consumer_group: str) -> bool:
         with self._lock:
@@ -119,3 +122,58 @@ class InMemoryReservationRepository:
         ]
         rows.sort(key=lambda r: (r["check_in"], r["reservation_id"]))
         return rows[offset : offset + limit], len(rows)
+
+    # --- transactions (host actions) ---------------------------------------------------------------------------
+    @contextmanager
+    def transaction(self) -> Iterator[_MemoryTx]:
+        with self._lock:
+            snapshot = (copy.deepcopy(self.rows), copy.deepcopy(self.history_rows), list(self.outbox))
+            try:
+                yield _MemoryTx(self)
+            except BaseException:
+                self.rows, self.history_rows, self.outbox = snapshot  # roll back: nothing of this attempt remains
+                raise
+
+
+class _MemoryTx:
+    def __init__(self, repo: InMemoryReservationRepository) -> None:
+        self._repo = repo
+
+    def lock(self, reservation_id: str) -> dict[str, Any] | None:
+        row = self._repo.rows.get(reservation_id)
+        return dict(row) if row else None
+
+    def lock_overlapping_pending(
+        self, property_id: str, check_in: date, check_out: date, exclude_reservation_id: str
+    ) -> list[dict[str, Any]]:
+        rows = [
+            dict(r)
+            for r in self._repo.rows.values()
+            if r["property_id"] == property_id and r["status"] == "PENDING" and r["reservation_id"] != exclude_reservation_id
+            and r["check_in"] < check_out and r["check_out"] > check_in
+        ]
+        return sorted(rows, key=lambda r: r["reservation_id"])
+
+    def set_status(
+        self,
+        reservation_id: str,
+        to_status: str,
+        *,
+        changed_by: str,
+        reason: str | None,
+        trace_id: str,
+        cancelled_by: str | None = None,
+        cancellation_reason: str | None = None,
+    ) -> int:
+        row = self._repo.rows[reservation_id]
+        previous, row["status"] = row["status"], to_status
+        row["row_version"] += 1
+        row["cancelled_by"], row["cancellation_reason"] = cancelled_by, cancellation_reason
+        self._repo.history_rows[reservation_id].append(
+            {"from_status": previous, "to_status": to_status, "changed_by": changed_by, "reason": reason,
+             "changed_at": datetime.now(UTC).replace(tzinfo=None)}
+        )
+        return row["row_version"]
+
+    def add_event(self, topic: str, key: str, envelope: dict[str, Any]) -> None:
+        self._repo.outbox.append((topic, key, envelope))

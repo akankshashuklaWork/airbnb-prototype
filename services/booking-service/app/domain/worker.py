@@ -39,9 +39,11 @@ class PropertyInfo:
         nightly_price: Decimal,
         cleaning_fee: Decimal,
         instant_book: bool = False,
+        city: str = "",
     ) -> None:
         self.property_id, self.host_id, self.status, self.capacity = property_id, host_id, status, capacity
         self.nightly_price, self.cleaning_fee, self.instant_book = nightly_price, cleaning_fee, instant_book
+        self.city = city
 
 
 class PropertyDirectory(Protocol):

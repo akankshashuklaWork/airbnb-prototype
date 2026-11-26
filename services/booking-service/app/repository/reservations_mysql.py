@@ -18,10 +18,11 @@ from platform_kit import mark_processed
 from pymysql.cursors import DictCursor
 
 from ..config import BOOKING_DB_NAME, Settings
-from .base import RepositoryUnavailable
+from .base import RepositoryUnavailable, TransactionConflict
 from .reservations import Outcome
 
 _DUPLICATE_KEY = 1062
+_CONFLICT_CODES = (1205, 1213)  # lock wait timeout, deadlock
 WORKER_ACTOR = "system-booking-worker"
 
 
@@ -56,6 +57,8 @@ class MySQLReservationRepository:
             conn.commit()
         except pymysql.err.OperationalError as exc:
             conn.rollback()
+            if exc.args and exc.args[0] in _CONFLICT_CODES:
+                raise TransactionConflict(str(exc)) from exc  # not an outage: running the transaction again is the cure
             raise RepositoryUnavailable(str(exc)) from exc
         except BaseException:
             conn.rollback()  # any failure leaves the database untouched
@@ -175,6 +178,15 @@ class MySQLReservationRepository:
             )
             return list(cur.fetchall()), total
 
+    @contextmanager
+    def transaction(self) -> Iterator[_MySQLTx]:
+        """One MySQL transaction for a host action (see ReservationTx)."""
+        with self._transaction() as cur:
+            # Host actions lock several rows. READ COMMITTED takes no gap locks, so two of them can only ever collide on
+            # the rows they really touch (the default REPEATABLE READ also locks the ranges they scanned).
+            cur.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+            yield _MySQLTx(cur)
+
     def guest_has_overlapping_reservation(
         self, guest_id: str, property_id: str, check_in: date, check_out: date, idempotency_key: str
     ) -> bool:
@@ -202,3 +214,64 @@ class MySQLReservationRepository:
 
 class _AlreadyThere(Exception):
     """The reservation id or idempotency key exists: a duplicate that slipped past the marker (should not happen)."""
+
+
+class _MySQLTx:
+    def __init__(self, cur: Any) -> None:
+        self._cur = cur
+
+    def lock(self, reservation_id: str) -> dict[str, Any] | None:
+        self._cur.execute("SELECT * FROM reservations WHERE reservation_id = %s FOR UPDATE", (reservation_id,))
+        return self._cur.fetchone()
+
+    def lock_overlapping_pending(
+        self, property_id: str, check_in: date, check_out: date, exclude_reservation_id: str
+    ) -> list[dict[str, Any]]:
+        # Step 1, no locks: which reservations could overlap. Step 2: lock exactly those rows through the PRIMARY key,
+        # in key order, and look at their status again under the lock. Two transactions then always take row locks in the
+        # same order and through the same index, which is what prevents them waiting on each other in a circle.
+        self._cur.execute(
+            "SELECT reservation_id FROM reservations WHERE property_id = %s AND status = 'PENDING' "
+            "AND check_in < %s AND check_out > %s AND reservation_id <> %s ORDER BY reservation_id",
+            (property_id, check_out, check_in, exclude_reservation_id),
+        )
+        ids = [r["reservation_id"] for r in self._cur.fetchall()]
+        if not ids:
+            return []
+        self._cur.execute(
+            f"SELECT * FROM reservations WHERE reservation_id IN ({', '.join(['%s'] * len(ids))}) "
+            "ORDER BY reservation_id FOR UPDATE",
+            ids,
+        )
+        return [r for r in self._cur.fetchall() if r["status"] == "PENDING"]
+
+    def set_status(
+        self,
+        reservation_id: str,
+        to_status: str,
+        *,
+        changed_by: str,
+        reason: str | None,
+        trace_id: str,
+        cancelled_by: str | None = None,
+        cancellation_reason: str | None = None,
+    ) -> int:
+        self._cur.execute("SELECT status FROM reservations WHERE reservation_id = %s", (reservation_id,))
+        from_status = self._cur.fetchone()["status"]
+        self._cur.execute(
+            "UPDATE reservations SET status = %s, row_version = row_version + 1, cancelled_by = %s, "
+            "cancellation_reason = %s WHERE reservation_id = %s",
+            (to_status, cancelled_by, cancellation_reason, reservation_id),
+        )
+        self._cur.execute(
+            "INSERT INTO reservation_status_history (reservation_id, from_status, to_status, changed_by, reason, trace_id) "
+            "VALUES (%s, %s, %s, %s, %s, %s)",
+            (reservation_id, from_status, to_status, changed_by, reason, trace_id),
+        )
+        self._cur.execute("SELECT row_version FROM reservations WHERE reservation_id = %s", (reservation_id,))
+        return int(self._cur.fetchone()["row_version"])
+
+    def add_event(self, topic: str, key: str, envelope: dict[str, Any]) -> None:
+        self._cur.execute(
+            "INSERT INTO outbox_events (topic, msg_key, envelope) VALUES (%s, %s, %s)", (topic, key, json.dumps(envelope))
+        )

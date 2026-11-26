@@ -9,22 +9,33 @@ The worker needs a definite yes or no from the owner of the data, so it asks. Wh
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date
 from decimal import Decimal
 
 import httpx
 from platform_kit import PermanentError, TransientError
 
+from ..domain.ledger import DatesUnavailableError
 from ..domain.worker import PropertyInfo
 
 
 class HttpPropertyDirectory:
-    def __init__(self, base_url: str, *, timeout: float = 3.0, client: httpx.Client | None = None) -> None:
+    def __init__(
+        self,
+        base_url: str,
+        *,
+        timeout: float = 3.0,
+        client: httpx.Client | None = None,
+        service_token: Callable[[], str] | None = None,
+    ) -> None:
         self._client = client or httpx.Client(base_url=base_url, timeout=timeout)
+        self._service_token = service_token  # only RESERVE and RELEASE need it (role=service)
 
-    def _post(self, path: str, body: dict) -> httpx.Response:
+    def _post(self, path: str, body: dict, *, as_service: bool = False) -> httpx.Response:
+        headers = {"Authorization": f"Bearer {self._service_token()}"} if as_service and self._service_token else None
         try:
-            response = self._client.post(path, json=body)
+            response = self._client.post(path, json=body, headers=headers)
         except httpx.TransportError as exc:  # connection refused, DNS, timeouts
             raise TransientError(f"property-service unreachable: {type(exc).__name__}: {exc}") from exc
         if response.status_code >= 500 or response.status_code == 429:
@@ -45,6 +56,7 @@ class HttpPropertyDirectory:
                 nightly_price=Decimal(str(data["nightly_price"])),
                 cleaning_fee=Decimal(str(data["cleaning_fee"])),
                 instant_book=bool(data.get("instant_book", False)),
+                city=str(data.get("city", "")),
             )
         except (KeyError, ValueError, ArithmeticError) as exc:
             raise PermanentError(f"property-service returned an unreadable property: {exc!r}") from exc
@@ -74,3 +86,37 @@ class HttpPropertyDirectory:
             return response.json()["data"]
         except (ValueError, KeyError, TypeError) as exc:
             raise PermanentError(f"property-service sent a {what} answer without data: {exc!r}") from exc
+
+    # --- the availability ledger (AvailabilityLedger) -------------------------------------------------------------
+    def reserve(self, property_id: str, reservation_id: str, check_in: date, check_out: date) -> None:
+        response = self._post(
+            "/properties/availability",
+            {
+                "action": "RESERVE",
+                "property_id": property_id,
+                "reservation_id": reservation_id,
+                "start_date": check_in.isoformat(),
+                "end_date": check_out.isoformat(),
+            },
+            as_service=True,
+        )
+        if response.status_code == 409:
+            error = self._error(response)
+            if error.get("code") == "DATES_UNAVAILABLE":
+                raise DatesUnavailableError(list((error.get("details") or {}).get("conflicting_nights", [])))
+        self._data(response, "RESERVE")  # anything else that is not a 200 is a refusal we cannot fix by retrying
+
+    def release(self, property_id: str, reservation_id: str) -> None:
+        response = self._post(
+            "/properties/availability",
+            {"action": "RELEASE", "property_id": property_id, "reservation_id": reservation_id},
+            as_service=True,
+        )
+        self._data(response, "RELEASE")
+
+    @staticmethod
+    def _error(response: httpx.Response) -> dict:
+        try:
+            return response.json().get("error") or {}
+        except (ValueError, AttributeError):
+            return {}

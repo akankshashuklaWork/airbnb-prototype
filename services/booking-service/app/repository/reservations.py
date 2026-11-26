@@ -6,6 +6,7 @@ without its reservation. It returns False when this message was already handled 
 """
 from __future__ import annotations
 
+from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, Protocol
@@ -44,3 +45,38 @@ class ReservationRepository(Protocol):
     def has_ai_approval(self, task_id: str, property_id: str) -> bool: ...
 
     def ping(self) -> None: ...
+
+
+class ReservationTx(Protocol):
+    """The operations a host action may combine inside ONE transaction (approve = confirm + auto-decline + events).
+
+    Everything between `with repo.transaction() as tx:` and the end of the block commits together or not at all.
+    """
+
+    def lock(self, reservation_id: str) -> dict[str, Any] | None:
+        """The row, locked until the transaction ends (SELECT ... FOR UPDATE), so two hosts cannot both change it."""
+
+    def lock_overlapping_pending(
+        self, property_id: str, check_in: date, check_out: date, exclude_reservation_id: str
+    ) -> list[dict[str, Any]]:
+        """Other PENDING reservations of the property whose stay overlaps [check_in, check_out), locked."""
+
+    def set_status(
+        self,
+        reservation_id: str,
+        to_status: str,
+        *,
+        changed_by: str,
+        reason: str | None,
+        trace_id: str,
+        cancelled_by: str | None = None,
+        cancellation_reason: str | None = None,
+    ) -> int:
+        """Change the status, add one history row, bump row_version. Returns the new row_version."""
+
+    def add_event(self, topic: str, key: str, envelope: dict[str, Any]) -> None:
+        """Write an outbox row; the relay publishes it after the transaction commits."""
+
+
+class TransactionalReservations(Protocol):
+    def transaction(self) -> AbstractContextManager[ReservationTx]: ...

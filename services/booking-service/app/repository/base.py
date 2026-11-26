@@ -13,6 +13,10 @@ class RepositoryUnavailable(Exception):
     """The database cannot be reached. No state changed; the caller may retry."""
 
 
+class TransactionConflict(Exception):
+    """MySQL chose this transaction as a deadlock victim (or a lock wait timed out). It was rolled back: run it again."""
+
+
 @dataclass(frozen=True)
 class IdempotencyRecord:
     request_hash: str
