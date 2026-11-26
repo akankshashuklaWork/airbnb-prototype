@@ -108,7 +108,12 @@ def read_topic(topic: str, timeout: float = 40.0) -> list[tuple[dict, str, int, 
                     eof.add(msg.partition())
                     continue
                 raise RuntimeError(msg.error())
-            out.append((json.loads(msg.value()), (msg.key() or b"").decode(), msg.partition(), msg.offset()))
+            try:
+                envelope = json.loads(msg.value())
+            except (ValueError, TypeError):
+                continue  # other tests put deliberately malformed (poison) messages on these topics: not ours, skip them
+            if isinstance(envelope, dict):
+                out.append((envelope, (msg.key() or b"").decode(), msg.partition(), msg.offset()))
     finally:
         consumer.close()
     return out
@@ -277,7 +282,8 @@ def event_for(topic: str, rid: str):
     def about(payload: dict) -> bool:
         return payload.get("reservation_id") == rid or rid in str(payload.get("original_message", ""))
 
-    return next(((env, key, part, off) for env, key, part, off in read_topic(topic) if about(env["payload"])), None)
+    found = read_topic(topic)
+    return next(((env, key, part, off) for env, key, part, off in found if about(env.get("payload") or {})), None)
 
 
 # ---------------------------------------------------------------------------------------------------- the demo path
