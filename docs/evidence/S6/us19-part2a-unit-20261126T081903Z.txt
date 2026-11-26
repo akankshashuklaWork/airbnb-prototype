@@ -1,0 +1,59 @@
+# US-19 part 2a: worker unit tests (in-memory repo, fake property directory), 20261126T081903Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_worker.py -v
+services/booking-service/tests/test_worker.py::test_a_valid_request_becomes_a_pending_reservation_with_a_valid_event PASSED [  2%]
+services/booking-service/tests/test_worker.py::test_the_price_comes_from_the_property_not_the_client PASSED [  5%]
+services/booking-service/tests/test_worker.py::test_business_rejections_are_saved_and_published_with_a_reason_code[<lambda>-PROPERTY_NOT_FOUND] PASSED [  8%]
+services/booking-service/tests/test_worker.py::test_business_rejections_are_saved_and_published_with_a_reason_code[<lambda>-PROPERTY_INACTIVE] PASSED [ 11%]
+services/booking-service/tests/test_worker.py::test_business_rejections_are_saved_and_published_with_a_reason_code[<lambda>-CAPACITY_EXCEEDED] PASSED [ 14%]
+services/booking-service/tests/test_worker.py::test_business_rejections_are_saved_and_published_with_a_reason_code[<lambda>-DATES_UNAVAILABLE] PASSED [ 17%]
+services/booking-service/tests/test_worker.py::test_a_second_request_for_overlapping_dates_under_another_key_is_a_duplicate PASSED [ 20%]
+services/booking-service/tests/test_worker.py::test_ai_bookings_need_a_human_approval PASSED [ 22%]
+services/booking-service/tests/test_worker.py::test_an_approved_ai_booking_proceeds PASSED [ 25%]
+services/booking-service/tests/test_worker.py::test_an_approval_for_a_different_property_does_not_count PASSED [ 28%]
+services/booking-service/tests/test_worker.py::test_the_same_message_twice_makes_one_reservation_and_one_event PASSED [ 31%]
+services/booking-service/tests/test_worker.py::test_an_outage_raises_a_transient_error_and_saves_nothing PASSED [ 34%]
+services/booking-service/tests/test_worker.py::test_unreadable_or_impossible_stays_are_permanent_errors[over0] PASSED [ 37%]
+services/booking-service/tests/test_worker.py::test_unreadable_or_impossible_stays_are_permanent_errors[over1] PASSED [ 40%]
+services/booking-service/tests/test_worker.py::test_unreadable_or_impossible_stays_are_permanent_errors[over2] PASSED [ 42%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[1-100-0] PASSED [ 45%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[2-99.99-15] PASSED [ 48%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[3-149.95-20] PASSED [ 51%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[7-89.50-35.50] PASSED [ 54%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[30-1-0] PASSED [ 57%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[30-10000-2000] PASSED [ 60%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[4-0.05-0] PASSED [ 62%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[5-12.34-1.01] PASSED [ 65%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[6-250.25-0] PASSED [ 68%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[10-75.75-40] PASSED [ 71%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[1-1-0.01] PASSED [ 74%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[2-33.33-7.77] PASSED [ 77%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[3-199.99-49.99] PASSED [ 80%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[9-61.15-0] PASSED [ 82%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[14-120.05-25] PASSED [ 85%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[21-45.45-10] PASSED [ 88%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[28-320.10-80] PASSED [ 91%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[13-17.05-3.33] PASSED [ 94%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[8-999.99-100] PASSED [ 97%]
+services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[11-5.55-5.55] PASSED [100%]
+============================== 35 passed in 0.13s ==============================
+
+# Mutation checks: each deliberate bug must make tests FAIL (files restored after each). Run over test_worker.py + test_worker_mysql.py
+## mutation 1: remove the DUPLICATE_REQUEST check
+FAILED services/booking-service/tests/test_worker.py::test_a_second_request_for_overlapping_dates_under_another_key_is_a_duplicate
+FAILED services/booking-service/tests/test_worker_mysql.py::test_duplicate_detection_uses_the_real_table
+2 failed, 40 passed in 0.45s
+## mutation 2: skip the capacity check
+FAILED services/booking-service/tests/test_worker.py::test_business_rejections_are_saved_and_published_with_a_reason_code[<lambda>-CAPACITY_EXCEEDED]
+FAILED services/booking-service/tests/test_worker_mysql.py::test_a_rejection_is_saved_too
+2 failed, 40 passed in 0.51s
+## mutation 3: round half-even instead of half-up in the service fee
+FAILED services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[3-149.95-20]
+FAILED services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[21-45.45-10]
+FAILED services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[13-17.05-3.33]
+FAILED services/booking-service/tests/test_worker.py::test_price_matches_an_independent_calculation_in_cents[11-5.55-5.55]
+4 failed, 38 passed in 0.58s
+## mutation 4: autocommit on (every statement commits on its own, so the transaction is not atomic)
+FAILED services/booking-service/tests/test_worker_mysql.py::test_a_failure_in_the_middle_of_the_transaction_saves_nothing
+1 failed, 41 passed in 0.51s
+## restored
+42 passed in 0.51s

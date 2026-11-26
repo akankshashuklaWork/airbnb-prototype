@@ -1,0 +1,18 @@
+# US-19 part 2a: the worker's transaction against REAL MySQL 8 (port 3307), 20261126T082007Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_worker_mysql.py -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /Users/akanksha/Documents/agentic ai project final
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+services/booking-service/tests/test_worker_mysql.py::test_a_pending_request_writes_reservation_history_and_outbox_together PASSED [ 14%]
+services/booking-service/tests/test_worker_mysql.py::test_a_rejection_is_saved_too PASSED [ 28%]
+services/booking-service/tests/test_worker_mysql.py::test_redelivery_of_the_same_message_adds_nothing PASSED [ 42%]
+services/booking-service/tests/test_worker_mysql.py::test_ten_workers_handling_one_message_at_once_make_exactly_one_reservation PASSED [ 57%]
+services/booking-service/tests/test_worker_mysql.py::test_a_failure_in_the_middle_of_the_transaction_saves_nothing PASSED [ 71%]
+services/booking-service/tests/test_worker_mysql.py::test_duplicate_detection_uses_the_real_table PASSED [ 85%]
+services/booking-service/tests/test_worker_mysql.py::test_ai_booking_needs_an_approval_row PASSED [100%]
+
+============================== 7 passed in 0.51s ===============================
