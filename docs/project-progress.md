@@ -18,7 +18,7 @@ _Last updated: 2026-11-25 · Nothing below is marked complete without linked evi
 | 10 | Redis | ⬜ | — |
 | 11 | Kafka + Agentic AI | 🟨 Kafka kit, outbox relay, event logger and `ai-service` (intake, stream, approval, harness) on `main`; the matching, value, risk and fairness agents are not on `main` | — |
 | 12 | Docker | ⬜ | — |
-| 13 | Testing / CI / perf | 🟨 CI green on every merge; search load test, index comparison, Kafka scaling and AI stream benchmarks and a performance report merged (US-38, #53, #57, #58); Redis comparison and booking recovery tests not done | — |
+| 13 | Testing / CI / perf | 🟨 CI runs lint, the root unit and Kafka tests, the frontend and, from this change, every service's tests against the real stack (before this, `services/*/tests` ran only on developers' machines; a skipped-because-unreachable test now fails the build); search load test, index comparison, Kafka scaling and AI stream benchmarks and a performance report merged (US-38, #53, #57, #58); Redis comparison and booking recovery tests not done | — |
 | 14 | Dashboards / demo (AWS = stretch) | 🟨 Platform and AI dashboards merged (#35, #45); guest and host dashboards not started | — |
 
 ## Design Pack (Stages 2–7) — submitted for review 2026-11-12

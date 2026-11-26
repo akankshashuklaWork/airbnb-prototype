@@ -1,0 +1,29 @@
+# The new CI step's script, run locally with the compose stack up, 20261126T084844Z
+# (filtered to the headings, pass/fail lines and the guard's error; full output not kept)
+
+## A: Mongo pointed at a dead port => the step must FAIL (exit 1)
+=== services/ai-service
+141 passed, 16 skipped, 1 warning in 25.58s
+=== services/analytics-service
+64 passed, 7 skipped, 1 warning in 12.69s
+=== services/booking-service
+93 passed, 1 warning in 14.76s
+=== services/property-service
+125 passed, 1 warning in 5.64s
+=== services/user-service
+89 passed, 1 warning in 1.60s
+::error::a service test was skipped because a database, Kafka or a topic was not available
+exit=1
+
+## B: healthy stack, MONGO_URL=mongodb://127.0.0.1:27017 => the step must PASS (exit 0)
+=== services/ai-service
+157 passed, 1 warning in 12.03s
+=== services/analytics-service
+71 passed, 1 warning in 3.44s
+=== services/booking-service
+93 passed, 1 warning in 14.59s
+=== services/property-service
+125 passed, 1 warning in 5.57s
+=== services/user-service
+89 passed, 1 warning in 1.63s
+exit=0

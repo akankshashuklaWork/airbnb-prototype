@@ -4,6 +4,7 @@ Skipped automatically when either is not reachable. Run from the repo root with 
     .venv/bin/python -m pytest services/booking-service/tests/test_integration.py -v -s
 -s prints the raw Kafka record that was consumed (partition, offset, key, envelope): that is the evidence.
 """
+
 from __future__ import annotations
 
 import json
@@ -37,8 +38,14 @@ def repo():
     except RepositoryUnavailable as exc:
         pytest.skip(f"MySQL not reachable on {SETTINGS.mysql_host}:{SETTINGS.mysql_port}: {exc}")
     yield r
-    conn = pymysql.connect(host=SETTINGS.mysql_host, port=SETTINGS.mysql_port, user=SETTINGS.mysql_user,
-                           password=SETTINGS.mysql_password, database=BOOKING_DB_NAME, autocommit=True)
+    conn = pymysql.connect(
+        host=SETTINGS.mysql_host,
+        port=SETTINGS.mysql_port,
+        user=SETTINGS.mysql_user,
+        password=SETTINGS.mysql_password,
+        database=BOOKING_DB_NAME,
+        autocommit=True,
+    )
     with conn.cursor() as cur:  # tidy up: this run's rows only
         cur.execute("DELETE FROM api_idempotency WHERE actor_id LIKE %s", ("guest-it-%",))
     conn.close()
@@ -65,16 +72,27 @@ def auth(sub: str = GUEST, role: str = "guest") -> dict[str, str]:
 
 def body() -> dict:
     start = date.today() + timedelta(days=40)
-    return {"property_id": "property-it-0001", "check_in": start.isoformat(),
-            "check_out": (start + timedelta(days=2)).isoformat(), "guest_count": 2}
+    return {
+        "property_id": "property-it-0001",
+        "check_in": start.isoformat(),
+        "check_out": (start + timedelta(days=2)).isoformat(),
+        "guest_count": 2,
+    }
 
 
 def read_topic(bootstrap: str, timeout: float = 40.0) -> list[tuple[dict, str, int, int]]:
     """Read the whole topic from the start with a throwaway consumer group: (envelope, key, partition, offset)."""
     from confluent_kafka import Consumer, KafkaError
 
-    consumer = Consumer({"bootstrap.servers": bootstrap, "group.id": f"it-{uuid.uuid4()}", "auto.offset.reset": "earliest",
-                         "enable.auto.commit": False, "enable.partition.eof": True})
+    consumer = Consumer(
+        {
+            "bootstrap.servers": bootstrap,
+            "group.id": f"it-{uuid.uuid4()}",
+            "auto.offset.reset": "earliest",
+            "enable.auto.commit": False,
+            "enable.partition.eof": True,
+        }
+    )
     partitions = len(consumer.list_topics(TOPIC, timeout=10).topics[TOPIC].partitions)
     consumer.subscribe([TOPIC])
     seen_eof: set[int] = set()
@@ -90,7 +108,12 @@ def read_topic(bootstrap: str, timeout: float = 40.0) -> list[tuple[dict, str, i
                     seen_eof.add(msg.partition())
                     continue
                 raise RuntimeError(msg.error())
-            records.append((json.loads(msg.value()), msg.key().decode(), msg.partition(), msg.offset()))
+            try:
+                envelope = json.loads(msg.value())
+            except (ValueError, TypeError):
+                continue  # other tests put deliberately malformed (poison) messages on this topic: not ours, skip them
+            if isinstance(envelope, dict):
+                records.append((envelope, (msg.key() or b"").decode(), msg.partition(), msg.offset()))  # a key may be absent
     finally:
         consumer.close()
     return records
@@ -130,7 +153,7 @@ def test_request_is_published_to_real_kafka_once_even_when_replayed(repo, kafka)
     assert first.status_code == replay.status_code == 202
     assert first.json()["data"] == replay.json()["data"]
 
-    ours = [r for r in read_topic(kafka) if r[0]["idempotency_key"] == f"booking-request-{key}"]
+    ours = [r for r in read_topic(kafka) if r[0].get("idempotency_key") == f"booking-request-{key}"]
     assert len(ours) == 1, f"expected exactly one event for the key, found {len(ours)}"  # the replay published nothing
     env, msg_key, partition, offset = ours[0]
     validate_envelope(env, TOPIC)
