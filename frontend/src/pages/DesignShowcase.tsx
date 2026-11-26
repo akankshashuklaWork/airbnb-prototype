@@ -17,7 +17,7 @@ import {
   type AgentStatus,
   type ReservationStatus,
 } from "../ui";
-import { BarChartCard } from "../ui/charts";
+import { BarChartCard, FunnelCard, LineChartCard, SegmentedBarCard } from "../ui/charts";
 
 const SWATCHES: ReadonlyArray<{ name: string; token: string; hex: string; note: string }> = [
   { name: "Ink", token: "ink", hex: "#111827", note: "text 17.7:1" },
@@ -200,6 +200,42 @@ export function DesignShowcase() {
               { name: "Approved", values: [40, 26, 15, 21] },
               { name: "Declined", values: [6, 9, 3, 4] },
               { name: "Cancelled", values: [3, 2, 5, 1] },
+            ]}
+          />
+          <LineChartCard
+            title="Revenue, last 14 days"
+            categories={["Nov 1", "Nov 2", "Nov 3", "Nov 4", "Nov 5", "Nov 6", "Nov 7", "Nov 8", "Nov 9", "Nov 10", "Nov 11", "Nov 12", "Nov 13", "Nov 14"]}
+            series={[{ name: "Revenue", values: [820, 940, 760, 1210, 1480, 1960, 1700, 900, 1050, 980, 1330, 1620, 2240, 2010] }]}
+            valueFormat={(n) => `$${n.toLocaleString("en-US")}`}
+            area
+          />
+          <LineChartCard
+            title="Search latency by strategy"
+            description="Sample data: p95 in milliseconds"
+            categories={["10", "25", "50", "100"]}
+            categoryLabel="Concurrent users"
+            series={[
+              { name: "MySQL indexed", values: [18, 24, 41, 88] },
+              { name: "Redis cached", values: [4, 5, 7, 12], colorIndex: 1 },
+            ]}
+          />
+          <FunnelCard
+            title="Views to bookings, last 30 days"
+            stages={[
+              { name: "Views", value: 4820 },
+              { name: "Saves", value: 1310 },
+              { name: "Requests", value: 402 },
+              { name: "Approved", value: 318 },
+            ]}
+          />
+          <SegmentedBarCard
+            title="Reservation status"
+            partLabel="Status"
+            parts={[
+              { name: "Confirmed", value: 318 },
+              { name: "Pending", value: 52 },
+              { name: "Cancelled", value: 21 },
+              { name: "Declined", value: 11 },
             ]}
           />
         </div>
