@@ -1,0 +1,47 @@
+# US-19 part 1: unit/contract tests (fake Kafka + in-memory idempotency), 20261126T080325Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_booking_request.py -v
+services/booking-service/tests/test_booking_request.py::test_valid_request_is_accepted_and_publishes_one_valid_event PASSED [  4%]
+services/booking-service/tests/test_booking_request.py::test_optional_fields_are_carried_and_null_ones_are_left_out PASSED [  8%]
+services/booking-service/tests/test_booking_request.py::test_same_key_same_request_replays_the_answer_without_a_second_event PASSED [ 12%]
+services/booking-service/tests/test_booking_request.py::test_same_key_different_request_is_a_409 PASSED [ 16%]
+services/booking-service/tests/test_booking_request.py::test_reservation_id_is_reproducible_from_guest_and_key PASSED [ 20%]
+services/booking-service/tests/test_booking_request.py::test_two_guests_with_the_same_key_get_different_reservations PASSED [ 24%]
+services/booking-service/tests/test_booking_request.py::test_missing_or_malformed_idempotency_key_is_422[False] PASSED [ 28%]
+services/booking-service/tests/test_booking_request.py::test_missing_or_malformed_idempotency_key_is_422[short] PASSED [ 32%]
+services/booking-service/tests/test_booking_request.py::test_missing_or_malformed_idempotency_key_is_422[has spaces in it!] PASSED [ 36%]
+services/booking-service/tests/test_booking_request.py::test_missing_or_malformed_idempotency_key_is_422[key3] PASSED [ 40%]
+services/booking-service/tests/test_booking_request.py::test_no_token_is_401 PASSED [ 44%]
+services/booking-service/tests/test_booking_request.py::test_only_guests_can_request[host] PASSED [ 48%]
+services/booking-service/tests/test_booking_request.py::test_only_guests_can_request[service] PASSED [ 52%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over0] PASSED [ 56%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over1] PASSED [ 60%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over2] PASSED [ 64%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over3] PASSED [ 68%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over4] PASSED [ 72%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over5] PASSED [ 76%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over6] PASSED [ 80%]
+services/booking-service/tests/test_booking_request.py::test_invalid_requests_are_422_and_publish_nothing[over7] PASSED [ 84%]
+services/booking-service/tests/test_booking_request.py::test_broker_down_is_503_and_a_retry_with_the_same_key_then_works PASSED [ 88%]
+services/booking-service/tests/test_booking_request.py::test_event_is_published_before_the_idempotency_row_is_saved PASSED [ 92%]
+services/booking-service/tests/test_booking_request.py::test_database_down_is_503 PASSED [ 96%]
+services/booking-service/tests/test_booking_request.py::test_the_route_is_in_the_api_spec_and_nothing_extra_is_exposed PASSED [100%]
+======================== 25 passed, 1 warning in 0.47s =========================
+
+# Mutation checks: each deliberate bug must make tests FAIL (file restored after each)
+## mutation 1: remove the replay check
+FAILED services/booking-service/tests/test_booking_request.py::test_same_key_same_request_replays_the_answer_without_a_second_event
+FAILED services/booking-service/tests/test_booking_request.py::test_same_key_different_request_is_a_409
+2 failed, 23 passed, 1 warning in 0.51s
+## mutation 2: save the idempotency row before publishing
+FAILED services/booking-service/tests/test_booking_request.py::test_valid_request_is_accepted_and_publishes_one_valid_event
+FAILED services/booking-service/tests/test_booking_request.py::test_reservation_id_is_reproducible_from_guest_and_key
+FAILED services/booking-service/tests/test_booking_request.py::test_two_guests_with_the_same_key_get_different_reservations
+FAILED services/booking-service/tests/test_booking_request.py::test_broker_down_is_503_and_a_retry_with_the_same_key_then_works
+FAILED services/booking-service/tests/test_booking_request.py::test_event_is_published_before_the_idempotency_row_is_saved
+5 failed, 20 passed, 1 warning in 0.46s
+## mutation 3: let hosts request
+FAILED services/booking-service/tests/test_booking_request.py::test_only_guests_can_request[host]
+FAILED services/booking-service/tests/test_booking_request.py::test_only_guests_can_request[service]
+2 failed, 23 passed, 1 warning in 0.51s
+## restored
+25 passed, 1 warning in 0.48s
