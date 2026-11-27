@@ -1,10 +1,8 @@
 import { useCallback } from "react";
-import { useWebSocket } from "../lib/useWebSocket";
+import { gatewayUrl, useWebSocket } from "../lib/useWebSocket";
 import { ConnectionBadge, useToast } from "../ui";
 import { useAuth } from "./AuthContext";
 import { useUnseen } from "./Unseen";
-
-const GATEWAY = import.meta.env.VITE_WS_URL ?? "ws://127.0.0.1:8008/ws";
 
 /** Maps a few important pushes to a single friendly toast; everything else stays silent (ui-spec 14). */
 export function toastFor(message: any): { title: string; description?: string } | null {
@@ -37,7 +35,7 @@ export function LiveUpdates() {
     [toast, note],
   );
   const state = useWebSocket({
-    url: session ? `${GATEWAY}?token=${encodeURIComponent(session.token)}` : null,
+    url: session ? gatewayUrl(session.token) : null,
     channels: session ? [`user:${session.user.id}`] : [],
     onMessage,
   });
