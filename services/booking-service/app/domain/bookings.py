@@ -16,6 +16,7 @@ import logging
 import re
 import uuid
 from collections.abc import Callable
+from datetime import date
 from typing import Any, Protocol
 
 from api_contract import ApiError, ErrorCode
@@ -54,6 +55,10 @@ class BookingService:
         seen = self._repo.get(idem_key, ENDPOINT, claims.sub)
         if seen is not None:
             return self._replay(seen, request_hash)
+
+        # Date-dependent validation applies only to new requests; accepted retries must still replay tomorrow.
+        if body.check_in < date.today():
+            raise ApiError.unprocessable(ErrorCode.VALIDATION_ERROR, "check_in cannot be in the past")
 
         reservation_id = "reservation-" + str(uuid.uuid5(_NAMESPACE, f"{claims.sub}:{idem_key}"))
         payload = {
