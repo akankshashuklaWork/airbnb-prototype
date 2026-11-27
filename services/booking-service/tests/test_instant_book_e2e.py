@@ -283,8 +283,12 @@ def test_fifty_handlers_in_parallel_against_the_real_ledger_confirm_exactly_one(
         barrier, errors = threading.Barrier(50), []
 
         def go(env, pid=pid, barrier=barrier, errors=errors):
+            # 30 s, not the product's 3 s: this test judges the ledger's guard, not how fast a small CI runner answers
+            # 50 simultaneous calls (a slow answer is a TransientError, which the real processor retries; seen on CI)
             directory = HttpPropertyDirectory(
-                settings.property_service_url, service_token=lambda: make_service_token(settings.jwt_secret)
+                settings.property_service_url,
+                service_token=lambda: make_service_token(settings.jwt_secret),
+                timeout=30.0,
             )
             try:
                 barrier.wait()
