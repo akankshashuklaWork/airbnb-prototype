@@ -1,7 +1,7 @@
 # Convenience commands. Everything here is a thin wrapper — read the recipe to see exactly what runs.
 PY := .venv/bin/python
 
-.PHONY: venv up down wipe topics topics-check mongo-init test test-services lint smoke logs ps
+.PHONY: venv up down wipe topics topics-check mongo-init test test-services test-reliability lint smoke logs ps
 
 venv:                ## create .venv (Python 3.12) and install dev dependencies; uses uv when installed, else plain venv
 	@if command -v uv >/dev/null 2>&1; then \
@@ -37,6 +37,9 @@ test-services:       ## every service's tests (database tests skip themselves un
 
 lint:
 	$(PY) -m ruff check .
+
+test-reliability:    ## the five reliability tests (REQ-REL-03): outage, restart, duplicate, malformed, date conflict -> docs/evidence/S9/
+	PY="$(PY)" sh scripts/test_reliability.sh
 
 smoke:               ## S0 evidence: produce -> consume -> duplicate -> retry -> DLQ against the real broker
 	$(PY) scripts/smoke_s0.py
