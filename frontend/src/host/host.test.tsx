@@ -27,6 +27,7 @@ const calendar = async () => { await manage(); await userEvent.click(screen.getB
 const fill = (first: number, last: number) => { fireEvent.change(screen.getByLabelText(/^First night/), { target: { value: day(first) } }); fireEvent.change(screen.getByLabelText(/^Last night/), { target: { value: day(last) } }); };
 
 beforeEach(() => {
+  sessionStorage.clear(); // a test that ends mid-recovery must not leak its saved action into the next one
   sessionStorage.setItem("airbnb-prototype.session", JSON.stringify({ token: "tok", expiresAt: Date.now() + 60000, user: { id: "host-1", role: "host" } }));
 });
 
@@ -92,6 +93,46 @@ it("retries an uncertain cancellation with the same reason and idempotency key",
   const key = (calls[0][1]?.headers as Record<string, string>)["Idempotency-Key"];
   expect(key).toBeTruthy();
   expect((calls[1][1]?.headers as Record<string, string>)["Idempotency-Key"]).toBe(key);
+});
+
+it("shows a rejected request, whose price_breakdown is empty, without a NaN total", async () => {
+  server({ ...routes(), "/bookings/byProperty": () => ok([
+    { ...booking, status: "REJECTED", price_breakdown: {} },
+    { ...booking, reservation_id: "res-2", status: "PENDING" },
+  ]) });
+  mount(); await manage();
+  await screen.findByText("Reservation res-2");
+  expect(screen.getByText(/280/)).toBeInTheDocument(); // the normal row still shows its total
+  expect(document.body.textContent).not.toMatch(/NaN/);
+  expect(screen.getAllByText(/2 guests/)).toHaveLength(2);
+});
+
+it("tells the host nothing changed when an approval is refused because property-service is down", async () => {
+  let tries = 0;
+  let approved = false;
+  server({ ...routes(), "/bookings/byProperty": () => ok([{ ...booking, status: approved ? "CONFIRMED" : "PENDING" }]),
+    "/bookings/approve": () => ++tries === 1 ? fail(503, "DEPENDENCY_UNAVAILABLE", "Property service is unavailable") : (approved = true, ok({})) });
+  mount(); await manage();
+  await userEvent.click(screen.getByRole("button", { name: "Approve request" }));
+  await userEvent.click(screen.getByRole("button", { name: "Confirm approval" }));
+  expect(await screen.findByText("Approval not completed")).toBeInTheDocument();
+  expect(screen.getByText(/nothing was changed\. Try again in a moment/)).toBeInTheDocument();
+  expect(screen.queryByText(/may already be complete/)).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Try approval again" }));
+  expect(await screen.findByText("Reservation approved")).toBeInTheDocument();
+  const calls = vi.mocked(fetch).mock.calls.filter(([path]) => path === "/bookings/approve");
+  expect(calls).toHaveLength(2);
+  expect(calls[1][1]?.body).toBe(calls[0][1]?.body); // same request, same key
+  expect((calls[1][1]?.headers as Record<string, string>)["Idempotency-Key"]).toBe((calls[0][1]?.headers as Record<string, string>)["Idempotency-Key"]);
+});
+
+it("keeps the cautious wording for an approval whose outcome is truly unknown", async () => {
+  server({ ...routes(), "/bookings/approve": () => fail(503, "UNAVAILABLE", "Temporary outage") });
+  mount(); await manage();
+  await userEvent.click(screen.getByRole("button", { name: "Approve request" }));
+  await userEvent.click(screen.getByRole("button", { name: "Confirm approval" }));
+  expect(await screen.findByText("Approval confirmation pending")).toBeInTheDocument();
+  expect(screen.getByText(/may already be complete/)).toBeInTheDocument();
 });
 
 it("declines a request without requiring an optional reason", async () => {

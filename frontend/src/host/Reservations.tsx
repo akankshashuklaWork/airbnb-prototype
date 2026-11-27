@@ -8,7 +8,8 @@ import { money, onPropertyChanged, Pagination, QueryError, shortDate, useHostQue
 const PAGE_SIZE = 10;
 interface Reservation {
   reservation_id: string; guest_id: string; check_in: string; check_out: string; guest_count: number;
-  status: ReservationStatus; row_version: number; guest_message?: string; price_breakdown: { total: number };
+  status: ReservationStatus; row_version: number; guest_message?: string;
+  price_breakdown?: { total?: number }; // empty ({}) for a request the worker rejected, so the total may be missing
 }
 const labels = { approve: "Approve request", decline: "Decline request", cancel: "Cancel reservation" };
 const recoveryLabels = { approve: "Approval", decline: "Decline", cancel: "Cancellation" };
@@ -23,6 +24,8 @@ export function Reservations({ propertyId }: { propertyId: string }) {
   const [busy, setBusy] = useState(actionInFlight(decision));
   const submitting = useRef(false);
   const [error, setError] = useState<ApiError | null>(null);
+  // An approval refused because property-service was down changed nothing (it fails before anything is saved).
+  const [notApplied, setNotApplied] = useState(false);
   const toast = useToast();
   const query = useHostQuery<Reservation[]>("/bookings/byProperty", { property_id: propertyId, ...(status ? { status: [status] } : {}), page, page_size: PAGE_SIZE }, propertyId);
   useEffect(() => onPropertyChanged(propertyId, () => {
@@ -30,11 +33,11 @@ export function Reservations({ propertyId }: { propertyId: string }) {
     setDecision(current => current?.attempted ? saved : current);
     setBusy(actionInFlight(saved));
   }), [propertyId, storageKey]);
-  const choose = (reservation: Reservation, action: Action) => { setError(null); setDecision({ reservation: { reservation_id: reservation.reservation_id, row_version: reservation.row_version, check_in: reservation.check_in, check_out: reservation.check_out }, action, reason: "", key: crypto.randomUUID(), attempted: false }); };
+  const choose = (reservation: Reservation, action: Action) => { setError(null); setNotApplied(false); setDecision({ reservation: { reservation_id: reservation.reservation_id, row_version: reservation.row_version, check_in: reservation.check_in, check_out: reservation.check_out }, action, reason: "", key: crypto.randomUUID(), attempted: false }); };
   const submit = async () => {
     if (!decision || submitting.current || (decision.action === "cancel" && !decision.reason.trim())) return;
     submitting.current = true;
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setNotApplied(false);
     const attempt = { ...decision, attempted: true };
     setDecision(attempt);
     try {
@@ -48,6 +51,7 @@ export function Reservations({ propertyId }: { propertyId: string }) {
         toast.show({ title: failure.code === "DATES_UNAVAILABLE" ? "Dates no longer available" : "Reservation has changed", description: failure.message, tone: "error" });
       } else {
         setError(failure);
+        if (attempt.action === "approve" && failure.status === 503 && failure.code === "DEPENDENCY_UNAVAILABLE") setNotApplied(true);
         // A network/5xx response may hide a committed action: retain its exact body and key for retry.
         if (definitive(failure) || failure.code === "STORAGE_UNAVAILABLE") setDecision({ ...attempt, attempted: false, key: crypto.randomUUID() });
       }
@@ -63,12 +67,12 @@ export function Reservations({ propertyId }: { propertyId: string }) {
       </label>
     </div>
           {decision && <form className="max-w-xl space-y-4 rounded-md bg-surface-muted p-4" onSubmit={e => { e.preventDefault(); void submit(); }}>
-            <h3 className="font-semibold">{decision.attempted && !busy ? `${recoveryLabels[decision.action]} confirmation pending` : labels[decision.action]}</h3>
+            <h3 className="font-semibold">{notApplied && !busy ? "Approval not completed" : decision.attempted && !busy ? `${recoveryLabels[decision.action]} confirmation pending` : labels[decision.action]}</h3>
             <p className="text-small">{shortDate(decision.reservation.check_in)} – {shortDate(decision.reservation.check_out)}</p>
-            <p className="text-small text-ink-2">{decision.attempted && !busy ? `We didn’t receive the result of your ${recoveryLabels[decision.action].toLowerCase()} request. It may already be complete. Check the result to continue.` : decision.action === "approve" ? "Approval reserves these nights for this guest and declines overlapping requests." : decision.action === "cancel" ? "Cancelling releases these nights. Tell the guest why you need to cancel." : "This guest’s request will be declined."}</p>
+            <p className="text-small text-ink-2">{notApplied && !busy ? "The property service is unavailable, so nothing was changed. Try again in a moment." : decision.attempted && !busy ? `We didn’t receive the result of your ${recoveryLabels[decision.action].toLowerCase()} request. It may already be complete. Check the result to continue.` : decision.action === "approve" ? "Approval reserves these nights for this guest and declines overlapping requests." : decision.action === "cancel" ? "Cancelling releases these nights. Tell the guest why you need to cancel." : "This guest’s request will be declined."}</p>
             {decision.action !== "approve" && <TextField label={decision.attempted ? (decision.action === "cancel" ? "Submitted cancellation reason" : "Submitted reason") : decision.action === "cancel" ? "Cancellation reason" : "Reason (optional)"} required={decision.action === "cancel"} maxLength={500} value={decision.reason} disabled={busy || decision.attempted} onChange={e => setDecision({ ...decision, reason: e.target.value })} />}
             {error && <div role="alert" className="text-small text-danger"><p>{error.message}</p>{error.traceId && <p className="break-all">Trace ID: {error.traceId}</p>}</div>}
-            <div className="flex flex-wrap gap-3"><Button type="submit" variant={decision.action === "approve" ? "primary" : "danger"} loading={busy} disabled={decision.action === "cancel" && !decision.reason.trim()}>{decision.attempted && !busy ? `Check ${recoveryLabels[decision.action].toLowerCase()} result` : `Confirm ${decision.action === "approve" ? "approval" : decision.action === "decline" ? "decline" : "cancellation"}`}</Button>
+            <div className="flex flex-wrap gap-3"><Button type="submit" variant={decision.action === "approve" ? "primary" : "danger"} loading={busy} disabled={decision.action === "cancel" && !decision.reason.trim()}>{notApplied && !busy ? "Try approval again" : decision.attempted && !busy ? `Check ${recoveryLabels[decision.action].toLowerCase()} result` : `Confirm ${decision.action === "approve" ? "approval" : decision.action === "decline" ? "decline" : "cancellation"}`}</Button>
               {!decision.attempted && <Button variant="secondary" onClick={() => { setDecision(null); setError(null); }}>Keep reservation</Button>}</div>
           </form>}
     {query.error ? <QueryError error={query.error} retry={query.reload} /> : !query.result ? <p role="status">Loading reservations…</p> : <>
@@ -76,7 +80,7 @@ export function Reservations({ propertyId }: { propertyId: string }) {
         <ul className="divide-y divide-line border-y border-line">{query.result.data.map(r => <li key={r.reservation_id} className="space-y-4 py-6">
           <div className="flex flex-wrap items-start justify-between gap-3"><div>
             <h3 className="font-semibold">{shortDate(r.check_in)} – {shortDate(r.check_out)}</h3>
-            <p className="mt-1 text-small text-ink-2">{r.guest_count} {r.guest_count === 1 ? "guest" : "guests"} · {money(r.price_breakdown.total)} total</p>
+            <p className="mt-1 text-small text-ink-2">{r.guest_count} {r.guest_count === 1 ? "guest" : "guests"}{typeof r.price_breakdown?.total === "number" && ` · ${money(r.price_breakdown.total)} total`}</p>
             <p className="mt-1 break-all text-caption text-ink-3">Reservation {r.reservation_id}</p>
           </div><StatusPill kind="reservation" status={r.status} /></div>
           {r.guest_message && <p className="max-w-prose break-words text-small text-ink-2">Guest message: {r.guest_message}</p>}
