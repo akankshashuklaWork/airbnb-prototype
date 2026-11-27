@@ -6,7 +6,7 @@
 
 SJSU Distributed Systems group project — a three-tier, event-driven, Airbnb-*style* (original, not affiliated) rental
 marketplace: React client · REST microservices · Apache Kafka · MySQL + MongoDB + Redis · multi-agent AI recommendation
-debate. **Demo: Wed 2026-11-25.**
+debate. **Demo: Mon 2026-11-30.**
 
 > Status: **S0 walking skeleton** (infrastructure, shared event contracts, Kafka failure-handling library). Nothing else
 > is built yet. See `docs/project-progress.md` for what is done **and verified**.

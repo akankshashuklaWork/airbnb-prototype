@@ -56,7 +56,7 @@
   - *Kafka ordering alone* — fails once there are two producers/paths (approve REST + worker) or two partitions' worth of rebalancing.
   - *Single shared DB with ledger inside booking_db* — simpler transaction, but breaks service boundaries and the professor's `/properties/availability` ownership.
 - **Trade-offs:** two-step cross-service flow (property then booking DB) — chosen order makes failures *fail safe*: worst case dates are temporarily unavailable, never double-booked. Cost: an extra REST hop inside the worker.
-- **Failure modes:** crash analysis table in [database-design.md 5](database-design.md). Orphan held nights if both confirm and compensation fail ⇒ optional reaper.
+- **Failure modes:** crash analysis table in [database-design.md 5](database-design.md). A failed confirm commit KEEPS the hold so the retry can finish; the nights are freed only when the reservation can never be confirmed (cancelled or declined meanwhile). A hold nobody retries stays until the optional reaper: over-restrictive, never a double booking.
 - **Test (`tests/concurrency/`):** (a) 50 concurrent `booking.requested` for the same instant-book property+dates from 50 guests ⇒ exactly **1** `CONFIRMED`, 49 `REJECTED`; (b) 10 concurrent `/bookings/approve` calls on 10 overlapping `PENDING` reservations ⇒ exactly 1 `CONFIRMED`; (c) SQL assertion: no two `CONFIRMED` reservations overlap (`SELECT … self-join` returns 0 rows); (d) same under 3 worker instances.
 - **Evidence:** script output, DB dump of reservations/nights, trace IDs of winner and losers, Kafka offsets.
 
