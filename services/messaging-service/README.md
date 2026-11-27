@@ -33,7 +33,7 @@ The frontend routes `/messages`, `/messages/new` and `/messages/:threadId` use t
 
 Run [realtime-gateway](../realtime-gateway/README.md) on port 8008 with the same JWT secret. A `message.sent` event travels through Kafka to the receiver's own user channel; the screen then fetches the authorized message content. It also refetches on connection/reconnection, window focus and every five seconds while visible, including read status updates. Temporary refresh errors keep the current conversation and unsent draft. Drafts are kept in the open page; they are not saved across a full reload or navigation away.
 
-Vite proxies `/threads`, the exact `/messages/list` and `/messages/send` paths, and `/ws`; conversation routes remain frontend pages. Development upstreams can be overridden through `USER_API`, `PROPERTY_API`, `MESSAGING_API` and `GATEWAY_API`. The browser uses a same-origin WebSocket (including `wss` under HTTPS); `VITE_WS_URL` can override that URL. A deployed reverse proxy needs equivalent REST and WebSocket routing. Do not proxy all `/messages/*` paths to the API.
+Vite proxies `/threads`, the exact `/messages/list` and `/messages/send` paths, and `/ws`; conversation routes remain frontend pages. Development upstreams can be overridden through `USER_API`, `PROPERTY_API`, `BOOKING_API`, `MESSAGING_API` and `GATEWAY_API`. The browser uses a same-origin WebSocket (including `wss` under HTTPS); `VITE_WS_URL` can override that URL. A deployed reverse proxy needs equivalent REST and WebSocket routing. Do not proxy all `/messages/*` paths to the API.
 
 The gateway addition covers messaging only; it does not complete booking/presence features in US-23. The responsive inbox also covers the layout specified by US-48.
 

@@ -47,3 +47,11 @@ npm run e2e:host
 ```
 
 This real-service browser check requires the local frontend, those three APIs, MySQL, Kafka, the booking request worker and the booking outbox relay. It creates uniquely named test accounts, three listings and three booking requests in the local development databases; it does not reset existing data. Use an isolated development stack. It verifies host login, approval, decline, conflict recovery, mouse and keyboard blocking, unblocking, cancellation, persistence, desktop/mobile layout and accessibility. `BASE_URL` overrides localhost:5173; `CHROME_PATH` overrides the installed Google Chrome path. Optional `E2E_OUTPUT_DIR` saves screenshots and results in an absolute directory outside the repository, along with a private demo-account file for inspecting the test data. No API responses are mocked; one real cancellation response is deliberately dropped to check recovery after a refresh.
+
+## Messages (US-04)
+
+Sign in as a guest or host and open `/messages`. Guests can start a conversation by selecting a listing; hosts can search for a guest. The inbox shows unread counts, participant and listing names, older message history and sent/read status. Desktop shows the list beside the conversation; mobile has separate views with a back link. Failed sends retain the draft and reuse the same message ID when retried.
+
+Run [messaging-service](../services/messaging-service/README.md) on port 8004 and [realtime-gateway](../services/realtime-gateway/README.md) on 8008, with the same JWT secret as user-service and MongoDB/Kafka available. Vite forwards the messaging REST paths and `/ws`; booking and host-console proxies remain available. The live channel carries notifications; authorized REST reads fetch the message content and catch up after reconnects. This gateway currently serves messaging only.
+
+With these services running, `BASE_URL=http://127.0.0.1:5173 EVIDENCE_DIR=/absolute/private/output/folder npm run e2e:messaging` verifies the real guest/host flow, private access, retry/reconnect recovery, 50-message delivery latency and desktop/mobile accessibility. Keep the output outside Git: it contains generated demo credentials as well as test evidence. See the messaging-service README for migration and setup details.
