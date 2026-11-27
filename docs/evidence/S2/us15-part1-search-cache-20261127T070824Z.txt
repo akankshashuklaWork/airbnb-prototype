@@ -1,0 +1,39 @@
+# US-15 part 1 — Redis cache-aside for /properties/search with namespace-version invalidation (REQ-CACHE-01..03, ADR-006)
+# Run: 2026-11-27T07:08:24Z  MySQL: 8.0.46-0ubuntu0.24.04.5  Redis: redis_version:7.0.15
+# Environment: Claude's Linux workspace, native mysqld on 127.0.0.1:3307 and redis-server on 127.0.0.1:6380 (not docker compose;
+#   same ports, schema and DB user). REDIS_URL default redis://127.0.0.1:6380/0, 50 ms timeout, TTL 60 s.
+
+## Real MySQL + real Redis: python -m pytest tests/integration/test_search_cache.py -v -s
+tests/integration/test_search_cache.py::test_miss_then_hit_then_price_update_misses_with_the_new_price PASSED
+15793 reads during 100 updates: 14990 HIT, 803 MISS, 0 stale
+PASSED
+20 searches with Redis down: 659 ms in total, 33 ms each
+PASSED
+============================== 3 passed in 35.17s ==============================
+
+## Service tests (in-memory repo, stand-in Redis): python -m pytest services/property-service/tests/test_search_cache.py -v
+services/property-service/tests/test_search_cache.py::test_first_search_misses_then_identical_search_hits_with_the_same_body PASSED [ 10%]
+services/property-service/tests/test_search_cache.py::test_price_update_makes_the_next_search_miss_and_show_the_new_price PASSED [ 20%]
+services/property-service/tests/test_search_cache.py::test_create_delete_and_availability_changes_invalidate PASSED [ 30%]
+services/property-service/tests/test_search_cache.py::test_a_change_in_one_city_keeps_the_other_citys_cache PASSED [ 40%]
+services/property-service/tests/test_search_cache.py::test_moving_a_listing_to_another_city_invalidates_both PASSED [ 50%]
+services/property-service/tests/test_search_cache.py::test_city_spellings_mysql_treats_as_equal_share_one_namespace PASSED [ 60%]
+services/property-service/tests/test_search_cache.py::test_a_hosts_own_listings_view_never_uses_the_cache PASSED [ 70%]
+services/property-service/tests/test_search_cache.py::test_redis_down_gives_bypass_with_correct_results_then_caching_resumes PASSED [ 80%]
+services/property-service/tests/test_search_cache.py::test_a_failed_invalidation_bypasses_the_cache_for_a_full_ttl PASSED [ 90%]
+services/property-service/tests/test_search_cache.py::test_no_redis_configured_means_bypass_and_writes_still_work PASSED [100%]
+======================== 10 passed, 1 warning in 1.03s =========================
+
+## Do the tests catch a broken cache? (each run with one thing broken on purpose, then restored)
+- namespace read AFTER the MySQL query instead of before, 3 runs of the race test: 614, 171 and 892 stale reads -> FAILED each time
+- no invalidation after a listing update: 33415 stale reads, 3 of 3 tests FAILED
+- correct code, race test repeated 3 more times: 0 stale each time
+
+## Found while testing: redis-py's default retries made ONE refused connection take 4325 ms (measured);
+## connect_redis now sets Retry(NoBackoff(), 0): a refused call returns in ~0 ms and the 50 ms timeout holds.
+
+## Whole property-service suite (MySQL reachable): python -m pytest services/property-service/tests -q
+135 passed, 1 warning in 28.55s
+
+## Lint: ruff check .
+All checks passed!

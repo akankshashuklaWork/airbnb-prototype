@@ -11,6 +11,7 @@ from typing import Any
 from api_contract import ApiError, ErrorCode
 from event_contracts import make_envelope, message_key, validate_envelope
 
+from ..cache import SearchCache
 from ..models.availability import AvailabilityRequest
 from ..models.property import Property
 from ..repository.base import (
@@ -28,14 +29,21 @@ TOPIC = "availability.updated"
 
 
 class AvailabilityService:
-    def __init__(self, repo: PropertyRepository) -> None:
+    def __init__(self, repo: PropertyRepository, cache: SearchCache | None = None) -> None:
         self.repo = repo
+        self.cache = cache or SearchCache(None)
 
     def handle(self, actor: Claims | None, req: AvailabilityRequest, trace_id: str) -> tuple[int, dict[str, Any]]:
         """Returns (HTTP status, data)."""
         prop = self._property(req.property_id)
         if req.action == "QUERY":
             return 200, self._query(req)
+        result = self._change(actor, prop, req, trace_id)
+        self.cache.invalidate(prop.city)  # after the commit: date-filtered searches must see the new calendar
+        return result
+
+    def _change(self, actor: Claims | None, prop: Property, req: AvailabilityRequest,
+                trace_id: str) -> tuple[int, dict[str, Any]]:
         if actor is None:
             raise ApiError.unauthenticated(f"{req.action} needs a token")
         if req.action in ("BLOCK", "UNBLOCK"):
