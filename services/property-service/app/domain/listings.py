@@ -81,13 +81,20 @@ class ListingService:
         # A host's own-listings view (host_id) shows drafts and must be exact: it never uses the cache.
         key = self.cache.key_for(req.city, asdict(criteria)) if req.host_id is None else None  # namespace BEFORE MySQL
         if key is not None and (hit := self.cache.get(key)) is not None:
-            return hit["rows"], hit["total"], self._meta("HIT", started)
+            return self._mark_saved(actor, hit["rows"]), hit["total"], self._meta("HIT", started)
         props, total = self.repo.search(criteria)
         rows = [self._search_row(p, req) for p in props]
         if key is None:
-            return rows, total, self._meta("BYPASS", started)
-        self.cache.put(key, {"rows": rows, "total": total})
-        return rows, total, self._meta("MISS", started)
+            return self._mark_saved(actor, rows), total, self._meta("BYPASS", started)
+        self.cache.put(key, {"rows": rows, "total": total})  # stored WITHOUT the per-guest saved flag
+        return self._mark_saved(actor, rows), total, self._meta("MISS", started)
+
+    def _mark_saved(self, actor: Claims | None, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Spec: a `saved` flag when a guest token is sent. Added after the cache, so one guest's flags never leak."""
+        if actor is None or actor.role != "guest" or not rows:
+            return rows
+        mine = self.repo.saved_among(actor.sub, [r["property_id"] for r in rows])
+        return [{**r, "saved": r["property_id"] in mine} for r in rows]
 
     @staticmethod
     def _meta(cache: str, started: float) -> dict[str, Any]:

@@ -1,0 +1,20 @@
+# US-22: deliberate bugs in the recovery logic; each must make a recovery test FAIL (files restored after each; 'MUTATION NOT APPLIED' would void a result), 20261127T083357Z
+
+## mutation 1: the offset is committed BEFORE the message is handled (at-most-once instead of at-least-once)
+            self.processor.process(msg)                       # may raise if the DLQ write fails -> no commit
+            self._consumer.commit(message=msg, asynchronous=False)
+E       assert 5 == 4
+FAILED services/booking-service/tests/test_recovery.py::test_a_crash_before_or_after_the_database_write_is_recovered_exactly_once[before_write]
+1 failed, 1 deselected, 1 warning in 2.84s
+
+## mutation 2: the worker never asks 'is it already done?' before handling (no consumer-side dedupe check)
+FAILED services/booking-service/tests/test_recovery.py::test_a_crash_before_or_after_the_database_write_is_recovered_exactly_once[after_write]
+1 failed, 1 deselected, 1 warning in 14.99s
+
+## mutation 3: the session timeout setting is ignored (Kafka's 45 s default applies after a crash)
+E       assert (1795768584.286679
+FAILED services/booking-service/tests/test_recovery.py::test_killing_the_worker_mid_stream_and_restarting_loses_and_duplicates_nothing
+1 failed, 1 warning in 56.87s
+
+## restored
+6 passed, 1 deselected, 1 warning in 51.35s

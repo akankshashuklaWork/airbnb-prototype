@@ -7,6 +7,7 @@ import { AuthProvider } from "../auth/AuthContext";
 import { RoleGuard } from "../auth/guards";
 import { buildDebate, type StateChange, type StreamMessage } from "../lib/debate";
 import { AssistantPage } from "./AssistantPage";
+import { announcements } from "./announce";
 import { AgentRows, Requirements, Rounds, Verdict } from "./DebateView";
 import { TaskPage } from "./TaskPage";
 import { words } from "./labels";
@@ -45,6 +46,11 @@ describe("pieces of the debate screen", () => {
     expect(screen.getByText("Nothing yet.")).toBeInTheDocument();
   });
 
+  it("shows parser warnings so the guest can complete missing requirements", () => {
+    render(<Requirements requirements={{ city: null, guests: null }} warnings={["Please include a destination city."]} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("Please include a destination city.");
+  });
+
   it("lists all six agents with a word for their state, not colour alone", () => {
     render(<AgentRows agents={FULL.agents} />);
     const rows = screen.getAllByRole("listitem");
@@ -52,6 +58,7 @@ describe("pieces of the debate screen", () => {
     expect(within(rows[1]).getByText("Matcher")).toBeInTheDocument();
     expect(within(rows[1]).getByText("Completed")).toBeInTheDocument();
     expect(within(rows[3]).getByText("Timed out")).toBeInTheDocument(); // value: named missing in the final result
+    expect(screen.getByRole("list")).not.toHaveAttribute("aria-live"); // one status line announces; rows are not live regions
   });
 
   it("shows opinions, challenges with their answers, and votes in plain words", () => {
@@ -72,6 +79,9 @@ describe("pieces of the debate screen", () => {
     expect(screen.getByText("No opinions yet.")).toBeInTheDocument();
     expect(screen.getByText("No challenges yet.")).toBeInTheDocument();
     expect(screen.getByText("No votes yet.")).toBeInTheDocument();
+    for (const name of ["Round 1: first opinions", "Round 2: challenges", "Round 3: votes"]) {
+      expect(screen.getByRole("region", { name })).not.toHaveAttribute("aria-live");
+    }
   });
 
   it("shows the verdict with its reasons, dissent and limits, and keeps the generated explanation apart from measured evidence", () => {
@@ -107,6 +117,34 @@ describe("pieces of the debate screen", () => {
     expect(words("plain")).toBe("plain");
     expect(words({ agent: "risk", reason: "unsafe", n: 3 })).toBe("risk: unsafe");
     expect(words(7)).toBe("7");
+  });
+});
+
+describe("what a screen reader hears (announcements)", () => {
+  const before = buildDebate([], [change("WAITING", 0)]);
+  const upto = (count: number) => buildDebate(DEBATE.slice(0, count), [change("WAITING", 0), change("IN_DEBATE", 3)]);
+
+  it("is silent for the first screen and for nothing new", () => {
+    expect(announcements(null, FULL)).toEqual([]);
+    expect(announcements(FULL, FULL)).toEqual([]);
+    expect(announcements(upto(3), buildDebate(DEBATE.slice(0, 3), [change("WAITING", 0), change("IN_DEBATE", 3)]))).toEqual([]);
+  });
+  it("says one short sentence for each real change", () => {
+    expect(announcements(before, buildDebate([DEBATE[1]], []))).toEqual(["Matcher has finished."]);
+    expect(announcements(upto(3), upto(4))).toEqual(["A challenge was raised for Risk checker."]);
+    expect(announcements(upto(6), upto(7))).toEqual(["1 vote is in."]);
+    // the second vote is the auditor's first message, so it also counts as having finished
+    expect(announcements(upto(7), upto(8))).toEqual(["Fairness auditor has finished.", "2 votes are in."]);
+    // in this fixture the final result also names the value analyst as missing and comes from the chair
+    expect(announcements(upto(8), upto(9))).toEqual(["Value analyst timed out.", "Chair has finished.", "The recommendation is ready."]);
+  });
+  it("turns a long replay into one sentence instead of reading everything aloud", () => {
+    expect(announcements(before, FULL)).toEqual(["The debate has several new updates."]);
+  });
+  it("names an agent that timed out or failed", () => {
+    const timedOut = buildDebate([], [change("WAITING", 0)]);
+    timedOut.agents.value = "TIMED_OUT";
+    expect(announcements(before, timedOut)).toEqual(["Value analyst timed out."]);
   });
 });
 
@@ -181,6 +219,25 @@ describe("live task page", () => {
     Sock.all[0].send(change("AWAITING_APPROVAL", 11));
     expect(screen.getByRole("status")).toHaveTextContent("A recommendation is ready");
     expect(screen.getByRole("heading", { name: "The recommendation" })).toBeInTheDocument();
+  });
+
+  it("announces a change through the page's single status line, and nowhere else", async () => {
+    signedIn("guest");
+    page();
+    await screen.findByText("Connecting…");
+    Sock.all[0].open();
+    Sock.all[0].send(change("WAITING", 0));
+    expect(screen.getByRole("status")).not.toHaveTextContent("has finished"); // opening the page says nothing about the past
+    Sock.all[0].send(change("IN_DEBATE", 3));
+    Sock.all[0].send(DEBATE[1]);
+    expect(screen.getByRole("status")).toHaveTextContent("The agents are debating");
+    expect(screen.getByRole("status")).toHaveTextContent("Matcher has finished.");
+    Sock.all[0].send(DEBATE[3]);
+    expect(screen.getByRole("status")).toHaveTextContent("A challenge was raised for Risk checker.");
+    expect(screen.getAllByRole("status")).toHaveLength(1);
+    expect(document.querySelector("[aria-live]")).toBeNull(); // no whole section is a live region
+    Sock.all[0].send(DEBATE[3]); // the same message again (a reconnect replay): nothing new to say
+    expect(screen.getByRole("status")).toHaveTextContent("A challenge was raised for Risk checker.");
   });
 
   it("tells the guest when the connection drops, and that nothing will be missed", async () => {

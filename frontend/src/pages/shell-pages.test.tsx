@@ -10,7 +10,7 @@ import { ProtectedRoute, RoleGuard } from "../auth/guards";
 import { fail, log, ok, server } from "../test/helpers";
 import { ToastProvider } from "../ui";
 import { Account } from "./Account";
-import { HostConsole } from "./Home";
+import { HostConsole } from "../host/HostConsole";
 
 beforeEach(() => sessionStorage.clear());
 

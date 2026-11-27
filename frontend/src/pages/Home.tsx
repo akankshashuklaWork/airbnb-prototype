@@ -25,12 +25,3 @@ export function Home() {
     </section>
   );
 }
-
-export function HostConsole() {
-  return (
-    <section>
-      <h1 className="text-h2 font-semibold">Host console</h1>
-      <EmptyState className="mt-6" title="No listings yet" description="Creating and managing listings arrives with story US-11." />
-    </section>
-  );
-}

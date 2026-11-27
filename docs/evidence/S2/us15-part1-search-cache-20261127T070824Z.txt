@@ -37,3 +37,11 @@ services/property-service/tests/test_search_cache.py::test_no_redis_configured_m
 
 ## Lint: ruff check .
 All checks passed!
+
+## Re-run after merging main (US-06 saved listings landed): 2026-11-27T17:00:43Z
+## The per-guest saved flag is added AFTER the cache, so it is never stored in Redis (new test: saved_flags_are_per_guest).
+- services/property-service/tests: 152 passed, 1 warning in 24.98s
+- 19095 reads during 100 updates: 18290 HIT, 805 MISS, 0 stale
+- 20 searches with Redis down: 434 ms in total, 22 ms each
+- 3 passed in 33.80s
+- ruff check .: All checks passed!

@@ -74,7 +74,8 @@ def feed(recorder, task_id, steps):
 def test_a_whole_debate_walks_the_task_forward_and_fills_in_what_the_api_shows(rig):
     rec, _, tid, task, messages = rig
     feed(rec, tid, [
-        ("ai.requests.created", {}), ("ai.requests.parsed", {}), ("debate.round.0.opinion", {"agent": "matcher"}),
+        ("ai.requests.created", {}), ("ai.requests.parsed", {"warnings": ["Please include a destination city."]}),
+        ("debate.round.0.opinion", {"agent": "matcher"}),
         ("debate.round.0.opinion", {"agent": "risk"}), ("debate.round.1.challenge", {"challenge_id": "c1"}),
         ("debate.round.1.challenge", {"challenge_id": "c2"}), ("debate.round.2.vote", {"agent": "matcher"}),
         ("ai.results.final", {"missing_agents": ["value"]}), ("ai.results.explained", {}),
@@ -84,6 +85,7 @@ def test_a_whole_debate_walks_the_task_forward_and_fills_in_what_the_api_shows(r
     assert [h["state"] for h in t["state_history"]] == ["WAITING", "PLANNING", "IN_DEBATE", "AWAITING_APPROVAL", "COMPLETED"]
     assert t["state"] == "COMPLETED" and t["round"] == 2 and (t["challenges_count"], t["votes_count"]) == (2, 1)
     assert t["agents"]["parser"]["status"] == "COMPLETED" and t["agents"]["matcher"]["top1"]
+    assert t["warnings"] == ["Please include a destination city."]
     assert t["agents"]["risk"]["status"] == "COMPLETED" and t["agents"]["value"]["status"] == "TIMED_OUT"
     assert t["agents"]["chair"]["status"] == "COMPLETED"
     assert t["missing_agents"] == ["value"] and t["result_message_id"] and t["requirements"] is not None

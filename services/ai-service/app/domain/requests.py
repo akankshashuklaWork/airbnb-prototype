@@ -34,6 +34,7 @@ def task_view(task: dict[str, Any]) -> dict[str, Any]:
     return {
         "task_id": task["task_id"], "trace_id": task["trace_id"], "state": task["state"],
         "state_history": task["state_history"], "requirements": task.get("requirements"), "plan": task.get("plan"),
+        "warnings": task.get("warnings", []),
         "agents": agents, "round": task.get("round", 0), "challenges_count": task.get("challenges_count", 0),
         "votes_count": task.get("votes_count", 0), "missing_agents": task.get("missing_agents", []),
         "result_available": bool(task.get("result_message_id")),

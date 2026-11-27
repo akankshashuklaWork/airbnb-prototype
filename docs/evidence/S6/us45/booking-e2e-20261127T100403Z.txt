@@ -1,0 +1,10 @@
+# US-45 browser checks, run 2026-11-27 on P3's machine against the Vite dev server (controlled API responses, not Kafka/MySQL)
+$ EVIDENCE_DIR=docs/evidence/S6/us45 node e2e/booking.e2e.mjs
+ok booking-desktop-review: no overflow or accessibility violations
+ok booking-desktop-confirm: no overflow or accessibility violations
+ok booking-desktop-status: no overflow or accessibility violations
+ok booking-mobile-review: no overflow or accessibility violations
+ok booking-mobile-confirm: no overflow or accessibility violations
+ok booking-mobile-rejected: no overflow or accessibility violations
+PASS: keyboard flow, desktop/mobile layout, accessibility, retry across refresh, server status and rejection.
+exit=0

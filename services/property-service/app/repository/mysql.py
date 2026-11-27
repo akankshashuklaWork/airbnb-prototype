@@ -31,6 +31,7 @@ from .base import (
     OutboxEvent,
     RepositoryUnavailable,
     ReservationMismatch,
+    SavedEventBuilder,
     StaleAvailability,
     StaleVersion,
 )
@@ -203,6 +204,47 @@ class MySQLPropertyRepository:
         cur.execute("UPDATE properties SET availability_version = availability_version + 1 WHERE property_id = %s",
                     (property_id,))
         return version + 1
+
+    # --- saved properties (US-06) --------------------------------------------------------------------------------
+
+    def set_saved(self, guest_id: str, property_id: str, save: bool, make_event: SavedEventBuilder) -> bool | None:
+        with self._transaction() as cur:
+            # The property row lock makes two clicks on the same listing take turns, so the change count n below can
+            # never be handed out twice (two events with one idempotency key would make the consumer drop one).
+            cur.execute("SELECT status FROM properties WHERE property_id = %s FOR UPDATE", (property_id,))
+            row = cur.fetchone()
+            if row is None or row["status"] == "DELETED":
+                return None
+            pair = (guest_id, property_id)
+            if save:
+                cur.execute("INSERT IGNORE INTO saved_properties (guest_id, property_id) VALUES (%s, %s)", pair)
+            else:
+                cur.execute("DELETE FROM saved_properties WHERE guest_id = %s AND property_id = %s", pair)
+            if cur.rowcount == 1:  # the state really changed: announce it, once
+                cur.execute(
+                    "SELECT COUNT(*) AS n FROM outbox_events WHERE topic = 'property.saved' AND msg_key = %s"
+                    " AND JSON_UNQUOTE(JSON_EXTRACT(envelope, '$.payload.guest_id')) = %s", (property_id, guest_id),
+                )
+                self._insert_outbox(cur, make_event(cur.fetchone()["n"] + 1))
+            return save
+
+    def list_saved(self, guest_id: str, offset: int, limit: int) -> tuple[list[Property], int]:
+        where = ("FROM saved_properties s JOIN properties p USING (property_id)"
+                 " WHERE s.guest_id = %s AND p.status <> 'DELETED'")
+        with self._transaction() as cur:
+            cur.execute(f"SELECT COUNT(*) AS total {where}", (guest_id,))
+            total = cur.fetchone()["total"]
+            cur.execute(f"SELECT s.property_id {where} ORDER BY s.saved_at DESC, s.property_id LIMIT %s OFFSET %s",
+                        (guest_id, limit, offset))
+            return self._load_page(cur, [r["property_id"] for r in cur.fetchall()]), total
+
+    def saved_among(self, guest_id: str, property_ids: list[str]) -> set[str]:
+        if not property_ids:
+            return set()
+        with self._transaction() as cur:
+            cur.execute(f"SELECT property_id FROM saved_properties WHERE guest_id = %s AND property_id IN"
+                        f" ({', '.join(['%s'] * len(property_ids))})", (guest_id, *property_ids))
+            return {r["property_id"] for r in cur.fetchall()}
 
     # --- reads -----------------------------------------------------------------------------------------------------
 

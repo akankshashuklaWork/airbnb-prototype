@@ -182,3 +182,19 @@ def test_no_redis_configured_means_bypass_and_writes_still_work():
     pid = create(client)["property_id"]
     update_price(client, pid, 110)
     assert search(client, city="San Jose")[:2] == ("BYPASS", [(pid, 110.0)])
+
+
+def test_saved_flags_are_per_guest_and_never_stored_in_the_cache(env):
+    client, redis, _ = env
+    pid = create(client)["property_id"]
+    assert client.post("/properties/save", json={"property_id": pid}, headers=token("guest-a", "guest")).status_code == 200
+
+    def flags(guest):
+        r = client.post("/properties/search", json={"city": "San Jose"}, headers=token(guest, "guest"))
+        return r.json()["meta"]["cache"], [row["saved"] for row in r.json()["data"]]
+
+    assert flags("guest-a") == ("MISS", [True])
+    assert flags("guest-b") == ("HIT", [False])  # same cached page, this guest's own flag
+    assert flags("guest-a") == ("HIT", [True])
+    assert all('"saved"' not in v for k, v in redis.data.items() if not k.startswith("search:ns:"))
+    assert "saved" not in search(client, city="San Jose")[2]["data"][0]  # anonymous: no flag at all

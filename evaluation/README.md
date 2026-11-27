@@ -1,0 +1,80 @@
+# US-37 evaluation benchmark
+
+This directory contains a deterministic synthetic property pool, 50 natural-language requests in five categories, independent-label templates, and an evaluation runner. The generator creates 200 fixed properties and never generates reviewer labels or system rankings.
+
+## Generate the fixed dataset and label templates
+
+From the repository root, run:
+
+```sh
+python -m evaluation.generate_dataset
+```
+
+The command writes `evaluation/data/property_pool.json`, `evaluation/data/requests.json`, and templates under `evaluation/templates/`. The same generator version and seed produce the same dataset ID and contents.
+
+## Labeling protocol
+
+Before any system benchmark run:
+
+1. Give `reviewer_a.template.json` and `reviewer_b.template.json` to two different people. They should work independently and should not view each other's rankings.
+2. Each reviewer fills in a distinct `labeler_id`, an ISO-8601 UTC `labeled_at` timestamp, and exactly ten ordered property IDs for each request.
+3. After both reviews are complete, complete `adjudication.template.json`. For each request, record one to ten relevant property IDs, the adjudicated top choice, a timestamp after both reviews, and a note explaining any disagreement.
+4. Copy the completed files to `evaluation/labels/reviewer_a.json`, `reviewer_b.json`, and `adjudication.json`.
+
+The runner reports both properties selected by only one reviewer and positions where the reviewers ranked different properties. The human ceiling is the average of each reviewer's precision@10, recall@10, and rank of the adjudicated top choice against the adjudicated relevant set. The adjudicated relevant set can contain one to ten properties. If the adjudicated top choice is absent from a ranking, its rank is the pool size plus one (201 for the 200-property pool). That is the same number for every configuration and for the human ceiling, so mean ranks can be compared whatever the length of each system's list; the miss is also counted separately in the miss rate.
+
+Commit the three label files in a commit of their own before any file exists in `evaluation/raw-runs/`. The timestamps inside the files are typed by people; the git history is the independent evidence that labels came first (REQ-AI-22).
+
+Do not run the systems until the independent labels and adjudication are complete. Each raw system run must record a `run_started_at` later than the adjudication timestamp.
+
+## System run input format
+
+Place one JSON file per configuration in `evaluation/raw-runs/`:
+
+```json
+{
+  "dataset_id": "the dataset_id from both generated data files",
+  "config": "filter_count_baseline",
+  "run_started_at": "2026-11-26T20:00:00Z",
+  "rankings": {
+    "R-001": ["P-0001", "P-0002", "P-0003", "P-0004", "P-0005", "P-0006", "P-0007", "P-0008", "P-0009", "P-0010"]
+  }
+}
+```
+
+Each configuration must include all 50 request IDs. Each ranking must contain at least ten unique property IDs from the fixed pool, in ranked order. The supported configurations are `filter_count_baseline`, `single_agent_matching`, `full_debate_without_auditor`, and `full_debate_with_auditor`. The human ceiling is calculated from the independent labels.
+
+## Run and outputs
+
+After labels and all four system outputs exist, run:
+
+```sh
+python -m evaluation.runner
+```
+
+The runner validates dataset identity, counts, labels, adjudication, ranking contents, and timestamps before writing `evaluation/results/metrics.json` and `metrics.csv`. The CSV contains overall and per-category rows for all four system configurations and the human ceiling. MongoDB persistence is optional:
+
+```sh
+MONGO_URL=mongodb://127.0.0.1:27017 MONGO_DB=rental_mongo python -m evaluation.runner --persist-mongo
+```
+
+The script does not create labels, simulate system outputs, or claim benchmark results when required inputs are missing.
+
+## Open decision: how the four configurations rank THIS pool
+
+The runner accepts only the ids in `property_pool.json` (`P-0001` to `P-0200`). The real system searches property-service, which returns its own property ids, and the runner would reject them as unknown. Something has to connect the two before the two full-debate runs can be produced. Two options; neither is built yet:
+
+1. **Seed the pool into property-service's MySQL** with these ids, so the real search, parser and agents see exactly this pool. This has to be a script that writes the tables directly: the create API cannot set `rating` or `review_count` (they come from reviews), and the "best-rated" requests depend on them.
+2. **Run the agents offline over an in-memory pool** loaded from `property_pool.json`, with no database. Simpler, but the run no longer goes through property-service.
+
+Decide before the full-debate runs. The labels stay valid either way, because they are written against these ids.
+
+## Not part of this change
+
+- The wider seed of REQ-DB-04 (hosts, guests, reservations and reviews, deterministic, with tension cases). This change is the property pool and the 50 requests only.
+- The labels, the adjudication and the four system runs (people and the agents that do not exist on `main` yet: matching, value, risk and fairness).
+- The 50 requests come from five templates (ten each) and none has dates. That meets the requirement but shows little of what the debate adds; a few harder requests with competing constraints would help. Changing them changes the dataset id, so do it before the label sheets are handed out.
+
+## Current completion boundary
+
+The code and generated dataset are ready for team labeling. The benchmark results are intentionally not present until two people complete the independent labels, an adjudicator resolves them, and all four real system configurations produce timestamped rankings. Those human tasks and live system runs are not completed by generating this tooling.

@@ -124,6 +124,29 @@ def test_same_key_same_request_replays_the_answer_without_a_second_event(client,
     assert len(pub.sent) == 1
 
 
+def test_accepted_request_replays_after_check_in_date_passes(client, pub, monkeypatch):
+    key = new_key()
+    check_in = date.today()
+    payload = body(check_in=check_in.isoformat(), check_out=(check_in + timedelta(days=3)).isoformat())
+    accepted = post(client, payload, key=key)
+    assert accepted.status_code == 202
+
+    class Tomorrow(date):
+        @classmethod
+        def today(cls):
+            return check_in + timedelta(days=1)
+
+    monkeypatch.setattr("app.models.booking.date", Tomorrow)
+    monkeypatch.setattr("app.domain.bookings.date", Tomorrow, raising=False)
+    replay = post(client, payload, key=key)
+    assert replay.status_code == 202
+    assert replay.json()["data"] == accepted.json()["data"]
+    assert len(pub.sent) == 1
+    assert post(client, payload).status_code == 422  # a fresh booking with past dates is still invalid
+    assert post(client, {**payload, "guest_count": 3}, key=key).status_code == 409
+    assert len(pub.sent) == 1
+
+
 def test_same_key_different_request_is_a_409(client, pub):
     key = new_key()
     post(client, key=key)
