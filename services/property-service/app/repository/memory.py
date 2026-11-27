@@ -20,6 +20,7 @@ from .base import (
     NotAHostBlock,
     OutboxEvent,
     ReservationMismatch,
+    SavedEventBuilder,
     StaleAvailability,
     StaleVersion,
 )
@@ -31,6 +32,9 @@ class InMemoryPropertyRepository:
         self.outbox: list[OutboxEvent] = []
         self.booked_nights: dict[str, set[date]] = {}  # calendar_nights: property_id -> held nights
         self.blocks: dict[str, dict] = {}  # availability_blocks by availability_id
+        self.saved: dict[str, dict[str, int]] = {}  # guest_id -> {property_id: save order}
+        self._saved_seq = 0
+        self._saved_changes: dict[tuple[str, str], int] = {}  # (guest, property) -> changes so far
         self._lock = threading.Lock()
 
     def create_property(self, prop: Property, event: OutboxEvent) -> None:
@@ -159,6 +163,32 @@ class InMemoryPropertyRepository:
             price=(min(p.nightly_price for p in live), max(p.nightly_price for p in live)) if live else None,
             capacity_max=max((p.capacity for p in live), default=None),
         )
+
+    def set_saved(self, guest_id: str, property_id: str, save: bool, make_event: SavedEventBuilder) -> bool | None:
+        with self._lock:
+            if self.get_property(property_id) is None:
+                return None
+            mine = self.saved.setdefault(guest_id, {})
+            if save == (property_id in mine):
+                return save  # nothing changed: no event
+            pair = (guest_id, property_id)
+            event = make_event(self._saved_changes.get(pair, 0) + 1)
+            if save:
+                self._saved_seq += 1
+                mine[property_id] = self._saved_seq
+            else:
+                del mine[property_id]
+            self._saved_changes[pair] = self._saved_changes.get(pair, 0) + 1
+            self.outbox.append(event)
+            return save
+
+    def list_saved(self, guest_id: str, offset: int, limit: int) -> tuple[list[Property], int]:
+        mine = self.saved.get(guest_id, {})
+        live = sorted((pid for pid in mine if self.get_property(pid) is not None), key=lambda pid: (-mine[pid], pid))
+        return [self.properties[pid] for pid in live[offset:offset + limit]], len(live)
+
+    def saved_among(self, guest_id: str, property_ids: list[str]) -> set[str]:
+        return set(property_ids) & set(self.saved.get(guest_id, {}))
 
     def ping(self) -> None:
         return None

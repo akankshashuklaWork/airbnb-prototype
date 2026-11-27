@@ -24,13 +24,13 @@ class Outcome:
     check_out: date
     guest_count: int
     price_breakdown: dict[str, Any]
-    status: str  # PENDING | REJECTED
-    reason: str | None  # why it was rejected (reason_code), None for PENDING
+    status: str  # PENDING | CONFIRMED (instant-book) | REJECTED
+    reason: str | None  # why it was rejected (reason_code); 'INSTANT_BOOK' for an instant confirmation; None for PENDING
     guest_message: str | None
     ai_task_id: str | None
     idempotency_key: str  # the booking.requested envelope's key; UNIQUE on reservations
     trace_id: str
-    event_topic: str  # booking.pending | booking.rejected
+    event_topic: str  # booking.pending | booking.approved | booking.rejected
     event: dict[str, Any]  # the full, already validated envelope
 
 

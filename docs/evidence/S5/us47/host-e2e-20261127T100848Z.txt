@@ -1,0 +1,23 @@
+# US-47 integration run, 2026-11-27, P3's machine: real user, property and booking services, booking-worker, outbox relay, MySQL and Kafka (started with make services-up); no API responses mocked
+$ E2E_OUTPUT_DIR=<dir outside the repo> node e2e/host.e2e.mjs
+PASS Host login returns to own three listings
+PASS desktop-listings: no overflow or accessibility violations
+PASS desktop-reservations: no overflow or accessibility violations
+PASS Approval persists and reserves nights
+PASS Decline persists
+PASS Real approval conflict shows toast and refreshes declined request
+PASS Mouse drag blocks three nights with exclusive API end
+PASS Unblocking removes only the chosen interval
+PASS Keyboard selection saves the same calendar interval
+PASS desktop-calendar: no overflow or accessibility violations
+PASS mobile-calendar: no overflow or accessibility violations
+PASS mobile-reservations: no overflow or accessibility violations
+PASS Host cancellation requires a reason
+PASS mobile-recovery: no overflow or accessibility violations
+PASS desktop-recovery: no overflow or accessibility violations
+PASS Lost cancellation response survives reload and retries the original action
+PASS Cancellation persists reason and releases nights
+PASS mobile-listings: no overflow or accessibility violations
+PASS Saved reservation state survives a full browser reload
+19 live checks passed
+exit=0

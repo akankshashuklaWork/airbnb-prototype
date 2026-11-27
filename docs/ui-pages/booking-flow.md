@@ -1,0 +1,43 @@
+# Booking flow and reservation status — page brief
+
+Story US-45 (guest booking flow) · Requirements: UI-05 (as listed for US-45 in `docs/user-stories.md`), BR-04 · Calls `/properties/get`, `/bookings/request`, `/bookings/get`.
+
+**Provenance:** the author of the US-45 pull request kept this brief outside Git. This copy was written from the merged code on 2026-11-27 so the team can check it (ui-spec 10). It describes what the code does; the author should correct anything that is wrong.
+
+## 1 Purpose
+Let a signed-in guest ask for a stay in three steps (review trip, message the host, confirm), then follow the request to its outcome on a status page. The guest never sees a raw status code; each status has a pill, a heading and a sentence.
+
+## 2 Routes
+* `/book/:propertyId?check_in=&check_out=&guests=` — the three steps. Guests only (`ProtectedRoute` + `RoleGuard`).
+* `/trips/:reservationId` — status page (the ui-spec calls it `/trips/:id`). Same guards.
+
+## 3 Project-specific requirements
+* The request sends `property_id`, `check_in`, `check_out`, `guest_count`, optional `guest_message` (up to 1,000 characters) and an `Idempotency-Key` (a UUID).
+* **Retry safety.** The attempt (key + exact request) is saved in `sessionStorage` before it is sent. After a lost response, a timeout or a refresh, "Retry request" sends the SAME key and body; the API replays an accepted request instead of creating a second one.
+* **Refused retry.** The API replays an accepted request before it validates the dates, so a 400 or 422 means that key was never accepted. The saved attempt is cleared and the guest is returned to step 1 with the message, to fix the dates.
+* Client checks mirror the server: both dates valid, check-in not in the past (the guest's local date), 1 to 30 nights, guests between 1 and min(capacity, 16).
+* The price beside the form is an estimate (BR-04: nightly x nights, cleaning fee, 10% service fee, in cents). The status page shows the worker's saved price only when every part of it is a number; a rejected request has none.
+* **Wording by listing type.** Step 3 says the stay confirms right away when the listing has `instant_book`, otherwise that it is confirmed only after the host approves. On the status page a CONFIRMED reservation whose history shows `CONFIRMED` with reason `INSTANT_BOOK` says no host approval was needed; any other CONFIRMED says the host approved.
+* Rejection reasons come from the status history and are worded by `rejectionMessage`.
+
+## 4 Component hierarchy
+```
+BookingPage:      section > nav(3-step progress, aria-current) + h1 + listing summary + [step form] + PriceSummary
+  step 1:         form(TextField check-in, TextField check-out, TextField guests, Continue)
+  step 2:         form(textarea message + counter, Back, Continue)
+  step 3:         dl(dates, guests, message) + wording note + [saved-attempt note] + [ErrorState] + Back + Request/Retry
+BookingStatusPage: section > aria-live region(StatusPill + h1 + reason + sentence) + [ErrorState] + trip dl + [PriceBreakdown] + reference + Refresh / Plan another stay / Explore stays
+```
+
+## 5 Responsive behaviour
+* < lg: one column, the price summary under the form. >= lg: form and a 22 rem price column. The progress bar keeps three columns and stacks icon over label on narrow screens.
+* Checked at 1280 px and 390 px (screenshots under `docs/evidence/S6/us45/`): no horizontal overflow.
+
+## 6 States
+* Loading: skeleton and "Loading your stay…" while the listing loads. Listing not ACTIVE: "This stay is unavailable". Listing load failure: error with retry and trace id.
+* Sending: the button shows "Sending request…" and is disabled; a second click is ignored.
+* Status page polls `/bookings/get`: every 1 s while PROCESSING, every 5 s while PENDING, and stops at any final status. A 404 is retried for up to 30 s (the worker has not saved the row yet) before "We can't find this request yet". Polling is not live (no WebSocket); live status is US-23 and is not part of this page yet.
+* Error: server message with `trace_id`; the status page offers a read-only retry.
+
+## 7 Accessibility notes
+One `h1` per step, focused on every step change; progress marks the current step with `aria-current`; the status region is `aria-live="polite"`; errors use `role="alert"`; the done-step check has an accessible name. The component tests and the browser run include an axe scan with no violations.

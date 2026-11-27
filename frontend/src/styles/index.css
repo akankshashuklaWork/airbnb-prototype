@@ -79,6 +79,12 @@ html {
   box-shadow: 0 0 0 2px #fff;
 }
 
+@keyframes booking-status-change {
+  from { background-color: var(--color-accent-soft); }
+  to { background-color: transparent; }
+}
+.booking-status-change { animation: booking-status-change 1.5s ease-out; }
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

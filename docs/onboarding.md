@@ -125,7 +125,7 @@ Claude Code does not remember earlier sessions by itself, so give it the startin
 ## 6. Key dates
 - Day 4 velocity re-estimate: owners re-estimate their remaining work from real progress.
 - Feature freeze: Mon 2026-11-23, noon.
-- Demo: Wed 2026-11-25.
+- Demo: Mon 2026-11-30 (moved from Wed 2026-11-25).
 
 ## 7. Pull request checklist (short form)
 - [ ] Branch is `feature/<slice>-<topic>` (slice from the tracker table) and up to date with `main`

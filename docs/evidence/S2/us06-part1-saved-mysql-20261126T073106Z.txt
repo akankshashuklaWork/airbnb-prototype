@@ -1,0 +1,38 @@
+# US-06 part 1 — /properties/save, /properties/saved, saved flag on search; one property.saved outbox event per REAL change
+# Run: 2026-11-26T07:31:06Z  MySQL: 8.0.46-0ubuntu0.24.04.5  schema: property_db/V001__init.sql as committed; user property_svc
+# Environment: Claude's Linux workspace, native mysqld on 127.0.0.1:3307 (not docker compose; same schema and grants)
+# Command: python -m pytest services/property-service/tests/test_saved.py services/property-service/tests/test_saved_mysql.py -v
+
+services/property-service/tests/test_saved.py::test_save_then_unsave_writes_one_valid_event_each PASSED [  6%]
+services/property-service/tests/test_saved.py::test_repeating_the_same_action_changes_nothing_and_writes_no_event PASSED [ 12%]
+services/property-service/tests/test_saved.py::test_save_unsave_save_gets_distinct_keys PASSED [ 18%]
+services/property-service/tests/test_saved.py::test_saved_list_is_mine_only_newest_first_and_paged PASSED [ 25%]
+services/property-service/tests/test_saved.py::test_search_marks_saved_rows_for_a_signed_in_guest_only PASSED [ 31%]
+services/property-service/tests/test_saved.py::test_unknown_or_deleted_property_is_404[property-missing] PASSED [ 37%]
+services/property-service/tests/test_saved.py::test_unknown_or_deleted_property_is_404[property-gone] PASSED [ 43%]
+services/property-service/tests/test_saved.py::test_guests_only[/properties/save-body0] PASSED [ 50%]
+services/property-service/tests/test_saved.py::test_guests_only[/properties/saved-body1] PASSED [ 56%]
+services/property-service/tests/test_saved.py::test_invalid_requests_are_422[body0] PASSED [ 62%]
+services/property-service/tests/test_saved.py::test_invalid_requests_are_422[body1] PASSED [ 68%]
+services/property-service/tests/test_saved.py::test_invalid_requests_are_422[body2] PASSED [ 75%]
+services/property-service/tests/test_saved_mysql.py::test_ten_identical_clicks_at_once_save_once_and_write_one_event PASSED [ 81%]
+services/property-service/tests/test_saved_mysql.py::test_toggling_writes_one_event_per_change_with_distinct_keys_and_matching_net_count PASSED [ 87%]
+services/property-service/tests/test_saved_mysql.py::test_saved_list_and_search_flag_read_the_same_table PASSED [ 93%]
+services/property-service/tests/test_saved_mysql.py::test_deleted_listing_drops_out_of_the_saved_list PASSED [100%]
+======================== 16 passed, 1 warning in 2.09s =========================
+
+# 10-identical-clicks race repeated 5 times:
+1 passed, 3 deselected, 1 warning in 1.10s
+1 passed, 3 deselected, 1 warning in 1.02s
+1 passed, 3 deselected, 1 warning in 0.96s
+1 passed, 3 deselected, 1 warning in 0.99s
+1 passed, 3 deselected, 1 warning in 1.02s
+
+# Invariant over the whole database: for every (guest, listing), saved events minus unsaved events = rows in saved_properties (0 or 1).
+# Pairs breaking it (expect 0):
+0
+# Pairs checked:
+13
+
+# Whole property-service suite on the same database:
+141 passed, 1 warning in 34.15s

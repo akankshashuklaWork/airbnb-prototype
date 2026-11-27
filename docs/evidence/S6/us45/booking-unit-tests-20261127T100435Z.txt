@@ -1,0 +1,14 @@
+# US-45 after review fixes, 2026-11-27, P3's machine
+$ npx vitest run src/booking
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+
+$ TZ=America/Los_Angeles npx vitest run src/booking   (the local-date test must pass here; it failed on the old UTC version of today())
+      Tests  26 passed (26)
+
+$ npx vitest run   (whole frontend suite)
+ Test Files  17 passed (17)
+      Tests  190 passed (190)
+
+$ npm run build
+✓ built in 127ms
