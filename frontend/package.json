@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "e2e": "node e2e/header-search.e2e.mjs"
+    "e2e": "node e2e/header-search.e2e.mjs",
+    "e2e:booking": "node e2e/booking.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

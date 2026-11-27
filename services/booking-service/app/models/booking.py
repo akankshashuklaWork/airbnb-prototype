@@ -22,6 +22,4 @@ class BookingRequest(StrictModel):
         nights = (self.check_out - self.check_in).days
         if not 1 <= nights <= MAX_NIGHTS:
             raise ValueError(f"a stay is 1 to {MAX_NIGHTS} nights (check_out must be after check_in)")
-        if self.check_in < date.today():
-            raise ValueError("check_in cannot be in the past")
         return self
