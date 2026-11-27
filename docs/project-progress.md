@@ -57,7 +57,7 @@ _Last updated: 2026-11-27 (US-22) · Nothing below is marked complete without li
 
 ### US-45 booking UI (S6)
 
-In review on `feature/s6-booking-flow`: guests can review their trip, add a host message, request a stay and follow its status at `/trips/<reservation_id>`. The final price comes from the booking worker. Retries and refreshes reuse the accepted request, including after its check-in date passes. The flow uses the existing booking REST APIs; the property-detail entry point (US-44) and WebSocket gateway (US-23) remain separate work. Usage and test commands are in `frontend/README.md`; validation results are recorded in the pull request. Local working notes, raw logs and screenshots are kept outside the repository.
+Merged (#71, with review fixes and a follow-up for decline and cancel reasons): guests can review their trip, add a host message, request a stay and follow its status at `/trips/<reservation_id>`. The final price comes from the booking worker. Retries and refreshes reuse the accepted request, including after its check-in date passes. A declined request shows the host's reason (or that the dates were taken), a cancelled one says who cancelled and why, and no database value is ever shown (a test checks the rendered text for every status). Page brief: `docs/ui-pages/booking-flow.md`; evidence: `docs/evidence/S6/us45/` (browser run on the dev server with controlled API responses, 8 screenshots, unit-test output). **Not done here:** nothing links to the booking page yet (the property detail page is US-44), the trips list at `/trips` is still a placeholder, and the status page polls instead of updating live (US-23, another teammate).
 
 ## Story to slice (use the slice number in branch names)
 
