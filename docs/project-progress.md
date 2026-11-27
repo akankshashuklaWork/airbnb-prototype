@@ -67,6 +67,12 @@ Host-scoped listing cards, a paginated reservation list filtered by status with 
 
 A fixed synthetic pool of 200 properties (5 cities, 40 each), 50 requests in five categories, label templates for two independent reviewers and an adjudicator, and a runner (`python -m evaluation.runner`) that refuses to produce a number unless the dataset, the labels, the timestamps (labels, then adjudication, then every system run) and all four system rankings are valid. It writes `metrics.json` and `metrics.csv` (precision@10, recall@10, mean rank and miss rate per configuration and category, plus the human ceiling) and can save them to Mongo `eval_runs`, where the AI dashboard reads its latest row. **Verified (2026-11-27):** 12 tests; regenerating the dataset gives identical files; PR 82's rules parser reads all 50 prompts exactly (city, guests, budget). Review fix: a missed top choice now costs pool size + 1 for every configuration (before, the penalty depended on each system's list length). **Not done:** the labels, the adjudication and all system runs; the way the real system ranks this pool (seed into property-service or an offline in-memory run, see `evaluation/README.md`); the wider REQ-DB-04 seed; the agents that produce the full-debate rankings.
 
+## US-04 messaging — backend implemented locally
+
+`feature/s10-messaging` adds the five contracted REST routes in `services/messaging-service`, with participant authorization, Mongo persistence, unread/read state, pagination and client-message deduplication. A durable embedded outbox publishes `message.sent` through the shared validator/producer and retries after a broker outage or restart. The local database-design proposal replaces the thread index that incorrectly prevented multiple guests from contacting one host/property; review that migration with the team before merging.
+
+Verification: 46 messaging tests, including real Mongo concurrency and a real Kafka publication check; 110 shared unit tests. Commands and setup are in `services/messaging-service/README.md`; private raw evidence is outside Git. This backend work is not published or merged. The messaging page, US-23 gateway integration and the 50-message receiver-UI latency measurement remain; US-48 supplies the responsive inbox layout. **US-04 is not yet complete.**
+
 ## Story to slice (use the slice number in branch names)
 
 Branch names use the **slice** (S1 to S16 above), not the story number. Derived from the tracker's requirement IDs and owners;

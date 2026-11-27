@@ -450,11 +450,15 @@ db.reviews.createIndex({ host_id: 1, created_datetime: -1 });
 db.createCollection('reservation_facts');                                       // review-service local replica of booking.approved/cancelled
 db.reservation_facts.createIndex({ reservation_id: 1 }, { unique: true });
 
+// One scalar guest/host pair per property (null means a general conversation).
+// Existing installations: stop messaging writers, then run services/messaging-service's app.migrate.
 db.createCollection('threads');
 db.threads.createIndex({ thread_id: 1 }, { unique: true });
 db.threads.createIndex({ 'participants.user_id': 1, last_message_at: -1 });
-db.threads.createIndex({ property_id: 1, 'participants.user_id': 1 }, { unique: true, partialFilterExpression: { property_id: { $type: 'string' } } });
+db.threads.createIndex({ guest_id: 1, host_id: 1, property_id: 1 }, { unique: true, name: 'guest_host_property' });
 
+// Each message also stores its validated event and published flag atomically for the Kafka relay.
+// message_clock on the thread allocates unique milliseconds for timestamp-only pagination.
 db.createCollection('messages', { validator: { $jsonSchema: {
   bsonType: 'object',
   required: ['message_id','thread_id','sender_id','receiver_id','timestamp','message_text','delivery_status'],
@@ -465,6 +469,8 @@ db.createCollection('messages', { validator: { $jsonSchema: {
     delivery_status: { enum: ['SENT','DELIVERED','READ'] } }}}});
 db.messages.createIndex({ message_id: 1 }, { unique: true });
 db.messages.createIndex({ thread_id: 1, timestamp: 1 });
+db.messages.createIndex({ sender_id: 1, client_message_id: 1 }, { unique: true, partialFilterExpression: { client_message_id: { $type: 'string' } } });
+db.messages.createIndex({ published: 1, timestamp: 1 });
 
 // ---- observability / analytics ----
 db.createCollection('event_log');             // every Kafka message seen by analytics-logger (+ DLQ)
