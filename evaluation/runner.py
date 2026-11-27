@@ -185,14 +185,17 @@ def _load_system_run(
     return started_at, normalized
 
 
-def _score_request(ranking: list[str], relevant: list[str], top_choice: str) -> dict[str, float | int]:
+def _score_request(ranking: list[str], relevant: list[str], top_choice: str, miss_rank: int) -> dict[str, float | int]:
+    """`miss_rank` is the rank given when the top choice is not in the ranking. It is the same number for every
+    configuration (pool size + 1): if it depended on how long each system's list happened to be, a system that returns
+    200 properties would be punished far more for a miss than one that returns 10, and mean ranks could not be compared."""
     returned = ranking[:TOP_K]
     hits = len(set(returned) & set(relevant))
     try:
         top_choice_rank = ranking.index(top_choice) + 1
         missed = 0
     except ValueError:
-        top_choice_rank = len(ranking) + 1
+        top_choice_rank = miss_rank
         missed = 1
     return {
         "precision_at_10": hits / TOP_K,
@@ -242,6 +245,7 @@ def evaluate(
     if adjudicated_at > clock:
         raise EvaluationError("Adjudication timestamp cannot be in the future")
 
+    miss_rank = len(property_ids) + 1
     latest_required_label_at = adjudicated_at
     request_by_id = {request["request_id"]: request for request in requests}
     config_rankings = {}
@@ -286,8 +290,8 @@ def evaluate(
         )
 
         human_scores = [
-            _score_request(label_a, relevant, top_choice),
-            _score_request(label_b, relevant, top_choice),
+            _score_request(label_a, relevant, top_choice, miss_rank),
+            _score_request(label_b, relevant, top_choice, miss_rank),
         ]
         human_row = {
             metric: sum(float(score[metric]) for score in human_scores) / len(human_scores)
@@ -303,7 +307,7 @@ def evaluate(
         request_metrics.append(human_row.copy())
 
         for config in SYSTEM_CONFIGS:
-            score = _score_request(config_rankings[config][request_id], relevant, top_choice)
+            score = _score_request(config_rankings[config][request_id], relevant, top_choice, miss_rank)
             row = {
                 "config": config,
                 "request_id": request_id,

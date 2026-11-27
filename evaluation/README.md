@@ -21,7 +21,9 @@ Before any system benchmark run:
 3. After both reviews are complete, complete `adjudication.template.json`. For each request, record one to ten relevant property IDs, the adjudicated top choice, a timestamp after both reviews, and a note explaining any disagreement.
 4. Copy the completed files to `evaluation/labels/reviewer_a.json`, `reviewer_b.json`, and `adjudication.json`.
 
-The runner reports both properties selected by only one reviewer and positions where the reviewers ranked different properties. The human ceiling is the average of each reviewer's precision@10, recall@10, and rank of the adjudicated top choice against the adjudicated relevant set. The adjudicated relevant set can contain one to ten properties. If the adjudicated top choice is absent from a ranking, its rank is the length of that ranking plus one and the miss is counted.
+The runner reports both properties selected by only one reviewer and positions where the reviewers ranked different properties. The human ceiling is the average of each reviewer's precision@10, recall@10, and rank of the adjudicated top choice against the adjudicated relevant set. The adjudicated relevant set can contain one to ten properties. If the adjudicated top choice is absent from a ranking, its rank is the pool size plus one (201 for the 200-property pool). That is the same number for every configuration and for the human ceiling, so mean ranks can be compared whatever the length of each system's list; the miss is also counted separately in the miss rate.
+
+Commit the three label files in a commit of their own before any file exists in `evaluation/raw-runs/`. The timestamps inside the files are typed by people; the git history is the independent evidence that labels came first (REQ-AI-22).
 
 Do not run the systems until the independent labels and adjudication are complete. Each raw system run must record a `run_started_at` later than the adjudication timestamp.
 
@@ -57,6 +59,21 @@ MONGO_URL=mongodb://127.0.0.1:27017 MONGO_DB=rental_mongo python -m evaluation.r
 ```
 
 The script does not create labels, simulate system outputs, or claim benchmark results when required inputs are missing.
+
+## Open decision: how the four configurations rank THIS pool
+
+The runner accepts only the ids in `property_pool.json` (`P-0001` to `P-0200`). The real system searches property-service, which returns its own property ids, and the runner would reject them as unknown. Something has to connect the two before the two full-debate runs can be produced. Two options; neither is built yet:
+
+1. **Seed the pool into property-service's MySQL** with these ids, so the real search, parser and agents see exactly this pool. This has to be a script that writes the tables directly: the create API cannot set `rating` or `review_count` (they come from reviews), and the "best-rated" requests depend on them.
+2. **Run the agents offline over an in-memory pool** loaded from `property_pool.json`, with no database. Simpler, but the run no longer goes through property-service.
+
+Decide before the full-debate runs. The labels stay valid either way, because they are written against these ids.
+
+## Not part of this change
+
+- The wider seed of REQ-DB-04 (hosts, guests, reservations and reviews, deterministic, with tension cases). This change is the property pool and the 50 requests only.
+- The labels, the adjudication and the four system runs (people and the agents that do not exist on `main` yet: matching, value, risk and fairness).
+- The 50 requests come from five templates (ten each) and none has dates. That meets the requirement but shows little of what the debate adds; a few harder requests with competing constraints would help. Changing them changes the dataset id, so do it before the label sheets are handed out.
 
 ## Current completion boundary
 

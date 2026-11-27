@@ -112,7 +112,8 @@ def test_evaluation_computes_system_metrics_and_independent_human_ceiling():
     assert summary["filter_count_baseline"]["mean_rank_of_top_choice"] == 1
     assert summary["human_ceiling"]["precision_at_10"] == 0.25
     assert summary["human_ceiling"]["recall_at_10"] == 0.5
-    assert summary["human_ceiling"]["mean_rank_of_top_choice"] == 6
+    # reviewer A has the top choice at rank 1; reviewer B misses it, which costs pool size + 1 = 201: (1 + 201) / 2
+    assert summary["human_ceiling"]["mean_rank_of_top_choice"] == 101
     assert result["disagreements"][0]["selection_count"] == 10
     assert result["disagreements"][0]["rank_disagreement_count"] == 10
 
@@ -130,7 +131,7 @@ def test_absent_top_choice_uses_rank_after_returned_list_and_counts_a_miss():
         for item in result["request_metrics"]
         if item["config"] == "filter_count_baseline" and item["request_id"] == "R-001"
     )
-    assert row["mean_rank_of_top_choice"] == 21
+    assert row["mean_rank_of_top_choice"] == 201  # pool size (200) + 1, the same for every configuration
     assert row["top_choice_miss_rate"] == 1
 
 
@@ -225,3 +226,24 @@ def test_file_runner_writes_script_generated_tables_only_for_complete_inputs(tmp
     assert result["dataset_id"] == pool["dataset_id"]
     assert "human_ceiling,overall,50," in csv_report
     assert json_report["summary"] == result["summary"]
+
+
+def test_a_missed_top_choice_costs_the_same_whether_the_system_returned_20_properties_or_199():
+    """Before: the penalty was len(ranking) + 1, so a system that listed 199 properties was punished 200 for a miss and one
+    that listed 20 only 21, and their mean ranks could not be compared."""
+    pool, requests, reviewer_a, reviewer_b, adjudication, system_runs, _ = _inputs()
+    all_ids = [item["property_id"] for item in pool["properties"]]
+    request_id = requests["requests"][0]["request_id"]
+    top_choice = adjudication["requests"][request_id]["top_choice_property_id"]
+    without_it = [property_id for property_id in all_ids if property_id != top_choice]
+    system_runs["filter_count_baseline"]["rankings"][request_id] = without_it[:20]
+    system_runs["single_agent_matching"]["rankings"][request_id] = without_it  # 199 long
+
+    result = evaluate(pool, requests, reviewer_a, reviewer_b, adjudication, system_runs, NOW)
+
+    ranks = {
+        item["config"]: item["mean_rank_of_top_choice"]
+        for item in result["request_metrics"]
+        if item["request_id"] == request_id
+    }
+    assert ranks["filter_count_baseline"] == ranks["single_agent_matching"] == 201
