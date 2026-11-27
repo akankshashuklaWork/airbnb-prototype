@@ -1,0 +1,57 @@
+# make services-up: real run on 2026-11-27T09:08:30Z, against the docker compose stack (MySQL, Kafka)
+
+$ make services-status
+  user-service: running (pid 47537)
+  property-service: running (pid 47546)
+  booking-service: running (pid 47553)
+  booking-worker: running (pid 47562)
+  booking-relay: running (pid 47566)
+
+$ pytest services/booking-service/tests/test_services_up.py -s
+reservation reservation-1440d859-5ce9-5d63-8da1-7798fa4de9e8: PENDING; booking.pending on Kafka partition=0 offset=347 key=property-8f825ce9-8ad6-45a4-af80-d0579cc26437
+1 passed, 2 warnings in 1.43s
+
+$ make services-down
+  user-service: stopped
+  property-service: stopped
+  booking-service: stopped
+  booking-worker: stopped
+  booking-relay: stopped
+
+$ make services-status   (after down)
+  user-service: stopped
+  property-service: stopped
+  booking-service: stopped
+  booking-worker: stopped
+  booking-relay: stopped
+make: *** [services-status] Error 1
+
+# leftover processes from this repo (expect none):
+none
+
+# ports 8001-8003 listening (expect none):
+none
+
+$ pytest ... (while down: must skip, not fail)
+SKIPPED [1] services/booking-service/tests/test_services_up.py:56: not running: user-service, property-service, booking-service, booking-worker, booking-relay. Run `make services-up` first
+1 skipped, 1 warning in 0.42s
+
+$ make services-up   (second start)
+  user-service: up (pid 47841) http://127.0.0.1:8001/health
+  property-service: up (pid 47853) http://127.0.0.1:8002/health
+  booking-service: up (pid 47860) http://127.0.0.1:8003/health
+  booking-worker: up (pid 47866)
+  booking-relay: up (pid 47870)
+
+$ make services-down
+  user-service: stopped
+  property-service: stopped
+  booking-service: stopped
+  booking-worker: stopped
+  booking-relay: stopped
+
+# Notes (not command output)
+# - 'make services-status' exits 1 when anything is stopped, so make prints 'Error 1' after the last status above: expected.
+# - The first start of the worker group on a topic that still held old test messages replayed that backlog (about 3,000
+#   messages at about 43 ms each) and the acceptance test timed out at 60 s meanwhile. After it caught up the same test
+#   passed in 1.4 s. On an empty topic (a fresh `make wipe && make up && make topics`) there is no backlog.
