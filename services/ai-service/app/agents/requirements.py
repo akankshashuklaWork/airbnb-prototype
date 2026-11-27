@@ -107,7 +107,10 @@ def _city(text: str) -> str | None:
     matches = re.finditer(
         r"\b(?:in|near|around|visit(?:ing)?|to(?!\s+(?:visit|visiting|see|explore|go|find|book|rent|stay)))"
         r"\s+([A-Za-z][A-Za-z .'-]{1,58}?)(?=\s+(?:for|with|from|on|during|under|below|less than|at|starting|"
-        r"between|and|check[\s-]?in|check[\s-]?out)\b|[,;.!?]|$)",
+        r"between|and|check[\s-]?in|check[\s-]?out|"
+        # a time or place word ends the city: "Rome this weekend", "Austin in July", "New York tomorrow", "Tahoe by the lake"
+        r"in|next|this|last|over|until|till|through|by|before|after|while|tomorrow|today|tonight|early|late|mid)\b"
+        r"|[,;.!?]|$)",
         text,
         re.I,
     )
@@ -255,14 +258,21 @@ def _amenity_requested(text: str, phrases: tuple[str, ...]) -> bool:
     return False
 
 
+_NO_CITY = "Please include a destination city."
+_NIGHTLY_RATE = re.compile(
+    r"(?:under|below|less than|up to|max(?:imum)?(?: of)?)?\s*"
+    r"(?P<cur>\$|USD\s*)?\s*(?P<amount>\d+(?:\.\d{1,2})?)\s*(?P<unit>dollars?|USD)?\s*"
+    r"(?P<per>/|per\s+|a\s+|each\s+)?\s*(?P<night>nightly|night)\b",
+    re.I,
+)
+
+
 def _nightly_budget(text: str) -> float | None:
-    match = re.search(
-        r"(?:under|below|less than|up to|max(?:imum)?(?: of)?)?\s*\$?\s*(\d+(?:\.\d{1,2})?)"
-        r"\s*(?:dollars?\s*)?(?:/|per\s+|a\s+)?(?:night|nightly)\b",
-        text,
-        re.I,
-    )
-    return float(match.group(1)) if match else None
+    """A price per night. "$150 a night", "150/night" and "under 150 per night" are prices; "a 2 night stay" is a length."""
+    for match in _NIGHTLY_RATE.finditer(text):
+        if match.group("cur") or match.group("unit") or match.group("per") or match.group("night").lower() == "nightly":
+            return float(match.group("amount"))
+    return None
 
 
 def _minimum_rating(text: str) -> float | None:
@@ -282,7 +292,7 @@ def parse_rules(text: str) -> ParsedRequest:
     guests, guest_warning = _guests(text)
     check_in, check_out, date_warning, date_requested = _date_range(text)
     if not city:
-        warnings.append("Please include a destination city.")
+        warnings.append(_NO_CITY)
     if guest_warning:
         warnings.append(guest_warning)
     elif guests is None:
@@ -372,7 +382,10 @@ def parse_request(text: str, llm: OllamaParser | None = None) -> ParsedRequest:
         canonical = next((name for name in _AMENITIES if name.casefold() == item.casefold()), None)
         if canonical and _amenity_requested(text, _AMENITIES[canonical]):
             grounded_amenities.append(canonical)
-    grounded_preferences = [item for item in extracted.soft_preferences if item.casefold() in lower]
+    # Preferences are a fixed list (the rules know the same six). Free text from the model is not accepted: with the real
+    # qwen3:8b it filled this field with amenities, the city, the guest count and the budget, all "present in the text".
+    wanted = {item.casefold() for item in extracted.soft_preferences}
+    grounded_preferences = [item for item in _PREFERENCES if item in wanted and item in lower]
     grounded_property_types = [
         item.upper()
         for item in extracted.property_types
@@ -413,6 +426,9 @@ def parse_request(text: str, llm: OllamaParser | None = None) -> ParsedRequest:
             }
             warnings = [warning for warning in warnings if warning != unsupported_date_warning]
             search_blocked = False
+    # A city the model found (and the text states) answers the rules' "please include a city"; do not leave both on screen.
+    if rules.requirements.city is None and grounded_city:
+        warnings = [warning for warning in warnings if warning != _NO_CITY]
     requirements = rules.requirements.model_copy(update={
         **scalar_fields,
         **date_fields,

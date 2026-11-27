@@ -1,0 +1,401 @@
+{
+ "about": "20 golden parser requests. The expected values were written by hand from each request's text, not copied from parser output. Dates are in 2099 so they never become 'in the past'. List fields are compared as sets.",
+ "requests": [
+  {
+   "id": "G-01",
+   "request": "Find an apartment in San Jose for 2 guests from 2099-05-10 to 2099-05-13 under $250 a night",
+   "expected": {
+    "city": "San Jose",
+    "check_in": "2099-05-10",
+    "check_out": "2099-05-13",
+    "nights": 3,
+    "guests": 2,
+    "max_price_per_night": 250.0,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [
+     "APARTMENT"
+    ],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-02",
+   "request": "We are 4 guests visiting Seattle from 2099-06-01 to 2099-06-05 and need a kitchen and wifi",
+   "expected": {
+    "city": "Seattle",
+    "check_in": "2099-06-01",
+    "check_out": "2099-06-05",
+    "nights": 4,
+    "guests": 4,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [
+     "wifi",
+     "kitchen"
+    ],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-03",
+   "request": "Quiet house in Austin for 6 people, 2099-07-04 to 2099-07-08, under $300 per night, rating at least 4.5, with parking and a pool",
+   "expected": {
+    "city": "Austin",
+    "check_in": "2099-07-04",
+    "check_out": "2099-07-08",
+    "nights": 4,
+    "guests": 6,
+    "max_price_per_night": 300.0,
+    "min_rating": 4.5,
+    "required_amenities": [
+     "parking",
+     "pool"
+    ],
+    "property_types": [
+     "HOUSE"
+    ],
+    "soft_preferences": [
+     "quiet"
+    ]
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-04",
+   "request": "Cabin near Lake Tahoe for 4 adults and 2 kids from December 20 to December 23, 2099",
+   "expected": {
+    "city": "Lake Tahoe",
+    "check_in": "2099-12-20",
+    "check_out": "2099-12-23",
+    "nights": 3,
+    "guests": 6,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [
+     "CABIN"
+    ],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-05",
+   "request": "Looking for a loft in Denver for 2 guests, 3 nights, pet-friendly, with air conditioning",
+   "expected": {
+    "city": "Denver",
+    "check_in": null,
+    "check_out": null,
+    "nights": 3,
+    "guests": 2,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [
+     "air_conditioning"
+    ],
+    "property_types": [
+     "LOFT"
+    ],
+    "soft_preferences": [
+     "pet-friendly"
+    ]
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-06",
+   "request": "a 2 night stay in Portland for 2 guests",
+   "expected": {
+    "city": "Portland",
+    "check_in": null,
+    "check_out": null,
+    "nights": 2,
+    "guests": 2,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-07",
+   "request": "Budget condo in Miami for 3 people under $120/night",
+   "expected": {
+    "city": "Miami",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 3,
+    "max_price_per_night": 120.0,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [
+     "CONDO"
+    ],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-08",
+   "request": "Villa in Santa Cruz for 8 guests with a hot tub and bbq, walkable",
+   "expected": {
+    "city": "Santa Cruz",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 8,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [
+     "hot_tub",
+     "bbq"
+    ],
+    "property_types": [
+     "VILLA"
+    ],
+    "soft_preferences": [
+     "walkable"
+    ]
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-09",
+   "request": "Need a room in Boston for 1 guest from 2099-09-01 to 2099-09-03, $90 per night, wifi",
+   "expected": {
+    "city": "Boston",
+    "check_in": "2099-09-01",
+    "check_out": "2099-09-03",
+    "nights": 2,
+    "guests": 1,
+    "max_price_per_night": 90.0,
+    "min_rating": null,
+    "required_amenities": [
+     "wifi"
+    ],
+    "property_types": [
+     "ROOM"
+    ],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-10",
+   "request": "Stay in Chicago for 2 guests near transit, rating 4+, dedicated workspace",
+   "expected": {
+    "city": "Chicago",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 2,
+    "max_price_per_night": null,
+    "min_rating": 4.0,
+    "required_amenities": [
+     "workspace"
+    ],
+    "property_types": [],
+    "soft_preferences": [
+     "near transit"
+    ]
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-11",
+   "request": "Family-friendly house in Orlando for 5 guests, no pool needed, kitchen",
+   "expected": {
+    "city": "Orlando",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 5,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [
+     "kitchen"
+    ],
+    "property_types": [
+     "HOUSE"
+    ],
+    "soft_preferences": [
+     "family-friendly"
+    ]
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-12",
+   "request": "Apartment near downtown Nashville for 2 guests",
+   "expected": {
+    "city": "Nashville",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 2,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [
+     "APARTMENT"
+    ],
+    "soft_preferences": [
+     "downtown"
+    ]
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-13",
+   "request": "Find a place for 3 guests",
+   "expected": {
+    "city": null,
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 3,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": true
+  },
+  {
+   "id": "G-14",
+   "request": "Weekend in Seattle for 2 guests",
+   "expected": {
+    "city": "Seattle",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 2,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-15",
+   "request": "Next weekend in Seattle for 2 guests",
+   "expected": {
+    "city": "Seattle",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 2,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": true
+  },
+  {
+   "id": "G-16",
+   "request": "Two guests in Dublin from 2099-03-10 to 2099-03-12",
+   "expected": {
+    "city": "Dublin",
+    "check_in": "2099-03-10",
+    "check_out": "2099-03-12",
+    "nights": 2,
+    "guests": 2,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-17",
+   "request": "I'd like to stay in Kyoto, Japan for 2 guests with wifi and a balcony, up to $200 a night",
+   "expected": {
+    "city": "Kyoto",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 2,
+    "max_price_per_night": 200.0,
+    "min_rating": null,
+    "required_amenities": [
+     "wifi",
+     "balcony"
+    ],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-18",
+   "request": "Looking for a rental in Lisbon for 25 guests",
+   "expected": {
+    "city": "Lisbon",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": null,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": true
+  },
+  {
+   "id": "G-19",
+   "request": "Hot tub, fireplace, and a gym in Aspen for 4 people",
+   "expected": {
+    "city": "Aspen",
+    "check_in": null,
+    "check_out": null,
+    "nights": null,
+    "guests": 4,
+    "max_price_per_night": null,
+    "min_rating": null,
+    "required_amenities": [
+     "hot_tub",
+     "fireplace",
+     "gym"
+    ],
+    "property_types": [],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  },
+  {
+   "id": "G-20",
+   "request": "Cozy cabin in Big Bear for a party of 3, from 2099-11-20 to 2099-11-24, rating 4.8 stars",
+   "expected": {
+    "city": "Big Bear",
+    "check_in": "2099-11-20",
+    "check_out": "2099-11-24",
+    "nights": 4,
+    "guests": 3,
+    "max_price_per_night": null,
+    "min_rating": 4.8,
+    "required_amenities": [],
+    "property_types": [
+     "CABIN"
+    ],
+    "soft_preferences": []
+   },
+   "expects_warning": false
+  }
+ ]
+}
