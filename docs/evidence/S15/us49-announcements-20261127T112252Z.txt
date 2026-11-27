@@ -1,0 +1,17 @@
+# US-49 live debate announcements, review fix, 2026-11-27, P3's machine
+# One short sentence per real change, said through the page's single status line; no whole section is a live region.
+$ npx vitest run src/assistant
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+$ npx vitest run   (whole frontend suite)
+ Test Files  18 passed (18)
+      Tests  230 passed (230)
+$ npm run build
+✓ built in 124ms
+
+# Deliberate bugs (each must make tests fail):
+- announcer says nothing: 4 failed, 17 passed (21)
+- announcer text not rendered on the page: 1 failed, 20 passed (21)
+- restored: 21 passed
+
+# NOT verified: no screen reader (VoiceOver) was run, and US-49's 'Playwright on a real run' is not possible yet because the matching, value, risk and fairness agents are not built. The behaviour above is what the component tests show with the stream messages used by the existing tests.
