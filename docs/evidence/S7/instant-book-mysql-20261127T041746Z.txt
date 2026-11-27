@@ -1,0 +1,11 @@
+# Instant-book against REAL MySQL 8 (port 3307), 20261127T041746Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_instant_book_mysql.py -v
+test_instant_book_mysql.py::test_an_instant_book_request_is_confirmed_with_row_history_and_event_in_one_transaction PASSED [ 25%]
+test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[same nights] PASSED [ 50%]
+test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[sliding window] PASSED [ 75%]
+test_instant_book_mysql.py::test_a_failure_after_the_hold_rolls_back_the_rows_and_the_retry_confirms_once PASSED [100%]
+========================= 4 passed, 1 warning in 3.08s =========================
+
+# Stability, repeated: (a) the 50-handler MySQL tests x20 (same nights and sliding window, 3 rounds each); (b) the 50-handlers-at-once test on the REAL property-service x10
+(a) 20 runs: 20 passed, 0 failed
+(b) 10 runs (3 rounds each, 50 handlers per round): 10 passed, 0 failed

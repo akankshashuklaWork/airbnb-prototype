@@ -22,5 +22,9 @@ class InMemoryIdempotencyRepository:
             self._rows[key] = record
             return True
 
+    def update(self, idem_key: str, endpoint: str, actor_id: str, record: IdempotencyRecord) -> None:
+        with self._lock:
+            self._rows[(idem_key, endpoint, actor_id)] = record
+
     def ping(self) -> None:
         return None

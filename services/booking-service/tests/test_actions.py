@@ -87,6 +87,8 @@ class FakeLedger:
 
     def release(self, property_id, reservation_id):
         with self._lock:
+            if self.down:
+                raise TransientError("property-service unreachable")
             self.release_calls.append(reservation_id)
             self.held = {k: v for k, v in self.held.items() if v != reservation_id}
 

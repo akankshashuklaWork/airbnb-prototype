@@ -12,8 +12,9 @@ from __future__ import annotations
 from platform_kit import MessageProcessor, MySQLIdempotencyStore, ValidatingProducer
 
 from ..clients.property_client import HttpPropertyDirectory
+from ..clients.service_token import make_service_token
 from ..config import Settings
-from ..domain.worker import CONSUMER_GROUP, BookingWorker, PropertyDirectory
+from ..domain.worker import BookingWorker, PropertyDirectory
 from ..repository.reservations_mysql import MySQLReservationRepository
 
 SERVICE = "booking-worker"
@@ -23,16 +24,21 @@ TOPIC = "booking.requested"
 def build_processor(
     settings: Settings,
     *,
-    group: str = CONSUMER_GROUP,
+    group: str | None = None,
     repo: MySQLReservationRepository | None = None,
     directory: PropertyDirectory | None = None,
     producer: ValidatingProducer | None = None,
     **processor_options,
 ) -> MessageProcessor:
+    group = group or settings.worker_group
     repo = repo or MySQLReservationRepository(settings)
-    directory = directory or HttpPropertyDirectory(settings.property_service_url)
+    directory = directory or HttpPropertyDirectory(
+        settings.property_service_url, service_token=lambda: make_service_token(settings.jwt_secret)
+    )
     producer = producer or ValidatingProducer(settings.kafka_bootstrap, SERVICE)
-    worker = BookingWorker(repo, directory, group)  # the SAME group name in both places, or "is it done?" looks elsewhere
+    # the SAME group name in both places, or "is it done?" looks elsewhere; an instant-book listing needs RESERVE as well
+    ledger = directory if hasattr(directory, "reserve") else None
+    worker = BookingWorker(repo, directory, group, ledger)
     return MessageProcessor(
         group_id=group,
         service_name=SERVICE,
