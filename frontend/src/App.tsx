@@ -7,6 +7,8 @@ import { ProtectedRoute, RoleGuard } from "./auth/guards";
 import { Account } from "./pages/Account";
 import { AssistantPage } from "./assistant/AssistantPage";
 import { TaskPage } from "./assistant/TaskPage";
+import { BookingPage } from "./booking/BookingPage";
+import { BookingStatusPage } from "./booking/BookingStatusPage";
 import { ComingSoon } from "./pages/ComingSoon";
 import { DesignShowcase } from "./pages/DesignShowcase";
 import { Home } from "./pages/Home";
@@ -42,6 +44,8 @@ export default function App() {
                     <Route path="/messages" element={<ComingSoon title="Messages" story="story US-04" />} />
                     <Route path="/dashboard" element={<ComingSoon title="Dashboard" story="story US-08" />} />
                     <Route element={<RoleGuard role="guest" />}>
+                      <Route path="/book/:propertyId" element={<BookingPage />} />
+                      <Route path="/trips/:reservationId" element={<BookingStatusPage />} />
                       <Route path="/assistant" element={<AssistantPage />} />
                       <Route path="/assistant/:taskId" element={<TaskPage />} />
                     </Route>
