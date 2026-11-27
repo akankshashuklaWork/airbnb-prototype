@@ -49,8 +49,8 @@ def create(client, **overrides):
 def test_routes_match_api_spec_so_far():
     missing, extra = compare_routes(create_property_app(settings=SETTINGS), load_endpoints("property-service"))
     assert extra == []
-    # Shrinks as M2 stories land: save/saved US-06 (facets came with US-42, for the search suggestions).
-    assert [path for _, path in missing] == ["/properties/save", "/properties/saved"]
+    # All done: save/saved landed with US-06 (facets came with US-42, for the search suggestions).
+    assert missing == []  # every property-service endpoint in the spec now exists
 
 
 def test_host_creates_listing_and_anyone_can_get_it(client):

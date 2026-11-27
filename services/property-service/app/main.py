@@ -12,6 +12,7 @@ from .api import properties
 from .config import Settings, load_settings
 from .domain.availability import AvailabilityService
 from .domain.listings import ListingService
+from .domain.saved import SavedService
 from .repository.base import PropertyRepository, RepositoryUnavailable
 from .repository.mysql import MySQLPropertyRepository
 
@@ -23,6 +24,7 @@ def create_property_app(repo: PropertyRepository | None = None, settings: Settin
     app.state.settings = settings
     app.state.service = ListingService(repo)
     app.state.availability = AvailabilityService(repo)
+    app.state.saved = SavedService(repo)
 
     @app.exception_handler(RepositoryUnavailable)
     async def _db_down(request: Request, exc: RepositoryUnavailable):

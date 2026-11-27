@@ -77,6 +77,10 @@ class ListingService:
         props, total = self.repo.search(criteria)
         took_ms = round((time.perf_counter() - started) * 1000, 1)
         rows = [self._search_row(p, req) for p in props]
+        if actor is not None and actor.role == "guest" and rows:  # spec: `saved` flag when a guest token is sent
+            mine = self.repo.saved_among(actor.sub, [r["property_id"] for r in rows])
+            for r in rows:
+                r["saved"] = r["property_id"] in mine
         # No cache yet: every search goes to MySQL, so the honest value is BYPASS. US-15 adds HIT/MISS.
         return rows, total, {"cache": "BYPASS", "took_ms": took_ms, "strategy": "mysql_indexed"}
 
