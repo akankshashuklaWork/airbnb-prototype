@@ -112,6 +112,8 @@ class HttpPropertyDirectory:
             {"action": "RELEASE", "property_id": property_id, "reservation_id": reservation_id},
             as_service=True,
         )
+        if response.status_code == 404:
+            return  # no hold for this reservation (a PENDING one never reserved), or the listing is gone: nothing to free
         self._data(response, "RELEASE")
 
     @staticmethod

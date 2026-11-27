@@ -127,3 +127,96 @@ def test_availability_failures_are_classified_like_get():
         )
     with pytest.raises(PermanentError):
         directory(reply(422))[0].dates_available("property-abc123", date(2027, 1, 5), date(2027, 1, 7))
+
+
+# ---------------------------------------------------------------------------------------- the ledger (RESERVE / RELEASE)
+def service_directory(handler):
+    seen: list[httpx.Request] = []
+
+    def wrapper(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return handler(request)
+
+    client = httpx.Client(base_url="http://property.test", transport=httpx.MockTransport(wrapper))
+    return HttpPropertyDirectory("http://property.test", client=client, service_token=lambda: "svc-token"), seen
+
+
+def test_reserve_sends_the_dates_and_the_service_token():
+    d, seen = service_directory(reply(200, {"data": {"reserved": True, "already_reserved": False}}))
+    d.reserve("property-abc123", "reservation-1", date(2027, 1, 5), date(2027, 1, 7))
+    assert json.loads(seen[0].content) == {
+        "action": "RESERVE",
+        "property_id": "property-abc123",
+        "reservation_id": "reservation-1",
+        "start_date": "2027-01-05",
+        "end_date": "2027-01-07",
+    }
+    assert seen[0].headers["Authorization"] == "Bearer svc-token"
+
+
+def test_reading_calls_carry_no_service_token():
+    d, seen = service_directory(reply(200, {"data": PROPERTY}))
+    d.get_property("property-abc123")
+    assert "authorization" not in seen[0].headers
+
+
+def test_a_refused_reserve_says_which_nights_are_taken():
+    from app.domain.ledger import DatesUnavailableError
+
+    body = {"error": {"code": "DATES_UNAVAILABLE", "details": {"conflicting_nights": ["2027-01-05", "2027-01-06"]}}}
+    d, _ = service_directory(reply(409, body))
+    with pytest.raises(DatesUnavailableError) as refused:
+        d.reserve("property-abc123", "reservation-1", date(2027, 1, 5), date(2027, 1, 7))
+    assert refused.value.conflicting_nights == ["2027-01-05", "2027-01-06"]
+
+
+@pytest.mark.parametrize(
+    "status,body,expected",
+    [
+        (
+            409,
+            {"error": {"code": "IDEMPOTENCY_KEY_REUSED"}},
+            PermanentError,
+        ),  # a released reservation_id cannot reserve again
+        (403, {}, PermanentError),
+        (404, {}, PermanentError),
+        (503, {}, TransientError),
+        (429, {}, TransientError),
+    ],
+)
+def test_other_reserve_answers_are_classified(status, body, expected):
+    d, _ = service_directory(reply(status, body))
+    with pytest.raises(expected):
+        d.reserve("property-abc123", "reservation-1", date(2027, 1, 5), date(2027, 1, 7))
+
+
+def test_release_succeeds_and_treats_nothing_to_release_as_success():
+    d, seen = service_directory(reply(200, {"data": {"released": True}}))
+    d.release("property-abc123", "reservation-1")
+    assert json.loads(seen[0].content) == {
+        "action": "RELEASE",
+        "property_id": "property-abc123",
+        "reservation_id": "reservation-1",
+    }
+    assert seen[0].headers["Authorization"] == "Bearer svc-token"
+    service_directory(reply(404, {"error": {"code": "NOT_FOUND"}}))[0].release(
+        "property-abc123", "reservation-1"
+    )  # never held
+
+
+@pytest.mark.parametrize("status,expected", [(503, TransientError), (403, PermanentError), (422, PermanentError)])
+def test_release_failures_are_classified(status, expected):
+    d, _ = service_directory(reply(status))
+    with pytest.raises(expected):
+        d.release("property-abc123", "reservation-1")
+
+
+def test_an_unreachable_service_is_transient_for_reserve_and_release():
+    def boom(request):
+        raise httpx.ConnectError("refused")
+
+    d, _ = service_directory(boom)
+    with pytest.raises(TransientError):
+        d.reserve("property-abc123", "reservation-1", date(2027, 1, 5), date(2027, 1, 7))
+    with pytest.raises(TransientError):
+        d.release("property-abc123", "reservation-1")

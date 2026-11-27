@@ -30,4 +30,7 @@ class IdempotencyRepository(Protocol):
     def save(self, idem_key: str, endpoint: str, actor_id: str, record: IdempotencyRecord) -> bool:
         """Insert the record. Returns False (and changes nothing) if the key already exists."""
 
+    def update(self, idem_key: str, endpoint: str, actor_id: str, record: IdempotencyRecord) -> None:
+        """Replace a saved record (used once a two-step action such as cancel has finished its second step)."""
+
     def ping(self) -> None: ...

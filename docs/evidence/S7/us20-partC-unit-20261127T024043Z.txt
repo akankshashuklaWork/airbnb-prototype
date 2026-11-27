@@ -1,0 +1,69 @@
+# US-20 part C: cancel, unit tests (in-memory repository, fake ledger, injected clock), 20261127T024043Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_cancel.py -v
+test_cancel.py::test_a_guest_can_cancel_a_pending_request_at_any_time PASSED [  3%]
+test_cancel.py::test_a_guest_can_cancel_a_confirmed_stay_outside_the_window_and_the_nights_are_freed PASSED [  6%]
+test_cancel.py::test_a_guest_cannot_cancel_a_confirmed_stay_inside_the_window PASSED [  9%]
+test_cancel.py::test_exactly_at_the_window_edge_is_still_allowed PASSED [ 12%]
+test_cancel.py::test_changing_the_one_constant_changes_the_rule_with_no_other_edit PASSED [ 15%]
+test_cancel.py::test_a_host_cancels_a_confirmed_stay_at_any_time_with_a_reason PASSED [ 18%]
+test_cancel.py::test_a_host_must_give_a_reason[None] PASSED [ 21%]
+test_cancel.py::test_a_host_must_give_a_reason[] PASSED [ 25%]
+test_cancel.py::test_a_host_must_give_a_reason[   ] PASSED [ 28%]
+test_cancel.py::test_a_host_does_not_cancel_a_pending_request_they_decline_it PASSED [ 31%]
+test_cancel.py::test_only_the_guest_or_the_owning_host_may_cancel[who0-403-NOT_OWNER] PASSED [ 34%]
+test_cancel.py::test_only_the_guest_or_the_owning_host_may_cancel[who1-403-NOT_OWNER] PASSED [ 37%]
+test_cancel.py::test_only_the_guest_or_the_owning_host_may_cancel[None-401-None] PASSED [ 40%]
+test_cancel.py::test_only_the_guest_or_the_owning_host_may_cancel[who3-403-NOT_OWNER] PASSED [ 43%]
+test_cancel.py::test_only_the_guest_or_the_owning_host_may_cancel[who4-403-NOT_OWNER] PASSED [ 46%]
+test_cancel.py::test_only_the_guest_or_the_owning_host_may_cancel[who5-403-FORBIDDEN] PASSED [ 50%]
+test_cancel.py::test_unknown_reservation_is_404 PASSED [ 53%]
+test_cancel.py::test_only_pending_or_confirmed_can_be_cancelled[DECLINED] PASSED [ 56%]
+test_cancel.py::test_only_pending_or_confirmed_can_be_cancelled[REJECTED] PASSED [ 59%]
+test_cancel.py::test_only_pending_or_confirmed_can_be_cancelled[CANCELLED] PASSED [ 62%]
+test_cancel.py::test_only_pending_or_confirmed_can_be_cancelled[EXPIRED] PASSED [ 65%]
+test_cancel.py::test_if_it_was_approved_while_the_guest_was_cancelling_the_guest_gets_a_409 PASSED [ 68%]
+test_cancel.py::test_the_same_key_replays_and_a_new_key_is_a_409 PASSED [ 71%]
+test_cancel.py::test_the_same_key_for_a_different_request_is_409 PASSED [ 75%]
+test_cancel.py::test_a_missing_or_malformed_idempotency_key_is_422[None] PASSED [ 78%]
+test_cancel.py::test_a_missing_or_malformed_idempotency_key_is_422[short] PASSED [ 81%]
+test_cancel.py::test_a_missing_or_malformed_idempotency_key_is_422[has spaces in it!] PASSED [ 84%]
+test_cancel.py::test_if_freeing_the_nights_fails_the_same_request_finishes_the_job_without_cancelling_twice PASSED [ 87%]
+test_cancel.py::test_a_cancelled_stay_frees_its_dates_for_the_next_guest PASSED [ 90%]
+test_cancel.py::test_cancelling_a_pending_request_frees_a_hold_a_failed_approve_left_behind PASSED [ 93%]
+test_cancel.py::test_declining_a_pending_request_frees_a_hold_a_failed_approve_left_behind PASSED [ 96%]
+test_cancel.py::test_the_cancel_route_is_in_the_api_spec PASSED [100%]
+======================== 32 passed, 1 warning in 0.71s =========================
+
+# Deliberate bugs over test_cancel.py + test_cancel_mysql.py + test_cancel_e2e.py + test_property_client.py (files restored after each; 'MUTATION NOT APPLIED' would mean the edit did not match and the result is void)
+## mutation 1: the 48-hour window is not enforced
+FAILED services/booking-service/tests/test_cancel.py::test_a_guest_cannot_cancel_a_confirmed_stay_inside_the_window
+FAILED services/booking-service/tests/test_cancel.py::test_changing_the_one_constant_changes_the_rule_with_no_other_edit
+FAILED services/booking-service/tests/test_cancel_mysql.py::test_the_window_uses_the_clock_on_real_rows
+FAILED services/booking-service/tests/test_cancel_e2e.py::test_inside_the_window_the_guest_is_refused_and_the_host_may_still_cancel
+4 failed, 73 passed, 1 warning in 9.29s
+## mutation 2: exactly 48 hours before check-in is refused (boundary off by one)
+FAILED services/booking-service/tests/test_cancel.py::test_exactly_at_the_window_edge_is_still_allowed
+1 failed, 76 passed, 1 warning in 9.25s
+## mutation 3: a host does not need a reason
+FAILED services/booking-service/tests/test_cancel.py::test_a_host_must_give_a_reason[None]
+FAILED services/booking-service/tests/test_cancel.py::test_a_host_must_give_a_reason[]
+FAILED services/booking-service/tests/test_cancel.py::test_a_host_must_give_a_reason[   ]
+FAILED services/booking-service/tests/test_cancel_e2e.py::test_inside_the_window_the_guest_is_refused_and_the_host_may_still_cancel
+4 failed, 73 passed, 1 warning in 9.04s
+## mutation 4: cancelling a confirmed stay never frees its nights
+FAILED services/booking-service/tests/test_cancel.py::test_a_guest_can_cancel_a_confirmed_stay_outside_the_window_and_the_nights_are_freed
+FAILED services/booking-service/tests/test_cancel.py::test_a_host_cancels_a_confirmed_stay_at_any_time_with_a_reason
+FAILED services/booking-service/tests/test_cancel.py::test_the_same_key_replays_and_a_new_key_is_a_409
+FAILED services/booking-service/tests/test_cancel.py::test_if_freeing_the_nights_fails_the_same_request_finishes_the_job_without_cancelling_twice
+FAILED services/booking-service/tests/test_cancel.py::test_a_cancelled_stay_frees_its_dates_for_the_next_guest
+FAILED services/booking-service/tests/test_cancel_mysql.py::test_a_host_cancels_a_confirmed_stay_and_the_database_keeps_the_reason
+## mutation 5: the cancellation is not remembered before freeing the nights (a failed release cannot be finished by repeating the request)
+FAILED services/booking-service/tests/test_cancel.py::test_if_freeing_the_nights_fails_the_same_request_finishes_the_job_without_cancelling_twice
+FAILED services/booking-service/tests/test_cancel_mysql.py::test_a_release_failure_is_finished_by_repeating_the_same_request_through_the_real_idempotency_table
+FAILED services/booking-service/tests/test_cancel_e2e.py::test_property_service_down_cancels_anyway_and_the_same_request_finishes_the_release
+3 failed, 74 passed, 1 warning in 9.25s
+## mutation 6: RELEASE of a reservation that holds nothing (404) counts as a failure
+FAILED services/booking-service/tests/test_property_client.py::test_release_succeeds_and_treats_nothing_to_release_as_success
+1 failed, 76 passed, 1 warning in 9.38s
+## restored
+77 passed, 1 warning in 9.38s

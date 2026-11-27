@@ -1,0 +1,14 @@
+# US-20 part C: cancel against REAL MySQL 8 (port 3307), 20261127T024200Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_cancel_mysql.py -v
+test_cancel_mysql.py::test_a_guest_cancelling_a_pending_request_writes_row_history_and_event_together PASSED [ 12%]
+test_cancel_mysql.py::test_a_host_cancels_a_confirmed_stay_and_the_database_keeps_the_reason PASSED [ 25%]
+test_cancel_mysql.py::test_the_database_itself_refuses_a_host_cancellation_without_a_reason PASSED [ 37%]
+test_cancel_mysql.py::test_the_window_uses_the_clock_on_real_rows PASSED [ 50%]
+test_cancel_mysql.py::test_a_failure_part_way_rolls_back_and_nothing_is_cancelled PASSED [ 62%]
+test_cancel_mysql.py::test_a_release_failure_is_finished_by_repeating_the_same_request_through_the_real_idempotency_table PASSED [ 75%]
+test_cancel_mysql.py::test_simultaneous_cancellations_of_one_reservation_cancel_it_exactly_once[guest and host together] PASSED [ 87%]
+test_cancel_mysql.py::test_simultaneous_cancellations_of_one_reservation_cancel_it_exactly_once[ten guests together] PASSED [100%]
+========================= 8 passed, 1 warning in 1.51s =========================
+
+# Stability: the simultaneous-cancellation tests (guest and host together; ten guests together), repeated 20 times
+20 runs: 20 passed, 0 failed
