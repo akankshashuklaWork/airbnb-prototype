@@ -1,0 +1,59 @@
+# Instant-book (BR-02): unit tests (in-memory repository, fake ledger), 20261127T025818Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_instant_book.py -v
+test_instant_book.py::test_an_instant_book_request_is_confirmed_at_once_and_holds_the_nights PASSED [  9%]
+test_instant_book.py::test_when_the_nights_are_taken_the_request_is_rejected_and_nothing_is_held PASSED [ 18%]
+test_instant_book.py::test_a_normal_listing_is_still_pending_and_never_reserves PASSED [ 27%]
+test_instant_book.py::test_without_a_ledger_an_instant_book_listing_falls_back_to_pending PASSED [ 36%]
+test_instant_book.py::test_a_duplicate_request_is_rejected_before_anything_is_held PASSED [ 45%]
+test_instant_book.py::test_capacity_and_inactive_are_checked_before_holding PASSED [ 54%]
+test_instant_book.py::test_an_ai_booking_still_needs_a_human_approval_even_for_instant_book PASSED [ 63%]
+test_instant_book.py::test_property_service_down_is_a_transient_error_and_nothing_is_saved PASSED [ 72%]
+test_instant_book.py::test_the_same_message_twice_reserves_and_saves_once PASSED [ 81%]
+test_instant_book.py::test_if_saving_fails_after_the_hold_the_retry_goes_on_and_confirms PASSED [ 90%]
+test_instant_book.py::test_fifty_simultaneous_requests_confirm_exactly_one PASSED [100%]
+======================== 11 passed, 1 warning in 0.49s =========================
+
+# Deliberate bugs over test_instant_book.py + test_instant_book_mysql.py + test_instant_book_e2e.py (files restored after each; 'MUTATION NOT APPLIED' would void a result)
+## mutation 1: confirm without asking the ledger to hold the nights (no RESERVE)
+FAILED services/booking-service/tests/test_instant_book.py::test_an_instant_book_request_is_confirmed_at_once_and_holds_the_nights
+FAILED services/booking-service/tests/test_instant_book.py::test_when_the_nights_are_taken_the_request_is_rejected_and_nothing_is_held
+FAILED services/booking-service/tests/test_instant_book.py::test_a_duplicate_request_is_rejected_before_anything_is_held
+FAILED services/booking-service/tests/test_instant_book.py::test_property_service_down_is_a_transient_error_and_nothing_is_saved
+FAILED services/booking-service/tests/test_instant_book.py::test_if_saving_fails_after_the_hold_the_retry_goes_on_and_confirms
+FAILED services/booking-service/tests/test_instant_book.py::test_fifty_simultaneous_requests_confirm_exactly_one
+FAILED services/booking-service/tests/test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[same nights]
+## mutation 2: CHECK the dates with QUERY and confirm without holding them (check-then-act: the classic race)
+FAILED services/booking-service/tests/test_instant_book.py::test_an_instant_book_request_is_confirmed_at_once_and_holds_the_nights
+FAILED services/booking-service/tests/test_instant_book.py::test_when_the_nights_are_taken_the_request_is_rejected_and_nothing_is_held
+FAILED services/booking-service/tests/test_instant_book.py::test_a_duplicate_request_is_rejected_before_anything_is_held
+FAILED services/booking-service/tests/test_instant_book.py::test_property_service_down_is_a_transient_error_and_nothing_is_saved
+FAILED services/booking-service/tests/test_instant_book.py::test_if_saving_fails_after_the_hold_the_retry_goes_on_and_confirms
+FAILED services/booking-service/tests/test_instant_book.py::test_fifty_simultaneous_requests_confirm_exactly_one
+FAILED services/booking-service/tests/test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[same nights]
+## mutation 3: a refused RESERVE still confirms
+FAILED services/booking-service/tests/test_instant_book.py::test_when_the_nights_are_taken_the_request_is_rejected_and_nothing_is_held
+FAILED services/booking-service/tests/test_instant_book.py::test_fifty_simultaneous_requests_confirm_exactly_one
+FAILED services/booking-service/tests/test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[same nights]
+FAILED services/booking-service/tests/test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[sliding window]
+FAILED services/booking-service/tests/test_instant_book_e2e.py::test_a_host_block_makes_the_instant_request_rejected_and_a_cancel_makes_the_dates_bookable_again
+FAILED services/booking-service/tests/test_instant_book_e2e.py::test_fifty_requests_through_kafka_confirm_exactly_one[1]
+FAILED services/booking-service/tests/test_instant_book_e2e.py::test_fifty_requests_through_kafka_confirm_exactly_one[3]
+## mutation 4: the instant-book branch is skipped (every listing waits for the host)
+FAILED services/booking-service/tests/test_instant_book.py::test_an_instant_book_request_is_confirmed_at_once_and_holds_the_nights
+FAILED services/booking-service/tests/test_instant_book.py::test_when_the_nights_are_taken_the_request_is_rejected_and_nothing_is_held
+FAILED services/booking-service/tests/test_instant_book.py::test_a_duplicate_request_is_rejected_before_anything_is_held
+FAILED services/booking-service/tests/test_instant_book.py::test_property_service_down_is_a_transient_error_and_nothing_is_saved
+FAILED services/booking-service/tests/test_instant_book.py::test_if_saving_fails_after_the_hold_the_retry_goes_on_and_confirms
+FAILED services/booking-service/tests/test_instant_book.py::test_fifty_simultaneous_requests_confirm_exactly_one
+FAILED services/booking-service/tests/test_instant_book_mysql.py::test_an_instant_book_request_is_confirmed_with_row_history_and_event_in_one_transaction
+## restored
+21 passed, 1 warning in 32.95s
+
+## mutation 2 again, on the REAL calendar only: test_fifty_handlers_in_parallel_against_the_real_ledger_confirm_exactly_one (3 attempts)
+FAILED services/booking-service/tests/test_instant_book_e2e.py::test_fifty_handlers_in_parallel_against_the_real_ledger_confirm_exactly_one
+1 failed, 1 warning in 2.20s
+FAILED services/booking-service/tests/test_instant_book_e2e.py::test_fifty_handlers_in_parallel_against_the_real_ledger_confirm_exactly_one
+1 failed, 1 warning in 2.44s
+FAILED services/booking-service/tests/test_instant_book_e2e.py::test_fifty_handlers_in_parallel_against_the_real_ledger_confirm_exactly_one
+1 failed, 1 warning in 2.27s
+# Result of that check, read from the failing assertion: AssertionError: assert (50 == 1), i.e. with 'check the dates, then confirm' instead of 'hold the nights' ALL 50 requests were CONFIRMED on the real calendar, 3 attempts out of 3. RESERVE (the database guard) is what makes exactly one win.

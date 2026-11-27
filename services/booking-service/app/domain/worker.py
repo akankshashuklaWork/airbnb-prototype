@@ -1,13 +1,17 @@
-"""The booking-worker's decision for one `booking.requested` message (US-19 part 2a; REQ-BOOK-03/04/11).
+"""The booking-worker's decision for one `booking.requested` message (US-19; REQ-BOOK-03/04/11, BR-02 instant-book).
 
-    ai approval (if ai_task_id) -> property exists, ACTIVE, capacity -> not a duplicate request -> dates free -> PENDING
+    ai approval (if ai_task_id) -> property exists, ACTIVE, capacity -> not a duplicate request -> dates
 
-Every path ends in ONE saved outcome (reservation + history + outbox event + processed_events marker, one transaction):
-`PENDING` + `booking.pending`, or `REJECTED` + `booking.rejected` with a reason code. A rejection is a business answer,
-not a failure: it is saved and published like any other result.
+For a normal listing the dates are only CHECKED and the reservation waits for the host (`PENDING`, `booking.pending`): no
+night is held until the host approves. For an INSTANT-BOOK listing the host said yes in advance, so the worker asks
+property-service to HOLD the nights (RESERVE, the database guard: one row per property-night) and, if that succeeds,
+saves `CONFIRMED` + `booking.approved` (approved_by "system-instant-book") at once; if the nights are taken it saves
+`REJECTED` (DATES_UNAVAILABLE). RESERVE is the only judge: whoever holds the nights first wins, however many requests
+arrive at the same moment.
 
-Not in this part: instant-book properties (BR-02) are still left PENDING here, and the HTTP client that fills the
-`PropertyDirectory` is part 2b. Nothing is reserved yet: a normal request only holds nights once the host approves.
+Every path ends in ONE saved outcome (reservation + history + outbox event + processed_events marker, one transaction).
+A rejection is a business answer, not a failure: it is saved and published like any other result. If saving fails after a
+successful RESERVE the hold is kept: the message is retried, RESERVE is idempotent per reservation, and it simply goes on.
 """
 
 from __future__ import annotations
@@ -20,9 +24,12 @@ from event_contracts import make_envelope, validate_envelope
 from platform_kit import PermanentError
 
 from ..repository.reservations import Outcome, ReservationRepository
+from .ledger import AvailabilityLedger, DatesUnavailableError
 from .pricing import price_breakdown
 
 TOPIC_PENDING = "booking.pending"
+TOPIC_APPROVED = "booking.approved"
+INSTANT_BOOK_ACTOR = "system-instant-book"
 TOPIC_REJECTED = "booking.rejected"
 WORKER_ACTOR = "svc-booking-worker"
 CONSUMER_GROUP = "booking-worker"
@@ -57,10 +64,15 @@ class PropertyDirectory(Protocol):
 
 class BookingWorker:
     def __init__(
-        self, repo: ReservationRepository, directory: PropertyDirectory, consumer_group: str = CONSUMER_GROUP
+        self,
+        repo: ReservationRepository,
+        directory: PropertyDirectory,
+        consumer_group: str = CONSUMER_GROUP,
+        ledger: AvailabilityLedger | None = None,
     ) -> None:
         self._repo = repo
         self._directory = directory
+        self._ledger = ledger  # without one, an instant-book listing is treated like any other (PENDING)
         self.consumer_group = consumer_group
 
     def handle(self, envelope: dict[str, Any], msg: Any = None) -> None:  # the MessageProcessor handler signature
@@ -94,10 +106,26 @@ class BookingWorker:
             return self._rejected(c, prop.host_id, "CAPACITY_EXCEEDED", f"This place fits {prop.capacity} guests")
         if self._repo.guest_has_overlapping_reservation(p["guest_id"], p["property_id"], c.check_in, c.check_out, c.key):
             return self._rejected(c, prop.host_id, "DUPLICATE_REQUEST", "You already have a request for these dates")
+        price = price_breakdown(nights, prop.nightly_price, prop.cleaning_fee)
+        if prop.instant_book and self._ledger is not None:
+            try:  # the host said yes in advance: hold the nights now, and the first request to hold them wins
+                self._ledger.reserve(p["property_id"], p["reservation_id"], c.check_in, c.check_out)
+            except DatesUnavailableError:
+                return self._rejected(c, prop.host_id, "DATES_UNAVAILABLE", "These dates are not available")
+            event = {
+                **_base(p, c),
+                "host_id": prop.host_id,
+                "guest_count": p["guest_count"],
+                "total": price["total"],
+                "nights": nights,
+                "city": prop.city or "unknown",
+                "instant_book": True,
+                "approved_by": INSTANT_BOOK_ACTOR,
+            }
+            return self._outcome(c, prop.host_id, price, "CONFIRMED", "INSTANT_BOOK", TOPIC_APPROVED, event)
         if not self._directory.dates_available(p["property_id"], c.check_in, c.check_out):
             return self._rejected(c, prop.host_id, "DATES_UNAVAILABLE", "These dates are not available")
 
-        price = price_breakdown(nights, prop.nightly_price, prop.cleaning_fee)
         event = {
             **_base(p, c),
             "host_id": prop.host_id,
