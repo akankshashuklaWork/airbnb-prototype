@@ -150,6 +150,7 @@ def test_the_owner_can_read_the_task_with_every_spec_field():
     counts = (d["round"], d["challenges_count"], d["votes_count"], d["missing_agents"], d["result_available"])
     assert counts == (0, 0, 0, [], False)
     assert d["requirements"] is None and d["plan"] is None and d["state_history"][0]["state"] == "WAITING"
+    assert d["warnings"] == []
 
 
 def test_another_guest_gets_403_and_an_unknown_task_gets_404():

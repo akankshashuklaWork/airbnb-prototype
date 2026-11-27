@@ -30,7 +30,7 @@ export function TaskPage() {
       </header>
       {!debate.taskState && state !== "live" ? <Skeleton className="h-40 w-full" /> : (
         <>
-          <Requirements requirements={debate.requirements} />
+          <Requirements requirements={debate.requirements} warnings={debate.warnings} />
           <AgentRows agents={debate.agents} />
           <Rounds debate={debate} />
           <Verdict debate={debate} />

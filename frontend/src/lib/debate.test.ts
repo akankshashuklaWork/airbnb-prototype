@@ -33,6 +33,14 @@ describe("buildDebate", () => {
     expect(d.explained.explanation_text).toBe("because");
   });
 
+  it("retains parser warnings from the stream", () => {
+    const d = buildDebate(
+      [msg("ai.requests.parsed", 1, { requirements: { city: null, guests: null }, warnings: ["Add a city."] })],
+      [],
+    );
+    expect(d.warnings).toEqual(["Add a city."]);
+  });
+
   it("marks agents by what they sent, and a missing agent in the final result as timed out", () => {
     const { agents } = buildDebate(WHOLE(), []);
     expect(agents).toEqual({ parser: "COMPLETED", matcher: "COMPLETED", risk: "COMPLETED", value: "TIMED_OUT", auditor: "COMPLETED", chair: "COMPLETED" });

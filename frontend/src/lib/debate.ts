@@ -29,6 +29,7 @@ export interface Debate {
   taskState: string | null;
   history: { state: string; at: string; reason?: string | null }[];
   requirements: Record<string, unknown> | null;
+  warnings: string[];
   agents: Record<Agent, AgentStatus>;
   opinions: Opinion[];
   challenges: Challenge[];
@@ -51,7 +52,7 @@ export function buildDebate(messages: StreamMessage[], changes: StateChange[]): 
   const history = [...new Map(changes.map((c) => [`${c.state}@${c.at}`, c])).values()].sort((a, b) => time(a) - time(b));
 
   const d: Debate = {
-    taskState: history.at(-1)?.state ?? null, history, requirements: null,
+    taskState: history.at(-1)?.state ?? null, history, requirements: null, warnings: [],
     agents: Object.fromEntries(AGENTS.map((a) => [a, "WAITING"])) as Record<Agent, AgentStatus>,
     opinions: [], challenges: [], responses: [], votes: [], final: null, explained: null, approval: null,
   };
@@ -61,7 +62,11 @@ export function buildDebate(messages: StreamMessage[], changes: StateChange[]): 
     const p = m.payload ?? {};
     const at = m.timestamp;
     switch (m.event_type) {
-      case "ai.requests.parsed": d.requirements = p.requirements ?? null; done("parser"); break;
+      case "ai.requests.parsed":
+        d.requirements = p.requirements ?? null;
+        d.warnings = Array.isArray(p.warnings) ? p.warnings.filter((w: unknown): w is string => typeof w === "string") : [];
+        done("parser");
+        break;
       case "debate.round.0.opinion":
         d.opinions.push({ agent: p.agent, top1: p.top1, confidence: p.confidence, reasons: p.reasons ?? [], version: p.agent_version, at });
         done(p.agent); break;

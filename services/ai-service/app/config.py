@@ -16,6 +16,10 @@ class Settings:
     ws_ping_seconds: float = 20.0
     task_timeout_s: float = 60.0  # an unfinished task is closed as TIMED_OUT after this long (assumption G9)
     fault_injection: bool = False  # AI_FAULT_INJECTION=1 lets a request carry `inject_fault` (benchmarks and drills only)
+    property_service_url: str = "http://127.0.0.1:8002"
+    ollama_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen3:8b"
+    parser_timeout_s: float = 8.0
 
 
 def load_settings() -> Settings:
@@ -27,4 +31,8 @@ def load_settings() -> Settings:
         mongo_db=os.getenv("MONGO_DB", d.mongo_db),
         fault_injection=os.getenv("AI_FAULT_INJECTION") == "1",
         task_timeout_s=float(os.getenv("TASK_TIMEOUT_S", d.task_timeout_s)),
+        property_service_url=os.getenv("PROPERTY_SERVICE_URL", d.property_service_url),
+        ollama_url=os.getenv("OLLAMA_URL", d.ollama_url),
+        ollama_model=os.getenv("OLLAMA_MODEL", d.ollama_model),
+        parser_timeout_s=float(os.getenv("PARSER_TIMEOUT_S", d.parser_timeout_s)),
     )
