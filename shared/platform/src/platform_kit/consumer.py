@@ -23,6 +23,7 @@ class ConsumerRunner:
         auto_offset_reset: str = "earliest",
         poll_timeout: float = 1.0,
         consumer: Any | None = None,  # injectable for tests
+        extra_config: dict[str, Any] | None = None,  # e.g. session.timeout.ms: how fast a dead member is replaced
     ):
         self.processor = processor
         self._reset = auto_offset_reset
@@ -39,6 +40,7 @@ class ConsumerRunner:
                 "enable.auto.commit": False,          # we commit manually, after handling
                 "auto.offset.reset": auto_offset_reset,
                 "isolation.level": "read_committed",
+                **(extra_config or {}),
             })
         self._consumer = consumer
         self._consumer.subscribe(topics, on_assign=self._on_assign)

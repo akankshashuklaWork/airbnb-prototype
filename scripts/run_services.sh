@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Start / stop the application processes on this machine, one command (the databases and Kafka come from `make up`).
+#
+#   scripts/run_services.sh up        user-service :8001, property-service :8002, booking-service :8003,
+#                                     booking-worker, booking-relay      (safe to run twice: running ones are kept)
+#   scripts/run_services.sh status    which are running
+#   scripts/run_services.sh logs [x]  follow every log (or just service x)
+#   scripts/run_services.sh down      stop them all gracefully (SIGTERM: the worker finishes its message and commits first)
+#
+# Why a script and not docker compose: the services are started the same way the tests start them (python -m ...), so what
+# you see in the demo is what the tests proved. PIDs and logs live in .run/ (git-ignored).
+set -u
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+RUN_DIR="$ROOT/.run"
+PY="${PY:-$ROOT/.venv/bin/python}"
+case "$PY" in /*) ;; *) PY="$ROOT/$PY" ;; esac   # make passes a relative path; we cd into service folders, so make it absolute
+
+if [ -f .env ]; then set -a; . ./.env; set +a; fi
+export JWT_SECRET="${JWT_SECRET:-change-me-dev-only}"
+export KAFKA_BOOTSTRAP="${KAFKA_BOOTSTRAP:-localhost:9092}"
+export MYSQL_HOST="${MYSQL_HOST:-127.0.0.1}"
+export MYSQL_PORT="${MYSQL_PORT:-3307}"
+export PROPERTY_SERVICE_URL="${PROPERTY_SERVICE_URL:-http://127.0.0.1:8002}"
+export PYTHONPATH="$ROOT/shared/event-contracts/src:$ROOT/shared/platform/src:$ROOT/shared/api-contract/src"
+
+# name | folder | command (after the interpreter) | health URL ('-' = no HTTP port)
+SERVICES="
+user-service|services/user-service|-m uvicorn app.main:app --port 8001 --log-level warning|http://127.0.0.1:8001/health
+property-service|services/property-service|-m uvicorn app.main:app --port 8002 --log-level warning|http://127.0.0.1:8002/health
+booking-service|services/booking-service|-m uvicorn app.main:app --port 8003 --log-level warning|http://127.0.0.1:8003/health
+booking-worker|services/booking-service|-m app.worker.run|-
+booking-relay|services/booking-service|-m app.worker.relay|-
+"
+
+each() { echo "$SERVICES" | grep -v '^$'; }
+
+is_running() { # $1 = name
+  local pid
+  [ -f "$RUN_DIR/$1.pid" ] || return 1
+  pid="$(cat "$RUN_DIR/$1.pid")"
+  kill -0 "$pid" 2>/dev/null
+}
+
+preflight() {
+  [ -x "$PY" ] || { echo "No $PY: run 'make venv' first." >&2; return 1; }
+  "$PY" - <<'EOF' || return 1
+import os, socket, sys
+def reachable(host, port):
+    try:
+        socket.create_connection((host, int(port)), timeout=2).close()
+        return True
+    except OSError:
+        return False
+mysql = (os.environ["MYSQL_HOST"], os.environ["MYSQL_PORT"])
+kafka = os.environ["KAFKA_BOOTSTRAP"].split(",")[0].rsplit(":", 1)
+problems = []
+if not reachable(*mysql):
+    problems.append(f"MySQL is not reachable on {mysql[0]}:{mysql[1]}")
+if not reachable(kafka[0], kafka[1]):
+    problems.append(f"Kafka is not reachable on {kafka[0]}:{kafka[1]}")
+if problems:
+    print("; ".join(problems) + ". Run 'make up && make topics' first.", file=sys.stderr)
+    sys.exit(1)
+EOF
+}
+
+wait_healthy() { # $1 = url, ~30 s
+  local i
+  for i in $(seq 1 60); do
+    curl -fsS -m 1 "$1" >/dev/null 2>&1 && return 0
+    sleep 0.5
+  done
+  return 1
+}
+
+cmd_up() {
+  preflight || exit 1
+  mkdir -p "$RUN_DIR"
+  local failed=0 name dir args url
+  while IFS='|' read -r name dir args url; do
+    if is_running "$name"; then echo "  $name: already running (pid $(cat "$RUN_DIR/$name.pid"))"; continue; fi
+    # a process we did not start may already hold the port: say so instead of starting a second one that cannot bind
+    if [ "$url" != "-" ] && curl -fsS -m 1 "$url" >/dev/null 2>&1; then
+      echo "  $name: something else already answers on $url, leaving it alone"; continue
+    fi
+    # shellcheck disable=SC2086
+    ( cd "$ROOT/$dir" && exec "$PY" $args ) >"$RUN_DIR/$name.log" 2>&1 &
+    echo $! >"$RUN_DIR/$name.pid"
+    if [ "$url" != "-" ]; then
+      if wait_healthy "$url"; then echo "  $name: up (pid $(cat "$RUN_DIR/$name.pid")) $url"
+      else echo "  $name: did NOT become healthy, see $RUN_DIR/$name.log" >&2; failed=1; fi
+    else
+      sleep 2   # a worker has no port: if it is still alive after a moment it got past configuration and imports
+      if is_running "$name"; then echo "  $name: up (pid $(cat "$RUN_DIR/$name.pid"))"
+      else echo "  $name: exited at start, see $RUN_DIR/$name.log" >&2; failed=1; fi
+    fi
+  done < <(each)
+  [ "$failed" -eq 0 ] || { echo "Some processes failed. 'scripts/run_services.sh down' cleans up." >&2; exit 1; }
+}
+
+cmd_status() {
+  local name dir args url code=0
+  while IFS='|' read -r name dir args url; do
+    if is_running "$name"; then echo "  $name: running (pid $(cat "$RUN_DIR/$name.pid"))"
+    else echo "  $name: stopped"; code=1; fi
+  done < <(each)
+  return "$code"
+}
+
+cmd_down() {
+  local name dir args url pid i
+  [ -d "$RUN_DIR" ] || { echo "Nothing to stop."; return 0; }
+  while IFS='|' read -r name dir args url; do
+    if is_running "$name"; then
+      pid="$(cat "$RUN_DIR/$name.pid")"
+      kill -TERM "$pid" 2>/dev/null
+      for i in $(seq 1 40); do kill -0 "$pid" 2>/dev/null || break; sleep 0.25; done   # up to 10 s to finish the message in hand
+      if kill -0 "$pid" 2>/dev/null; then kill -KILL "$pid" 2>/dev/null; echo "  $name: did not stop in 10 s, killed"
+      else echo "  $name: stopped"; fi
+    fi
+    rm -f "$RUN_DIR/$name.pid"
+  done < <(each)
+}
+
+cmd_logs() {
+  [ -d "$RUN_DIR" ] || { echo "No logs yet: run 'up' first." >&2; exit 1; }
+  if [ $# -gt 0 ]; then tail -n 100 -f "$RUN_DIR/$1.log"; else tail -n 20 -f "$RUN_DIR"/*.log; fi
+}
+
+case "${1:-}" in
+  up) cmd_up ;;
+  down) cmd_down ;;
+  status) cmd_status ;;
+  logs) shift; cmd_logs "$@" ;;
+  *) echo "usage: $0 up|down|status|logs [service]" >&2; exit 2 ;;
+esac

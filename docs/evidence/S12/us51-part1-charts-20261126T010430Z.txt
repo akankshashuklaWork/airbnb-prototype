@@ -1,0 +1,36 @@
+# US-51 part 1 — chart wrappers (ChartCard, DataTable, Legend, tooltip, BarChart/BarChartCard), REQ-UI-06
+# Run: 2026-11-26T01:04:30Z  node v22.23.5  branch: feature/us51-chart-wrappers (base main 9548b5a)
+# Command: npx vitest run src/ui/charts --reporter=verbose
+
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > draws one column per value, names each group, and labels the caps for a single series 56ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > toggles to a real table with every value and back 81ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > shows a legend for two or more series, with the colour that follows each series 10ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > shows the same details on keyboard focus as on hover 34ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > renders the loading state without a chart or toggle 3ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > renders the error state without a chart or toggle 5ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > falls back to the empty state when there is no data 3ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > has no axe violations in chart view or table view 125ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > picks clean 1/2/5 ticks from zero that cover the data 1ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > writes ticks in full under 10,000 and compact above 0ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > rounds the data-end and keeps the baseline square 0ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > never cycles colours past the validated slots 1ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+
+# Command: npx vitest run   (whole frontend suite, incl. axe scan of /design which now shows the charts)
+ Test Files  15 passed (15)
+      Tests  154 passed (154)
+
+# Command: npm run build   (tsc --noEmit + vite build)
+
+✓ built in 267ms
+
+# Palette check (dataviz six-check validator, light surface #ffffff):
+#   SERIES #0d9488,#f47230,#6a4ce2,#f2a600,#257de0 -> ALL CHECKS PASS (worst adjacent CVD dE 11.0, normal-vision dE 28.3);
+#   contrast WARN for #f47230 (2.88:1) and #f2a600 (2.05:1) -> relief: table view + value labels.
+#   Rejected: #0f766e (our accent) as slot 1 -> FAIL chroma floor (reads grey as a fill).
+#   STAGES #0b3d39,#115e59,#0f766e,#0d9488,#14b8a6 (--ordinal) -> ALL CHECKS PASS.
+
+# Visual check: built app served locally, /design opened in headless Chrome at 1280px and 390px, 0 console errors.
+#   us51-charts-desktop.png, -hover.png (tooltip on Fri), -table.png (table view), -phone.png.
+#   Bug found and fixed by this check: on phones the plot propped the card open (flex min-width); fixed with min-w-0.

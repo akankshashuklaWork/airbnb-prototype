@@ -1,0 +1,41 @@
+# US-51 part 2 — LineChart/LineChartCard, FunnelChart/FunnelCard, SegmentedBar/SegmentedBarCard (REQ-UI-06)
+# Run: 2026-11-26T01:22:51Z  node v22.23.5  branch: feature/us51-charts-part2 (on top of US-51 part 1)
+# Command: npx vitest run src/ui/charts --reporter=verbose
+
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > draws one 2px line per series and line-shaped legend keys 82ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > draws one column per value, names each group, and labels the caps for a single series 61ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > toggles to a real table with every value and back 88ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > shows a legend for two or more series, with the colour that follows each series 11ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > shows the same details on keyboard focus as on hover 30ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > renders the loading state without a chart or toggle 3ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > renders the error state without a chart or toggle 8ms
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > reads every point with the arrow keys, starting at the latest 71ms
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > labels only the end value of a single series 7ms
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > has the same values in the table view 32ms
+ ✓ src/ui/charts/charts-part2.test.tsx > FunnelCard > shows each step's count and share of the first step, in the stage ramp 9ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > falls back to the empty state when there is no data 5ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > has no axe violations in chart view or table view 139ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > picks clean 1/2/5 ticks from zero that cover the data 1ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > writes ticks in full under 10,000 and compact above 1ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > rounds the data-end and keeps the baseline square 0ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > never cycles colours past the validated slots 1ms
+ ✓ src/ui/charts/charts-part2.test.tsx > FunnelCard > gives step-to-step conversion on hover and in the table 32ms
+ ✓ src/ui/charts/charts-part2.test.tsx > FunnelCard > is empty when the first step is zero 3ms
+ ✓ src/ui/charts/charts-part2.test.tsx > SegmentedBarCard > splits the whole by share, skips zero parts, and keeps every part in the legend and table 28ms
+ ✓ src/ui/charts/charts-part2.test.tsx > SegmentedBarCard > prints labels in white or near-black, whichever contrasts more with the fill 1ms
+ ✓ src/ui/charts/charts-part2.test.tsx > part 2 charts have no axe violations 132ms
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+
+# Whole frontend suite (incl. axe scan of /design, which now shows all six demo charts):
+ Test Files  16 passed (16)
+      Tests  164 passed (164)
+
+# npm run build (tsc --noEmit + vite build):
+✓ built in 263ms
+
+# Visual check: built app, /design in headless Chrome at 1280px and 390px, 0 console errors (us51-part2-*.png).
+# Found and fixed by looking: (1) last two date labels overlapped -> drop a regular label too close to the last;
+#   (2) end value crossed by a steep segment -> label on the side the line does not arrive from + white halo;
+#   (3) funnel tooltip hid the stage names -> tooltip centred over the empty track.
+# Design note: part-to-whole uses a tall segmented bar instead of the ui-spec's DonutCard (donuts are hard to read for close values).
