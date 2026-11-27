@@ -33,3 +33,17 @@ The booking API checks for a previously accepted request before applying the cur
 `npm test -- src/booking/booking.test.tsx` covers validation, prices, authenticated submission, duplicate prevention, refresh recovery and status polling using controlled API responses. These component tests do not verify the Kafka/MySQL pipeline.
 
 With Vite running, `npm run e2e:booking` checks the complete flow in Chrome at desktop and phone sizes, including keyboard navigation, accessibility, refresh recovery and rejection. It uses controlled API responses. Set `EVIDENCE_DIR` to a directory outside this repository to save screenshots; `BASE_URL` and `CHROME_PATH` can override the local defaults.
+
+## Host console (US-47)
+
+Sign in as a host and open `/host`. The page loads that host's listings, including draft and inactive properties returned by the search API. Choose **Manage listing** to view reservations or availability. Reservation lists support status filters and pagination. Approving reserves the nights; declining rejects a request. Cancelling an approved stay requires a reason. Unconfirmed booking actions are saved in session storage before sending and can be retried with the same idempotency key after tab changes or a page refresh. The retry remains available even when a cancellation has saved but its nights still need to be released. Session storage must be available to submit booking actions.
+
+The calendar shows reserved nights separately from host blocks. Drag across available nights, click the two endpoints, or enter **First night** and **Last night**, then choose **Block nights**. Both selected nights are included; the API end date is the following day. Selection is limited to the displayed month. **Unblock entire period** removes the full interval shown, including any portion outside the displayed month. It cannot remove a reservation. Conflicts reload availability and show a message.
+
+The Vite proxy expects user, property and booking APIs on ports 8001, 8002 and 8003. Listing creation/editing and analytics dashboards are separate features.
+
+```bash
+npm run e2e:host
+```
+
+This real-service browser check requires the local frontend, those three APIs, MySQL, Kafka, the booking request worker and the booking outbox relay. It creates uniquely named test accounts, three listings and three booking requests in the local development databases; it does not reset existing data. Use an isolated development stack. It verifies host login, approval, decline, conflict recovery, mouse and keyboard blocking, unblocking, cancellation, persistence, desktop/mobile layout and accessibility. `BASE_URL` overrides localhost:5173; `CHROME_PATH` overrides the installed Google Chrome path. Optional `E2E_OUTPUT_DIR` saves screenshots and results in an absolute directory outside the repository, along with a private demo-account file for inspecting the test data. No API responses are mocked; one real cancellation response is deliberately dropped to check recovery after a refresh.

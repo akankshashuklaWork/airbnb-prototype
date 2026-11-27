@@ -1,0 +1,9 @@
+# US-47 after review fixes, 2026-11-27, P3's machine
+$ npx vitest run src/host
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+$ npx vitest run   (whole frontend suite on this branch)
+ Test Files  17 passed (17)
+      Tests  187 passed (187)
+$ npm run build
+✓ built in 125ms
