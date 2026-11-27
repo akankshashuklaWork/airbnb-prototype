@@ -29,7 +29,12 @@ make topics                     # create the 21 topics + 21 dead-letter topics
 make test                       # unit tests (no Docker needed)
 make test-services              # each service's tests (database tests skip if the database is not running)
 make smoke                      # S0 evidence against the real broker -> docs/evidence/S0/
+make services-up                # user :8001, property :8002, booking :8003 + booking-worker + booking-relay, in the background
 ```
+`make services-status` shows what is running, `make services-logs` follows every log (they live in `.run/`, git-ignored) and
+`make services-down` stops them gracefully (the worker finishes its message and commits its offset first). Run `make up` and
+`make topics` before `make services-up`; it refuses to start, and says why, if MySQL or Kafka are not reachable. The first time
+the booking-worker starts on a Kafka that still holds old test messages it replays them, which takes a minute.
 Host ports: MySQL **3307**, Redis **6380**, MongoDB 27017, Kafka 9092 (3306/6379 are often already taken — edit `.env` if needed).
 `make down` stops everything (data kept). `make wipe` **deletes all data volumes**.
 

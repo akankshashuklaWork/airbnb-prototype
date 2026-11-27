@@ -27,3 +27,6 @@ tmp/
 
 # local Claude app settings (machine-specific)
 .claude/
+
+# local process ids and logs from scripts/run_services.sh
+.run/
