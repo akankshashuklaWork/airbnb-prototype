@@ -32,6 +32,8 @@ export interface Reservation extends BookingRequest {
   status: ReservationStatus;
   price_breakdown: Partial<Price>;
   history: { to_status: string; reason: string | null }[];
+  cancelled_by?: string | null;
+  cancellation_reason?: string | null;
 }
 export interface Attempt {
   key: string;
@@ -59,6 +61,25 @@ export function validateTrip(trip: BookingRequest, capacity: number): string | n
   if (nights > 30) return "Choose a stay of up to 30 nights.";
   if (!Number.isInteger(trip.guest_count) || trip.guest_count < 1) return "Enter a whole number of guests, at least 1.";
   if (trip.guest_count > Math.min(capacity, 16)) return `This stay allows up to ${Math.min(capacity, 16)} guests.`;
+  return null;
+}
+
+/**
+ * One plain sentence about WHY a reservation ended, for the guest (ui-spec 8.1): the host's reason or "dates were taken"
+ * for a declined request, and who cancelled and why for a cancelled one. Codes (HOST_DECLINED, DATES_NO_LONGER_AVAILABLE)
+ * are never shown as-is; text the host or guest typed is shown as typed.
+ */
+export function outcomeNote(reservation: Pick<Reservation, "status" | "history" | "cancelled_by" | "cancellation_reason">): string | null {
+  if (reservation.status === "DECLINED") {
+    const reason = reservation.history?.slice().reverse().find(item => item.to_status === "DECLINED")?.reason;
+    if (reason === "DATES_NO_LONGER_AVAILABLE") return "The dates were taken by another booking.";
+    return reason && reason !== "HOST_DECLINED" ? `Reason from your host: ${reason}` : null;
+  }
+  if (reservation.status === "CANCELLED") {
+    const by = reservation.cancelled_by === "guest" ? "Cancelled by you." : reservation.cancelled_by === "host" ? "Cancelled by your host." : null;
+    const why = reservation.cancellation_reason?.trim();
+    return [by, why ? `Reason: ${why}` : null].filter(Boolean).join(" ") || null;
+  }
   return null;
 }
 

@@ -4,7 +4,7 @@ import { useAuth } from "../auth/AuthContext";
 import { ApiError } from "../lib/api";
 import { Button, ErrorState, StatusPill } from "../ui";
 import { rejectionMessage, type ReservationStatus } from "../ui/StatusPill";
-import { formatDate, readAttempt, saveAttempt, type Price, type Reservation } from "./booking";
+import { formatDate, outcomeNote, readAttempt, saveAttempt, type Price, type Reservation } from "./booking";
 import { PriceBreakdown } from "./PriceSummary";
 import { postWithDeadline } from "./api";
 
@@ -60,6 +60,7 @@ function ReservationView({ reservationId }: { reservationId: string }) {
   const [title, description] = status === "CONFIRMED" && instant ? [COPY.CONFIRMED[0], "This stay confirms right away, so no host approval was needed. You’re all set for your trip."] : COPY[status];
   const reason = reservation?.history?.slice().reverse().find(item => item.to_status === "REJECTED")?.reason;
   const price = reservation?.price_breakdown;
+  const note = reservation ? outcomeNote(reservation) : null;
   function anotherStay() {
     const propertyId = reservation!.property_id;
     if (readAttempt(session!.user.id, propertyId)?.reservationId === reservationId) saveAttempt(session!.user.id, propertyId, null);
@@ -70,6 +71,7 @@ function ReservationView({ reservationId }: { reservationId: string }) {
       <div key={status} className="booking-status-change"><StatusPill kind="reservation" status={status} />
         <h1 className="mt-5 text-h1 font-semibold">{title}</h1>
         {status === "REJECTED" && reason && <p className="mt-3 font-medium">{rejectionMessage(reason)}</p>}
+        {note && <p className="mt-3 font-medium">{note}</p>}
         <p className="mt-3 max-w-xl text-ink-2">{description}</p>
       </div>
     </div>

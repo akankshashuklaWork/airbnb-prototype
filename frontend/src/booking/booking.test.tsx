@@ -227,6 +227,59 @@ describe("instant-book wording", () => {
   });
 });
 
+describe("why a reservation ended (ui-spec 8.1)", () => {
+  async function shows(over: object, text: RegExp) {
+    server({ "/bookings/get": () => ok({ ...reservation, ...over }) });
+    const view = open("/trips/reservation-1");
+    expect(await screen.findByText(text)).toBeInTheDocument();
+    view.unmount();
+  }
+  it("shows the host's own words, or that the dates were taken, for a declined request", async () => {
+    await shows({ status: "DECLINED", history: [{ to_status: "PENDING", reason: null }, { to_status: "DECLINED", reason: "I am repainting that week" }] }, /Reason from your host: I am repainting that week/);
+    await shows({ status: "DECLINED", history: [{ to_status: "DECLINED", reason: "DATES_NO_LONGER_AVAILABLE" }] }, /The dates were taken by another booking\./);
+    server({ "/bookings/get": () => ok({ ...reservation, status: "DECLINED", history: [{ to_status: "DECLINED", reason: "HOST_DECLINED" }] }) });
+    open("/trips/reservation-1");
+    expect(await screen.findByText("The host couldn’t accept this trip")).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/Reason from your host|HOST_DECLINED/); // no reason given: say nothing extra
+  });
+  it("says who cancelled and why", async () => {
+    await shows({ status: "CANCELLED", cancelled_by: "guest", cancellation_reason: "Plans changed" }, /Cancelled by you\. Reason: Plans changed/);
+    await shows({ status: "CANCELLED", cancelled_by: "host", cancellation_reason: "Burst pipe" }, /Cancelled by your host\. Reason: Burst pipe/);
+    await shows({ status: "CANCELLED", cancelled_by: "guest", cancellation_reason: null }, /^Cancelled by you\.$/);
+  });
+});
+
+describe("no raw database values are ever shown (REQ-UI-05)", () => {
+  const RAW = /\b(PROCESSING|PENDING|CONFIRMED|DECLINED|REJECTED|CANCELLED|EXPIRED|HOST_DECLINED|DATES_NO_LONGER_AVAILABLE|DATES_UNAVAILABLE|INSTANT_BOOK|CAPACITY_EXCEEDED|PROPERTY_INACTIVE|PROPERTY_NOT_FOUND|DUPLICATE_REQUEST|INVALID_AI_APPROVAL)\b/;
+  const cases: [string, object][] = [
+    ["PROCESSING", {}],
+    ["PENDING", { history: [{ to_status: "PENDING", reason: null }] }],
+    ["CONFIRMED", { history: [{ to_status: "CONFIRMED", reason: "INSTANT_BOOK" }] }],
+    ["DECLINED", { history: [{ to_status: "DECLINED", reason: "DATES_NO_LONGER_AVAILABLE" }] }],
+    ["DECLINED", { history: [{ to_status: "DECLINED", reason: "HOST_DECLINED" }] }],
+    ["REJECTED", { price_breakdown: {}, history: [{ to_status: "REJECTED", reason: "DATES_UNAVAILABLE" }] }],
+    ["REJECTED", { price_breakdown: {}, history: [{ to_status: "REJECTED", reason: "SOME_NEW_CODE" }] }],
+    ["CANCELLED", { cancelled_by: "host", cancellation_reason: "Burst pipe" }],
+    ["EXPIRED", {}],
+  ];
+  it.each(cases)("the status page for %s shows words, not database values", async (status, over) => {
+    server({ "/bookings/get": () => ok({ ...reservation, status, ...over }) });
+    open("/trips/reservation-1");
+    await screen.findByRole("heading", { level: 1 });
+    await waitFor(() => expect(screen.getByText(/Reservation reference/)).toBeInTheDocument());
+    expect(document.body.textContent).not.toMatch(RAW);
+    expect(document.body.textContent).not.toMatch(/SOME_NEW_CODE/); // an unknown code gets the generic sentence
+  });
+  it("the booking page shows no database values on any step", async () => {
+    server({ "/properties/get": () => ok({ ...listing, instant_book: true }) });
+    open();
+    await screen.findByRole("heading", { name: "Review your trip" });
+    expect(document.body.textContent).not.toMatch(RAW);
+    await confirm();
+    expect(document.body.textContent).not.toMatch(RAW);
+  });
+});
+
 describe("reservation status", () => {
   it("offers a read retry when the status service stalls", async () => {
     vi.stubGlobal("fetch", vi.fn((_, init) => new Promise<Response>((_resolve, reject) => {
