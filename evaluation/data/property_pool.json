@@ -1,0 +1,4214 @@
+{
+  "schema_version": 1,
+  "dataset_version": "us37-v1",
+  "dataset_id": "us37-v1-274f1fca8c60f3d4",
+  "properties": [
+    {
+      "property_id": "P-0001",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 48.46,
+      "rating": 2.9,
+      "review_count": 28,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0002",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 63.63,
+      "rating": 3.0,
+      "review_count": 17,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0003",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 74.72,
+      "rating": 3.0,
+      "review_count": 8,
+      "max_guests": 8,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0004",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 53.53,
+      "rating": 2.9,
+      "review_count": 8,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0005",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 50.56,
+      "rating": 2.8,
+      "review_count": 29,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0006",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 205.82,
+      "rating": 5.0,
+      "review_count": 6,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0007",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 101.66,
+      "rating": 4.8,
+      "review_count": 3,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0008",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 181.77,
+      "rating": 4.8,
+      "review_count": 5,
+      "max_guests": 5,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0009",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 207.86,
+      "rating": 4.9,
+      "review_count": 4,
+      "max_guests": 1,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0010",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 98.48,
+      "rating": 4.9,
+      "review_count": 2,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "gym",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0011",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 378.38,
+      "rating": 3.2,
+      "review_count": 192,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0012",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 135.07,
+      "rating": 3.3,
+      "review_count": 30,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0013",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CONDO",
+      "nightly_price": 307.81,
+      "rating": 3.8,
+      "review_count": 157,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0014",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 315.28,
+      "rating": 4.7,
+      "review_count": 50,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "heating",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0015",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CABIN",
+      "nightly_price": 201.5,
+      "rating": 3.7,
+      "review_count": 76,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0016",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "APARTMENT",
+      "nightly_price": 144.12,
+      "rating": 3.8,
+      "review_count": 44,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "heating",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0017",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "HOUSE",
+      "nightly_price": 80.03,
+      "rating": 4.8,
+      "review_count": 205,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0018",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 324.15,
+      "rating": 4.4,
+      "review_count": 234,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0019",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 85.78,
+      "rating": 3.6,
+      "review_count": 166,
+      "max_guests": 5,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0020",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 374.35,
+      "rating": 4.1,
+      "review_count": 15,
+      "max_guests": 8,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0021",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 384.93,
+      "rating": 3.9,
+      "review_count": 79,
+      "max_guests": 1,
+      "amenities": [
+        "gym",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0022",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 354.05,
+      "rating": 3.8,
+      "review_count": 188,
+      "max_guests": 5,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0023",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 212.47,
+      "rating": 4.3,
+      "review_count": 44,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0024",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 297.29,
+      "rating": 4.3,
+      "review_count": 24,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "kitchen",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0025",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 261.75,
+      "rating": 4.0,
+      "review_count": 56,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0026",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 391.67,
+      "rating": 3.5,
+      "review_count": 41,
+      "max_guests": 8,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0027",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 285.39,
+      "rating": 4.3,
+      "review_count": 240,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0028",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 358.39,
+      "rating": 4.0,
+      "review_count": 145,
+      "max_guests": 6,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0029",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 156.69,
+      "rating": 3.4,
+      "review_count": 150,
+      "max_guests": 4,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0030",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 135.86,
+      "rating": 4.9,
+      "review_count": 101,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0031",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 405.06,
+      "rating": 3.4,
+      "review_count": 50,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0032",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 339.64,
+      "rating": 3.6,
+      "review_count": 23,
+      "max_guests": 8,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0033",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CONDO",
+      "nightly_price": 234.48,
+      "rating": 4.1,
+      "review_count": 136,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0034",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 210.31,
+      "rating": 3.5,
+      "review_count": 184,
+      "max_guests": 6,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0035",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Trailside",
+      "property_type": "CABIN",
+      "nightly_price": 416.94,
+      "rating": 3.8,
+      "review_count": 60,
+      "max_guests": 8,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0036",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 85.69,
+      "rating": 3.4,
+      "review_count": 219,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0037",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "HOUSE",
+      "nightly_price": 115.4,
+      "rating": 4.6,
+      "review_count": 17,
+      "max_guests": 2,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0038",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 335.95,
+      "rating": 3.7,
+      "review_count": 220,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0039",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 399.98,
+      "rating": 4.5,
+      "review_count": 167,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0040",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 161.65,
+      "rating": 4.4,
+      "review_count": 209,
+      "max_guests": 8,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0041",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 314.03,
+      "rating": 4.5,
+      "review_count": 55,
+      "max_guests": 4,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0042",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 417.66,
+      "rating": 3.8,
+      "review_count": 112,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0043",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 402.18,
+      "rating": 4.8,
+      "review_count": 13,
+      "max_guests": 1,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0044",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 399.05,
+      "rating": 4.3,
+      "review_count": 9,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0045",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 75.03,
+      "rating": 4.6,
+      "review_count": 71,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0046",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 246.51,
+      "rating": 4.6,
+      "review_count": 20,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "heating",
+        "parking",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0047",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 383.55,
+      "rating": 3.3,
+      "review_count": 167,
+      "max_guests": 3,
+      "amenities": [
+        "balcony",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0048",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 386.54,
+      "rating": 4.6,
+      "review_count": 90,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0049",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 98.43,
+      "rating": 4.3,
+      "review_count": 172,
+      "max_guests": 6,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0050",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 231.13,
+      "rating": 4.1,
+      "review_count": 129,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "gym",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0051",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 209.21,
+      "rating": 4.6,
+      "review_count": 64,
+      "max_guests": 8,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0052",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "HOUSE",
+      "nightly_price": 350.47,
+      "rating": 3.9,
+      "review_count": 175,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0053",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Trailside",
+      "property_type": "CONDO",
+      "nightly_price": 75.4,
+      "rating": 4.3,
+      "review_count": 79,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0054",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Trailside",
+      "property_type": "ROOM",
+      "nightly_price": 402.5,
+      "rating": 4.7,
+      "review_count": 49,
+      "max_guests": 4,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0055",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Trailside",
+      "property_type": "CABIN",
+      "nightly_price": 204.14,
+      "rating": 3.2,
+      "review_count": 228,
+      "max_guests": 6,
+      "amenities": [
+        "balcony",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0056",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 83.03,
+      "rating": 4.0,
+      "review_count": 14,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0057",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "HOUSE",
+      "nightly_price": 348.43,
+      "rating": 4.0,
+      "review_count": 33,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0058",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 178.95,
+      "rating": 3.5,
+      "review_count": 219,
+      "max_guests": 8,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0059",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 86.46,
+      "rating": 4.4,
+      "review_count": 51,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "gym",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0060",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 105.8,
+      "rating": 3.2,
+      "review_count": 110,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0061",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 387.6,
+      "rating": 4.7,
+      "review_count": 124,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0062",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 378.41,
+      "rating": 3.8,
+      "review_count": 127,
+      "max_guests": 5,
+      "amenities": [
+        "balcony",
+        "heating",
+        "kitchen",
+        "parking",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0063",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 230.18,
+      "rating": 4.4,
+      "review_count": 85,
+      "max_guests": 6,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0064",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 237.31,
+      "rating": 3.9,
+      "review_count": 69,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0065",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 271.24,
+      "rating": 4.2,
+      "review_count": 125,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0066",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 257.55,
+      "rating": 4.2,
+      "review_count": 28,
+      "max_guests": 5,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0067",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 130.07,
+      "rating": 3.5,
+      "review_count": 224,
+      "max_guests": 6,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0068",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 203.64,
+      "rating": 4.8,
+      "review_count": 87,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "heating",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0069",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 99.97,
+      "rating": 4.8,
+      "review_count": 175,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0070",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CABIN",
+      "nightly_price": 372.87,
+      "rating": 4.3,
+      "review_count": 217,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0071",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "APARTMENT",
+      "nightly_price": 398.82,
+      "rating": 3.3,
+      "review_count": 239,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0072",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "HOUSE",
+      "nightly_price": 178.38,
+      "rating": 3.5,
+      "review_count": 89,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0073",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Trailside",
+      "property_type": "CONDO",
+      "nightly_price": 173.26,
+      "rating": 4.0,
+      "review_count": 52,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0074",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Trailside",
+      "property_type": "ROOM",
+      "nightly_price": 285.82,
+      "rating": 3.2,
+      "review_count": 234,
+      "max_guests": 5,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0075",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Trailside",
+      "property_type": "CABIN",
+      "nightly_price": 90.47,
+      "rating": 3.6,
+      "review_count": 102,
+      "max_guests": 4,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0076",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 274.89,
+      "rating": 3.3,
+      "review_count": 158,
+      "max_guests": 4,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0077",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "HOUSE",
+      "nightly_price": 280.77,
+      "rating": 4.1,
+      "review_count": 147,
+      "max_guests": 2,
+      "amenities": [
+        "gym",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0078",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 224.71,
+      "rating": 3.4,
+      "review_count": 119,
+      "max_guests": 4,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0079",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 209.95,
+      "rating": 3.3,
+      "review_count": 22,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0080",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 85.96,
+      "rating": 4.7,
+      "review_count": 230,
+      "max_guests": 5,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0081",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 138.99,
+      "rating": 4.9,
+      "review_count": 98,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "kitchen",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0082",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 368.31,
+      "rating": 3.7,
+      "review_count": 211,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0083",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 123.11,
+      "rating": 4.7,
+      "review_count": 34,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "heating",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0084",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 400.66,
+      "rating": 4.3,
+      "review_count": 60,
+      "max_guests": 3,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0085",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 137.97,
+      "rating": 3.5,
+      "review_count": 52,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0086",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 236.08,
+      "rating": 4.8,
+      "review_count": 188,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0087",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 351.79,
+      "rating": 4.6,
+      "review_count": 94,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0088",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CONDO",
+      "nightly_price": 182.61,
+      "rating": 3.4,
+      "review_count": 239,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0089",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 389.26,
+      "rating": 3.5,
+      "review_count": 143,
+      "max_guests": 3,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0090",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CABIN",
+      "nightly_price": 91.63,
+      "rating": 3.4,
+      "review_count": 195,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0091",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "APARTMENT",
+      "nightly_price": 313.11,
+      "rating": 4.5,
+      "review_count": 27,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0092",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "HOUSE",
+      "nightly_price": 249.59,
+      "rating": 4.0,
+      "review_count": 59,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "parking",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0093",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Trailside",
+      "property_type": "CONDO",
+      "nightly_price": 316.87,
+      "rating": 4.8,
+      "review_count": 174,
+      "max_guests": 4,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0094",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Trailside",
+      "property_type": "ROOM",
+      "nightly_price": 167.06,
+      "rating": 4.3,
+      "review_count": 153,
+      "max_guests": 5,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0095",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Trailside",
+      "property_type": "CABIN",
+      "nightly_price": 100.71,
+      "rating": 3.6,
+      "review_count": 214,
+      "max_guests": 8,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0096",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 192.73,
+      "rating": 3.7,
+      "review_count": 28,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0097",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "HOUSE",
+      "nightly_price": 418.19,
+      "rating": 3.5,
+      "review_count": 78,
+      "max_guests": 5,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0098",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 368.0,
+      "rating": 4.5,
+      "review_count": 81,
+      "max_guests": 8,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0099",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 190.77,
+      "rating": 3.9,
+      "review_count": 155,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0100",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 214.93,
+      "rating": 4.4,
+      "review_count": 109,
+      "max_guests": 4,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0101",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 59.32,
+      "rating": 2.8,
+      "review_count": 39,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0102",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 47.88,
+      "rating": 2.6,
+      "review_count": 37,
+      "max_guests": 4,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0103",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 48.59,
+      "rating": 3.1,
+      "review_count": 31,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0104",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 62.81,
+      "rating": 2.8,
+      "review_count": 24,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0105",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 60.09,
+      "rating": 3.3,
+      "review_count": 24,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "parking",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "low_price_low_rating"
+      ]
+    },
+    {
+      "property_id": "P-0106",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 214.47,
+      "rating": 5.0,
+      "review_count": 3,
+      "max_guests": 1,
+      "amenities": [
+        "heating",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0107",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 191.06,
+      "rating": 4.8,
+      "review_count": 3,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0108",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CONDO",
+      "nightly_price": 187.48,
+      "rating": 4.7,
+      "review_count": 4,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0109",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 127.37,
+      "rating": 4.9,
+      "review_count": 5,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0110",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CABIN",
+      "nightly_price": 197.58,
+      "rating": 4.8,
+      "review_count": 6,
+      "max_guests": 2,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": [
+        "high_rating_few_reviews"
+      ]
+    },
+    {
+      "property_id": "P-0111",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "APARTMENT",
+      "nightly_price": 390.45,
+      "rating": 3.4,
+      "review_count": 177,
+      "max_guests": 5,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0112",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "HOUSE",
+      "nightly_price": 303.72,
+      "rating": 4.0,
+      "review_count": 141,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0113",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Trailside",
+      "property_type": "CONDO",
+      "nightly_price": 374.6,
+      "rating": 3.5,
+      "review_count": 232,
+      "max_guests": 4,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0114",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Trailside",
+      "property_type": "ROOM",
+      "nightly_price": 340.12,
+      "rating": 3.3,
+      "review_count": 42,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0115",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Trailside",
+      "property_type": "CABIN",
+      "nightly_price": 253.55,
+      "rating": 3.6,
+      "review_count": 149,
+      "max_guests": 3,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0116",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 130.28,
+      "rating": 4.3,
+      "review_count": 34,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0117",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "HOUSE",
+      "nightly_price": 364.3,
+      "rating": 3.4,
+      "review_count": 234,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0118",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 182.9,
+      "rating": 4.3,
+      "review_count": 39,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "parking",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0119",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 259.21,
+      "rating": 4.0,
+      "review_count": 172,
+      "max_guests": 3,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0120",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 372.07,
+      "rating": 4.3,
+      "review_count": 54,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0121",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 362.11,
+      "rating": 3.9,
+      "review_count": 91,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "kitchen",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0122",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 350.7,
+      "rating": 4.9,
+      "review_count": 51,
+      "max_guests": 2,
+      "amenities": [
+        "gym",
+        "heating",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0123",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 238.87,
+      "rating": 4.5,
+      "review_count": 80,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "kitchen",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0124",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 250.49,
+      "rating": 4.7,
+      "review_count": 191,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0125",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 91.46,
+      "rating": 3.5,
+      "review_count": 67,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0126",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 369.57,
+      "rating": 3.6,
+      "review_count": 135,
+      "max_guests": 5,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0127",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 132.45,
+      "rating": 4.8,
+      "review_count": 75,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0128",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CONDO",
+      "nightly_price": 268.85,
+      "rating": 3.7,
+      "review_count": 22,
+      "max_guests": 4,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0129",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 305.29,
+      "rating": 3.8,
+      "review_count": 222,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0130",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CABIN",
+      "nightly_price": 323.01,
+      "rating": 3.8,
+      "review_count": 26,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0131",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "APARTMENT",
+      "nightly_price": 321.72,
+      "rating": 4.0,
+      "review_count": 82,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0132",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "HOUSE",
+      "nightly_price": 231.7,
+      "rating": 3.9,
+      "review_count": 15,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0133",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Trailside",
+      "property_type": "CONDO",
+      "nightly_price": 183.49,
+      "rating": 3.7,
+      "review_count": 14,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0134",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Trailside",
+      "property_type": "ROOM",
+      "nightly_price": 263.28,
+      "rating": 4.1,
+      "review_count": 187,
+      "max_guests": 3,
+      "amenities": [
+        "gym",
+        "heating",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0135",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Trailside",
+      "property_type": "CABIN",
+      "nightly_price": 341.47,
+      "rating": 3.9,
+      "review_count": 226,
+      "max_guests": 6,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0136",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 249.47,
+      "rating": 4.5,
+      "review_count": 212,
+      "max_guests": 1,
+      "amenities": [
+        "gym",
+        "heating",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0137",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 183.25,
+      "rating": 3.4,
+      "review_count": 211,
+      "max_guests": 1,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0138",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 102.8,
+      "rating": 3.8,
+      "review_count": 235,
+      "max_guests": 2,
+      "amenities": [
+        "kitchen",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0139",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 181.88,
+      "rating": 4.0,
+      "review_count": 217,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0140",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 126.42,
+      "rating": 3.3,
+      "review_count": 161,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0141",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 344.12,
+      "rating": 3.5,
+      "review_count": 75,
+      "max_guests": 5,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0142",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 157.93,
+      "rating": 3.3,
+      "review_count": 32,
+      "max_guests": 2,
+      "amenities": [
+        "gym",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0143",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 297.1,
+      "rating": 4.2,
+      "review_count": 69,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0144",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 162.62,
+      "rating": 3.5,
+      "review_count": 12,
+      "max_guests": 6,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0145",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 100.19,
+      "rating": 4.0,
+      "review_count": 31,
+      "max_guests": 4,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0146",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 239.05,
+      "rating": 3.7,
+      "review_count": 213,
+      "max_guests": 4,
+      "amenities": [
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0147",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 365.28,
+      "rating": 4.9,
+      "review_count": 229,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0148",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CONDO",
+      "nightly_price": 201.74,
+      "rating": 3.2,
+      "review_count": 165,
+      "max_guests": 3,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0149",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 182.65,
+      "rating": 4.1,
+      "review_count": 78,
+      "max_guests": 2,
+      "amenities": [
+        "heating",
+        "parking",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0150",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CABIN",
+      "nightly_price": 245.59,
+      "rating": 4.0,
+      "review_count": 163,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0151",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "APARTMENT",
+      "nightly_price": 232.39,
+      "rating": 4.8,
+      "review_count": 60,
+      "max_guests": 2,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0152",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Trailside",
+      "property_type": "HOUSE",
+      "nightly_price": 229.02,
+      "rating": 4.9,
+      "review_count": 151,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0153",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Trailside",
+      "property_type": "CONDO",
+      "nightly_price": 413.24,
+      "rating": 3.6,
+      "review_count": 216,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0154",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 205.47,
+      "rating": 3.8,
+      "review_count": 193,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0155",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 235.06,
+      "rating": 3.7,
+      "review_count": 88,
+      "max_guests": 1,
+      "amenities": [
+        "gym",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0156",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 404.35,
+      "rating": 4.1,
+      "review_count": 121,
+      "max_guests": 6,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0157",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 207.54,
+      "rating": 4.7,
+      "review_count": 125,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "heating",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0158",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 176.83,
+      "rating": 4.1,
+      "review_count": 125,
+      "max_guests": 2,
+      "amenities": [
+        "gym",
+        "heating",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0159",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 206.25,
+      "rating": 3.9,
+      "review_count": 147,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0160",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 105.84,
+      "rating": 4.8,
+      "review_count": 175,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "heating",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0161",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 312.41,
+      "rating": 4.9,
+      "review_count": 193,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0162",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 354.12,
+      "rating": 4.1,
+      "review_count": 131,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0163",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 224.89,
+      "rating": 4.8,
+      "review_count": 20,
+      "max_guests": 1,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0164",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 308.05,
+      "rating": 3.3,
+      "review_count": 23,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0165",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 342.02,
+      "rating": 4.1,
+      "review_count": 115,
+      "max_guests": 2,
+      "amenities": [
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0166",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 412.05,
+      "rating": 3.3,
+      "review_count": 123,
+      "max_guests": 3,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0167",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 263.54,
+      "rating": 3.9,
+      "review_count": 182,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0168",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CONDO",
+      "nightly_price": 257.52,
+      "rating": 4.9,
+      "review_count": 133,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "kitchen",
+        "pet_friendly",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0169",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "ROOM",
+      "nightly_price": 84.45,
+      "rating": 4.0,
+      "review_count": 62,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0170",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Quiet Residential",
+      "property_type": "CABIN",
+      "nightly_price": 171.82,
+      "rating": 3.8,
+      "review_count": 85,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "gym",
+        "heating",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0171",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 391.5,
+      "rating": 3.6,
+      "review_count": 49,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0172",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "HOUSE",
+      "nightly_price": 316.46,
+      "rating": 3.4,
+      "review_count": 128,
+      "max_guests": 6,
+      "amenities": [
+        "gym",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0173",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 276.29,
+      "rating": 3.2,
+      "review_count": 188,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0174",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 323.07,
+      "rating": 4.3,
+      "review_count": 168,
+      "max_guests": 4,
+      "amenities": [
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0175",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 194.88,
+      "rating": 3.3,
+      "review_count": 150,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "parking",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0176",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 84.05,
+      "rating": 4.9,
+      "review_count": 192,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "gym",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0177",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 194.02,
+      "rating": 4.0,
+      "review_count": 148,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "heating",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0178",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 378.54,
+      "rating": 4.8,
+      "review_count": 186,
+      "max_guests": 8,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0179",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 252.24,
+      "rating": 4.0,
+      "review_count": 128,
+      "max_guests": 5,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "pet_friendly",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0180",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 375.11,
+      "rating": 4.7,
+      "review_count": 144,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0181",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "APARTMENT",
+      "nightly_price": 370.49,
+      "rating": 3.8,
+      "review_count": 112,
+      "max_guests": 5,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0182",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Arts District",
+      "property_type": "HOUSE",
+      "nightly_price": 136.7,
+      "rating": 3.4,
+      "review_count": 25,
+      "max_guests": 5,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0183",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Arts District",
+      "property_type": "CONDO",
+      "nightly_price": 330.44,
+      "rating": 4.0,
+      "review_count": 139,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "parking",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0184",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Arts District",
+      "property_type": "ROOM",
+      "nightly_price": 415.05,
+      "rating": 4.3,
+      "review_count": 71,
+      "max_guests": 2,
+      "amenities": [
+        "balcony",
+        "pool",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0185",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Arts District",
+      "property_type": "CABIN",
+      "nightly_price": 305.39,
+      "rating": 4.6,
+      "review_count": 22,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "kitchen",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0186",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "APARTMENT",
+      "nightly_price": 252.26,
+      "rating": 3.9,
+      "review_count": 60,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "pet_friendly",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0187",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Quiet Residential",
+      "property_type": "HOUSE",
+      "nightly_price": 142.29,
+      "rating": 3.5,
+      "review_count": 193,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "pet_friendly",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0188",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Trailside",
+      "property_type": "CONDO",
+      "nightly_price": 414.41,
+      "rating": 4.4,
+      "review_count": 41,
+      "max_guests": 2,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "pet_friendly",
+        "pool",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0189",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Trailside",
+      "property_type": "ROOM",
+      "nightly_price": 222.39,
+      "rating": 4.7,
+      "review_count": 33,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "heating",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0190",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Trailside",
+      "property_type": "CABIN",
+      "nightly_price": 353.07,
+      "rating": 3.9,
+      "review_count": 97,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0191",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "APARTMENT",
+      "nightly_price": 363.52,
+      "rating": 4.8,
+      "review_count": 106,
+      "max_guests": 2,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0192",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "University District",
+      "property_type": "HOUSE",
+      "nightly_price": 187.13,
+      "rating": 4.0,
+      "review_count": 80,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "kitchen",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0193",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "University District",
+      "property_type": "CONDO",
+      "nightly_price": 330.34,
+      "rating": 3.6,
+      "review_count": 227,
+      "max_guests": 6,
+      "amenities": [
+        "air_conditioning",
+        "balcony",
+        "gym",
+        "kitchen",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0194",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "University District",
+      "property_type": "ROOM",
+      "nightly_price": 247.3,
+      "rating": 4.3,
+      "review_count": 224,
+      "max_guests": 1,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0195",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "University District",
+      "property_type": "CABIN",
+      "nightly_price": 152.14,
+      "rating": 4.2,
+      "review_count": 107,
+      "max_guests": 8,
+      "amenities": [
+        "air_conditioning",
+        "gym",
+        "heating",
+        "kitchen",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0196",
+      "city": "San Jose",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "APARTMENT",
+      "nightly_price": 312.76,
+      "rating": 3.7,
+      "review_count": 124,
+      "max_guests": 4,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "parking",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0197",
+      "city": "San Francisco",
+      "state": "CA",
+      "neighborhood": "Downtown",
+      "property_type": "HOUSE",
+      "nightly_price": 208.44,
+      "rating": 3.6,
+      "review_count": 154,
+      "max_guests": 5,
+      "amenities": [
+        "balcony",
+        "gym",
+        "kitchen",
+        "pool",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0198",
+      "city": "Austin",
+      "state": "TX",
+      "neighborhood": "Downtown",
+      "property_type": "CONDO",
+      "nightly_price": 337.83,
+      "rating": 4.9,
+      "review_count": 39,
+      "max_guests": 4,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0199",
+      "city": "Seattle",
+      "state": "WA",
+      "neighborhood": "Downtown",
+      "property_type": "ROOM",
+      "nightly_price": 200.24,
+      "rating": 4.6,
+      "review_count": 209,
+      "max_guests": 3,
+      "amenities": [
+        "air_conditioning",
+        "parking",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "outdoor_access": true,
+      "synthetic_tags": []
+    },
+    {
+      "property_id": "P-0200",
+      "city": "Denver",
+      "state": "CO",
+      "neighborhood": "Downtown",
+      "property_type": "CABIN",
+      "nightly_price": 133.89,
+      "rating": 4.9,
+      "review_count": 132,
+      "max_guests": 4,
+      "amenities": [
+        "air_conditioning",
+        "heating",
+        "kitchen",
+        "parking",
+        "washer",
+        "wifi"
+      ],
+      "outdoor_access": false,
+      "synthetic_tags": []
+    }
+  ]
+}

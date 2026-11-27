@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "dataset_version": "us37-v1",
+  "dataset_id": "us37-v1-274f1fca8c60f3d4",
+  "requests": [
+    {
+      "request_id": "R-001",
+      "category": "city_visit",
+      "prompt": "I'm visiting San Jose for museums and restaurants with 1 guests. Keep it under $110 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 1,
+        "max_price_per_night": 110,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-002",
+      "category": "family",
+      "prompt": "We're taking a family trip to Seattle with 3 guests. We need a kitchen and a place under $145 per night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 3,
+        "max_price_per_night": 145,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-003",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in San Francisco for 3 guest(s), with Wi-Fi and a workspace. My limit is $180 per night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 3,
+        "max_price_per_night": 180,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-004",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near Denver for 4 guests. Please find trail access and parking for less than $215 a night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 4,
+        "max_price_per_night": 215,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-005",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in Austin for 1 guest(s). Find the best-rated stay you can under $250 per night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 1,
+        "max_price_per_night": 250,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-006",
+      "category": "city_visit",
+      "prompt": "I'm visiting San Francisco for museums and restaurants with 2 guests. Keep it under $285 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 2,
+        "max_price_per_night": 285,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-007",
+      "category": "family",
+      "prompt": "We're taking a family trip to Denver with 4 guests. We need a kitchen and a place under $320 per night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 4,
+        "max_price_per_night": 320,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-008",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in Austin for 4 guest(s), with Wi-Fi and a workspace. My limit is $355 per night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 4,
+        "max_price_per_night": 355,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-009",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near San Jose for 1 guests. Please find trail access and parking for less than $110 a night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 1,
+        "max_price_per_night": 110,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-010",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in Seattle for 2 guest(s). Find the best-rated stay you can under $145 per night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 2,
+        "max_price_per_night": 145,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-011",
+      "category": "city_visit",
+      "prompt": "I'm visiting Austin for museums and restaurants with 3 guests. Keep it under $180 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 3,
+        "max_price_per_night": 180,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-012",
+      "category": "family",
+      "prompt": "We're taking a family trip to San Jose with 5 guests. We need a kitchen and a place under $215 per night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 5,
+        "max_price_per_night": 215,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-013",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in Seattle for 1 guest(s), with Wi-Fi and a workspace. My limit is $250 per night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 1,
+        "max_price_per_night": 250,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-014",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near San Francisco for 2 guests. Please find trail access and parking for less than $285 a night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 2,
+        "max_price_per_night": 285,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-015",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in Denver for 3 guest(s). Find the best-rated stay you can under $320 per night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 3,
+        "max_price_per_night": 320,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-016",
+      "category": "city_visit",
+      "prompt": "I'm visiting Seattle for museums and restaurants with 4 guests. Keep it under $355 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 4,
+        "max_price_per_night": 355,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-017",
+      "category": "family",
+      "prompt": "We're taking a family trip to San Francisco with 2 guests. We need a kitchen and a place under $110 per night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 2,
+        "max_price_per_night": 110,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-018",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in Denver for 2 guest(s), with Wi-Fi and a workspace. My limit is $145 per night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 2,
+        "max_price_per_night": 145,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-019",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near Austin for 3 guests. Please find trail access and parking for less than $180 a night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 3,
+        "max_price_per_night": 180,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-020",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in San Jose for 4 guest(s). Find the best-rated stay you can under $215 per night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 4,
+        "max_price_per_night": 215,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-021",
+      "category": "city_visit",
+      "prompt": "I'm visiting Denver for museums and restaurants with 1 guests. Keep it under $250 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 1,
+        "max_price_per_night": 250,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-022",
+      "category": "family",
+      "prompt": "We're taking a family trip to Austin with 3 guests. We need a kitchen and a place under $285 per night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 3,
+        "max_price_per_night": 285,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-023",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in San Jose for 3 guest(s), with Wi-Fi and a workspace. My limit is $320 per night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 3,
+        "max_price_per_night": 320,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-024",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near Seattle for 4 guests. Please find trail access and parking for less than $355 a night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 4,
+        "max_price_per_night": 355,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-025",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in San Francisco for 1 guest(s). Find the best-rated stay you can under $110 per night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 1,
+        "max_price_per_night": 110,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-026",
+      "category": "city_visit",
+      "prompt": "I'm visiting San Jose for museums and restaurants with 2 guests. Keep it under $145 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 2,
+        "max_price_per_night": 145,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-027",
+      "category": "family",
+      "prompt": "We're taking a family trip to Seattle with 4 guests. We need a kitchen and a place under $180 per night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 4,
+        "max_price_per_night": 180,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-028",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in San Francisco for 4 guest(s), with Wi-Fi and a workspace. My limit is $215 per night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 4,
+        "max_price_per_night": 215,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-029",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near Denver for 1 guests. Please find trail access and parking for less than $250 a night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 1,
+        "max_price_per_night": 250,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-030",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in Austin for 2 guest(s). Find the best-rated stay you can under $285 per night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 2,
+        "max_price_per_night": 285,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-031",
+      "category": "city_visit",
+      "prompt": "I'm visiting San Francisco for museums and restaurants with 3 guests. Keep it under $320 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 3,
+        "max_price_per_night": 320,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-032",
+      "category": "family",
+      "prompt": "We're taking a family trip to Denver with 5 guests. We need a kitchen and a place under $355 per night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 5,
+        "max_price_per_night": 355,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-033",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in Austin for 1 guest(s), with Wi-Fi and a workspace. My limit is $110 per night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 1,
+        "max_price_per_night": 110,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-034",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near San Jose for 2 guests. Please find trail access and parking for less than $145 a night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 2,
+        "max_price_per_night": 145,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-035",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in Seattle for 3 guest(s). Find the best-rated stay you can under $180 per night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 3,
+        "max_price_per_night": 180,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-036",
+      "category": "city_visit",
+      "prompt": "I'm visiting Austin for museums and restaurants with 4 guests. Keep it under $215 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 4,
+        "max_price_per_night": 215,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-037",
+      "category": "family",
+      "prompt": "We're taking a family trip to San Jose with 2 guests. We need a kitchen and a place under $250 per night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 2,
+        "max_price_per_night": 250,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-038",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in Seattle for 2 guest(s), with Wi-Fi and a workspace. My limit is $285 per night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 2,
+        "max_price_per_night": 285,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-039",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near San Francisco for 3 guests. Please find trail access and parking for less than $320 a night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 3,
+        "max_price_per_night": 320,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-040",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in Denver for 4 guest(s). Find the best-rated stay you can under $355 per night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 4,
+        "max_price_per_night": 355,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-041",
+      "category": "city_visit",
+      "prompt": "I'm visiting Seattle for museums and restaurants with 1 guests. Keep it under $110 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 1,
+        "max_price_per_night": 110,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-042",
+      "category": "family",
+      "prompt": "We're taking a family trip to San Francisco with 3 guests. We need a kitchen and a place under $145 per night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 3,
+        "max_price_per_night": 145,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-043",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in Denver for 3 guest(s), with Wi-Fi and a workspace. My limit is $180 per night.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 3,
+        "max_price_per_night": 180,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-044",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near Austin for 4 guests. Please find trail access and parking for less than $215 a night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 4,
+        "max_price_per_night": 215,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-045",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in San Jose for 1 guest(s). Find the best-rated stay you can under $250 per night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 1,
+        "max_price_per_night": 250,
+        "sort_preference": "rating"
+      }
+    },
+    {
+      "request_id": "R-046",
+      "category": "city_visit",
+      "prompt": "I'm visiting Denver for museums and restaurants with 2 guests. Keep it under $285 a night and prefer somewhere near Downtown.",
+      "constraints": {
+        "city": "Denver",
+        "guests": 2,
+        "max_price_per_night": 285,
+        "neighborhood": "Downtown"
+      }
+    },
+    {
+      "request_id": "R-047",
+      "category": "family",
+      "prompt": "We're taking a family trip to Austin with 4 guests. We need a kitchen and a place under $320 per night.",
+      "constraints": {
+        "city": "Austin",
+        "guests": 4,
+        "max_price_per_night": 320,
+        "required_amenities": [
+          "kitchen"
+        ]
+      }
+    },
+    {
+      "request_id": "R-048",
+      "category": "work_trip",
+      "prompt": "I need a quiet work stay in San Jose for 4 guest(s), with Wi-Fi and a workspace. My limit is $355 per night.",
+      "constraints": {
+        "city": "San Jose",
+        "guests": 4,
+        "max_price_per_night": 355,
+        "required_amenities": [
+          "wifi",
+          "workspace"
+        ],
+        "preferred_neighborhood": "Quiet Residential"
+      }
+    },
+    {
+      "request_id": "R-049",
+      "category": "outdoors",
+      "prompt": "I'm planning an outdoor weekend near Seattle for 1 guests. Please find trail access and parking for less than $110 a night.",
+      "constraints": {
+        "city": "Seattle",
+        "guests": 1,
+        "max_price_per_night": 110,
+        "required_amenities": [
+          "parking"
+        ],
+        "outdoor_access": true
+      }
+    },
+    {
+      "request_id": "R-050",
+      "category": "budget",
+      "prompt": "I'm on a tight budget in San Francisco for 2 guest(s). Find the best-rated stay you can under $145 per night.",
+      "constraints": {
+        "city": "San Francisco",
+        "guests": 2,
+        "max_price_per_night": 145,
+        "sort_preference": "rating"
+      }
+    }
+  ]
+}
