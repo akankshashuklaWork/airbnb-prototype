@@ -52,6 +52,7 @@ describe("pieces of the debate screen", () => {
     expect(within(rows[1]).getByText("Matcher")).toBeInTheDocument();
     expect(within(rows[1]).getByText("Completed")).toBeInTheDocument();
     expect(within(rows[3]).getByText("Timed out")).toBeInTheDocument(); // value: named missing in the final result
+    expect(screen.getByRole("list")).toHaveAttribute("aria-live", "polite");
   });
 
   it("shows opinions, challenges with their answers, and votes in plain words", () => {
@@ -72,6 +73,9 @@ describe("pieces of the debate screen", () => {
     expect(screen.getByText("No opinions yet.")).toBeInTheDocument();
     expect(screen.getByText("No challenges yet.")).toBeInTheDocument();
     expect(screen.getByText("No votes yet.")).toBeInTheDocument();
+    for (const name of ["Round 1: first opinions", "Round 2: challenges", "Round 3: votes"]) {
+      expect(screen.getByRole("region", { name })).toHaveAttribute("aria-live", "polite");
+    }
   });
 
   it("shows the verdict with its reasons, dissent and limits, and keeps the generated explanation apart from measured evidence", () => {

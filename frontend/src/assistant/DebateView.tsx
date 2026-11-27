@@ -8,7 +8,7 @@ const H2 = "text-h3 font-semibold";
 export function Requirements({ requirements }: { requirements: Debate["requirements"] }) {
   const chips = Object.entries(requirements ?? {}).filter(([, v]) => v !== null && v !== "" && typeof v !== "object" || Array.isArray(v));
   return (
-    <section aria-labelledby="req-h">
+    <section aria-labelledby="req-h" aria-live="polite" aria-relevant="additions text">
       <h2 id="req-h" className={H2}>What we understood</h2>
       {chips.length === 0 ? (
         <p className="mt-2 text-small text-ink-2">Nothing yet.</p>
@@ -29,7 +29,7 @@ export function AgentRows({ agents }: { agents: Debate["agents"] }) {
   return (
     <section aria-labelledby="agents-h">
       <h2 id="agents-h" className={H2}>The agents</h2>
-      <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+      <ul aria-live="polite" aria-relevant="text" className="mt-2 grid gap-2 sm:grid-cols-2">
         {AGENTS.map((a) => (
           <li key={a} className="flex items-center justify-between gap-3 rounded-lg border border-line px-4 py-2">
             <span className="text-body font-medium">{AGENT_TEXT[a]}</span>
@@ -45,7 +45,7 @@ export function Rounds({ debate }: { debate: Debate }) {
   const { opinions, challenges, responses, votes } = debate;
   return (
     <div className="flex flex-col gap-6">
-      <section aria-labelledby="r0-h">
+      <section aria-labelledby="r0-h" aria-live="polite" aria-relevant="additions text">
         <h2 id="r0-h" className={H2}>Round 1: first opinions</h2>
         {opinions.length === 0 ? <p className="mt-2 text-small text-ink-2">No opinions yet.</p> : (
           <ul className="mt-2 grid gap-3 md:grid-cols-3">
@@ -59,7 +59,7 @@ export function Rounds({ debate }: { debate: Debate }) {
           </ul>
         )}
       </section>
-      <section aria-labelledby="r1-h">
+      <section aria-labelledby="r1-h" aria-live="polite" aria-relevant="additions text">
         <h2 id="r1-h" className={H2}>Round 2: challenges</h2>
         {challenges.length === 0 ? <p className="mt-2 text-small text-ink-2">No challenges yet.</p> : (
           <ul className="mt-2 flex flex-col gap-3">
@@ -76,7 +76,7 @@ export function Rounds({ debate }: { debate: Debate }) {
           </ul>
         )}
       </section>
-      <section aria-labelledby="r2-h">
+      <section aria-labelledby="r2-h" aria-live="polite" aria-relevant="additions text">
         <h2 id="r2-h" className={H2}>Round 3: votes</h2>
         {votes.length === 0 ? <p className="mt-2 text-small text-ink-2">No votes yet.</p> : (
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
