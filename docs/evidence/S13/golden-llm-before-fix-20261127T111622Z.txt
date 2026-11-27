@@ -1,0 +1,35 @@
+# US-25 parser, REQ-AI-02, run on P3's machine 2026-11-27 with the real local model (ollama qwen3:8b, temperature 0), golden set = services/ai-service/tests/golden/parser_requests.json (20 requests, expected JSON written by hand)
+# BEFORE the fixes (PR head 9f66a7e's parser): the model fills soft_preferences with amenities, the city, the guest count and the budget
+$ golden_eval.py --timeout 8   (first run after starting ollama; the first call includes loading the model)
+model=qwen3:8b timeout=8.0s started=2026-11-27T03:08:57-0800
+G-01 llm      5.8s OK  Find an apartment in San Jose for 2 guests from 2099-05-10 to 2099-05-
+G-02 llm      1.0s BAD We are 4 guests visiting Seattle from 2099-06-01 to 2099-06-05 and nee
+      wrong: {'soft_preferences': ([], ['kitchen', 'wifi'])}
+G-03 llm      2.3s BAD Quiet house in Austin for 6 people, 2099-07-04 to 2099-07-08, under $3
+      wrong: {'soft_preferences': (['quiet'], ['parking', 'pool', 'quiet'])}
+G-04 llm      0.6s OK  Cabin near Lake Tahoe for 4 adults and 2 kids from December 20 to Dece
+G-05 llm      0.7s BAD Looking for a loft in Denver for 2 guests, 3 nights, pet-friendly, wit
+      wrong: {'soft_preferences': (['pet-friendly'], ['air conditioning', 'pet-friendly'])}
+G-06 llm      0.6s OK  a 2 night stay in Portland for 2 guests
+G-07 llm      1.2s BAD Budget condo in Miami for 3 people under $120/night
+      wrong: {'soft_preferences': ([], ['budget'])}
+G-08 llm      0.8s BAD Villa in Santa Cruz for 8 guests with a hot tub and bbq, walkable
+      wrong: {'soft_preferences': (['walkable'], ['bbq', 'hot tub', 'walkable'])}
+G-09 llm      2.0s BAD Need a room in Boston for 1 guest from 2099-09-01 to 2099-09-03, $90 p
+      wrong: {'soft_preferences': ([], ['wifi'])}
+G-10 llm      1.1s BAD Stay in Chicago for 2 guests near transit, rating 4+, dedicated worksp
+      wrong: {'soft_preferences': (['near transit'], ['dedicated workspace', 'near transit', 'rating 4+'])}
+G-11 llm      1.2s BAD Family-friendly house in Orlando for 5 guests, no pool needed, kitchen
+      wrong: {'soft_preferences': (['family-friendly'], ['family-friendly', 'kitchen', 'no pool needed'])}
+G-12 llm      0.5s OK  Apartment near downtown Nashville for 2 guests
+G-13 llm      0.7s OK  Find a place for 3 guests
+G-14 llm      0.9s OK  Weekend in Seattle for 2 guests
+G-15 llm      0.8s OK  Next weekend in Seattle for 2 guests
+G-16 llm      1.3s OK  Two guests in Dublin from 2099-03-10 to 2099-03-12
+G-17 llm      1.3s BAD I'd like to stay in Kyoto, Japan for 2 guests with wifi and a balcony,
+      wrong: {'soft_preferences': ([], ['up to $200 a night'])}
+G-18 llm      0.9s OK  Looking for a rental in Lisbon for 25 guests
+G-19 llm      1.1s BAD Hot tub, fireplace, and a gym in Aspen for 4 people
+      wrong: {'soft_preferences': ([], ['4 people', 'Aspen'])}
+G-20 llm      0.6s OK  Cozy cabin in Big Bear for a party of 3, from 2099-11-20 to 2099-11-24
+RESULT: 10/20 correct; 0/20 answered by the rules fallback instead of the model

@@ -5,11 +5,16 @@ import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "
 const CARD = "rounded-lg border border-line bg-surface p-4";
 const H2 = "text-h3 font-semibold";
 
-export function Requirements({ requirements }: { requirements: Debate["requirements"] }) {
+export function Requirements({ requirements, warnings = [] }: { requirements: Debate["requirements"]; warnings?: string[] }) {
   const chips = Object.entries(requirements ?? {}).filter(([, v]) => v !== null && v !== "" && typeof v !== "object" || Array.isArray(v));
   return (
     <section aria-labelledby="req-h">
       <h2 id="req-h" className={H2}>What we understood</h2>
+      {warnings.length > 0 && (
+        <ul role="alert" className="mt-2 list-disc rounded-md border border-line bg-surface-muted p-3 pl-8 text-small text-ink">
+          {warnings.map((warning) => <li key={warning}>{warning}</li>)}
+        </ul>
+      )}
       {chips.length === 0 ? (
         <p className="mt-2 text-small text-ink-2">Nothing yet.</p>
       ) : (

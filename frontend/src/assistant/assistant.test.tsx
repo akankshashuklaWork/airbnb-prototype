@@ -46,6 +46,11 @@ describe("pieces of the debate screen", () => {
     expect(screen.getByText("Nothing yet.")).toBeInTheDocument();
   });
 
+  it("shows parser warnings so the guest can complete missing requirements", () => {
+    render(<Requirements requirements={{ city: null, guests: null }} warnings={["Please include a destination city."]} />);
+    expect(screen.getByRole("alert")).toHaveTextContent("Please include a destination city.");
+  });
+
   it("lists all six agents with a word for their state, not colour alone", () => {
     render(<AgentRows agents={FULL.agents} />);
     const rows = screen.getAllByRole("listitem");

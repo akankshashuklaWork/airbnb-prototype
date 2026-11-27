@@ -1,0 +1,25 @@
+# US-25 parser, REQ-AI-02, run on P3's machine 2026-11-27 with the real local model (ollama qwen3:8b, temperature 0), golden set = services/ai-service/tests/golden/parser_requests.json (20 requests, expected JSON written by hand)
+# AFTER the fixes, model unloaded first (cold), product timeout 8 s
+$ golden_eval.py --timeout 8
+model=qwen3:8b timeout=8.0s started=2026-11-27T03:16:25-0800
+G-01 llm      3.2s OK  Find an apartment in San Jose for 2 guests from 2099-05-10 to 2099-05-
+G-02 llm      1.0s OK  We are 4 guests visiting Seattle from 2099-06-01 to 2099-06-05 and nee
+G-03 llm      2.3s OK  Quiet house in Austin for 6 people, 2099-07-04 to 2099-07-08, under $3
+G-04 llm      0.5s OK  Cabin near Lake Tahoe for 4 adults and 2 kids from December 20 to Dece
+G-05 llm      0.7s OK  Looking for a loft in Denver for 2 guests, 3 nights, pet-friendly, wit
+G-06 llm      0.6s OK  a 2 night stay in Portland for 2 guests
+G-07 llm      1.2s OK  Budget condo in Miami for 3 people under $120/night
+G-08 llm      0.8s OK  Villa in Santa Cruz for 8 guests with a hot tub and bbq, walkable
+G-09 llm      2.0s OK  Need a room in Boston for 1 guest from 2099-09-01 to 2099-09-03, $90 p
+G-10 llm      1.1s OK  Stay in Chicago for 2 guests near transit, rating 4+, dedicated worksp
+G-11 llm      1.2s OK  Family-friendly house in Orlando for 5 guests, no pool needed, kitchen
+G-12 llm      0.5s OK  Apartment near downtown Nashville for 2 guests
+G-13 llm      0.7s OK  Find a place for 3 guests
+G-14 llm      0.8s OK  Weekend in Seattle for 2 guests
+G-15 llm      0.8s OK  Next weekend in Seattle for 2 guests
+G-16 llm      1.2s OK  Two guests in Dublin from 2099-03-10 to 2099-03-12
+G-17 llm      1.3s OK  I'd like to stay in Kyoto, Japan for 2 guests with wifi and a balcony,
+G-18 llm      0.9s OK  Looking for a rental in Lisbon for 25 guests
+G-19 llm      1.1s OK  Hot tub, fireplace, and a gym in Aspen for 4 people
+G-20 llm      0.6s OK  Cozy cabin in Big Bear for a party of 3, from 2099-11-20 to 2099-11-24
+RESULT: 20/20 correct; 0/20 answered by the rules fallback instead of the model

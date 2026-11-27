@@ -51,6 +51,7 @@ class Recorder:
         agent = payload.get("agent")
         if event_type == "ai.requests.parsed":
             fields |= {"requirements": payload["requirements"], "pool_id": payload["pool_id"],
+                       "warnings": payload.get("warnings", []),
                        "agents.parser": {"status": "COMPLETED", "published_at": iso(at)}}
         elif event_type == "debate.round.0.opinion":
             fields["agents." + agent] = {"status": "COMPLETED", "published_at": iso(at), "top1": payload["top1"],

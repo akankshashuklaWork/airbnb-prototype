@@ -1,0 +1,4 @@
+# US-25 parser, REQ-AI-02, run on P3's machine 2026-11-27 with the real local model (ollama qwen3:8b, temperature 0), golden set = services/ai-service/tests/golden/parser_requests.json (20 requests, expected JSON written by hand)
+# Rules fallback alone on the same 20, and the unit tests
+$ pytest services/ai-service/tests (parser tests)
+76 passed in 0.54s
