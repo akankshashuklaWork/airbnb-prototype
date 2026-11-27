@@ -16,6 +16,7 @@ export interface Listing {
   nightly_price: number;
   cleaning_fee: number;
   status: string;
+  instant_book?: boolean;
 }
 export interface Price {
   nights: number;
@@ -40,7 +41,11 @@ export interface Attempt {
 
 const DAY = 86_400_000;
 export const nightsBetween = (start: string, end: string) => (Date.parse(end) - Date.parse(start)) / DAY;
-export const today = () => new Date().toISOString().slice(0, 10);
+/** The guest's own calendar date (the API checks against its local date, not UTC, so UTC could be a day off for hours). */
+export const today = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
 const validDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const DATE_FORMAT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 export const formatDate = (date: string) => DATE_FORMAT.format(new Date(date));

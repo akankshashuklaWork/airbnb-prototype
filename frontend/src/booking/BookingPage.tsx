@@ -68,8 +68,9 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
       if (!mounted.current) return;
       const failure = e as ApiError;
       setError(failure);
-      // A retry can fail date validation after an earlier request was already published.
-      if (!attempt && (failure.status === 400 || failure.status === 422)) {
+      // The API replays an accepted request before it validates, so a 400 or 422 here (even on a retry) means this key
+      // was never accepted. Clear it and send the guest back to fix the dates; keeping it would leave them stuck.
+      if (failure.status === 400 || failure.status === 422) {
         saveAttempt(guestId, propertyId, null); setAttempt(null);
         setValidation(failure.message); setStep(0);
       }
@@ -123,7 +124,7 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
             <div><dt className="text-small text-ink-2">Guests</dt><dd className="mt-1">{trip.guest_count}</dd></div>
             <div><dt className="text-small text-ink-2">Message to host</dt><dd className="mt-1 whitespace-pre-wrap break-words">{trip.guest_message?.trim() || "No message added"}</dd></div>
           </dl>
-          <p className="rounded-md bg-surface-muted p-4 text-small text-ink-2">Your stay is confirmed only after the host approves your request.</p>
+          <p className="rounded-md bg-surface-muted p-4 text-small text-ink-2">{listing?.instant_book ? "This stay confirms right away if the dates are still free. It does not need host approval." : "Your stay is confirmed only after the host approves your request."}</p>
           {attempt && !sending && <p className="text-small text-ink-2">Your request is saved in this tab. Retry to check or finish sending it without creating another reservation.</p>}
           {error && <ErrorState title="Your request needs attention" message={error.message} traceId={error.traceId} />}
           <div className="flex flex-wrap gap-3">{!attempt && <Button variant="secondary" onClick={() => setStep(1)}>Back</Button>}

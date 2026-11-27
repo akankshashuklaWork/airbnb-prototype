@@ -8,7 +8,7 @@ import { ProtectedRoute, RoleGuard } from "../auth/guards";
 import { fail, ok, server } from "../test/helpers";
 import { BookingPage } from "./BookingPage";
 import { BookingStatusPage } from "./BookingStatusPage";
-import { estimatePrice, validateTrip } from "./booking";
+import { estimatePrice, today, validateTrip } from "./booking";
 
 const listing = { property_id: "property-1", title: "Garden apartment", city: "San Jose", state: "CA", capacity: 4, nightly_price: 100, cleaning_fee: 25, status: "ACTIVE", images: [] };
 const trip = { property_id: "property-1", check_in: "2099-06-01", check_out: "2099-06-04", guest_count: 2 };
@@ -37,6 +37,13 @@ beforeEach(() => { sessionStorage.clear(); signedIn(); });
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("booking rules", () => {
+  it("takes today from the local calendar, not UTC", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2030, 0, 15, 23, 30)); // 23:30 local on 15 January, whatever the machine's offset
+    expect(today()).toBe("2030-01-15");
+    expect(validateTrip({ ...trip, check_in: "2030-01-15", check_out: "2030-01-17" }, 4)).toBeNull();
+  });
+
   it("calculates cleaning and half-up service fees in cents", () => {
     expect(estimatePrice(3, 100, 25)).toMatchObject({ subtotal: 300, service_fee: 30, cleaning_fee: 25, total: 355 });
     expect(estimatePrice(1, 10.05, 0).service_fee).toBe(1.01);
@@ -136,19 +143,22 @@ describe("guest booking flow", () => {
     expect(screen.getByRole("heading", { name: "Review your trip" })).toHaveFocus();
   });
 
-  it("preserves an uncertain attempt even if a later retry fails validation", async () => {
+  it("clears an uncertain attempt when the retry is refused as invalid, so the guest can fix the dates", async () => {
     let calls = 0;
     server({ "/properties/get": () => ok(listing), "/bookings/request": () => ++calls === 1 ? fail(503, "UNAVAILABLE", "Response lost") : fail(422, "VALIDATION_ERROR", "Check-in is now in the past") });
     open(); await confirm();
     await userEvent.click(screen.getByRole("button", { name: "Request to book" }));
     await screen.findByText("Response lost");
     await userEvent.click(screen.getByRole("button", { name: "Retry request" }));
-    await screen.findByText("Check-in is now in the past");
-    expect(screen.getByRole("button", { name: "Retry request" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Retry request" }));
+    // The API replays an accepted request before validating, so this 422 proves the key was never accepted.
+    expect(await screen.findByRole("heading", { name: "Review your trip" })).toHaveFocus();
+    expect(screen.getByRole("alert")).toHaveTextContent("Check-in is now in the past");
+    expect(screen.getByLabelText(/Check-in/)).toBeEnabled();
+    expect(screen.queryByRole("button", { name: "Retry request" })).not.toBeInTheDocument();
+    expect(sessionStorage.getItem("airbnb-prototype.booking:guest-1:property-1")).toBeNull();
+    // Retries with the SAME key before that point are unchanged: the first send and the retry shared one key.
     const keys = vi.mocked(fetch).mock.calls.filter(([path]) => path === "/bookings/request").map(([, init]) => new Headers(init!.headers).get("Idempotency-Key"));
-    expect(keys).toHaveLength(3);
+    expect(keys).toHaveLength(2);
     expect(new Set(keys).size).toBe(1);
   });
 
@@ -188,6 +198,32 @@ describe("guest booking flow", () => {
     await act(async () => vi.advanceTimersByTimeAsync(15000));
     expect(screen.getByText("The connection is taking too long. Please try again.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Retry request" })).toBeEnabled();
+  });
+});
+
+describe("instant-book wording", () => {
+  it("tells the guest an instant-book stay needs no host approval, and a normal one does", async () => {
+    server({ "/properties/get": () => ok({ ...listing, instant_book: true }) });
+    const view = open(); await confirm();
+    expect(screen.getByText(/confirms right away/)).toBeInTheDocument();
+    expect(screen.queryByText(/confirmed only after the host approves/)).not.toBeInTheDocument();
+    view.unmount(); sessionStorage.clear(); signedIn();
+    server({ "/properties/get": () => ok(listing) });
+    open(); await confirm();
+    expect(screen.getByText(/confirmed only after the host approves/)).toBeInTheDocument();
+  });
+
+  it("says no host was involved when the history shows an instant-book confirmation", async () => {
+    const instant = { ...reservation, status: "CONFIRMED", history: [{ to_status: "CONFIRMED", reason: "INSTANT_BOOK" }] };
+    server({ "/bookings/get": () => ok(instant) });
+    const view = open("/trips/reservation-1");
+    expect(await screen.findByText("Your stay is confirmed")).toBeInTheDocument();
+    expect(screen.getByText(/no host approval was needed/)).toBeInTheDocument();
+    expect(screen.queryByText(/Your host approved/)).not.toBeInTheDocument();
+    view.unmount();
+    server({ "/bookings/get": () => ok({ ...reservation, status: "CONFIRMED", history: [{ to_status: "PENDING", reason: null }, { to_status: "CONFIRMED", reason: null }] }) });
+    open("/trips/reservation-1");
+    expect(await screen.findByText(/Your host approved the request/)).toBeInTheDocument();
   });
 });
 

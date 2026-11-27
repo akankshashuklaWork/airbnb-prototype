@@ -55,7 +55,9 @@ function ReservationView({ reservationId }: { reservationId: string }) {
     return () => { controller.abort(); clearTimeout(timer); };
   }, [reservationId, retry]);
   const status = reservation?.status ?? "PROCESSING";
-  const [title, description] = COPY[status];
+  // An instant-book listing is confirmed by the worker itself: its first history row is CONFIRMED with reason INSTANT_BOOK.
+  const instant = reservation?.history?.some(item => item.to_status === "CONFIRMED" && item.reason === "INSTANT_BOOK");
+  const [title, description] = status === "CONFIRMED" && instant ? [COPY.CONFIRMED[0], "This stay confirms right away, so no host approval was needed. You’re all set for your trip."] : COPY[status];
   const reason = reservation?.history?.slice().reverse().find(item => item.to_status === "REJECTED")?.reason;
   const price = reservation?.price_breakdown;
   function anotherStay() {
