@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "Host login returns to own three listings",
+    "desktop-listings: no overflow or accessibility violations",
+    "desktop-reservations: no overflow or accessibility violations",
+    "Approval persists and reserves nights",
+    "Decline persists",
+    "Real approval conflict shows toast and refreshes declined request",
+    "Mouse drag blocks three nights with exclusive API end",
+    "Unblocking removes only the chosen interval",
+    "Keyboard selection saves the same calendar interval",
+    "desktop-calendar: no overflow or accessibility violations",
+    "mobile-calendar: no overflow or accessibility violations",
+    "mobile-reservations: no overflow or accessibility violations",
+    "Host cancellation requires a reason",
+    "mobile-recovery: no overflow or accessibility violations",
+    "desktop-recovery: no overflow or accessibility violations",
+    "Lost cancellation response survives reload and retries the original action",
+    "Cancellation persists reason and releases nights",
+    "mobile-listings: no overflow or accessibility violations",
+    "Saved reservation state survives a full browser reload"
+  ],
+  "property_id": "property-4a8f3707-7b5b-41c6-9111-c173a22399b8",
+  "reservation_ids": [
+    "reservation-38572885-0bcb-57c6-8318-3eec67ce1c3e",
+    "reservation-5e83ce3e-9b92-5a98-a1f9-90dc81094cdf",
+    "reservation-8cc3adf3-cf5a-5a3f-9d0e-2864eb9f255c"
+  ],
+  "api_responses_mocked": false,
+  "transport_fault_injected": "One real cancellation response dropped after commit"
+}

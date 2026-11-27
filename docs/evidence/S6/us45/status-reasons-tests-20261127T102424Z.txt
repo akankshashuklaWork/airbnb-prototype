@@ -1,0 +1,15 @@
+# US-45 follow-up: decline/cancel reasons on the guest status page, and the 'no raw database values' text check, 2026-11-27
+$ npx vitest run src/booking
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+
+# Deliberate bugs (each must make tests fail):
+- note line not rendered: 2 failed, 36 passed (38)
+- raw rejection code shown instead of its words: 2 failed, 36 passed (38)
+- restored: 38 passed
+
+$ npx vitest run   (whole frontend suite)
+ Test Files  17 passed (17)
+      Tests  202 passed (202)
+$ npm run build
+✓ built in 112ms

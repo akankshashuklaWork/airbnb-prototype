@@ -1,0 +1,52 @@
+# US-20 part C: cancel END-TO-END on the REAL property-service ledger, real MySQL 8 and real Kafka, 20261127T024200Z
+# command: .venv/bin/python -m pytest services/booking-service/tests/test_cancel_e2e.py -v -s
+# the RAW lines are read back off the real topic; the JSON lines are the services' own step logs
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /Users/akanksha/Documents/agentic ai project final
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+services/booking-service/tests/test_cancel_e2e.py::test_cancelling_a_confirmed_stay_frees_the_nights_in_the_real_calendar_and_publishes_to_kafka {"trace_id":null,"event_type":"outbox.relay","service":"booking-worker","timestamp":"2026-11-27T02:42:02.339Z","latency_ms":52.3,"status":"PUBLISHED","error":null,"rows":5,"first_id":14671,"last_id":14675}
+
+RAW KAFKA RECORD topic=booking.cancelled partition=0 offset=4 key=property-5ef3fa1d-49af-4e28-a513-7dfd51eee3c4
+{
+  "entity": {
+    "entity_id": "reservation-5de7caf8-4964-47f6-87a9-cc246303b3ca",
+    "entity_type": "reservation"
+  },
+  "payload": {
+    "host_id": "host-e2e-036c84c9",
+    "check_in": "2026-12-26",
+    "guest_id": "guest-b2-76a4fa5d-1",
+    "check_out": "2026-12-29",
+    "property_id": "property-5ef3fa1d-49af-4e28-a513-7dfd51eee3c4",
+    "cancelled_by": "guest",
+    "reservation_id": "reservation-5de7caf8-4964-47f6-87a9-cc246303b3ca",
+    "nights_released": true,
+    "previous_status": "CONFIRMED",
+    "cancellation_reason": "Plans changed"
+  },
+  "actor_id": "guest-b2-76a4fa5d-1",
+  "trace_id": "trace-d09ece0b-202f-4f1c-9c38-3b37cd8340c4",
+  "timestamp": "2026-11-27T02:42:02.107Z",
+  "event_type": "booking.cancelled",
+  "idempotency_key": "booking.cancelled-reservation-5de7caf8-4964-47f6-87a9-cc246303b3ca-CONFIRMED"
+}
+PASSED
+services/booking-service/tests/test_cancel_e2e.py::test_inside_the_window_the_guest_is_refused_and_the_host_may_still_cancel PASSED
+services/booking-service/tests/test_cancel_e2e.py::test_property_service_down_cancels_anyway_and_the_same_request_finishes_the_release PASSED
+services/booking-service/tests/test_cancel_e2e.py::test_cancelling_a_pending_request_works_whether_or_not_it_holds_nights PASSED
+services/booking-service/tests/test_cancel_e2e.py::test_a_guest_cancelling_while_the_host_approves_always_leaves_the_calendar_consistent 
+20 rounds of approve vs cancel: final states {'CONFIRMED': 0, 'CANCELLED': 20}; (approve, cancel) answers {(409, 200): 20}
+PASSED
+services/booking-service/tests/test_cancel_e2e.py::test_a_cancellation_between_reserve_and_commit_frees_the_real_nights PASSED
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 6 passed, 1 warning in 8.05s =========================

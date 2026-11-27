@@ -72,6 +72,14 @@ class MySQLIdempotencyRepository:
                 raise
         return True
 
+    def update(self, idem_key: str, endpoint: str, actor_id: str, record: IdempotencyRecord) -> None:
+        with self._cursor() as cur:
+            cur.execute(
+                "UPDATE api_idempotency SET request_hash=%s, status_code=%s, response_body=%s "
+                "WHERE idem_key=%s AND endpoint=%s AND actor_id=%s",
+                (record.request_hash, record.status_code, json.dumps(record.response_body), idem_key, endpoint, actor_id),
+            )
+
     def ping(self) -> None:
         with self._cursor() as cur:
             cur.execute("SELECT 1")

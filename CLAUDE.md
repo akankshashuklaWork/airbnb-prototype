@@ -2,7 +2,7 @@
 
 ## What this is
 SJSU Distributed Systems group project: Airbnb-style rental platform with Kafka, MySQL, MongoDB, Redis and a multi-agent AI
-recommendation debate. Demo **Wed 2026-11-25**. Team: P1, P2, P3, P4, P5 (owners M1–M5 in
+recommendation debate. Demo **Mon 2026-11-30**. Team: P1, P2, P3, P4, P5 (owners M1–M5 in
 `docs/user-stories.md` 4). Source of truth for requirements: the professor's brief, mapped in `docs/requirements-traceability.md`.
 
 ## Working agreements (non-negotiable)

@@ -9,6 +9,8 @@ its own process (app.worker.run); approve, decline and cancel come in later PRs.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from datetime import UTC, datetime
 from typing import cast
 
 from api_contract import ErrorCode, create_app, error_response
@@ -40,6 +42,7 @@ def create_booking_app(
     reservations: ReservationReader | None = None,
     directory: PropertyDirectory | None = None,
     ledger: AvailabilityLedger | None = None,
+    clock: Callable[[], datetime] | None = None,
 ) -> FastAPI:
     settings = settings or load_settings()
     repo = repo or MySQLIdempotencyRepository(settings)  # connects per request, so importing this module needs no database
@@ -62,7 +65,8 @@ def create_booking_app(
     directory = directory or property_http
     app.state.queries = ReservationQueries(store, directory)
     app.state.actions = BookingActions(
-        store, cast(TransactionalReservations, store), repo, directory, ledger or property_http
+        store, cast(TransactionalReservations, store), repo, directory, ledger or property_http,
+        clock or (lambda: datetime.now(UTC)),
     )
 
     @app.exception_handler(RepositoryUnavailable)

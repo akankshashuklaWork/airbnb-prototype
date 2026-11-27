@@ -1,0 +1,135 @@
+# US-22: recovery time after kill -9 with Kafka's DEFAULT 45 s session timeout (baseline), 20261127T083245Z
+# command: BOOKING_SESSION_TIMEOUT_MS=45000 .venv/bin/python -m pytest services/booking-service/tests/test_recovery.py::test_killing_the_worker_mid_stream_and_restarting_loses_and_duplicates_nothing -v -s
+# The test's guard (recovery under 40 s) is EXPECTED to fail here: that is what it protects.
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /Users/akanksha/Documents/agentic ai project final
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+services/booking-service/tests/test_recovery.py::test_killing_the_worker_mid_stream_and_restarting_loses_and_duplicates_nothing 
+RECOVERY EVIDENCE: worker killed with SIGKILL mid-stream, then restarted
+{
+  "requests_in_kafka": 120,
+  "committed_before_start": {
+    "0": [
+      485,
+      485
+    ],
+    "1": [
+      809,
+      929
+    ],
+    "2": [
+      879,
+      879
+    ]
+  },
+  "reservations_saved_when_killed": 26,
+  "offsets_after_kill": {
+    "0": [
+      485,
+      485
+    ],
+    "1": [
+      835,
+      929
+    ],
+    "2": [
+      879,
+      879
+    ]
+  },
+  "offsets_after_recovery": {
+    "0": [
+      485,
+      485
+    ],
+    "1": [
+      929,
+      929
+    ],
+    "2": [
+      879,
+      879
+    ]
+  },
+  "final_lag": 0,
+  "requests": 120,
+  "reservations": 120,
+  "history_rows": 120,
+  "outbox_rows": 120,
+  "processed_events_rows": 120,
+  "dead_letters": 0,
+  "processed_by_first_worker": 26,
+  "processed_by_restarted_worker": 94,
+  "duplicate_skips_in_restarted_worker": 0,
+  "seconds_from_kill_to_all_done": 52.2
+}
+FAILED
+
+=================================== FAILURES ===================================
+_ test_killing_the_worker_mid_stream_and_restarting_loses_and_duplicates_nothing _
+
+stack = <app.repository.reservations_mysql.MySQLReservationRepository object at 0x1071dcb90>
+settings = Settings(jwt_secret='e2e-secret-0123456789-abcdefghijklmnop', kafka_bootstrap='localhost:9092', property_service_url='...p='booking-worker', mysql_host='127.0.0.1', mysql_port=3307, mysql_user='booking_svc', mysql_password='dev_booking_pw')
+property_service = <test_e2e.PropertyService object at 0x1085d0260>
+
+    def test_killing_the_worker_mid_stream_and_restarting_loses_and_duplicates_nothing(stack, settings, property_service):
+        """REQ-BOOK-06 / R-13.2: events are in Kafka, the worker is killed (SIGKILL) part-way, a new worker finishes the job."""
+        group, pid = new_group(), new_property(property_service)
+        envs = request_envelopes(pid, 120, "k")
+        publish(settings, pid, envs)  # the events are in Kafka before any worker exists
+        before = consumer_group_offsets(group)
+    
+        first = WorkerProcess(settings, group, "worker-1", slow_ms=25)
+        try:
+            wait_for(lambda: saved(pid) >= 25, "the first worker to get through some of the messages", 60)
+            exit_code = first.kill()  # kill -9: no cleanup, no goodbye
+            killed_at = time.time()
+        finally:
+            first.stop()
+        done_at_kill, after_kill = saved(pid), consumer_group_offsets(group)
+        assert exit_code == -signal.SIGKILL and 0 < done_at_kill < 120, "the worker must die part-way through"
+        assert lag(group) > 0 and sum(end for _, end in after_kill.values()) == sum(
+            end for _, end in before.values()
+        )  # events still in Kafka
+    
+        second = WorkerProcess(settings, group, "worker-2")
+        try:
+            wait_for(lambda: saved(pid) == 120 and lag(group) == 0, "the restarted worker to finish", 90)
+            summary = assert_exactly_once(pid, envs, group)
+        finally:
+            second.stop()
+        evidence(
+            "worker killed with SIGKILL mid-stream, then restarted",
+            requests_in_kafka=120,
+            committed_before_start=before,
+            reservations_saved_when_killed=done_at_kill,
+            offsets_after_kill=after_kill,
+            offsets_after_recovery=consumer_group_offsets(group),
+            final_lag=lag(group),
+            **summary,
+            processed_by_first_worker=len(first.steps("PROCESSED")),
+            processed_by_restarted_worker=len(second.steps("PROCESSED")),
+            duplicate_skips_in_restarted_worker=len(second.steps("DUPLICATE_SKIPPED")),
+            seconds_from_kill_to_all_done=round(time.time() - killed_at, 1),
+        )
+        # A crashed worker keeps its partitions until its session times out. With the configured 10 s the whole recovery
+        # takes under 40 s; with Kafka's own default (45 s) it could not have, so this also guards the setting.
+>       assert time.time() - killed_at < 40
+E       assert (1795768422.377921 - 1795768370.138617) < 40
+E        +  where 1795768422.377921 = <built-in function time>()
+E        +    where <built-in function time> = time.time
+
+services/booking-service/tests/test_recovery.py:312: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED services/booking-service/tests/test_recovery.py::test_killing_the_worker_mid_stream_and_restarting_loses_and_duplicates_nothing
+======================== 1 failed, 1 warning in 56.69s =========================

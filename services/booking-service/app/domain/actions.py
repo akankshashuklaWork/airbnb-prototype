@@ -25,6 +25,7 @@ import logging
 import re
 import time
 from collections.abc import Callable
+from datetime import UTC, datetime
 from typing import Any, TypeVar
 
 from api_contract import ApiError, ErrorCode
@@ -34,6 +35,7 @@ from platform_kit import PermanentError, TransientError
 from ..repository.base import IdempotencyRecord, IdempotencyRepository, TransactionConflict
 from ..repository.reads import ReservationReader, format_history, format_reservation
 from ..repository.reservations import TransactionalReservations
+from . import policy
 from .ledger import AvailabilityLedger, DatesUnavailableError
 from .security import Claims
 from .worker import PropertyDirectory
@@ -61,8 +63,10 @@ class BookingActions:
         idempotency: IdempotencyRepository,
         directory: PropertyDirectory,
         ledger: AvailabilityLedger,
+        now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self._repo, self._tx, self._idem, self._directory, self._ledger = repo, transactions, idempotency, directory, ledger
+        self._now = now  # injectable, so tests can stand at 47 and 49 hours before check-in
 
     # ------------------------------------------------------------------------------------------------- approve
     def approve(
@@ -151,13 +155,122 @@ class BookingActions:
             self._run(decline_it)
         except _NoLongerPending as exc:
             raise _changed(exc.row) from exc
+        self._release_if_dead(self._repo.get_reservation(reservation_id) or {})  # a failed approve may have left a hold
         return self._finish(key, endpoint, claims.sub, body_hash, reservation_id)
+
+    # ------------------------------------------------------------------------------------------------- cancel
+    def cancel(self, claims: Claims, reservation_id: str, reason: str | None, idem_key: str | None) -> dict[str, Any]:
+        endpoint = "POST /bookings/cancel"
+        if claims.role not in ("guest", "host"):
+            raise ApiError.forbidden("Only the guest or the host can cancel")
+        key = self._require_key(idem_key)
+        reason = (reason or "").strip() or None
+        body_hash = _hash({"reservation_id": reservation_id, "reason": reason})
+
+        seen = self._idem.get(key, endpoint, claims.sub)
+        if seen is not None:
+            if seen.request_hash != body_hash:
+                raise ApiError.conflict(
+                    ErrorCode.IDEMPOTENCY_KEY_REUSED, "This Idempotency-Key was already used for a different request"
+                )
+            if seen.response_body.get("release_pending"):  # cancelled, but freeing the nights failed last time: finish it
+                return self._release_and_finish(key, endpoint, claims.sub, body_hash, seen.response_body)
+            return seen.response_body
+
+        row = self._repo.get_reservation(reservation_id)
+        if row is None:
+            raise ApiError.not_found(ErrorCode.RESERVATION_NOT_FOUND, "No such reservation")
+        mine = row["guest_id"] if claims.role == "guest" else row["host_id"]
+        if mine != claims.sub:
+            raise ApiError.forbidden("This reservation is not yours", ErrorCode.NOT_OWNER)
+        previous = row["status"]
+        if previous not in ("PENDING", "CONFIRMED"):
+            raise _changed(row)
+        if claims.role == "host":
+            if previous != "CONFIRMED":
+                raise ApiError.conflict(
+                    ErrorCode.INVALID_STATE_TRANSITION,
+                    "A pending request is declined, not cancelled",
+                    {"current_status": previous},
+                )
+            if not reason:
+                raise ApiError.unprocessable(
+                    ErrorCode.REASON_REQUIRED, "A host must give a reason to cancel a confirmed stay"
+                )
+        elif previous == "CONFIRMED" and not policy.guest_may_cancel_confirmed(row["check_in"], self._now()):
+            raise ApiError.unprocessable(
+                ErrorCode.CANCELLATION_WINDOW_CLOSED,
+                f"A confirmed stay can be cancelled until {policy.CANCELLATION_WINDOW_HOURS} hours before check-in",
+                {
+                    "window_hours": policy.CANCELLATION_WINDOW_HOURS,
+                    "hours_left": round(policy.hours_until_check_in(row["check_in"], self._now()), 1),
+                },
+            )
+
+        def cancel_it(tx) -> None:
+            locked = tx.lock(reservation_id)
+            if locked is None or locked["status"] != previous:  # approved, declined or cancelled while we were checking
+                raise _NoLongerPending(locked)
+            tx.set_status(
+                reservation_id,
+                "CANCELLED",
+                changed_by=claims.sub,
+                reason=reason,
+                trace_id=locked["trace_id"],
+                cancelled_by=claims.role,
+                cancellation_reason=reason,
+            )
+            tx.add_event(
+                "booking.cancelled",
+                locked["property_id"],
+                _cancelled_event(locked, previous, claims.role, reason, claims.sub),
+            )
+
+        try:
+            self._run(cancel_it)
+        except _NoLongerPending as exc:
+            raise _changed(exc.row) from exc
+
+        if previous == "CONFIRMED":
+            # The cancellation is committed. Remember that BEFORE freeing the nights, so that if property-service is down
+            # the same request can be repeated and will only finish the release (it must not run a second cancellation).
+            pending = {"reservation_id": reservation_id, "property_id": row["property_id"], "release_pending": True}
+            self._idem.save(key, endpoint, claims.sub, IdempotencyRecord(body_hash, 202, pending))
+            return self._release_and_finish(key, endpoint, claims.sub, body_hash, pending)
+        self._release_if_dead(
+            self._repo.get_reservation(reservation_id) or {}
+        )  # a PENDING one may hold nights after a failed approve
+        return self._finish(key, endpoint, claims.sub, body_hash, reservation_id)
+
+    def _release_and_finish(
+        self, key: str, endpoint: str, actor: str, body_hash: str, pending: dict[str, Any]
+    ) -> dict[str, Any]:
+        try:
+            self._ledger.release(pending["property_id"], pending["reservation_id"])
+        except (TransientError, PermanentError) as exc:
+            log.warning("cancelled %s but RELEASE failed: %s", pending["reservation_id"], exc)
+            raise ApiError.unavailable(
+                ErrorCode.DEPENDENCY_UNAVAILABLE,
+                "The reservation is cancelled, but freeing its nights failed. Repeat the same request to finish.",
+            ) from exc
+        row = self._repo.get_reservation(pending["reservation_id"])
+        assert row is not None
+        data = {
+            **format_reservation(row),
+            "history": [format_history(h) for h in self._repo.get_history(pending["reservation_id"])],
+        }
+        self._idem.update(key, endpoint, actor, IdempotencyRecord(body_hash, 200, data))
+        return data
 
     # ------------------------------------------------------------------------------------------------- helpers
     @staticmethod
     def _require_host_and_key(claims: Claims, idem_key: str | None) -> str:
         if claims.role != "host":
             raise ApiError.forbidden("Only the host can do this")
+        return BookingActions._require_key(idem_key)
+
+    @staticmethod
+    def _require_key(idem_key: str | None) -> str:
         if not idem_key or not _KEY_RE.match(idem_key):
             raise ApiError.unprocessable(
                 ErrorCode.VALIDATION_ERROR, "Idempotency-Key header is required (8 to 100 letters, digits, . _ : -)"
@@ -229,6 +342,8 @@ class BookingActions:
     def _release_if_dead(self, row: dict[str, Any]) -> None:
         """Free the nights only if this reservation can never be confirmed (a PENDING one keeps them for the retry, a
         CONFIRMED one is a real stay)."""
+        if not row:
+            return
         try:
             now = self._repo.get_reservation(row["reservation_id"])
             if now is not None and now["status"] in ("PENDING", "CONFIRMED"):
@@ -308,8 +423,32 @@ def _approved_event(row: dict[str, Any], prop, actor: str, trace_id: str) -> dic
     return _envelope("booking.approved", row, payload, actor, trace_id)
 
 
+def _cancelled_event(row: dict[str, Any], previous: str, by: str, reason: str | None, actor: str) -> dict[str, Any]:
+    payload = {
+        "reservation_id": row["reservation_id"],
+        "property_id": row["property_id"],
+        "guest_id": row["guest_id"],
+        "host_id": row["host_id"],
+        "check_in": row["check_in"].isoformat(),
+        "check_out": row["check_out"].isoformat(),
+        "previous_status": previous,
+        "cancelled_by": by,
+        "nights_released": previous == "CONFIRMED",
+    }
+    if reason:
+        payload["cancellation_reason"] = reason
+    return _envelope(
+        "booking.cancelled", row, payload, actor, idempotency_key=f"booking.cancelled-{row['reservation_id']}-{previous}"
+    )
+
+
 def _envelope(
-    topic: str, row: dict[str, Any], payload: dict[str, Any], actor: str, trace_id: str | None = None
+    topic: str,
+    row: dict[str, Any],
+    payload: dict[str, Any],
+    actor: str,
+    trace_id: str | None = None,
+    idempotency_key: str | None = None,
 ) -> dict[str, Any]:
     envelope = make_envelope(
         topic,
@@ -317,7 +456,7 @@ def _envelope(
         row["reservation_id"],
         payload,
         actor_id=actor,
-        idempotency_key=f"{topic}-{row['reservation_id']}",
+        idempotency_key=idempotency_key or f"{topic}-{row['reservation_id']}",
         trace_id=trace_id or row["trace_id"],
     )
     validate_envelope(envelope, topic)  # a bad event must fail inside the transaction, before anything is saved

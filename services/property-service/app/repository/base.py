@@ -83,6 +83,9 @@ class OutboxEvent:
     envelope: dict[str, Any]
 
 
+# Builds property.saved inside the write transaction from n = this guest's change count on this listing (1, 2, ...).
+SavedEventBuilder = Callable[[int], OutboxEvent]
+
 # Builds availability.updated inside the write transaction: (new availability_version, start, end, reservation_id, source).
 AvailabilityEventBuilder = Callable[[int, date, date, str | None, str], OutboxEvent]
 
@@ -130,6 +133,20 @@ class PropertyRepository(Protocol):
         """One page of matching listings in the requested order, plus the total number of matches."""
 
     def facets(self, city_prefix: str | None) -> Facets: ...
+
+    # --- saved properties (US-06) --------------------------------------------------------------------------------
+
+    def set_saved(self, guest_id: str, property_id: str, save: bool, make_event: SavedEventBuilder) -> bool | None:
+        """Save or unsave; write the outbox event ONLY if the state really changed, in the same transaction.
+
+        Returns the saved state afterwards, or None if the property is unknown or DELETED.
+        """
+
+    def list_saved(self, guest_id: str, offset: int, limit: int) -> tuple[list[Property], int]:
+        """The guest's saved, non-deleted listings, most recently saved first, plus the total."""
+
+    def saved_among(self, guest_id: str, property_ids: list[str]) -> set[str]:
+        """Which of these listings the guest has saved (for the `saved` flag on search rows)."""
 
     def ping(self) -> None:
         """Raises if the database is unreachable (used by /ready)."""

@@ -7,12 +7,13 @@ import { defineConfig } from "vite";
 // The services do not enable CORS, so the browser calls same-origin paths and Vite forwards them.
 const USER_API = "http://127.0.0.1:8001";
 const PROPERTY_API = "http://127.0.0.1:8002";
+const BOOKING_API = "http://127.0.0.1:8003";
 const AI_API = "http://127.0.0.1:8007"; // also carries the debate WebSocket, /ai/tasks/{id}/stream
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
-    proxy: { "/auth": USER_API, "/guests": USER_API, "/hosts": USER_API, "/properties": PROPERTY_API, "/ai": { target: AI_API, ws: true } },
+    proxy: { "/auth": USER_API, "/guests": USER_API, "/hosts": USER_API, "/properties": PROPERTY_API, "/bookings": BOOKING_API, "/ai": { target: AI_API, ws: true } },
   },
   test: {
     environment: "jsdom",
