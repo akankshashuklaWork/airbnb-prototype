@@ -1,0 +1,15 @@
+# Same script, second run on the SAME local databases (they now hold the first run's guests, host and listing).
+# Before the review fix this failed: the script used fixed names and a fixed listing title, so the second run met the first run's data (strict-mode violation on 'Willow courtyard studio', then on 'Maya Rao'). Names and title are now unique per run.
+ok: empty inbox offers a way to start
+ok: guest opens a conversation from a real listing
+ok: host receives an unread message and opens it
+ok: host reply arrives live and survives a browser refresh
+ok: nonparticipant cannot read or send
+ok: lost send response retries without a duplicate
+ok: reconnect catches up a message while keeping the draft
+ok: host starts a conversation with a real guest
+Live latency: p50=211ms, p95=225ms, max=231ms
+ok: 50 messages meet the two-second p95 live delivery requirement
+ok: older message history remains readable
+ok: desktop and mobile layouts are accessible without overflow
+11 browser checks passed

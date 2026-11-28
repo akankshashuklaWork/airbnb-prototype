@@ -45,7 +45,8 @@ facts.createIndex({ reservation_id: 1 }, { unique: true });
 const threads = ensure('threads');
 threads.createIndex({ thread_id: 1 }, { unique: true });
 threads.createIndex({ 'participants.user_id': 1, last_message_at: -1 });
-threads.createIndex({ property_id: 1, 'participants.user_id': 1 }, { unique: true, partialFilterExpression: { property_id: { $type: 'string' } } });
+// For an existing database, first run messaging-service's app.migrate with writers stopped.
+threads.createIndex({ guest_id: 1, host_id: 1, property_id: 1 }, { unique: true, name: 'guest_host_property' });
 
 const messages = ensure('messages', { $jsonSchema: {
   bsonType: 'object',
@@ -62,6 +63,9 @@ const messages = ensure('messages', { $jsonSchema: {
 }});
 messages.createIndex({ message_id: 1 }, { unique: true });
 messages.createIndex({ thread_id: 1, timestamp: 1 });
+messages.createIndex({ sender_id: 1, client_message_id: 1 }, { unique: true, partialFilterExpression: { client_message_id: { $type: 'string' } } });
+messages.createIndex({ published: 1, timestamp: 1 });
+// Document shapes (thread and message fields, the unique-key reasoning and the outbox flag): docs/database-design.md, next to the same indexes.
 
 // ---------------- observability / analytics ----------------
 const eventLog = ensure('event_log');                       // every Kafka message seen by analytics-logger (+ DLQ)

@@ -1,0 +1,13 @@
+# US-04 tests on the branch merged with main plus the review fixes, 2026-11-28, P3's machine (real Mongo and Kafka from docker compose)
+
+$ pytest services/messaging-service/tests tests/unit
+156 passed, 1 warning in 2.21s
+$ pytest services/realtime-gateway/tests
+13 passed, 1 warning in 1.56s
+$ ruff check .
+All checks passed!   (the first run found one over-long line in my new error message; fixed and re-run)
+$ npx vitest run   (frontend)
+ Test Files  20 passed (20)
+      Tests  244 passed (244)
+$ npm run build
+✓ built in 117ms

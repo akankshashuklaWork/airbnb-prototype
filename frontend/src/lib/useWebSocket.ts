@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from "react";
 
 export type ConnectionState = "connecting" | "open" | "reconnecting" | "unavailable";
 
+export function gatewayUrl(token: string): string {
+  const base = import.meta.env.VITE_WS_URL ?? `${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/ws`;
+  return `${base}?token=${encodeURIComponent(token)}`;
+}
+
 interface Options {
   /** Full ws:// URL including the token. `null` keeps the hook idle (signed out). */
   url: string | null;

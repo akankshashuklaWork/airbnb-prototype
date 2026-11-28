@@ -1,0 +1,308 @@
+{
+  "count": 50,
+  "p50_ms": 211,
+  "p95_ms": 222,
+  "max_ms": 225,
+  "samples": [
+    {
+      "message_id": "message-108060df-8d25-4428-a3b4-d2d03907d877",
+      "event_ts": "2026-11-28T08:58:05.654000+00:00",
+      "visible_ts_ms": 1795856285797,
+      "latency_ms": 143
+    },
+    {
+      "message_id": "message-20019ddf-3cf0-4fd8-b287-aa70b722ed39",
+      "event_ts": "2026-11-28T08:58:05.836000+00:00",
+      "visible_ts_ms": 1795856286058,
+      "latency_ms": 222
+    },
+    {
+      "message_id": "message-2f971832-300d-47a9-9d3f-b3f2c954349b",
+      "event_ts": "2026-11-28T08:58:06.104000+00:00",
+      "visible_ts_ms": 1795856286317,
+      "latency_ms": 213
+    },
+    {
+      "message_id": "message-8598cbd3-0c94-4e69-9720-f503a535028f",
+      "event_ts": "2026-11-28T08:58:06.355000+00:00",
+      "visible_ts_ms": 1795856286579,
+      "latency_ms": 224
+    },
+    {
+      "message_id": "message-93cf528c-05d2-4050-9378-5cbea015c40d",
+      "event_ts": "2026-11-28T08:58:06.620000+00:00",
+      "visible_ts_ms": 1795856286831,
+      "latency_ms": 211
+    },
+    {
+      "message_id": "message-7d791f93-dfe4-4cee-adb2-9e96bb4c26a6",
+      "event_ts": "2026-11-28T08:58:06.871000+00:00",
+      "visible_ts_ms": 1795856287085,
+      "latency_ms": 214
+    },
+    {
+      "message_id": "message-174970e3-7b83-4a7d-ac3c-d1589b5a4ed1",
+      "event_ts": "2026-11-28T08:58:07.136000+00:00",
+      "visible_ts_ms": 1795856287349,
+      "latency_ms": 213
+    },
+    {
+      "message_id": "message-191c821c-0752-432c-9818-f89f8e027fef",
+      "event_ts": "2026-11-28T08:58:07.387000+00:00",
+      "visible_ts_ms": 1795856287598,
+      "latency_ms": 211
+    },
+    {
+      "message_id": "message-49e46a46-22ef-4ed8-87b7-ba99c9fad687",
+      "event_ts": "2026-11-28T08:58:07.653000+00:00",
+      "visible_ts_ms": 1795856287861,
+      "latency_ms": 208
+    },
+    {
+      "message_id": "message-3d68c69a-f040-4813-b530-f870a871f239",
+      "event_ts": "2026-11-28T08:58:07.903000+00:00",
+      "visible_ts_ms": 1795856288101,
+      "latency_ms": 198
+    },
+    {
+      "message_id": "message-b5d9d6b5-1380-4472-902b-51bfbc77af7c",
+      "event_ts": "2026-11-28T08:58:08.153000+00:00",
+      "visible_ts_ms": 1795856288366,
+      "latency_ms": 213
+    },
+    {
+      "message_id": "message-1f5bd321-c305-4e11-ad3f-2df8820cff73",
+      "event_ts": "2026-11-28T08:58:08.403000+00:00",
+      "visible_ts_ms": 1795856288624,
+      "latency_ms": 221
+    },
+    {
+      "message_id": "message-bb782fae-a9b4-4da6-a88d-4271069b6803",
+      "event_ts": "2026-11-28T08:58:08.670000+00:00",
+      "visible_ts_ms": 1795856288884,
+      "latency_ms": 214
+    },
+    {
+      "message_id": "message-76c026db-4d5b-46df-bf66-ebe2caa0a0f4",
+      "event_ts": "2026-11-28T08:58:08.921000+00:00",
+      "visible_ts_ms": 1795856289137,
+      "latency_ms": 216
+    },
+    {
+      "message_id": "message-db3310d6-6068-4fd9-9d67-79ae71f4863a",
+      "event_ts": "2026-11-28T08:58:09.186000+00:00",
+      "visible_ts_ms": 1795856289394,
+      "latency_ms": 208
+    },
+    {
+      "message_id": "message-0d024b3b-d674-4ab9-a60d-faed4246da80",
+      "event_ts": "2026-11-28T08:58:09.436000+00:00",
+      "visible_ts_ms": 1795856289651,
+      "latency_ms": 215
+    },
+    {
+      "message_id": "message-98d36553-45e2-437b-b170-acce9c75f9c1",
+      "event_ts": "2026-11-28T08:58:09.687000+00:00",
+      "visible_ts_ms": 1795856289909,
+      "latency_ms": 222
+    },
+    {
+      "message_id": "message-9f649fb7-40b0-429c-bfdd-04f4af5edf09",
+      "event_ts": "2026-11-28T08:58:09.954000+00:00",
+      "visible_ts_ms": 1795856290160,
+      "latency_ms": 206
+    },
+    {
+      "message_id": "message-c149639e-8e4b-4ad3-ba90-a4c6e2317c38",
+      "event_ts": "2026-11-28T08:58:10.203000+00:00",
+      "visible_ts_ms": 1795856290417,
+      "latency_ms": 214
+    },
+    {
+      "message_id": "message-d34efca0-69ed-4a28-8884-9aa8beb6f58e",
+      "event_ts": "2026-11-28T08:58:10.452000+00:00",
+      "visible_ts_ms": 1795856290665,
+      "latency_ms": 213
+    },
+    {
+      "message_id": "message-9e80ba07-4908-499c-966f-0da5c5f04da6",
+      "event_ts": "2026-11-28T08:58:10.702000+00:00",
+      "visible_ts_ms": 1795856290927,
+      "latency_ms": 225
+    },
+    {
+      "message_id": "message-47907003-29db-42a7-bbee-441dfc42a4df",
+      "event_ts": "2026-11-28T08:58:10.970000+00:00",
+      "visible_ts_ms": 1795856291184,
+      "latency_ms": 214
+    },
+    {
+      "message_id": "message-c0b31eea-3f25-4664-84f9-5b7602a79696",
+      "event_ts": "2026-11-28T08:58:11.220000+00:00",
+      "visible_ts_ms": 1795856291442,
+      "latency_ms": 222
+    },
+    {
+      "message_id": "message-4924abdb-e6df-465e-a5fc-93a429fa5035",
+      "event_ts": "2026-11-28T08:58:11.486000+00:00",
+      "visible_ts_ms": 1795856291701,
+      "latency_ms": 215
+    },
+    {
+      "message_id": "message-3a5a9520-e65a-43a7-9e58-0c93c9f9d73c",
+      "event_ts": "2026-11-28T08:58:11.753000+00:00",
+      "visible_ts_ms": 1795856291955,
+      "latency_ms": 202
+    },
+    {
+      "message_id": "message-c84623ba-b2b5-4646-810c-cc0e3d266d1c",
+      "event_ts": "2026-11-28T08:58:12.003000+00:00",
+      "visible_ts_ms": 1795856292216,
+      "latency_ms": 213
+    },
+    {
+      "message_id": "message-e1410d2f-a749-4178-9057-7877fc50f2ff",
+      "event_ts": "2026-11-28T08:58:12.252000+00:00",
+      "visible_ts_ms": 1795856292466,
+      "latency_ms": 214
+    },
+    {
+      "message_id": "message-e0e4d13a-bb9c-44db-bbb4-55ba03a2f3ed",
+      "event_ts": "2026-11-28T08:58:12.519000+00:00",
+      "visible_ts_ms": 1795856292720,
+      "latency_ms": 201
+    },
+    {
+      "message_id": "message-51f595cb-10bb-481e-a692-e9c13d57129a",
+      "event_ts": "2026-11-28T08:58:12.769000+00:00",
+      "visible_ts_ms": 1795856292967,
+      "latency_ms": 198
+    },
+    {
+      "message_id": "message-6be8fec0-fa70-4076-b0c1-ceec5bf629a4",
+      "event_ts": "2026-11-28T08:58:13.019000+00:00",
+      "visible_ts_ms": 1795856293224,
+      "latency_ms": 205
+    },
+    {
+      "message_id": "message-a00c9894-598a-4f04-b629-5b98204800d7",
+      "event_ts": "2026-11-28T08:58:13.269000+00:00",
+      "visible_ts_ms": 1795856293479,
+      "latency_ms": 210
+    },
+    {
+      "message_id": "message-f43e23ea-6054-41bc-a41a-efe113450969",
+      "event_ts": "2026-11-28T08:58:13.519000+00:00",
+      "visible_ts_ms": 1795856293741,
+      "latency_ms": 222
+    },
+    {
+      "message_id": "message-bcf81ab2-c25f-4730-8447-0f74568a6785",
+      "event_ts": "2026-11-28T08:58:13.787000+00:00",
+      "visible_ts_ms": 1795856294002,
+      "latency_ms": 215
+    },
+    {
+      "message_id": "message-9a9fcbac-7772-42ba-9747-a5ebab9f6f94",
+      "event_ts": "2026-11-28T08:58:14.053000+00:00",
+      "visible_ts_ms": 1795856294258,
+      "latency_ms": 205
+    },
+    {
+      "message_id": "message-ddd60af3-2a97-4bbf-a1ac-d441ff222529",
+      "event_ts": "2026-11-28T08:58:14.302000+00:00",
+      "visible_ts_ms": 1795856294509,
+      "latency_ms": 207
+    },
+    {
+      "message_id": "message-5b358005-d443-4413-ad5b-b7f91282dade",
+      "event_ts": "2026-11-28T08:58:14.552000+00:00",
+      "visible_ts_ms": 1795856294770,
+      "latency_ms": 218
+    },
+    {
+      "message_id": "message-1a30c0f1-639e-4047-9d3f-bd3096b9990c",
+      "event_ts": "2026-11-28T08:58:14.820000+00:00",
+      "visible_ts_ms": 1795856295024,
+      "latency_ms": 204
+    },
+    {
+      "message_id": "message-33dabddb-f3f5-413b-84b4-f0d32adc00fb",
+      "event_ts": "2026-11-28T08:58:15.070000+00:00",
+      "visible_ts_ms": 1795856295164,
+      "latency_ms": 94
+    },
+    {
+      "message_id": "message-1fb38f9a-641b-4e1f-a750-a4f3ed9e6dcf",
+      "event_ts": "2026-11-28T08:58:15.203000+00:00",
+      "visible_ts_ms": 1795856295271,
+      "latency_ms": 68
+    },
+    {
+      "message_id": "message-551503a4-9db5-4498-b42f-01de750da008",
+      "event_ts": "2026-11-28T08:58:15.318000+00:00",
+      "visible_ts_ms": 1795856295525,
+      "latency_ms": 207
+    },
+    {
+      "message_id": "message-72791a18-e397-40e6-a4f5-46bdaad736f7",
+      "event_ts": "2026-11-28T08:58:15.569000+00:00",
+      "visible_ts_ms": 1795856295780,
+      "latency_ms": 211
+    },
+    {
+      "message_id": "message-90e2a470-7c5b-428f-b5ff-b01093ba29e0",
+      "event_ts": "2026-11-28T08:58:15.818000+00:00",
+      "visible_ts_ms": 1795856296039,
+      "latency_ms": 221
+    },
+    {
+      "message_id": "message-3d39af3c-8a04-43db-8791-7748914ae8e3",
+      "event_ts": "2026-11-28T08:58:16.102000+00:00",
+      "visible_ts_ms": 1795856296297,
+      "latency_ms": 195
+    },
+    {
+      "message_id": "message-94e1c9a2-1b6c-4920-8198-6603e2489f57",
+      "event_ts": "2026-11-28T08:58:16.335000+00:00",
+      "visible_ts_ms": 1795856296550,
+      "latency_ms": 215
+    },
+    {
+      "message_id": "message-c3b42c94-545b-4469-82ab-b856039f74c3",
+      "event_ts": "2026-11-28T08:58:16.602000+00:00",
+      "visible_ts_ms": 1795856296810,
+      "latency_ms": 208
+    },
+    {
+      "message_id": "message-dbc4c682-b544-47da-a8f8-a382bc77a927",
+      "event_ts": "2026-11-28T08:58:16.852000+00:00",
+      "visible_ts_ms": 1795856297059,
+      "latency_ms": 207
+    },
+    {
+      "message_id": "message-2f76a519-8cda-4b14-be32-52bdfc1935f9",
+      "event_ts": "2026-11-28T08:58:17.120000+00:00",
+      "visible_ts_ms": 1795856297320,
+      "latency_ms": 200
+    },
+    {
+      "message_id": "message-8eddefeb-0350-49bf-a2ba-999bdf8b8d4f",
+      "event_ts": "2026-11-28T08:58:17.368000+00:00",
+      "visible_ts_ms": 1795856297572,
+      "latency_ms": 204
+    },
+    {
+      "message_id": "message-0c377f76-1308-46c0-a3df-ada35f202593",
+      "event_ts": "2026-11-28T08:58:17.635000+00:00",
+      "visible_ts_ms": 1795856297825,
+      "latency_ms": 190
+    },
+    {
+      "message_id": "message-08fdeef6-bfe9-485b-9eef-89c3caac2947",
+      "event_ts": "2026-11-28T08:58:17.868000+00:00",
+      "visible_ts_ms": 1795856298089,
+      "latency_ms": 221
+    }
+  ]
+}
