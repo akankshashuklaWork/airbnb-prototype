@@ -155,3 +155,11 @@ def test_stale_availability_cleans_only_the_created_fixture_and_reports_unavaila
     assert mutations[-2] == ("/properties/availability", {"action": "UNBLOCK", "property_id": "property-owned-by-test",
                                                          "availability_id": "block-owned-by-test"})
     assert mutations[-1] == ("/properties/delete", {"property_id": "property-owned-by-test"})
+
+
+def test_cache_miss_accepts_the_merged_us15_cache_path_strategy():
+    expected = bench.validate_response(200, reply(), "BYPASS", "uncached")
+    assert bench.validate_response(200, reply("MISS", "cached"), "MISS", "cached", expected) == expected
+    assert bench.validate_response(200, reply("MISS", "mysql_indexed"), "MISS", "cached", expected) == expected
+    with pytest.raises(bench.BenchmarkError, match="strategy"):
+        bench.validate_response(200, reply("MISS", "unknown"), "MISS", "cached", expected)

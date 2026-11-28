@@ -40,7 +40,7 @@ The dated workload also verifies availability results. Avoid concurrent listing/
 
 For an actual comparison, add `--cached-base http://127.0.0.1:PORT --cached-pid PID` using a separately
 configured cache-enabled service on the same dataset. The uncached endpoint must prove
-`BYPASS/mysql_indexed`; cache-enabled requests must prove `MISS/mysql_indexed` or `HIT/cached`, and
+`BYPASS/mysql_indexed`; cache-enabled requests must prove MISS or `HIT/cached`. A MISS accepts either contracted strategy label (US-15 uses `cached` for the cache path even on a miss), and
 warm-up plus measured load must observe HIT. `X-Cache` must agree with the response metadata. Each
 response is compared with the uncached result, ignoring only the request trace and cache/timing metadata.
 Catalog snapshots before/after each mode must match. Errors fail the run and suppress speedup claims.

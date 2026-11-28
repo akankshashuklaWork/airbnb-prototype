@@ -60,7 +60,8 @@ def validate_response(status: int, payload: dict, header: str, mode: str, expect
     cache, strategy = meta.get("cache"), meta.get("strategy")
     if cache not in {"HIT", "MISS", "BYPASS"} or header != cache:
         raise BenchmarkError("cache metadata missing or X-Cache disagrees")
-    if strategy != ("cached" if cache == "HIT" else "mysql_indexed"):
+    allowed = {"HIT": {"cached"}, "MISS": {"cached", "mysql_indexed"}, "BYPASS": {"mysql_indexed"}}
+    if strategy not in allowed[cache]:
         raise BenchmarkError("cache strategy disagrees")
     if mode == "uncached" and cache != "BYPASS":
         raise BenchmarkError("uncached endpoint did not prove BYPASS")
