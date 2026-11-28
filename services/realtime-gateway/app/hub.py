@@ -1,14 +1,31 @@
-"""Own-user invalidations. Message bodies remain behind the messaging REST authorization check."""
+"""Who gets which push. Frames carry ids and statuses only; content stays behind the owning service's REST authorization.
+
+    message.sent          -> `message.new`          to the receiver's `user:<id>` channel
+    booking.*             -> `booking.status`       to the guest's and the host's `user:<id>` channels (US-23)
+    availability.updated  -> `availability.changed` to every subscriber of `property:<id>` (US-23)
+
+Every frame keeps the originating event's timestamp (`event_ts`) next to the gateway's own (`server_ts`), so end-to-end
+latency can be measured (api-specification 9.1, R-13.4).
+"""
 
 import asyncio
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
+# The status a booking event means for the people involved (the values `/bookings/get` returns).
+BOOKING_STATUS = {
+    "booking.pending": "PENDING",
+    "booking.approved": "CONFIRMED",
+    "booking.declined": "DECLINED",
+    "booking.rejected": "REJECTED",
+    "booking.cancelled": "CANCELLED",
+}
+
 
 @dataclass(eq=False)
 class Connection:
     user: str
-    subscribed: bool = False
+    channels: set[str] = field(default_factory=set)
     queue: asyncio.Queue = field(default_factory=lambda: asyncio.Queue(maxsize=100))
 
 
@@ -29,20 +46,44 @@ class Hub:
             self.stop_connection(connection)
 
     async def publish(self, event):
-        payload = event["payload"]
-        frame = {
-            "type": "message.new",
-            "channel": "user:" + payload["receiver_id"],
+        kind, payload = event["event_type"], event["payload"]
+        if kind == "message.sent":
+            channel = "user:" + payload["receiver_id"]
+            data = {key: payload.get(key) for key in ("message_id", "thread_id", "sender_id", "receiver_id", "property_id")}
+            self._deliver(channel, self._frame("message.new", channel, event, data))
+        elif kind in BOOKING_STATUS:
+            data = {
+                "reservation_id": payload["reservation_id"],
+                "property_id": payload["property_id"],
+                "status": BOOKING_STATUS[kind],
+            }
+            if payload.get("reason_code"):
+                data["reason_code"] = payload["reason_code"]  # a code, never the free-text reason
+            # booking.rejected has no host: the host never saw the request.
+            people = (payload.get("guest_id"), payload.get("host_id"))
+            for user in dict.fromkeys(person for person in people if person):
+                self._deliver("user:" + user, self._frame("booking.status", "user:" + user, event, data))
+        elif kind == "availability.updated":
+            channel = "property:" + payload["property_id"]
+            data = {key: payload.get(key) for key in ("start_date", "end_date", "action", "availability_version")}
+            # no reservation id in it: a property channel is open to every signed-in user
+            self._deliver(channel, self._frame("availability.changed", channel, event, data))
+
+    @staticmethod
+    def _frame(frame_type, channel, event, data):
+        return {
+            "type": frame_type,
+            "channel": channel,
             "event_type": event["event_type"],
             "trace_id": event["trace_id"],
             "event_ts": event["timestamp"],
             "server_ts": datetime.now(UTC).isoformat(),
-            "data": {
-                key: payload.get(key) for key in ("message_id", "thread_id", "sender_id", "receiver_id", "property_id")
-            },
+            "data": data,
         }
+
+    def _deliver(self, channel, frame):
         for connection in list(self.connections):
-            if connection.subscribed and connection.user == payload["receiver_id"]:
+            if channel in connection.channels:
                 try:
                     connection.queue.put_nowait(frame)
                 except asyncio.QueueFull:

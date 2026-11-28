@@ -189,6 +189,13 @@ Server → client (every push carries the originating event's timestamp so laten
 ```
 Types: `booking.status`, `availability.changed`, `property.changed`, `message.new`, `waitlist.offer`, `presence`, `pong`, `error`.
 
+**What the gateway sends today (US-23, US-04).** Frames carry ids, statuses and codes only; text a person typed (a message, a decline reason, a cancellation reason) is read over REST.
+* `booking.status` goes to the guest's and the host's `user:<id>` channels, one per booking event: `booking.pending` ⇒ `PENDING`, `booking.approved` ⇒ `CONFIRMED`, `booking.declined` ⇒ `DECLINED`, `booking.rejected` ⇒ `REJECTED` (guest only: the host never saw the request), `booking.cancelled` ⇒ `CANCELLED`. `data` is `{reservation_id, property_id, status}`, plus `reason_code` for `REJECTED` and `DECLINED`.
+* `availability.changed` goes to every subscriber of `property:<property_id>`. `data` is `{start_date, end_date, action, availability_version}` (no reservation id).
+* `message.new` goes to the receiver's `user:<id>` channel (ids only).
+* Subscriptions: your own `user:<id>`, and any `property:<id>` (letters, digits, `_ . : -`, up to 128 characters), at most 20 property channels per connection. Anything else is answered with `{"type":"error"}`.
+* Every frame has `event_ts` (the event's own timestamp) and `server_ts`, so delivery latency can be measured; clients treat a push as a hint and re-read the authoritative state over REST after a reconnect.
+
 ### 9.2 AI stream — `WS :8007/ai/tasks/{task_id}/stream?token=…`
 
 On connect the service **replays** every stored message for the task (`"replay":true`) and then pushes live ones, so a browser refresh loses nothing. Messages arrive in `seq` order:

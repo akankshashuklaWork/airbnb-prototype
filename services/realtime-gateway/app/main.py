@@ -1,8 +1,9 @@
-"""The message.new portion of the shared realtime-gateway contract on port 8008."""
+"""The realtime-gateway on port 8008: message.new, booking.status and availability.changed (api-specification 9.1)."""
 
 import asyncio
 import json
 import os
+import re
 import threading
 import time
 from contextlib import asynccontextmanager, suppress
@@ -26,6 +27,29 @@ class Settings:
     def from_env(cls):
         defaults = cls()
         return cls(**{name: os.getenv(name.upper(), getattr(defaults, name)) for name in cls.__dataclass_fields__})
+
+
+PROPERTY_CHANNEL = re.compile(r"^property:[A-Za-z0-9_.:-]{1,128}$")
+MAX_PROPERTY_CHANNELS = 20  # per connection: one page watches a few listings, not the catalogue
+
+
+def watching(connection):
+    return sum(channel.startswith("property:") for channel in connection.channels)
+
+
+def change_subscription(connection, action, channel):
+    """Own `user:` channel, or any `property:` channel (availability is public data). Returns a problem or None."""
+    own = isinstance(channel, str) and channel == "user:" + connection.user
+    shared = isinstance(channel, str) and PROPERTY_CHANNEL.fullmatch(channel) is not None
+    if not (own or shared):
+        return "Only your own channel and property channels are available"
+    if action == "unsubscribe":
+        connection.channels.discard(channel)
+    elif shared and channel not in connection.channels and watching(connection) >= MAX_PROPERTY_CHANNELS:
+        return f"At most {MAX_PROPERTY_CHANNELS} property channels per connection"
+    else:
+        connection.channels.add(channel)
+    return None
 
 
 def create_gateway_app(*, settings=None, start_consumer=True):
@@ -87,12 +111,12 @@ def create_gateway_app(*, settings=None, start_consumer=True):
                     await connection.queue.put({"type": "error", "message": "Send a JSON action"})
                 elif frame.get("action") == "ping":
                     await connection.queue.put({"type": "pong"})
-                elif (
-                    frame.get("action") in ("subscribe", "unsubscribe") and frame.get("channel") == "user:" + connection.user
-                ):
-                    connection.subscribed = frame["action"] == "subscribe"
+                elif frame.get("action") in ("subscribe", "unsubscribe"):
+                    problem = change_subscription(connection, frame["action"], frame.get("channel"))
+                    if problem:
+                        await connection.queue.put({"type": "error", "message": problem})
                 else:
-                    await connection.queue.put({"type": "error", "message": "Only your own message channel is available"})
+                    await connection.queue.put({"type": "error", "message": "Send a subscribe, unsubscribe or ping action"})
 
         async def send():
             while True:

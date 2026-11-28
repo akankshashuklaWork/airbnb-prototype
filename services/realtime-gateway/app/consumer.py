@@ -9,6 +9,13 @@ from platform_kit import ConsumerRunner, MessageProcessor, ValidatingProducer
 
 log = logging.getLogger(__name__)
 
+# Everything the gateway pushes (hub.py). Add a topic here and a branch in Hub.publish to push something new.
+TOPICS = [
+    "message.sent",
+    "booking.pending", "booking.rejected", "booking.approved", "booking.declined", "booking.cancelled",
+    "availability.updated",
+]
+
 
 class NotificationReceipts:
     """Ephemeral fan-out has no business writes. Reconnect reads durable REST state after a restart."""
@@ -47,7 +54,7 @@ def consume(settings, hub, loop, stop):
         runner = None
         try:
             runner = ConsumerRunner(
-                settings.kafka_bootstrap, group, ["message.sent"], processor, auto_offset_reset="latest", poll_timeout=0.2
+                settings.kafka_bootstrap, group, TOPICS, processor, auto_offset_reset="latest", poll_timeout=0.2
             )
             runner.wait_for_assignment(timeout=10)
             loop.call_soon_threadsafe(setattr, hub, "ready", True)
