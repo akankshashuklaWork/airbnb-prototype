@@ -1,0 +1,19 @@
+# US-23 (live booking status and availability), realtime gateway, 2026-11-28, P3's machine; real Kafka 3.8 from docker compose
+
+$ pytest services/realtime-gateway/tests   (45 tests: who receives what, channel rules, consumer validation and dedupe, and the real-Kafka test below)
+45 passed, 1 warning in 2.84s
+
+$ pytest services/realtime-gateway/tests/test_kafka_live.py -s   (30 booking.approved + 30 availability.updated events published to the REAL broker, received through the gateway consumer)
+booking.status to the guest: 30 events, p50=2 ms, p95=2 ms, max=509 ms
+booking.status to the host: 30 events, p50=2 ms, p95=3 ms, max=510 ms
+availability.changed to a watcher: 30 events, p50=2 ms, p95=2 ms, max=3 ms
+1 passed, 1 warning in 1.59s
+
+$ ruff check .
+All checks passed!
+
+# Deliberate bugs (each makes tests fail, none hangs):
+- the host is not told of a booking event: 3 failed, 42 passed (the third failure is the real-Kafka test)
+- any user's channel may be joined: 2 failed, 43 passed
+
+# Local development numbers (event timestamp to the moment the socket client has the frame), not production capacity. The roughly 510 ms maximum is the first event of each series (producer warm-up).

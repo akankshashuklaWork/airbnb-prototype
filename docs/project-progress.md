@@ -77,6 +77,10 @@ Verification on 2026-11-27: **413 automated tests passed** (46 messaging, includ
 
 Commands and reproducible checks are in [the messaging README](../services/messaging-service/README.md); the evidence is in `docs/evidence/S10/` and the page brief in `docs/ui-pages/messages.md`. The gateway covers messaging only; booking, availability and presence requirements (US-23, US-17) remain separate work and must extend this gateway (its README says how). The thread-index migration was run on P3's local `rental_mongo` on 2026-11-28 (the collections were empty); each teammate runs `make mongo-migrate` once after pulling. **Open:** the database owner has not yet confirmed the index change.
 
+### US-23 live booking status and availability (part 1: the gateway)
+
+The realtime gateway (:8008) now also consumes `booking.pending`, `.approved`, `.declined`, `.rejected`, `.cancelled` and `availability.updated` and pushes `booking.status` to the guest's and the host's `user:<id>` channels (a rejection to the guest only) and `availability.changed` to every subscriber of `property:<id>` (any signed-in user, at most 20 per connection). Frames carry ids, statuses and codes only, never a message or a decline reason; each has `event_ts` and `server_ts`. **Verified 2026-11-28:** 45 gateway tests (who receives what, channel rules, consumer validation and dedupe, a redelivery pushes nothing twice); 30 `booking.approved` and 30 `availability.updated` events through the REAL Kafka broker and the gateway's own consumer to socket clients: p50 2 ms, p95 2 to 3 ms (the first event of each series about 510 ms); two deliberate bugs each make tests fail. Evidence: `docs/evidence/S6/us23-gateway-*.txt`. **Not done:** the frontend (the booking status page still polls, the host console and calendar refresh only after the host's own action, the booking page does not warn when dates are taken) and the two-browser end-to-end test with latency (REQ-RT-01).
+
 ## Story to slice (use the slice number in branch names)
 
 Branch names use the **slice** (S1 to S16 above), not the story number. Derived from the tracker's requirement IDs and owners;
@@ -143,7 +147,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 
 **Pull requests:** none open. Merged 2026-11-27 after fresh green CI and a code review by P3: US-51 chart kit (#59, #60; #60 was retargeted to `main` first), US-06 saved properties (#62, #73), US-45 guest booking flow (#71, plus #83 for decline and cancel reasons) and US-47 host console (#74; both booking UI PRs got fixes pushed to their branches at the owner's request, and each has a page brief and evidence in the repo), US-25 request parser (#82), US-37 evaluation tooling (#81) and US-49 screen-reader announcements (#80; reviewed and fixed the same way), US-15 part 1 search cache (#86) and US-04 messaging (#87; both got fixes pushed to their branches at the owner's request, with evidence and a page brief added for messaging), and the documentation and tooling PRs #77, #78, #79, #84 and #85.
 
-**Not started, or only begun:** S11 reviews; S4 is only the search cache (part 2, the invalidator worker, and the latency measurements are not done); the AI matching, value, risk and fairness agents (S13, S14) and the debate itself (the request parser, US-25, is done), and extensions E1 to E3. Live reservation status (US-23) is assigned to another teammate.
+**Not started, or only begun:** S11 reviews; S4 is only the search cache (part 2, the invalidator worker, and the latency measurements are not done); the AI matching, value, risk and fairness agents (S13, S14) and the debate itself (the request parser, US-25, is done), and extensions E1 to E3. Live reservation status (US-23): the gateway part is done, the frontend is in progress.
 
 **Needs a documentation fix:** none known.
 
