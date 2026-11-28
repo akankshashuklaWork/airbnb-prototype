@@ -1,0 +1,355 @@
+import { act, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes, useParams, useSearchParams } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AuthProvider } from "../auth/AuthContext";
+import { fail, log, ok, server } from "../test/helpers";
+import { ToastProvider } from "../ui/Toast";
+import { PropertyDetailPage } from "./PropertyDetailPage";
+
+const property = {
+  property_id: "property-1",
+  host_id: "host-1",
+  title: "Garden cabin",
+  description: "A quiet place beside the trees.",
+  property_type: "CABIN",
+  city: "San Jose",
+  state: "CA",
+  country: "US",
+  capacity: 4,
+  bedrooms: 2,
+  bathrooms: 1.5,
+  nightly_price: 120,
+  cleaning_fee: 30,
+  rating: 4.8,
+  review_count: 7,
+  amenities: ["wifi", "kitchen"],
+  images: Array.from({ length: 6 }, (_, index) => ({
+    url: `https://images.example.test/photo-${index + 1}.jpg`,
+    alt_text: `Garden cabin photo ${index + 1}`,
+  })),
+  status: "ACTIVE",
+  instant_book: false,
+};
+
+const host = {
+  host_id: "host-1",
+  name: "Morgan Host",
+  email: "private@example.test",
+  phone: "+15551234567",
+  profile_photo_url: null,
+  verification_status: "VERIFIED",
+  response_rate: 0.9,
+  response_time: 60,
+  host_since: "2020-05-10",
+  access_level: "BASIC",
+};
+
+const available: { availability_version: number; is_available: boolean; conflicting_nights: string[] } = {
+  availability_version: 3,
+  is_available: true,
+  conflicting_nights: [],
+};
+
+class TestSocket {
+  static all: TestSocket[] = [];
+  onopen: (() => void) | null = null;
+  onmessage: ((event: { data: string }) => void) | null = null;
+  onclose: (() => void) | null = null;
+  sent: object[] = [];
+
+  constructor(readonly url: string) {
+    TestSocket.all.push(this);
+  }
+
+  send(data: string) {
+    this.sent.push(JSON.parse(data));
+  }
+
+  close() {}
+
+  open() {
+    act(() => this.onopen?.());
+  }
+
+  push(frame: object) {
+    act(() => this.onmessage?.({ data: JSON.stringify(frame) }));
+  }
+}
+
+function BookingDestination() {
+  const { propertyId } = useParams();
+  const [params] = useSearchParams();
+  return (
+    <section>
+      <h1>Booking destination</h1>
+      <output data-testid="booking-destination">{`${propertyId}?${params.toString()}`}</output>
+    </section>
+  );
+}
+
+function renderDetail(path = "/property/property-1") {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <AuthProvider>
+        <ToastProvider>
+          <Routes>
+            <Route path="/property/:propertyId" element={<PropertyDetailPage />} />
+            <Route path="/book/:propertyId" element={<BookingDestination />} />
+          </Routes>
+        </ToastProvider>
+      </AuthProvider>
+    </MemoryRouter>,
+  );
+}
+
+function setSession(role: "guest" | "host" = "guest") {
+  sessionStorage.setItem("airbnb-prototype.session", JSON.stringify({
+    token: "test-token",
+    expiresAt: Date.now() + 3600000,
+    user: { id: `${role}-1`, role },
+  }));
+}
+
+beforeEach(() => {
+  sessionStorage.clear();
+  TestSocket.all = [];
+  server({
+    "/properties/get": () => ok(property),
+    "/properties/availability": () => ok(available),
+    "/properties/save": () => ok({ saved: true }),
+    "/hosts/get": () => ok(host),
+  });
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("property detail page", () => {
+  it("renders the listing overview, available fields, and truthful review summary", async () => {
+    renderDetail();
+
+    expect(await screen.findByRole("heading", { name: "Garden cabin", level: 1 })).toBeInTheDocument();
+    expect(screen.getByText("A quiet place beside the trees.")).toBeInTheDocument();
+    expect(screen.getByText("2 bedrooms · 1.5 bathrooms · Up to 4 guests")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What this place offers" })).toBeInTheDocument();
+    expect(screen.getByText("Wifi")).toBeInTheDocument();
+    expect(screen.getByText("Kitchen")).toBeInTheDocument();
+    expect(screen.getByText("Individual review text is not available right now.")).toBeInTheDocument();
+    expect(screen.getByText("Sign in to see host profile details.")).toBeInTheDocument();
+    expect(log.calls.some((call) => call.path === "/reviews/byProperty")).toBe(false);
+    expect(log.calls.some((call) => call.path === "/hosts/get")).toBe(false);
+  });
+
+  it("loads public host fields only for a signed-in guest", async () => {
+    setSession();
+    renderDetail();
+
+    expect(await screen.findByText("Morgan Host")).toBeInTheDocument();
+    expect(screen.getByText("Hosting since May 2020")).toBeInTheDocument();
+    expect(screen.getByText("Verified host")).toBeInTheDocument();
+    expect(screen.queryByText("private@example.test")).not.toBeInTheDocument();
+    expect(log.calls.some((call) => call.path === "/hosts/get" && call.body.host_id === "host-1")).toBe(true);
+  });
+
+  it("opens all photos, supports keyboard navigation, and restores focus on close", async () => {
+    const user = userEvent.setup();
+    renderDetail();
+
+    const openButtons = await screen.findAllByRole("button", { name: "Open photo 1 of 6" });
+    await user.click(openButtons[0]);
+    const dialog = screen.getByRole("dialog", { name: "Photos of Garden cabin" });
+    expect(within(dialog).getByRole("status")).toHaveTextContent("1 of 6");
+
+    await user.keyboard("{ArrowRight}");
+    expect(within(dialog).getByRole("status")).toHaveTextContent("2 of 6");
+    await user.click(within(dialog).getByRole("button", { name: "Previous photo" }));
+    expect(within(dialog).getByRole("status")).toHaveTextContent("1 of 6");
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog", { name: "Photos of Garden cabin" })).not.toBeInTheDocument();
+    expect(openButtons[0]).toHaveFocus();
+  });
+
+  it("uses a generated accessible image when no gallery images exist", async () => {
+    server({
+      "/properties/get": () => ok({ ...property, images: [] }),
+      "/properties/availability": () => ok(available),
+      "/properties/save": () => ok({ saved: true }),
+    });
+    renderDetail();
+
+    const images = await screen.findAllByRole("img", { name: "Illustration of Garden cabin" });
+    expect(images).toHaveLength(2);
+    images.forEach((image) => expect(image).toHaveAttribute("src", expect.stringContaining("data:image/svg+xml")));
+  });
+
+  it("shows a not-found state for a missing property", async () => {
+    server({
+      "/properties/get": () => fail(404, "PROPERTY_NOT_FOUND", "No such property"),
+      "/properties/availability": () => ok(available),
+      "/properties/save": () => ok({ saved: true }),
+    });
+    renderDetail();
+
+    expect(await screen.findByText("This stay could not be found")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Explore stays" })).toHaveAttribute("href", "/");
+  });
+
+  it("retries a property detail request after an API error", async () => {
+    let attempts = 0;
+    server({
+      "/properties/get": () => ++attempts === 1 ? fail(503, "UNAVAILABLE", "Listings are unavailable.") : ok(property),
+      "/properties/availability": () => ok(available),
+      "/properties/save": () => ok({ saved: true }),
+    });
+    renderDetail();
+
+    expect(await screen.findByText("Listings are unavailable.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("heading", { name: "Garden cabin" })).toBeInTheDocument();
+    expect(attempts).toBe(2);
+  });
+
+  it("does not allow requests for inactive listings", async () => {
+    server({
+      "/properties/get": () => ok({ ...property, status: "INACTIVE" }),
+      "/properties/availability": () => ok(available),
+      "/properties/save": () => ok({ saved: true }),
+    });
+    renderDetail();
+
+    expect(await screen.findByText("This stay is unavailable")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Request to book" })).not.toBeInTheDocument();
+    expect(log.calls.some((call) => call.path === "/properties/availability")).toBe(false);
+  });
+
+  it("checks date availability, estimates the full price, and carries the trip to booking", async () => {
+    const user = userEvent.setup();
+    renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2");
+
+    const booking = await screen.findByRole("complementary", { name: "Booking" });
+    expect(await within(booking).findByText("These dates are available.")).toBeInTheDocument();
+    expect(within(booking).getByText("$120.00 × 3 nights")).toBeInTheDocument();
+    expect(within(booking).getByText("$426.00")).toBeInTheDocument();
+    expect(log.calls.some((call) =>
+      call.path === "/properties/availability" &&
+      call.body.action === "QUERY" &&
+      call.body.start_date === "2099-06-01" &&
+      call.body.end_date === "2099-06-04",
+    )).toBe(true);
+
+    await user.click(within(booking).getByRole("button", { name: "Request to book" }));
+    expect(await screen.findByTestId("booking-destination")).toHaveTextContent(
+      "property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2",
+    );
+  });
+
+  it("disables booking and announces unavailable dates", async () => {
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ok({ ...available, is_available: false, conflicting_nights: ["2099-06-02"] }),
+      "/properties/save": () => ok({ saved: true }),
+    });
+    renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("These dates are unavailable.");
+    expect(screen.getByRole("button", { name: "Request to book" })).toBeDisabled();
+  });
+
+  it("retries an availability failure without reloading the property", async () => {
+    let attempts = 0;
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ++attempts === 1 ? fail(503, "UNAVAILABLE", "Calendar is unavailable.") : ok(available),
+      "/properties/save": () => ok({ saved: true }),
+    });
+    renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2");
+
+    expect(await screen.findByText("Calendar is unavailable.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
+    expect(attempts).toBe(2);
+    expect(log.calls.filter((call) => call.path === "/properties/get")).toHaveLength(1);
+  });
+
+  it("opens and closes the mobile booking sheet with focus restoration", async () => {
+    const user = userEvent.setup();
+    renderDetail();
+    const trigger = await screen.findByRole("button", { name: "Choose dates" });
+    await user.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Booking details" });
+    expect(screen.getByRole("button", { name: "Close booking details" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog", { name: "Booking details" })).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(dialog).not.toBeInTheDocument();
+  });
+
+  it("recovers from invalid date parameters without sending an availability request", async () => {
+    renderDetail("/property/property-1?check_in=2099-02-31&check_out=2099-03-03&guests=2");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Dates in this link are invalid or have passed.");
+    expect(log.calls.some((call) => call.path === "/properties/availability")).toBe(false);
+  });
+
+  it("rejects guest counts above the listing capacity", async () => {
+    renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=12");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("This stay allows up to 4 guests.");
+    expect(log.calls.some((call) => call.path === "/properties/availability")).toBe(false);
+  });
+
+  it("updates the availability check after an overlapping live reservation", async () => {
+    setSession();
+    let current = available;
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ok(current),
+      "/properties/save": () => ok({ saved: true }),
+      "/hosts/get": () => ok(host),
+    });
+    vi.stubGlobal("WebSocket", TestSocket);
+    renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2");
+
+    expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
+    await waitFor(() => expect(TestSocket.all.length).toBeGreaterThan(0));
+    const socket = TestSocket.all.at(-1)!;
+    socket.open();
+    expect(socket.sent).toContainEqual({ action: "subscribe", channel: "property:property-1" });
+    current = { ...available, is_available: false, conflicting_nights: ["2099-06-02"] };
+    socket.push({
+      type: "availability.changed",
+      channel: "property:property-1",
+      data: { action: "RESERVE", start_date: "2099-06-02", end_date: "2099-06-03" },
+    });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("These dates are unavailable.");
+  });
+
+  it("does not call availability for a live event outside the selected stay", async () => {
+    setSession();
+    vi.stubGlobal("WebSocket", TestSocket);
+    renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2");
+
+    expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
+    await waitFor(() => expect(TestSocket.all.length).toBeGreaterThan(0));
+    const socket = TestSocket.all.at(-1)!;
+    socket.open();
+    const before = log.calls.filter((call) => call.path === "/properties/availability").length;
+    socket.push({
+      type: "availability.changed",
+      channel: "property:property-1",
+      data: { action: "RESERVE", start_date: "2099-06-04", end_date: "2099-06-06" },
+    });
+    await act(async () => {});
+    expect(log.calls.filter((call) => call.path === "/properties/availability")).toHaveLength(before);
+  });
+
+  it("saves for guests and explains the guest-account requirement to visitors", async () => {
+    const user = userEvent.setup();
+    renderDetail();
+    await user.click(await screen.findByRole("button", { name: "Save stay" }));
+    expect(await screen.findByText("Log in to save stays")).toBeInTheDocument();
+    expect(log.calls.some((call) => call.path === "/properties/save")).toBe(false);
+  });
+});
