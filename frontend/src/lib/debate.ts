@@ -56,7 +56,11 @@ export function buildDebate(messages: StreamMessage[], changes: StateChange[]): 
     agents: Object.fromEntries(AGENTS.map((a) => [a, "WAITING"])) as Record<Agent, AgentStatus>,
     opinions: [], challenges: [], responses: [], votes: [], final: null, explained: null, approval: null,
   };
-  const done = (agent: string) => isAgent(agent) && (d.agents[agent] = "COMPLETED");
+  const pendingChallenges = new Map<Agent, Set<string>>();
+  const done = (agent: string) => {
+    if (!isAgent(agent)) return;
+    d.agents[agent] = pendingChallenges.get(agent)?.size ? "PROCESSING" : "COMPLETED";
+  };
 
   for (const m of ordered) {
     const p = m.payload ?? {};
@@ -73,9 +77,20 @@ export function buildDebate(messages: StreamMessage[], changes: StateChange[]): 
       case "debate.round.1.challenge":
         d.challenges.push({ id: p.challenge_id, to: p.to_agent, kind: p.kind, question: p.question, subject: p.subject_property_id,
           rival: p.rival_property_id, score: p.disagreement?.score, at });
+        const recipient = p.to_agent;
+        const challengeId = p.challenge_id;
+        if (typeof recipient === "string" && isAgent(recipient) && typeof challengeId === "string" && challengeId) {
+          const pending = pendingChallenges.get(recipient) ?? new Set<string>();
+          pending.add(challengeId);
+          pendingChallenges.set(recipient, pending);
+          d.agents[recipient] = "PROCESSING";
+        }
         break;
       case "debate.round.2.response":
         d.responses.push({ challengeId: p.challenge_id, agent: p.agent, answer: p.answer, at });
+        if (typeof p.agent === "string" && isAgent(p.agent) && typeof p.challenge_id === "string") {
+          pendingChallenges.get(p.agent)?.delete(p.challenge_id);
+        }
         done(p.agent); break;
       case "debate.round.2.vote":
         d.votes.push({ agent: p.agent, vote: p.vote, chosen: p.chosen_property_id, reason: p.reason, at });
@@ -88,7 +103,8 @@ export function buildDebate(messages: StreamMessage[], changes: StateChange[]): 
   const missing: string[] = d.final?.missing_agents ?? [];
   for (const a of AGENTS) {
     const closed = d.taskState === "TIMED_OUT" || d.taskState === "FAILED";
-    if (d.agents[a] === "WAITING" && (missing.includes(a) || closed)) d.agents[a] = d.taskState === "FAILED" ? "FAILED" : "TIMED_OUT";
+    if (missing.includes(a)) d.agents[a] = d.taskState === "FAILED" ? "FAILED" : "TIMED_OUT";
+    else if ((d.agents[a] === "WAITING" || d.agents[a] === "PROCESSING") && closed) d.agents[a] = d.taskState === "FAILED" ? "FAILED" : "TIMED_OUT";
   }
   return d;
 }

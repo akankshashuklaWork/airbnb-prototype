@@ -46,6 +46,27 @@ describe("buildDebate", () => {
     expect(agents).toEqual({ parser: "COMPLETED", matcher: "COMPLETED", risk: "COMPLETED", value: "TIMED_OUT", auditor: "COMPLETED", chair: "COMPLETED" });
   });
 
+  it("keeps challenged agents processing until all of their challenge responses arrive", () => {
+    const messages = [
+      msg("debate.round.0.opinion", 3, { agent: "risk", top1: "p2", confidence: 0.6, reasons: [] }),
+      msg("debate.round.1.challenge", 4, { challenge_id: "c1", to_agent: "risk" }),
+      msg("debate.round.1.challenge", 5, { challenge_id: "c2", to_agent: "risk" }),
+      msg("debate.round.2.response", 6, { challenge_id: "c1", agent: "risk", answer: "first" }),
+    ];
+    expect(buildDebate(messages, []).agents.risk).toBe("PROCESSING");
+    expect(buildDebate([...messages, msg("debate.round.2.response", 7, { challenge_id: "c2", agent: "risk", answer: "second" })], []).agents.risk).toBe("COMPLETED");
+  });
+
+  it("closes challenged agents as timed out or failed when the task ends", () => {
+    const messages = [
+      msg("debate.round.0.opinion", 3, { agent: "risk", top1: "p2", confidence: 0.6, reasons: [] }),
+      msg("debate.round.1.challenge", 4, { challenge_id: "c1", to_agent: "risk" }),
+      msg("ai.results.final", 10, { missing_agents: ["risk"] }),
+    ];
+    expect(buildDebate(messages, [change("IN_DEBATE", 3), change("AWAITING_APPROVAL", 10)]).agents.risk).toBe("TIMED_OUT");
+    expect(buildDebate(messages.slice(0, 2), [change("IN_DEBATE", 3), change("FAILED", 60)]).agents.risk).toBe("FAILED");
+  });
+
   it("an agent that has said nothing is waiting", () => {
     expect(buildDebate([], []).agents).toEqual({ parser: "WAITING", matcher: "WAITING", risk: "WAITING", value: "WAITING", auditor: "WAITING", chair: "WAITING" });
     expect(buildDebate([], []).taskState).toBeNull();

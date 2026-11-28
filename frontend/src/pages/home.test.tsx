@@ -85,7 +85,10 @@ describe("Home search", () => {
     expect(screen.getByText("Cabin, 2 guests")).toBeInTheDocument();
     expect(screen.getByText("Available Jan 10 to Jan 12")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Cabin beside trees" })).toHaveAttribute("src", property.images[0].url);
-    expect(screen.queryByRole("link", { name: "San Jose, CA" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "San Jose, CA" })).toHaveAttribute(
+      "href",
+      "/property/property-1?check_in=2099-01-10&check_out=2099-01-12&guests=2",
+    );
     await waitFor(() => expect(log.calls.some((call) =>
       call.path === "/properties/search" &&
       call.body.city === "San Jose" &&
