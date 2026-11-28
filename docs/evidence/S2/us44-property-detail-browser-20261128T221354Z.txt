@@ -1,0 +1,69 @@
+# US-44 property detail: real-browser run (headless Chrome) of the head of PR #93 (commit 6a0d6e9, not yet on main) on a Vite dev server :5174, real property-service :8002, real MySQL
+# Run: 20261128T221354Z  Command: cd frontend && BASE_URL=http://127.0.0.1:5174 node e2e/property-detail.e2e.mjs ../docs/evidence/S2/us44
+# REAL = real /properties/get and /properties/availability, read-only. MOCK = controlled response in the browser (the real listings have one photo, a short description and an open calendar).
+# NOT covered: signed-in host card, the save heart, a real multi-photo listing, a screen reader, hover/focus styling, live availability push.
+# Setup note: the dev server's node_modules is a symlink to another checkout, so font files return 403; the script ignores exactly those.
+
+listing: property-571ab022-092b-4634-bccb-ef23af226fda "IT loft" $99.99/night, capacity 2, 1 photo(s); nights 2026-12-19 to 2026-12-22
+
+
+== mobile 375x812
+ok: mobile REAL: title row shows the listing (IT loft)
+ok: mobile REAL: overview, description, amenities, host and reviews sections are present
+ok: mobile REAL: no horizontal page scroll
+ok: axe: no WCAG 2 A/AA violations in the page content on mobile REAL page (25 rules passed, 1 need a human look)
+ok: mobile REAL: fixed bottom bar with the dates and "Check availability" is on screen
+ok: mobile REAL: the sheet shows the real availability answer: available
+ok: axe: no WCAG 2 A/AA violations in the page content on mobile booking sheet (32 rules passed, 2 need a human look)
+ok: mobile REAL: Escape closes the booking sheet and focus returns to the bar button
+ok: mobile REAL: "Request to book" carries the trip into the booking flow (/book/property-571ab022-092b-4634-bccb-ef23af226fda?check_in=2026-12-19&check_out=2026-12-22&guests=2)
+ok: mobile REAL: an unknown listing shows "This stay could not be found"
+ok: mobile MOCK: taken dates show "These dates are unavailable" in the sheet and the request button is disabled
+ok: mobile MOCK: photo opens the lightbox with focus on "Close photos"
+ok: mobile MOCK: ArrowRight moves to the next photo (1 of 6 -> 2 of 6)
+ok: axe: no WCAG 2 A/AA violations in the page content on mobile lightbox (26 rules passed, 1 need a human look)
+ok: mobile MOCK: Tab stays inside the lightbox (12 presses)
+ok: mobile MOCK: Escape closes the lightbox
+ok: mobile: no console or page errors
+
+== tablet 768x1024
+ok: tablet REAL: title row shows the listing (IT loft)
+ok: tablet REAL: overview, description, amenities, host and reviews sections are present
+ok: tablet REAL: no horizontal page scroll
+ok: axe: no WCAG 2 A/AA violations in the page content on tablet REAL page (25 rules passed, 0 need a human look)
+ok: tablet REAL: fixed bottom bar with the dates and "Check availability" is on screen
+ok: tablet REAL: the sheet shows the real availability answer: available
+ok: axe: no WCAG 2 A/AA violations in the page content on tablet booking sheet (32 rules passed, 1 need a human look)
+ok: tablet REAL: Escape closes the booking sheet and focus returns to the bar button
+ok: tablet REAL: "Request to book" carries the trip into the booking flow (/book/property-571ab022-092b-4634-bccb-ef23af226fda?check_in=2026-12-19&check_out=2026-12-22&guests=2)
+ok: tablet REAL: an unknown listing shows "This stay could not be found"
+ok: tablet MOCK: taken dates show "These dates are unavailable" in the sheet and the request button is disabled
+ok: tablet MOCK: photo opens the lightbox with focus on "Close photos"
+ok: tablet MOCK: ArrowRight moves to the next photo (1 of 6 -> 2 of 6)
+ok: axe: no WCAG 2 A/AA violations in the page content on tablet lightbox (26 rules passed, 1 need a human look)
+ok: tablet MOCK: Tab stays inside the lightbox (12 presses)
+ok: tablet MOCK: Escape closes the lightbox
+ok: tablet: no console or page errors
+
+== desktop 1280x800
+ok: desktop REAL: title row shows the listing (IT loft)
+ok: desktop REAL: overview, description, amenities, host and reviews sections are present
+ok: desktop REAL: no horizontal page scroll
+FOUND in the shared header (not US-44): label-content-name-mismatch (serious) x4: button[aria-label="Where: Anywhere"]
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop REAL page (30 rules passed, 0 need a human look, 1 header finding(s) reported above)
+ok: desktop REAL: the real availability answer for the chosen nights says available
+ok: desktop REAL: booking card shows the real availability, the price breakdown and the request button
+ok: desktop REAL: "Request to book" carries the trip into the booking flow (/book/property-571ab022-092b-4634-bccb-ef23af226fda?check_in=2026-12-19&check_out=2026-12-22&guests=2)
+ok: desktop REAL: an unknown listing shows "This stay could not be found"
+ok: desktop MOCK: the booking card sticks near the top while the long page scrolls (card top 112px at scroll 1200, card height 946px)
+FOUND: desktop: while the card is stuck, "Request to book" ends at 1033px but the window is 800px tall (card 946px high), so the button and the bottom of the price breakdown are out of view; REQ-UI-04 asks for them to stay visible
+ok: desktop MOCK: taken dates show "These dates are unavailable" and the request button is disabled
+ok: desktop MOCK: photo opens the lightbox with focus on "Close photos"
+ok: desktop MOCK: ArrowRight moves to the next photo (1 of 6 -> 2 of 6)
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop lightbox (31 rules passed, 1 need a human look, 1 header finding(s) reported above)
+ok: desktop MOCK: Tab stays inside the lightbox (12 presses)
+ok: desktop MOCK: Escape closes the lightbox
+ok: desktop: no console or page errors
+
+50 checks passed; 1 finding(s) on this page and 1 in the shared header reported above
+exit code: 0

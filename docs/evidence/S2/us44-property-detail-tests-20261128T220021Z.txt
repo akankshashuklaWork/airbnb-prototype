@@ -1,0 +1,56 @@
+# US-44 property detail page: type-check and frontend tests on the head of PR #93 (feature/us44-property-detail, commit 6a0d6e9), not yet on main
+# Run: 20261128T220021Z  node v26.3.0  machine: Darwin arm64
+
+$ npx tsc --noEmit -p .
+tsc exit code: 0
+
+$ npx vitest run src/pages/property-detail.test.tsx src/pages/home.test.tsx --reporter=verbose
+
+ RUN  v5.1.0 /private/tmp/pr93/frontend
+
+ ✓ src/pages/property-detail.test.tsx > property detail page > renders the listing overview, available fields, and truthful review summary 53ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > loads public host fields only for a signed-in guest 34ms
+ ✓ src/pages/home.test.tsx > Home search > loads real search rows, date availability, image data, and search parameters 45ms
+ ✓ src/pages/home.test.tsx > Home search > uses category chips to filter results and keeps the selected category in the address 40ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > opens all photos, supports keyboard navigation, and restores focus on close 48ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > uses a generated accessible image when no gallery images exist 9ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > shows a not-found state for a missing property 5ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > retries a property detail request after an API error 20ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > does not allow requests for inactive listings 4ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > checks date availability, estimates the full price, and carries the trip to booking 24ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > disables booking and announces unavailable dates 17ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > retries an availability failure without reloading the property 30ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > opens and closes the mobile booking sheet with focus restoration 31ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > recovers from invalid date parameters without sending an availability request 8ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > rejects guest counts above the listing capacity 8ms
+ ✓ src/pages/home.test.tsx > Home search > loads the next result page and returns to the previous page 58ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > updates the availability check after an overlapping live reservation 25ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > does not call availability for a live event outside the selected stay 15ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > saves for guests and explains the guest-account requirement to visitors 18ms
+ ✓ src/pages/home.test.tsx > Home search > previews and applies price, guest, amenity, rating, sort, and property-type filters 365ms
+ ✓ src/pages/home.test.tsx > Home search > limits the guest stepper and restores focus when the drawer closes 35ms
+ ✓ src/pages/home.test.tsx > Home search > shows skeleton cards while the result request is pending, then shows the empty state 11ms
+ ✓ src/pages/home.test.tsx > Home search > shows a traceable search error and retries the same search 18ms
+ ✓ src/pages/home.test.tsx > Home search > retries loading category and amenity options after a facet request fails 17ms
+ ✓ src/pages/home.test.tsx > Home search > clears filter and date constraints but keeps the destination when there are no results 17ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/home.test.tsx > Home search > persists a guest save through the property-service API 16ms
+ ✓ src/pages/home.test.tsx > Home search > explains why an unsigned visitor cannot save 14ms
+ ✓ src/pages/home.test.tsx > Home search > checks page and drawer accessibility while keeping dialog focus contained 85ms
+ ✓ src/pages/home.test.tsx > Home search > updates the date range from the calendar and previews the selected dates 303ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  14:00:22
+   Duration  1.57s (tests 63%, environment 18%, import 15%, setup 2%, transform 2%)
+
+
+$ npx vitest run (whole suite)
+      Tests  292 passed (292)
+   Start at  14:00:24
+   Duration  4.28s (tests 48%, environment 25%, import 19%, setup 4%, transform 3%)
+
+Environment  jsdom was created 24 times · 7.65s total, 25% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
