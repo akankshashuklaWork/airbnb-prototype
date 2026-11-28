@@ -8,6 +8,7 @@ import { type ApiError, type ApiResult } from "../lib/api";
 import { dateLabel, problem, useThreadLabels, type Thread } from "../messages/data";
 import { Button, ErrorState, Skeleton, StatusPill } from "../ui";
 import { formatUsd } from "../ui/RatingPrice";
+import { GuestActivity } from "./ActivityAnalytics";
 
 const LINK = "inline-flex min-h-11 items-center rounded-md text-accent underline underline-offset-4 hover:text-accent-hover";
 const SECTIONS = ["Upcoming", "History", "Saved", "Messages", "Reviews", "Recommendation activity", "Analytics"];
@@ -54,8 +55,7 @@ function Dashboard({ guestId }: { guestId: string }) {
       row={thread => <ThreadRow key={thread.thread_id} thread={thread} guestId={guestId} />}
       action={<Link className={LINK} to="/messages">Open inbox</Link>} />
     <Panel title="Reviews"><p className="text-ink-2">Your reviews and host replies live with your completed trips.</p><a href="#history" className={`${LINK} mt-3`}>Find a trip in History</a></Panel>
-    <Panel title="Recommendation activity"><p className="text-ink-2">Your recommendation history is not available yet.</p><Link className={`${LINK} mt-3`} to="/assistant">Find a stay with the assistant</Link></Panel>
-    <Panel title="Analytics"><p className="text-ink-2">Your activity charts are not available yet.</p><p className="mt-2 text-small text-ink-2">Booking trends, reservation statuses, saved activity, match scores and recommendation decisions will appear here when activity reporting is ready.</p></Panel>
+    <GuestActivity guestId={guestId} />
   </div>;
 }
 

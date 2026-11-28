@@ -57,7 +57,7 @@ it("keeps successful sections visible and retries only the failed section", asyn
   expect(log.calls.filter(call => call.path === "/bookings/byGuest")).toHaveLength(2);
 });
 
-it("pages each section independently and does not call an unavailable service", async () => {
+it("pages each section independently while analytics reports its own service error", async () => {
   server({ "/bookings/byGuest": body => paged([], body.page, 0), "/threads/byUser": () => paged([]),
     "/properties/saved": body => paged([{ property_id: `place-${body.page}`, title: `Saved page ${body.page}`, city: "San Jose", state: "CA", nightly_price: 100, status: "ACTIVE" }], body.page, 4) });
   mount();
@@ -67,15 +67,16 @@ it("pages each section independently and does not call an unavailable service", 
   expect(screen.queryByText("Saved page 1")).not.toBeInTheDocument();
   expect(region("Saved").getByRole("button", { name: "Next" })).toBeDisabled();
   expect(region("Reviews").getByRole("link", { name: "Find a trip in History" })).toHaveAttribute("href", "#history");
-  expect(region("Recommendation activity").getByText("Your recommendation history is not available yet.")).toBeInTheDocument();
-  expect(region("Analytics").getByText("Your activity charts are not available yet.")).toBeInTheDocument();
-  expect(log.calls.every(call => !/reviews|analytics/.test(call.path))).toBe(true);
+  expect(region("Recommendation activity").getByText(/Individual recommendation history is not available yet/)).toBeInTheDocument();
+  expect(await region("Analytics").findByText("Activity is unavailable")).toBeInTheDocument();
+  expect(log.calls.every(call => !/reviews/.test(call.path))).toBe(true);
 });
 
 it("clears the previous guest's data and ignores their late responses after switching accounts", async () => {
   let finishOld!: (response: Response) => void;
   vi.stubGlobal("fetch", vi.fn(async (path: string, options: RequestInit) => {
-    const body = JSON.parse(String(options.body));
+    const body = options.body ? JSON.parse(String(options.body)) : {};
+    if (path.startsWith("/analytics/")) return new Response(JSON.stringify({ error: { message: "Activity unavailable" } }), { status: 503 });
     if (path === "/auth/login") return new Response(JSON.stringify({ data: { token: "new", expires_in: 3600, user: { id: "guest-2", role: "guest" } } }));
     if (path === "/properties/saved") return new Response(JSON.stringify({ data: (options.headers as Record<string, string>).Authorization === "Bearer tok" ? [{ property_id: "private-place", title: "Previous guest’s saved place", city: "San Jose", state: "CA", nightly_price: 120, status: "ACTIVE" }] : [] }));
     if (path === "/bookings/byGuest" && body.guest_id === "guest-1" && body.upcoming) return new Promise<Response>(resolve => { finishOld = resolve; });

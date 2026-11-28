@@ -9,7 +9,7 @@ export function server(routes: Record<string, Handler>) {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (path: string, init: RequestInit) => {
-      const body = JSON.parse(String(init.body));
+      const body = init.body === undefined ? {} : JSON.parse(String(init.body));
       log.calls.push({ path, body });
       const handler = routes[path];
       const out = handler ? handler(body) : { status: 404, body: { error: { code: "NOT_FOUND", message: "nope" } } };
