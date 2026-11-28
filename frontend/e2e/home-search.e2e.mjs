@@ -1,5 +1,5 @@
 // US-43 real-browser check of the home page at 3 widths against the real property-service (real MySQL data).
-//   BASE_URL (default http://127.0.0.1:5173)   node frontend/e2e/home-search.e2e.mjs <screenshot folder>
+//   BASE_URL (default http://127.0.0.1:5173)   (from frontend/) npm run e2e:home -- <screenshot folder>
 // Needs: property-service on :8002 and the Vite dev server (frontend/) on :5173. Read-only: it only searches.
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
