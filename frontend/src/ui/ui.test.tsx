@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { configureAxe } from "vitest-axe";
 import { DesignShowcase } from "../pages/DesignShowcase";
@@ -141,6 +141,13 @@ describe("PropertyCard", () => {
   it("offers removal when already saved", () => {
     render(<PropertyCard {...props} saved onToggleSave={() => undefined} />);
     expect(screen.getByRole("button", { name: "Remove Sunny 1BR from saved" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("uses a generated fallback when a listing image cannot load", () => {
+    render(<PropertyCard {...props} imageUrl="https://images.example.test/broken.jpg" saved={false} onToggleSave={() => undefined} />);
+    const image = screen.getByRole("img", { name: "Photo of Sunny 1BR" });
+    fireEvent.error(image);
+    expect(image.getAttribute("src")).toContain("data:image/svg+xml");
   });
 });
 
