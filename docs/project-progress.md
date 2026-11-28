@@ -109,6 +109,8 @@ Both self-only dashboard APIs and their frontend panels are implemented on `feat
 
 Prior verification: 119 analytics/API-contract tests and a real HTTP/Kafka/MySQL/Mongo journey passed; a booking reached the browser in 1.315 seconds. The [integration test](../tests/integration/test_activity_pipeline.py) uses independent accounts and checks outages; [browser checks](../frontend/e2e/activity.e2e.mjs) use controlled data for layout, keyboard access and accessibility. Raw evidence and design notes remain outside Git at the owner's request. Matcher observations and full guest-wide review/task history remain dependent on their producers/query contracts. Publication does not imply merge.
 
+Fresh US-08 verification against current main on 2026-11-28: 119 analytics/API-contract tests and 287 frontend tests passed; typecheck/build, lint and five controlled desktop/mobile browser states passed. The real integration checked two independent accounts, authorization and dependency outages; the new booking was visible in analytics after 1.072 seconds.
+
 ## Story to slice (use the slice number in branch names)
 
 Branch names use the **slice** (S1 to S16 above), not the story number. Derived from the tracker's requirement IDs and owners;
