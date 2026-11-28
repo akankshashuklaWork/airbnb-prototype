@@ -1,11 +1,12 @@
 """US-15 search cache rules with the in-memory repository and a stand-in Redis (no Docker needed).
 The same flows against real MySQL + real Redis are in tests/integration/test_search_cache.py (run by CI).
 """
+import sys
 import time
 
 import jwt
 import pytest
-from app.cache import SearchCache, city_slot
+from app.cache import SearchCache, city_slot, connect_redis
 from app.config import Settings
 from app.main import create_property_app
 from app.repository.memory import InMemoryPropertyRepository
@@ -118,6 +119,31 @@ def test_create_delete_and_availability_changes_invalidate(env):
     assert cache == "MISS" and pid not in [p for p, _ in rows]
 
 
+def test_a_booking_reserve_and_release_invalidate_dated_searches(env):
+    """The booking worker holds nights with RESERVE and frees them with RELEASE. A dated search must follow at once:
+    a listing whose nights were just taken must not be offered from the cache."""
+    client, _, _ = env
+    pid = create(client)["property_id"]
+    dates = {"city": "San Jose", "check_in": "2030-03-10", "check_out": "2030-03-13"}
+    assert search(client, **dates)[0] == "MISS"
+    cache, rows, _ = search(client, **dates)
+    assert cache == "HIT" and pid in [p for p, _ in rows]  # warm: the listing is offered for those dates
+
+    service = token("booking-service", "service")
+    held = client.post("/properties/availability", headers=service, json={
+        "property_id": pid, "action": "RESERVE", "start_date": "2030-03-10", "end_date": "2030-03-13",
+        "reservation_id": "res-cache-1"})
+    assert held.status_code < 300, held.text
+    cache, rows, _ = search(client, **dates)
+    assert cache == "MISS" and pid not in [p for p, _ in rows]  # taken: gone from the very next search
+
+    freed = client.post("/properties/availability", headers=service, json={
+        "property_id": pid, "action": "RELEASE", "reservation_id": "res-cache-1"})
+    assert freed.status_code < 300, freed.text
+    cache, rows, _ = search(client, **dates)
+    assert cache == "MISS" and pid in [p for p, _ in rows]  # released: offered again
+
+
 def test_a_change_in_one_city_keeps_the_other_citys_cache(env):
     client, _, _ = env
     sj = create(client)["property_id"]
@@ -175,6 +201,12 @@ def test_a_failed_invalidation_bypasses_the_cache_for_a_full_ttl(env):
     assert search(client, city="San Jose")[:2] == ("BYPASS", [(pid, 300.0)])
     clock.now += 31
     assert search(client, city="San Jose")[0] in ("MISS", "HIT")
+
+
+def test_a_missing_redis_library_means_no_cache_not_a_crash(monkeypatch):
+    """`app.main` builds the app on import: a machine that has not run `make venv` since this PR must still start."""
+    monkeypatch.setitem(sys.modules, "redis", None)  # makes `import redis` fail
+    assert connect_redis("redis://127.0.0.1:6380/0", 0.05) is None
 
 
 def test_no_redis_configured_means_bypass_and_writes_still_work():

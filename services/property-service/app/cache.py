@@ -104,9 +104,15 @@ _FAILED = object()
 def connect_redis(url: str | None, timeout: float) -> RedisLike | None:
     if not url:
         return None
-    import redis  # lazy: importing the service needs no Redis library
-    from redis.backoff import NoBackoff
-    from redis.retry import Retry
+    try:
+        import redis  # lazy: importing the service needs no Redis library
+        from redis.backoff import NoBackoff
+        from redis.retry import Retry
+    except ImportError:
+        # `app.main` builds the app when it is imported, so a missing library must not crash the service (or every test
+        # import): run without a cache, as if REDIS_URL were empty, and say so. `make venv` installs it.
+        log.warning("the redis library is not installed (run `make venv`); search runs without the cache")
+        return None
 
     # No retries: redis-py's default retry with backoff turned one refused connection into a 4.3 s wait (measured).
     # The breaker above is the retry policy; a search must never wait for Redis longer than the timeout.
