@@ -96,3 +96,14 @@ table is not changed), 100 times each: `index_impact.csv` (p50, p95) and `index_
 for every case). Remember to `--clean` afterwards: the synthetic listings are ACTIVE and would show up in searches.
 This is separate SQL query-level evidence. Its projections, pagination and historical dataset differ
 from the HTTP benchmark, so do not combine them into a same-workload three-way cache comparison.
+
+### Cache comparison after US-15 part 1 (2026-11-28)
+
+A fresh read-only comparison used the same 185 active listings, five fixed query patterns, separate single-worker APIs, local MySQL, and dedicated Redis 7.4. Each load level ran for five seconds. Catalog fingerprints and every response matched, with zero errors across all four runs.
+
+| Concurrent users | Uncached p95 | Cached p95 | Uncached requests/s | Cached requests/s | Cache hit ratio |
+|---|---:|---:|---:|---:|---:|
+| 1 | 15.32 ms | 3.16 ms | 99.31 | 506.91 | 100% |
+| 5 | 22.01 ms | 6.31 ms | 292.07 | 1168.36 | 99.91% |
+
+These short local measurements validate the runner and comparison; they are not production capacity estimates. CPU/RSS samples cover only the supplied API process. Raw CSV, logs and graphs remain outside Git at the owner's request. The Kafka invalidator's end-to-end cost and a common-workload no-index comparison remain follow-ups; the older index experiment is not combined into these figures.
