@@ -16,7 +16,7 @@ Let anyone, signed in or not, browse and narrow the stays: pick a category chip,
 * **Bad links are handled, not sent.** An address with a price outside $0 to $10,000, a minimum above the maximum, a rating outside 0 to 5, more than 16 amenities, an unknown sort or an impossible date shows an alert ("This search link contains invalid filters. Clear the filters and try again.") and sends no search. The alert has a "Clear search filters" button.
 * **Page size 20.** A page number past the last page is replaced by the last page. "Previous", "Next" and "Page n of m" appear only when there are more than 20 results.
 * **Saving needs a guest.** The heart on a card calls `/properties/save`. A visitor gets a toast "Log in to save stays"; a signed-in host gets "Guest account required". While a save is in flight the heart is disabled; a failure shows an error toast with the trace id.
-* **Cards do not open a listing yet.** See section 8.
+* **Cards open the listing.** The city line of a card is a link to `/property/<id>`, carrying the searched dates and guests (US-44, `docs/ui-pages/property-detail.md`).
 * **Photos.** The card shows the listing's first image with its alt text; if it does not load, or there is none, a generated placeholder is used. No Airbnb photos or copy.
 * **A slow search ends.** A search or facets request that takes longer than 20 seconds becomes "Loading took too long. Please try again." with a retry.
 
@@ -56,4 +56,4 @@ One `h1`. The count line and the drawer footer are polite live regions; the inva
 * The previous results disappear while a new search loads (skeletons); keeping them visible during a refresh, as the host console does, would feel smoother.
 * REQ-UI-03 also asks for card hover and focus states. The browser run did not check them (the component tests cover the card's accessible names only).
 * There is no `favicon.ico`, so the browser logs a 404 for it on every page.
-* The cards are not links yet. `Home` passes no `href` to `PropertyCard`, so the city line is plain text and a guest cannot open a listing from the results. The US-44 pull request (#93, the listing detail page) adds the `href`; until it merges the search-to-booking journey is broken in the UI.
+* (Closed by US-44.) The cards were plain text until the listing page existed; they now link to it.
