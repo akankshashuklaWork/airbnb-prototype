@@ -9,6 +9,7 @@ import { FilterDrawer } from "../search/FilterDrawer";
 import { EMPTY, readSearch, type Search } from "../search/params";
 import type { PropertySearchRow, SearchFacets } from "../search/searchData";
 import { usePropertyFacets, usePropertySearch } from "../search/useSearchRequest";
+import { propertyDetailHref } from "../property/detailData";
 
 function titleCase(value: string): string {
   return value.toLowerCase().replace(/(^|[_\s])\w/g, (letter) => letter.toUpperCase()).replaceAll("_", " ");
@@ -229,6 +230,7 @@ export function Home() {
                     saved={savedOverrides[property.property_id] ?? property.saved ?? false}
                     savePending={!!saving[property.property_id]}
                     onToggleSave={toggleSaved}
+                    href={propertyDetailHref(property.property_id, search)}
                   />
                 </li>
               ))}

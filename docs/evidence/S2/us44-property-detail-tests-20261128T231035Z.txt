@@ -1,0 +1,61 @@
+# US-44 property detail page: type-check, build and frontend tests on feature/us44-property-detail (commit 0c0cbf4, PR #93, after the review fixes)
+# Run: 20261128T231035Z  node v26.3.0  machine: Darwin arm64
+
+$ npx tsc --noEmit -p .
+tsc exit code: 0
+
+$ npx vitest run src/pages/property-detail.test.tsx --reporter=verbose
+
+ RUN  v5.1.0 /private/tmp/pr93/frontend
+
+ ✓ src/pages/property-detail.test.tsx > property detail page > renders the listing overview, available fields, and truthful review summary 53ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > loads public host fields only for a signed-in guest 32ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > opens all photos, supports keyboard navigation, and restores focus on close 43ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > uses a generated accessible image when no gallery images exist 10ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > shows a not-found state for a missing property 4ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > retries a property detail request after an API error 18ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > does not allow requests for inactive listings 3ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > checks date availability, estimates the full price, and carries the trip to booking 23ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > disables booking and announces unavailable dates 15ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > retries an availability failure without reloading the property 27ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > opens and closes the mobile booking sheet with focus restoration 29ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > recovers from invalid date parameters without sending an availability request 8ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > rejects guest counts above the listing capacity 7ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > updates the availability check after an overlapping live reservation 22ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > does not call availability for a live event outside the selected stay 16ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > saves for guests and explains the guest-account requirement to visitors 17ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/property-detail.test.tsx > property detail page > has no accessibility violations on the page, with the lightbox open, or in the booking sheet 135ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > keeps the status, price breakdown and request button outside the scrolling part of the desktop card 12ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > lays the desktop gallery out so 1 photo(s) fill the whole width 10ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > lays the desktop gallery out so 2 photo(s) fill the whole width 9ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > lays the desktop gallery out so 3 photo(s) fill the whole width 8ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > lays the desktop gallery out so 4 photo(s) fill the whole width 8ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > lays the desktop gallery out so 6 photo(s) fill the whole width 7ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > shows a stay the guest already saved as saved, finding it on a later page of the saved list 15ms
+ ✓ src/pages/property-detail.test.tsx > property detail page > leaves the heart as Save when the stay is not in the saved list or the list cannot be read 24ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  15:10:36
+   Duration  1.10s (tests 55%, import 23%, environment 17%, setup 2%, transform 2%)
+
+
+$ npx vitest run (whole suite)
+ Test Files  24 passed (24)
+      Tests  301 passed (301)
+   Start at  15:10:38
+   Duration  4.30s (tests 48%, environment 24%, import 20%, setup 4%, transform 3%)
+
+    Isolate  24 workers spawned · ~421ms startup each (spawn + environment, per file)
+             at least ~356ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+$ npm run build
+build exit code: 0
+dist/assets/inter-latin-ext-500-normal-BxGbmqWO.woff       48.49 kB
+dist/assets/inter-latin-ext-600-normal-CIVaiw4L.woff       48.66 kB
+dist/assets/index-Cm_-Olvq.css                             44.38 kB │ gzip:   8.82 kB
+dist/assets/index-lcK6YIhW.js                             450.94 kB │ gzip: 136.35 kB
+
+✓ built in 160ms
