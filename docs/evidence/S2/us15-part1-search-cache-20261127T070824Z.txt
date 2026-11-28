@@ -1,6 +1,6 @@
 # US-15 part 1 — Redis cache-aside for /properties/search with namespace-version invalidation (REQ-CACHE-01..03, ADR-006)
 # Run: 2026-11-27T07:08:24Z  MySQL: 8.0.46-0ubuntu0.24.04.5  Redis: redis_version:7.0.15
-# Environment: Claude's Linux workspace, native mysqld on 127.0.0.1:3307 and redis-server on 127.0.0.1:6380 (not docker compose;
+# Environment: Linux test machine, native mysqld on 127.0.0.1:3307 and redis-server on 127.0.0.1:6380 (not docker compose;
 #   same ports, schema and DB user). REDIS_URL default redis://127.0.0.1:6380/0, 50 ms timeout, TTL 60 s.
 
 ## Real MySQL + real Redis: python -m pytest tests/integration/test_search_cache.py -v -s
