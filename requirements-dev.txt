@@ -15,6 +15,9 @@ bcrypt>=4.2
 PyJWT>=2.9
 PyMySQL>=1.1
 
+# property-service search cache (US-15)
+redis>=5.0
+
 # analytics-service and ai-service (S12, S15)
 pymongo>=4.8
 # the WebSocket stream (uvicorn needs a websocket library to serve one)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import time
 import uuid
+from dataclasses import asdict
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any, get_args
@@ -10,6 +11,7 @@ from typing import Any, get_args
 from api_contract import ApiError, ErrorCode
 from event_contracts import make_envelope, message_key, validate_envelope
 
+from ..cache import SearchCache
 from ..models.property import Amenity, Property, PropertyCreate, PropertyUpdate
 from ..models.search import FacetsRequest, SearchCriteria, SearchRequest
 from ..repository.base import OutboxEvent, PropertyRepository, StaleVersion
@@ -42,8 +44,9 @@ def property_updated_event(before: Property | None, after: Property, changed: li
 
 
 class ListingService:
-    def __init__(self, repo: PropertyRepository) -> None:
+    def __init__(self, repo: PropertyRepository, cache: SearchCache | None = None) -> None:
         self.repo = repo
+        self.cache = cache or SearchCache(None)  # no Redis configured: every search is BYPASS
 
     def create(self, actor: Claims, data: PropertyCreate, trace_id: str) -> dict[str, Any]:
         self._require_host(actor)
@@ -53,6 +56,7 @@ class ListingService:
         # A create also emits property.updated (row_version 1) so search caches and dashboards learn about new listings.
         event = property_updated_event(None, prop, sorted(fields), actor, trace_id)
         self.repo.create_property(prop, event)
+        self.cache.invalidate(prop.city)  # after the commit (ADR-006)
         return prop.to_response()
 
     def get(self, property_id: str) -> dict[str, Any]:
@@ -74,15 +78,28 @@ class ListingService:
             statuses=statuses, sort=req.sort, limit=req.page_size, offset=(req.page - 1) * req.page_size,
         )
         started = time.perf_counter()
+        # A host's own-listings view (host_id) shows drafts and must be exact: it never uses the cache.
+        key = self.cache.key_for(req.city, asdict(criteria)) if req.host_id is None else None  # namespace BEFORE MySQL
+        if key is not None and (hit := self.cache.get(key)) is not None:
+            return self._mark_saved(actor, hit["rows"]), hit["total"], self._meta("HIT", started)
         props, total = self.repo.search(criteria)
-        took_ms = round((time.perf_counter() - started) * 1000, 1)
         rows = [self._search_row(p, req) for p in props]
-        if actor is not None and actor.role == "guest" and rows:  # spec: `saved` flag when a guest token is sent
-            mine = self.repo.saved_among(actor.sub, [r["property_id"] for r in rows])
-            for r in rows:
-                r["saved"] = r["property_id"] in mine
-        # No cache yet: every search goes to MySQL, so the honest value is BYPASS. US-15 adds HIT/MISS.
-        return rows, total, {"cache": "BYPASS", "took_ms": took_ms, "strategy": "mysql_indexed"}
+        if key is None:
+            return self._mark_saved(actor, rows), total, self._meta("BYPASS", started)
+        self.cache.put(key, {"rows": rows, "total": total})  # stored WITHOUT the per-guest saved flag
+        return self._mark_saved(actor, rows), total, self._meta("MISS", started)
+
+    def _mark_saved(self, actor: Claims | None, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Spec: a `saved` flag when a guest token is sent. Added after the cache, so one guest's flags never leak."""
+        if actor is None or actor.role != "guest" or not rows:
+            return rows
+        mine = self.repo.saved_among(actor.sub, [r["property_id"] for r in rows])
+        return [{**r, "saved": r["property_id"] in mine} for r in rows]
+
+    @staticmethod
+    def _meta(cache: str, started: float) -> dict[str, Any]:
+        return {"cache": cache, "took_ms": round((time.perf_counter() - started) * 1000, 1),
+                "strategy": "mysql_indexed" if cache == "BYPASS" else "cached"}
 
     def facets(self, req: FacetsRequest) -> dict[str, Any]:
         """Public. The guest's typed text narrows the lists; the amenity vocabulary is always the whole one."""
@@ -121,7 +138,10 @@ class ListingService:
 
     def _write(self, actor: Claims, property_id: str, changes: dict[str, Any], expected: int | None,
                trace_id: str) -> Property:
+        cities: set[str] = set()
+
         def make_event(before: Property, after: Property) -> OutboxEvent:
+            cities.update((before.city, after.city))  # a listing moved to another city leaves both caches
             return property_updated_event(before, after, sorted(changes), actor, trace_id)
 
         try:
@@ -131,6 +151,7 @@ class ListingService:
                                     {"current_version": exc.current_version}) from exc
         if updated is None:  # deleted between the ownership check and the write
             raise self._not_found(property_id)
+        self.cache.invalidate(*cities)  # after the commit (ADR-006)
         return updated
 
     def _load(self, property_id: str) -> Property:

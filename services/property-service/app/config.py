@@ -14,6 +14,9 @@ class Settings:
     mysql_port: int = 3307
     mysql_user: str = "property_svc"
     mysql_password: str = "dev_property_pw"
+    redis_url: str = "redis://127.0.0.1:6380/0"  # compose maps Redis to 6380; set REDIS_URL="" to run without a cache
+    redis_timeout: float = 0.05  # 50 ms per call (ADR-006): a slow Redis must not slow search down
+    search_cache_ttl: int = 60
 
 
 def load_settings() -> Settings:
@@ -23,4 +26,7 @@ def load_settings() -> Settings:
         mysql_host=env.get("MYSQL_HOST", Settings.mysql_host),
         mysql_port=int(env.get("MYSQL_PORT", Settings.mysql_port)),
         mysql_password=env.get("PROPERTY_DB_PASSWORD", Settings.mysql_password),
+        redis_url=env.get("REDIS_URL", Settings.redis_url),
+        redis_timeout=float(env.get("REDIS_TIMEOUT_SECONDS", Settings.redis_timeout)),
+        search_cache_ttl=int(env.get("SEARCH_CACHE_TTL_SECONDS", Settings.search_cache_ttl)),
     )

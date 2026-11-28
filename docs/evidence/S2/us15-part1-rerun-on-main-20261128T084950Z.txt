@@ -1,0 +1,14 @@
+# US-15 part 1 re-run by P3 on 2026-11-28 on the branch merged with main (after the review fixes), real MySQL 8 and Redis 7 from docker compose
+
+$ pytest services/property-service/tests   (no redis library installed: the service must still load)
+154 passed, 1 warning in 6.06s
+
+$ pytest tests/integration/test_search_cache.py -s   (real MySQL + real Redis; redis library from a temporary folder)
+6636 reads during 100 updates: 5828 HIT, 808 MISS, 0 stale
+20 searches with Redis down: 125 ms in total, 6 ms each
+3 passed in 5.91s
+
+# Deliberate bugs, one at a time (each must make tests fail):
+- availability changes (BLOCK, RESERVE, RELEASE) no longer invalidate: 2 failed (test_create_delete_and_availability_changes_invalidate, test_a_booking_reserve_and_release_invalidate_dated_searches)
+- invalidation switched off in cache.py: the integration race test and the miss/hit/price test fail (a cached price of 100 returned after the update to 175)
+- the old cache.py (hard import of redis): property-service tests fail to load when the library is missing
