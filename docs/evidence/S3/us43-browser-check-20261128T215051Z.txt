@@ -1,0 +1,46 @@
+# US-43 real-browser check: Chrome (headless) against Vite dev server :5173 + real property-service :8002 + real MySQL (1780 listings, load-test data)
+# Run: 20261128T215051Z  main 3895350  Command: cd frontend && node e2e/home-search.e2e.mjs ../docs/evidence/S3/us43
+# Not covered: signed-in save heart, the date picker inside the drawer, the price sliders, screen reader. /favicon.ico is a 404 on every page (no favicon file), ignored by the script.
+
+
+== mobile 375x812
+ok: mobile: results load (20 cards, "1780 stays")
+ok: mobile: no horizontal page scroll
+ok: mobile: category chip "Loft" writes the address (?property_type=LOFT)
+ok: mobile: drawer opens with focus on "Close filters"
+ok: mobile: Escape closes the drawer and focus returns to Filters
+ok: mobile: amenity "Wifi" + price low-to-high applied (?amenities=wifi&sort=price_asc; 1780 stays -> 225 stays; prices on page 1: 50, 50, 50, 50, 50, 50, 50, 50, 55, 55, 55, 55, 55, 55, 55, 55, 70, 70, 70, 70)
+ok: mobile: Filters button shows the count (Filters (2): amenity + sort)
+ok: mobile: reload keeps the filters
+ok: mobile: empty state for a city with no stays
+ok: mobile: invalid filter link shows an alert (This search link contains invalid filters. Clear the filters and try again.)
+ok: mobile: no console or page errors
+
+== tablet 768x1024
+ok: tablet: results load (20 cards, "1780 stays")
+ok: tablet: no horizontal page scroll
+ok: tablet: category chip "Loft" writes the address (?property_type=LOFT)
+ok: tablet: drawer opens with focus on "Close filters"
+ok: tablet: Escape closes the drawer and focus returns to Filters
+ok: tablet: amenity "Wifi" + price low-to-high applied (?amenities=wifi&sort=price_asc; 1780 stays -> 225 stays; prices on page 1: 50, 50, 50, 50, 50, 50, 50, 50, 55, 55, 55, 55, 55, 55, 55, 55, 70, 70, 70, 70)
+ok: tablet: Filters button shows the count (Filters (2): amenity + sort)
+ok: tablet: reload keeps the filters
+ok: tablet: empty state for a city with no stays
+ok: tablet: invalid filter link shows an alert (This search link contains invalid filters. Clear the filters and try again.)
+ok: tablet: no console or page errors
+
+== desktop 1280x800
+ok: desktop: results load (20 cards, "1780 stays")
+ok: desktop: no horizontal page scroll
+ok: desktop: category chip "Loft" writes the address (?property_type=LOFT)
+ok: desktop: drawer opens with focus on "Close filters"
+ok: desktop: Escape closes the drawer and focus returns to Filters
+ok: desktop: amenity "Wifi" + price low-to-high applied (?amenities=wifi&sort=price_asc; 1780 stays -> 225 stays; prices on page 1: 50, 50, 50, 50, 50, 50, 50, 50, 55, 55, 55, 55, 55, 55, 55, 55, 70, 70, 70, 70)
+ok: desktop: Filters button shows the count (Filters (2): amenity + sort)
+ok: desktop: reload keeps the filters
+ok: desktop: empty state for a city with no stays
+ok: desktop: invalid filter link shows an alert (This search link contains invalid filters. Clear the filters and try again.)
+ok: desktop: no console or page errors
+
+33 checks passed
+exit code: 0
