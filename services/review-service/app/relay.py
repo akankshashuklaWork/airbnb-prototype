@@ -10,7 +10,8 @@ class Relay:
     def run_once(self):
         count = 0
         pending = {"$or": [{f"outbox.{slot}.published": False} for slot in ("created", "responded")]}
-        for review in self.store.reviews.find(pending).sort("created_datetime", 1).limit(100):
+        projection = {"_id": 0, "review_id": 1, "outbox": 1}
+        for review in self.store.reviews.find(pending, projection).sort("created_datetime", 1).limit(100):
             for slot in ("created", "responded"):
                 item = review.get("outbox", {}).get(slot)
                 if not item or item["published"]:

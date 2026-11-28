@@ -99,27 +99,20 @@ class MongoStore:
     def by_property(self, body):
         query = {"property_id": body.property_id}
         filtered = {"rating": {"$gte": body.min_rating}} if body.min_rating is not None else {}
-        result = next(
-            self.reviews.aggregate(
-                [
-                    {"$match": query},
-                    {
-                        "$facet": {
-                            "summary": [{"$group": {"_id": None, "count": {"$sum": 1}, "average": {"$avg": "$rating"}}}],
-                            "total": [{"$match": filtered}, {"$count": "count"}],
-                            "rows": [
-                                {"$match": filtered},
-                                {"$sort": {"created_datetime": -1, "review_id": 1}},
-                                {"$skip": (body.page - 1) * body.page_size},
-                                {"$limit": body.page_size},
-                                {"$project": {"_id": 0, **dict.fromkeys(REVIEW_FIELDS, 1)}},
-                            ],
-                        }
-                    },
-                ]
-            )
-        )
+        facets = {
+            "summary": [{"$group": {"_id": None, "count": {"$sum": 1}, "average": {"$avg": "$rating"}}}],
+            "rows": [
+                {"$match": filtered},
+                {"$sort": {"created_datetime": -1, "review_id": 1}},
+                {"$skip": (body.page - 1) * body.page_size},
+                {"$limit": body.page_size},
+                {"$project": {"_id": 0, **dict.fromkeys(REVIEW_FIELDS, 1)}},
+            ],
+        }
+        if filtered:
+            facets["total"] = [{"$match": filtered}, {"$count": "count"}]
+        result = next(self.reviews.aggregate([{"$match": query}, {"$facet": facets}]))
         summary = result["summary"][0] if result["summary"] else {"count": 0, "average": 0}
         summary.pop("_id", None)
-        total = result["total"][0]["count"] if result["total"] else 0
+        total = (result["total"][0]["count"] if result["total"] else 0) if filtered else summary["count"]
         return result["rows"], total, summary
