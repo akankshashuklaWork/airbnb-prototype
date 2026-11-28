@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from ..harness.runner import Context, Output
-from .pool_access import PoolReader, eligible_candidates, load_pool, requested_amenities
+from .pool_access import PoolReader, eligible_candidates, factors_sum_check, load_pool, requested_amenities
 
 WEIGHTS = {"rating_price_ratio": 0.50, "amenity_extras": 0.30, "review_confidence": 0.20}
 
@@ -41,6 +41,7 @@ class ValueAgent:
         ranking.sort(key=lambda item: (-item["score"], item["property_id"]))
         ranking = ranking[:10]
         top = ranking[0]
+        check = factors_sum_check(ranking)
         return [Output("debate.round.0.opinion", {
             "round": 0,
             "agent": self.name,
@@ -55,11 +56,7 @@ class ValueAgent:
             "confidence": top["score"],
             "reflection": {
                 "cycles": 0,
-                "checks": [{
-                    "name": "weighted_factors_sum_to_score",
-                    "passed": True,
-                    "note": "The rounded contributions sum to each ranking score.",
-                }],
-                "action": "KEEP",
+                "checks": [check],
+                "action": "KEEP" if check["passed"] else "REJECT",
             },
         })]

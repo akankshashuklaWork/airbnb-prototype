@@ -155,3 +155,14 @@ def _number(value: Any, label: str, minimum: float, maximum: float | None) -> fl
     if not isfinite(number) or number < minimum or maximum is not None and number > maximum:
         raise PermanentError(f"{label} is outside its valid range")
     return number
+
+
+def factors_sum_check(ranking: list[dict[str, Any]]) -> dict[str, Any]:
+    """The reflection check for a ranking: every property's factors really add up to its score (to 6 decimals)."""
+    passed = all(abs(sum(item["factors"].values()) - item["score"]) <= 0.000001 for item in ranking)
+    return {
+        "name": "weighted_factors_sum_to_score",
+        "passed": passed,
+        "note": ("The rounded contributions sum to each ranking score." if passed
+                 else "At least one ranking score differs from the sum of its factors."),
+    }
