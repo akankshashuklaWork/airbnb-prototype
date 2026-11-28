@@ -14,6 +14,16 @@ interface Props {
   images: GalleryImage[];
 }
 
+/** How much of the 4 by 2 desktop grid a tile takes, so that 1 to 5 photos always fill the whole width. */
+function tileSpan(index: number, count: number): string {
+  if (count === 1) return "col-span-4 row-span-2";
+  if (count === 2) return "col-span-2 row-span-2";
+  if (index === 0) return "col-span-2 row-span-2";
+  if (count === 3) return "col-span-2 row-span-1";
+  if (count === 4 && index === 1) return "col-span-2 row-span-1";
+  return "col-span-1 row-span-1";
+}
+
 export function PropertyGallery({ propertyId, title, images }: Props) {
   const pictures = images.length ? images.slice(0, 20) : [
     { url: generatedPhoto(propertyId), alt_text: `Illustration of ${title}` },
@@ -148,7 +158,7 @@ export function PropertyGallery({ propertyId, title, images }: Props) {
             key={`${image.url}-${index}`}
             aria-label={`Open photo ${index + 1} of ${pictures.length}`}
             onClick={(event) => show(index, event)}
-            className={index === 0 ? "col-span-2 row-span-2 overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent" : "overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"}
+            className={`${tileSpan(index, Math.min(pictures.length, 5))} overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent`}
           >
             {photo(image, index, "h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]")}
           </button>

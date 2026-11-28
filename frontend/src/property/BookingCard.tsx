@@ -61,6 +61,7 @@ function BookingFields({
   onChange,
   onRetry,
   onBook,
+  pinned = false,
 }: {
   property: PropertyDetail;
   selection: StaySelection;
@@ -71,17 +72,20 @@ function BookingFields({
   onChange: Props["onChange"];
   onRetry: () => void;
   onBook: () => void;
+  /** The sticky desktop card: dates and guests scroll inside it, so the status, price breakdown and request button never leave the window. */
+  pinned?: boolean;
 }) {
   const maxGuests = Math.min(property.capacity, 16);
   const datesValid = Boolean(selection.checkIn && selection.checkOut && !selectionError && !validationError);
   const bookingReady = datesValid && availability.data?.is_available === true && !availability.loading && !availability.error;
 
   return (
-    <div className="space-y-5">
+    <div className={pinned ? "flex max-h-[calc(100vh-11rem)] flex-col gap-5" : "space-y-5"}>
       <div>
         <p className="text-h2 font-semibold">${property.nightly_price} <span className="text-body font-normal text-ink-2">night</span></p>
         <p className="mt-1 text-small text-ink-2">{property.capacity} maximum guests</p>
       </div>
+      <div className={pinned ? "min-h-0 flex-1 space-y-5 overflow-y-auto" : "space-y-5"}>
       <section aria-labelledby="detail-booking-dates" className="space-y-3">
         <h3 id="detail-booking-dates" className="text-body font-semibold">Dates</h3>
         <DateRangePicker
@@ -109,7 +113,9 @@ function BookingFields({
           </div>
         </div>
       </section>
+      </div>
 
+      <div className="space-y-5">
       {selectionError && <p role="alert" className="text-small text-danger">{selectionError}</p>}
       {validationError && <p role="alert" className="text-small text-danger">{validationError}</p>}
       {availability.loading && datesValid && <p role="status" aria-live="polite" className="text-small text-ink-2">Checking availability...</p>}
@@ -135,6 +141,7 @@ function BookingFields({
       {!selection.checkIn || !selection.checkOut ? (
         <p className="text-center text-small text-ink-2">Choose your dates to check availability.</p>
       ) : null}
+      </div>
     </div>
   );
 }
@@ -260,6 +267,7 @@ export function BookingCard({ property, selection, selectionError, onChange }: P
           onChange={onChange}
           onRetry={() => setRetry((value) => value + 1)}
           onBook={book}
+          pinned
         />
       </aside>
 

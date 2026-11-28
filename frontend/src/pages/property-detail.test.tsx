@@ -2,6 +2,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useParams, useSearchParams } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { configureAxe } from "vitest-axe";
 import { AuthProvider } from "../auth/AuthContext";
 import { fail, log, ok, server } from "../test/helpers";
 import { ToastProvider } from "../ui/Toast";
@@ -76,6 +77,8 @@ class TestSocket {
     act(() => this.onmessage?.({ data: JSON.stringify(frame) }));
   }
 }
+
+const axe = configureAxe({ rules: { region: { enabled: false } } });
 
 function BookingDestination() {
   const { propertyId } = useParams();
@@ -351,5 +354,90 @@ describe("property detail page", () => {
     await user.click(await screen.findByRole("button", { name: "Save stay" }));
     expect(await screen.findByText("Log in to save stays")).toBeInTheDocument();
     expect(log.calls.some((call) => call.path === "/properties/save")).toBe(false);
+  });
+  it("has no accessibility violations on the page, with the lightbox open, or in the booking sheet", async () => {
+    const user = userEvent.setup();
+    const { container } = renderDetail("/property/property-1?check_in=2099-03-10&check_out=2099-03-13&guests=2");
+    await screen.findByRole("heading", { name: "Garden cabin", level: 1 });
+    await screen.findAllByText("These dates are available.");
+    expect((await axe(container)).violations).toEqual([]);
+
+    await user.click(screen.getAllByRole("button", { name: "Open photo 1 of 6" })[0]);
+    const dialog = screen.getByRole("dialog", { name: "Photos of Garden cabin" });
+    expect((await axe(dialog)).violations).toEqual([]);
+    await user.keyboard("{Escape}");
+
+    await user.click(screen.getByRole("button", { name: "Check availability" }));
+    expect((await axe(screen.getByRole("dialog", { name: "Booking details" }))).violations).toEqual([]);
+  });
+
+  it("keeps the status, price breakdown and request button outside the scrolling part of the desktop card", async () => {
+    renderDetail("/property/property-1?check_in=2099-03-10&check_out=2099-03-13&guests=2");
+    const card = await screen.findByRole("complementary", { name: "Booking" });
+    expect(await within(card).findByText("These dates are available.")).toBeInTheDocument();
+    const scrolling = within(card).getByRole("heading", { name: "Dates" }).closest(".overflow-y-auto");
+    expect(scrolling).not.toBeNull();
+    expect(scrolling).toContainElement(within(card).getByRole("button", { name: "More guests" }));
+    for (const fixed of [within(card).getByText("These dates are available."), within(card).getByRole("button", { name: "Request to book" })]) {
+      expect(scrolling).not.toContainElement(fixed);
+    }
+  });
+
+  it.each([
+    [1, ["col-span-4 row-span-2"]],
+    [2, ["col-span-2 row-span-2", "col-span-2 row-span-2"]],
+    [3, ["col-span-2 row-span-2", "col-span-2 row-span-1", "col-span-2 row-span-1"]],
+    [4, ["col-span-2 row-span-2", "col-span-2 row-span-1", "col-span-1 row-span-1", "col-span-1 row-span-1"]],
+    [6, ["col-span-2 row-span-2", "col-span-1 row-span-1", "col-span-1 row-span-1", "col-span-1 row-span-1", "col-span-1 row-span-1"]],
+  ])("lays the desktop gallery out so %i photo(s) fill the whole width", async (count, spans) => {
+    server({
+      "/properties/get": () => ok({ ...property, images: property.images.slice(0, count) }),
+      "/properties/availability": () => ok(available),
+    });
+    renderDetail();
+    await screen.findByRole("heading", { name: "Garden cabin", level: 1 });
+    const gallery = screen.getByRole("region", { name: "Property photos" });
+    const tiles = [...gallery.querySelectorAll<HTMLButtonElement>("button.overflow-hidden")];
+    expect(tiles.map((tile) => spans.find((span) => tile.className.includes(span)) ?? "none")).toEqual(spans);
+  });
+
+  it("shows a stay the guest already saved as saved, finding it on a later page of the saved list", async () => {
+    setSession();
+    const others = Array.from({ length: 50 }, (_, index) => ({ property_id: `other-${index}` }));
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ok(available),
+      "/hosts/get": () => ok(host),
+      "/properties/saved": (body: { page: number }) => ({
+        body: { data: body.page === 1 ? others : [{ property_id: "property-1" }], page: { page: body.page, page_size: 50, total: 51 }, trace_id: "trace-t" },
+      }),
+    });
+    renderDetail();
+    const heart = await screen.findByRole("button", { name: "Remove stay from saved" });
+    expect(heart).toHaveAttribute("aria-pressed", "true");
+    expect(log.calls.filter((call) => call.path === "/properties/saved").map((call) => call.body.page)).toEqual([1, 2]);
+  });
+
+  it("leaves the heart as Save when the stay is not in the saved list or the list cannot be read", async () => {
+    setSession();
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ok(available),
+      "/hosts/get": () => ok(host),
+      "/properties/saved": () => ok([]),
+    });
+    const { unmount } = renderDetail();
+    expect(await screen.findByRole("button", { name: "Save stay" })).toHaveAttribute("aria-pressed", "false");
+    await waitFor(() => expect(log.calls.some((call) => call.path === "/properties/saved")).toBe(true));
+    unmount();
+
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ok(available),
+      "/hosts/get": () => ok(host),
+      "/properties/saved": () => fail(500, "INTERNAL", "down"),
+    });
+    renderDetail();
+    expect(await screen.findByRole("button", { name: "Save stay" })).toHaveAttribute("aria-pressed", "false");
   });
 });

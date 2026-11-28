@@ -167,6 +167,32 @@ export function PropertyDetailPage() {
     };
   }, [property?.host_id, property, session?.token, hostRetry]);
 
+  // The listing does not say whether this guest saved it, so look in the guest's saved list (50 a page, at most 20 pages).
+  // If the lookup fails the heart simply stays "Save": pressing it still works.
+  const role = session?.user.role;
+  const propertyKey = property?.property_id;
+  useEffect(() => {
+    setSaved(false);
+    if (!propertyKey || role !== "guest") return;
+    let active = true;
+    const controller = new AbortController();
+    (async () => {
+      for (let page = 1; page <= 20; page += 1) {
+        const result = await post<{ property_id: string }[]>("/properties/saved", { page, page_size: 50 }, { signal: controller.signal });
+        if (!active) return;
+        if (result.data.some((row) => row.property_id === propertyKey)) {
+          setSaved(true);
+          return;
+        }
+        if (page * 50 >= (result.page?.total ?? 0)) return;
+      }
+    })().catch(() => undefined);
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [propertyKey, role, session?.token]);
+
   const updateSelection = (next: StaySelection) => {
     setSelection(next);
     setSelectionError(null);
