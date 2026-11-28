@@ -1,5 +1,3 @@
-/** Turns what the AI stream sends (docs/api-specification.md 9.2) into what the debate screen shows.
- *  Pure: the same messages always give the same screen, whatever order they arrived in. */
 import type { AgentStatus } from "../ui";
 
 export const AGENTS = ["parser", "matcher", "risk", "value", "auditor", "chair"] as const;
@@ -20,10 +18,23 @@ export interface StateChange {
   reason?: string | null;
 }
 
-export interface Opinion { agent: string; top1: string; confidence: number; reasons: string[]; version?: string; at: string }
+export interface RankedProperty { propertyId: string; score: number }
+export interface Opinion { agent: string; top1: string; confidence: number; reasons: string[]; ranking?: RankedProperty[]; version?: string; at: string }
+export interface MissingAgent { agent: string; reason?: string }
 export interface Challenge { id: string; to: string; kind: string; question: string; subject: string; rival?: string; score?: number; at: string }
 export interface Response { challengeId: string; agent: string; answer: string; at: string }
 export interface Vote { agent: string; vote: "KEEP" | "SWITCH" | "ABSTAIN"; chosen?: string; reason: string; at: string }
+
+export function normalizeMissingAgents(value: unknown): MissingAgent[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry: unknown) => {
+    if (typeof entry === "string" && entry) return [{ agent: entry }];
+    if (typeof entry !== "object" || entry === null || Array.isArray(entry)) return [];
+    const missing = entry as Record<string, unknown>;
+    if (typeof missing.agent !== "string" || !missing.agent) return [];
+    return [{ agent: missing.agent, ...(typeof missing.reason === "string" ? { reason: missing.reason } : {}) }];
+  });
+}
 
 export interface Debate {
   taskState: string | null;
@@ -43,8 +54,6 @@ export interface Debate {
 const time = (m: { timestamp?: string; at?: string }) => Date.parse(m.timestamp ?? m.at ?? "") || 0;
 const isAgent = (a: string): a is Agent => (AGENTS as readonly string[]).includes(a);
 
-/** Messages are de-duplicated by `seq` (a reconnect replays everything) and handled oldest first by the time they were
- *  sent: Kafka does not order across topics, so the order they arrive in is not the order they happened. */
 export function buildDebate(messages: StreamMessage[], changes: StateChange[]): Debate {
   const bySeq = new Map<string, StreamMessage>();
   for (const m of messages) bySeq.set(m.seq === null ? `${m.event_type}@${m.timestamp}` : String(m.seq), m);
@@ -68,7 +77,25 @@ export function buildDebate(messages: StreamMessage[], changes: StateChange[]): 
         done("parser");
         break;
       case "debate.round.0.opinion":
-        d.opinions.push({ agent: p.agent, top1: p.top1, confidence: p.confidence, reasons: p.reasons ?? [], version: p.agent_version, at });
+        d.opinions.push({
+          agent: p.agent,
+          top1: p.top1,
+          confidence: p.confidence,
+          reasons: p.reasons ?? [],
+          ranking: Array.isArray(p.ranking) ? p.ranking.flatMap((entry: unknown) => {
+            if (typeof entry !== "object" || entry === null || Array.isArray(entry)) return [];
+            const candidate = entry as Record<string, unknown>;
+            return typeof candidate.property_id === "string"
+              && typeof candidate.score === "number"
+              && Number.isFinite(candidate.score)
+              && candidate.score >= 0
+              && candidate.score <= 1
+              ? [{ propertyId: candidate.property_id, score: candidate.score }]
+              : [];
+          }) : [],
+          version: p.agent_version,
+          at,
+        });
         done(p.agent); break;
       case "debate.round.1.challenge":
         d.challenges.push({ id: p.challenge_id, to: p.to_agent, kind: p.kind, question: p.question, subject: p.subject_property_id,
@@ -85,7 +112,7 @@ export function buildDebate(messages: StreamMessage[], changes: StateChange[]): 
       case "ai.results.approval": d.approval = p; break;
     }
   }
-  const missing: string[] = d.final?.missing_agents ?? [];
+  const missing = normalizeMissingAgents(d.final?.missing_agents).map(({ agent }) => agent);
   for (const a of AGENTS) {
     const closed = d.taskState === "TIMED_OUT" || d.taskState === "FAILED";
     if (d.agents[a] === "WAITING" && (missing.includes(a) || closed)) d.agents[a] = d.taskState === "FAILED" ? "FAILED" : "TIMED_OUT";

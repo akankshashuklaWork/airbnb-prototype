@@ -1,6 +1,7 @@
 import { StatusPill } from "../ui";
-import { AGENTS, type Debate } from "../lib/debate";
+import { AGENTS, normalizeMissingAgents, type Debate } from "../lib/debate";
 import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
+import { RecommendationDecision } from "./RecommendationDecision";
 
 const CARD = "rounded-lg border border-line bg-surface p-4";
 const H2 = "text-h3 font-semibold";
@@ -104,34 +105,98 @@ function List({ title, items }: { title: string; items: unknown[] }) {
   );
 }
 
-/** The chair's result. Measured facts and the generated explanation are kept apart (REQ-UI-08). */
-export function Verdict({ debate }: { debate: Debate }) {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function MatchScore({ debate, propertyId }: { debate: Debate; propertyId: string }) {
+  const score = debate.opinions.find((opinion) => opinion.agent === "matcher")
+    ?.ranking?.find((candidate) => candidate.propertyId === propertyId)?.score;
+  return <p className="mt-1 text-small text-ink-2">Matcher score: {typeof score === "number" ? percent(score) : "Not reported"}</p>;
+}
+
+function EvidenceFacts({ items }: { items: unknown[] }) {
+  if (items.length === 0) return <p className="mt-2 text-small text-ink-2">No measured evidence was provided.</p>;
+  return (
+    <ul className="mt-2 space-y-2">
+      {items.map((item, index) => {
+        const fact = isRecord(item) ? words(item.fact) : words(item);
+        const source = isRecord(item) && typeof item.source_ref === "string" ? item.source_ref : null;
+        return (
+          <li key={index} className="rounded-md border border-line bg-surface p-3 text-small">
+            <p>{fact}</p>
+            {source && <p className="mt-1 text-caption text-ink-3">Source: {source}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string }) {
   const { final, explained, approval, taskState } = debate;
   if (!final) return null;
+  const auditorVote = debate.votes.find((vote) => vote.agent === "auditor");
+  const auditChallenge = debate.challenges.some((challenge) => challenge.kind === "AUDIT");
+  const reviewInProgress = !auditorVote && auditChallenge && ["WAITING", "PLANNING", "IN_DEBATE"].includes(taskState ?? "");
+  const missingAgents = normalizeMissingAgents(final.missing_agents);
+  const auditorMissing = missingAgents.some(({ agent }) => agent === "auditor");
+  const evidenceFacts: unknown[] = Array.isArray(explained?.evidence_facts) ? explained.evidence_facts : [];
   return (
     <section aria-labelledby="verdict-h" className="rounded-lg border-2 border-accent p-5">
       <h2 id="verdict-h" className="text-h2 font-semibold">The recommendation</h2>
       <p className="mt-1 text-small text-ink-2">{OUTCOME_TEXT[final.outcome] ?? "Decided"}</p>
       <p className="mt-3 text-h3">{final.recommended_property_id ? <>We recommend <span className="font-semibold">{final.recommended_property_id}</span></> : "No place to recommend"}
         <span className="text-body text-ink-2"> · {percent(final.confidence)} confident</span></p>
-      {final.runner_up_property_id && <p className="text-small text-ink-2">Runner-up: {final.runner_up_property_id}</p>}
+      {final.recommended_property_id && (
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-md bg-accent-soft p-4">
+            <p className="text-caption font-medium text-ink-2">Recommended property</p>
+            <p className="mt-1 font-semibold">{final.recommended_property_id}</p>
+            <MatchScore debate={debate} propertyId={final.recommended_property_id} />
+          </div>
+          <div className="rounded-md border border-line bg-surface-muted p-4">
+            <p className="text-caption font-medium text-ink-2">Alternative comparison</p>
+            {final.runner_up_property_id ? (
+              <>
+                <p className="mt-1 font-semibold">{final.runner_up_property_id}</p>
+                <MatchScore debate={debate} propertyId={final.runner_up_property_id} />
+              </>
+            ) : <p className="mt-1 text-small text-ink-2">No alternative property was reported.</p>}
+          </div>
+        </div>
+      )}
       <List title="Why" items={final.rationale ?? []} />
       <List title="Risks" items={final.risks ?? []} />
       <List title="Dissent" items={(final.dissent ?? []).map((d: any) => (d?.agent ? `${agentName(d.agent)}${d.reason ? `: ${d.reason}` : " disagreed"}` : d))} />
       <List title="Limitations" items={final.limitations ?? []} />
-      {(final.missing_agents ?? []).length > 0 && <List title="Did not answer in time" items={final.missing_agents.map(agentName)} />}
-      {explained && (
-        <div className="mt-4 rounded-md bg-surface-muted p-4">
-          <p className="text-small font-medium">Explanation <span className="font-normal text-ink-3">(written for you, not a measurement)</span></p>
-          <p className="mt-1 text-body">{explained.explanation_text}</p>
-          {(explained.evidence_facts ?? []).length > 0 && <List title="Measured evidence" items={explained.evidence_facts.map((f: any) => f.fact ?? f)} />}
-        </div>
-      )}
-      {approval ? (
-        <p className="mt-4 text-small font-medium">You {approval.decision === "REJECTED" ? "rejected this recommendation" : approval.decision === "EDITED" ? "approved it with changes" : "approved it"}.</p>
-      ) : taskState === "AWAITING_APPROVAL" ? (
-        <p className="mt-4 text-small text-ink-2">Approving, editing or rejecting this recommendation is the next screen to be built.</p>
-      ) : null}
+      {missingAgents.length > 0 && <List title="Did not answer in time" items={missingAgents.map(({ agent, reason }) => `${agentName(agent)}${reason ? `: ${reason}` : ""}`)} />}
+      <section aria-labelledby="fairness-heading" className="mt-4 rounded-md border border-line p-4">
+        <h3 id="fairness-heading" className="text-small font-semibold">Fairness review</h3>
+        {auditorVote ? (
+          <>
+            <p className="mt-1 text-small">Auditor vote: {VOTE_TEXT[auditorVote.vote] ?? auditorVote.vote}</p>
+            {auditorVote.chosen && <p className="mt-1 text-small text-ink-2">Suggested property: {auditorVote.chosen}</p>}
+            {auditorVote.reason && <p className="mt-1 text-small text-ink-2">{auditorVote.reason}</p>}
+            <p className="mt-2 text-caption text-ink-3">This is the auditor's recorded vote, not a guarantee of fairness.</p>
+          </>
+        ) : <p className="mt-1 text-small text-ink-2">{reviewInProgress ? "The auditor's review is in progress." : auditorMissing ? "No fairness result was reported because the auditor did not respond." : "No fairness result was reported for this recommendation."}</p>}
+      </section>
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <section aria-labelledby="evidence-heading" className="rounded-md border border-line p-4">
+          <h3 id="evidence-heading" className="text-small font-semibold">Measured evidence</h3>
+          {explained ? <EvidenceFacts items={evidenceFacts} /> : <p className="mt-2 text-small text-ink-2">Evidence has not arrived yet.</p>}
+        </section>
+        <section aria-labelledby="explanation-heading" className="rounded-md bg-surface-muted p-4">
+          <h3 id="explanation-heading" className="text-small font-semibold">Generated explanation</h3>
+          {explained?.explanation_text ? (
+            <p className="mt-2 text-body">{explained.explanation_text}</p>
+          ) : <p className="mt-2 text-small text-ink-2">The explanation has not arrived yet.</p>}
+          <p className="mt-2 text-caption text-ink-3">This explanation is generated text, not a measured fact.</p>
+        </section>
+      </div>
+      {approval && <p className="mt-4 text-small font-medium">You {approval.decision === "REJECTED" ? "rejected this recommendation" : approval.decision === "EDITED" ? "approved it with changes" : "approved it"}.</p>}
+      {taskId && <RecommendationDecision taskId={taskId} debate={debate} />}
     </section>
   );
 }
