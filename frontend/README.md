@@ -55,3 +55,9 @@ Sign in as a guest or host and open `/messages`. Guests can start a conversation
 Run [messaging-service](../services/messaging-service/README.md) on port 8004 and [realtime-gateway](../services/realtime-gateway/README.md) on 8008, with the same JWT secret as user-service and MongoDB/Kafka available. Vite forwards the messaging REST paths and `/ws`; booking and host-console proxies remain available. The live channel carries notifications; authorized REST reads fetch the message content and catch up after reconnects. This gateway currently serves messaging only.
 
 With these services running, `BASE_URL=http://127.0.0.1:5173 EVIDENCE_DIR=/absolute/private/output/folder npm run e2e:messaging` verifies the real guest/host flow, private access, retry/reconnect recovery, 50-message delivery latency and desktop/mobile accessibility. Keep the output outside Git: it contains generated demo credentials as well as test evidence. See the messaging-service README for migration and setup details.
+
+## Live listing viewers (US-17)
+
+Booking pages show distinct signed-in guests viewing the property, including the current guest. Multiple tabs count once. The badge hides when Redis, the socket or fresh counts are unavailable; booking and availability updates remain usable. Counts cover the property, independent of dates. Hosts and anonymous visitors do not count; the future listing-detail page remains a follow-up.
+
+Run the gateway on port 8008 with `REDIS_URL` and matching JWT/origin settings. `npm run e2e:presence` checks desktop/mobile badge and outage behavior with controlled data; `EVIDENCE_DIR` optionally saves screenshots outside Git.

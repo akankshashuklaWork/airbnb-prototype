@@ -158,3 +158,9 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 **Repository:** `main` still requires 0 approvals. One teammate has not committed anything yet.
 
 **Key dates:** demo **Mon 2026-11-30** (moved from Wed 2026-11-25, told by P3 on 2026-11-26); the earlier freeze and milestone dates have passed. The original 13-day plan (`docs/stage-1-requirements-analysis.md`, `docs/user-stories.md`) keeps its Wed 2026-11-25 dates on purpose, as the plan we approved.
+
+## US-17 — viewer presence implementation
+
+`feature/s4-us17-presence` extends the current US-04/US-23 gateway with Redis-backed distinct guest counts. Multiple tabs count once; explicit leave, disconnect, JWT expiry and a 40-second lease remove memberships. One joined property and up to 20 explicit property subscriptions coexist, preserving booking/availability notifications. The booking-page badge hides unavailable/stale counts and reconnects independently. [Gateway setup and tests](../services/realtime-gateway/README.md) cover real Redis across instances and lease expiry. Anonymous visitors and the future property-detail page remain outside this surface. Raw evidence stays outside Git at the owner's request; publication does not imply merge.
+
+Fresh verification on 2026-11-28: 62 gateway tests passed, including real Kafka and Redis; abandoned membership expired in 40.049 seconds. All 260 frontend tests, typecheck/build and desktop/mobile presence browser checks passed. New regression checks preserve availability notifications while switching/leaving presence and enforce the 20-channel limit.
