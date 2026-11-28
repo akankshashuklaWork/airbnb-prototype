@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import time
 import uuid
-from datetime import date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import jwt
@@ -28,7 +28,7 @@ from fastapi.testclient import TestClient
 
 SETTINGS = Settings(**{**load_settings().__dict__, "jwt_secret": "reads-secret-0123456789-abcdefghijklmnop"})
 GROUP = "it-reads-worker"
-TODAY = date.today()
+TODAY = datetime.now(UTC).date()
 
 
 class Directory:
@@ -112,7 +112,13 @@ def book(repo, ids, start_offset: int, *, nights: int = 3, guests: int = 2, gues
 
 
 def api(repo, ids) -> TestClient:
-    app = create_booking_app(InMemoryIdempotencyRepository(), None, SETTINGS, repo, Directory(ids["property"], ids["host"]))
+    class NoReviews:
+        def reviewed_reservations(self, properties, trace_id=None):
+            return set()
+
+    app = create_booking_app(
+        InMemoryIdempotencyRepository(), None, SETTINGS, repo, Directory(ids["property"], ids["host"]), reviews=NoReviews()
+    )
     return TestClient(app, raise_server_exceptions=False)
 
 
