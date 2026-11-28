@@ -1,0 +1,33 @@
+# US-26 matcher and value agents (PR #98): ai-service tests on feature/us26-matching-value merged with main, plus the review fixes (base commit c97bc30)
+# Run: 20261128T233800Z  Python 3.12.13  machine: Darwin arm64  MongoDB: the local docker rental-mongo on :27017 (the tests write only to their own databases plan_test, watchdog_test, rec_test)
+# Kafka-real tests (RUN_INTEGRATION) were NOT run here; CI runs them. No agent was run as a real process in this evidence (see README).
+
+$ ruff check services/ai-service
+All checks passed!
+
+$ pytest services/ai-service/tests/test_agents.py -v
+services/ai-service/tests/test_agents.py::test_matcher_is_deterministic_explains_weighted_factors_and_honors_hard_constraints PASSED [  7%]
+services/ai-service/tests/test_agents.py::test_matcher_uses_pool_relative_price_when_no_budget_is_provided PASSED [ 14%]
+services/ai-service/tests/test_agents.py::test_rankings_are_capped_at_ten_and_break_score_ties_by_property_id PASSED [ 21%]
+services/ai-service/tests/test_agents.py::test_value_ranking_can_differ_from_matcher_and_its_factors_sum_to_score PASSED [ 28%]
+services/ai-service/tests/test_agents.py::test_empty_or_incomplete_pool_does_not_publish_an_opinion PASSED [ 35%]
+services/ai-service/tests/test_agents.py::test_pool_scope_mismatch_and_invalid_listing_data_fail_explicitly PASSED [ 42%]
+services/ai-service/tests/test_agents.py::test_harness_publishes_only_valid_round_zero_opinions[MatcherAgent] PASSED [ 50%]
+services/ai-service/tests/test_agents.py::test_harness_publishes_only_valid_round_zero_opinions[ValueAgent] PASSED [ 57%]
+services/ai-service/tests/test_agents.py::test_round_zero_agents_subscribe_to_parsed_requests_with_separate_consumer_groups PASSED [ 64%]
+services/ai-service/tests/test_agents.py::test_peer_opinion_data_does_not_change_an_agent_output[MatcherAgent] PASSED [ 71%]
+services/ai-service/tests/test_agents.py::test_peer_opinion_data_does_not_change_an_agent_output[ValueAgent] PASSED [ 78%]
+services/ai-service/tests/test_agents.py::test_output_validator_rejects_factors_that_do_not_sum_to_score PASSED [ 85%]
+services/ai-service/tests/test_agents.py::test_value_agent_differs_on_at_least_thirty_percent_of_seeded_benchmark_requests PASSED [ 92%]
+services/ai-service/tests/test_agents.py::test_the_reflection_check_is_computed_and_reports_a_ranking_whose_factors_do_not_add_up PASSED [100%]
+============================== 14 passed in 0.21s ==============================
+
+$ pytest services/ai-service -q (whole service suite)
+...............................                                          [100%]
+=============================== warnings summary ===============================
+../../../Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; i
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+247 passed, 1 warning in 12.11s

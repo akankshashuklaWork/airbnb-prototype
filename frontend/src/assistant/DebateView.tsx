@@ -192,7 +192,7 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
           {explained?.explanation_text ? (
             <p className="mt-2 text-body">{explained.explanation_text}</p>
           ) : <p className="mt-2 text-small text-ink-2">The explanation has not arrived yet.</p>}
-          <p className="mt-2 text-caption text-ink-3">This explanation is generated text, not a measured fact.</p>
+          <p className="mt-2 text-caption text-ink-2">This explanation is generated text, not a measured fact.</p>
         </section>
       </div>
       {approval && <p className="mt-4 text-small font-medium">You {approval.decision === "REJECTED" ? "rejected this recommendation" : approval.decision === "EDITED" ? "approved it with changes" : "approved it"}.</p>}

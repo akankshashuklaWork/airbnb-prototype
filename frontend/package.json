@@ -13,7 +13,8 @@
     "e2e:booking": "node e2e/booking.e2e.mjs",
     "e2e:host": "node e2e/host.e2e.mjs",
     "e2e:messaging": "node e2e/messaging.e2e.mjs",
-    "e2e:live": "node e2e/live.e2e.mjs"
+    "e2e:live": "node e2e/live.e2e.mjs",
+    "e2e:home": "node e2e/home-search.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
