@@ -158,3 +158,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 **Repository:** `main` still requires 0 approvals. One teammate has not committed anything yet.
 
 **Key dates:** demo **Mon 2026-11-30** (moved from Wed 2026-11-25, told by P3 on 2026-11-26); the earlier freeze and milestone dates have passed. The original 13-day plan (`docs/stage-1-requirements-analysis.md`, `docs/user-stories.md`) keeps its Wed 2026-11-25 dates on purpose, as the plan we approved.
+
+## US-16 — comparable search benchmark tooling
+
+`feature/s4-us16-benchmarks` adds Locust runs over five fixed search workloads with response equality, dataset fingerprints, percentiles, throughput, errors, cache metadata and sampled service-process CPU/RSS. The runner refuses a cached comparison unless real MISS/HIT behavior and matching results are proven; outputs are required outside Git. [Instructions](../tests/performance/README.md) include a bounded pre-cache baseline and explain the existing index experiment separately. US-15 part 1 is now merged; the Kafka cache invalidator and its end-to-end invalidation measurement remain follow-ups. This PR publishes the completed tooling, not a claim that all US-16 experiments are finished.
