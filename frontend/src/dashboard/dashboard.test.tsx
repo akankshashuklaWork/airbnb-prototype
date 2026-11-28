@@ -66,7 +66,7 @@ it("pages each section independently and does not call an unavailable service", 
   expect(await screen.findByText("Saved page 2")).toBeInTheDocument();
   expect(screen.queryByText("Saved page 1")).not.toBeInTheDocument();
   expect(region("Saved").getByRole("button", { name: "Next" })).toBeDisabled();
-  expect(region("Reviews").getByText("Review history is not available yet.")).toBeInTheDocument();
+  expect(region("Reviews").getByRole("link", { name: "Find a trip in History" })).toHaveAttribute("href", "#history");
   expect(region("Recommendation activity").getByText("Your recommendation history is not available yet.")).toBeInTheDocument();
   expect(region("Analytics").getByText("Your activity charts are not available yet.")).toBeInTheDocument();
   expect(log.calls.every(call => !/reviews|analytics/.test(call.path))).toBe(true);
@@ -96,4 +96,11 @@ it("does not fetch guest data for a host", async () => {
   signIn("host"); mount();
   expect(await screen.findByText("This page is for guests")).toBeInTheDocument();
   expect(log.calls).toHaveLength(0);
+});
+
+it("links an eligible unreviewed trip to its review panel using the server prompt", async () => {
+  server({ "/bookings/byGuest": body => paged(body.upcoming ? [] : [{ ...reservation, check_out: "2025-06-04", review_prompt: true }]), "/properties/get": () => ok({ title: "Garden apartment" }), "/properties/saved": () => paged([]), "/threads/byUser": () => paged([]) });
+  mount();
+  expect(await screen.findByRole("link", { name: "Review your stay" })).toHaveAttribute("href", "/trips/stay-1#review");
+  expect(region("Upcoming").queryByRole("link", { name: "Review your stay" })).not.toBeInTheDocument();
 });

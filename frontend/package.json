@@ -14,7 +14,8 @@
     "e2e:host": "node e2e/host.e2e.mjs",
     "e2e:messaging": "node e2e/messaging.e2e.mjs",
     "e2e:live": "node e2e/live.e2e.mjs",
-    "e2e:dashboard": "node e2e/dashboard.e2e.mjs"
+    "e2e:dashboard": "node e2e/dashboard.e2e.mjs",
+    "e2e:reviews": "node e2e/reviews.e2e.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

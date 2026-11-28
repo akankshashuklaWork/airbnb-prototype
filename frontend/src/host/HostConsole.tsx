@@ -7,6 +7,7 @@ import { AvailabilityCalendar } from "./AvailabilityCalendar";
 import { useLiveProperty } from "./live";
 import { Reservations } from "./Reservations";
 import { money, Pagination, QueryError, useHostQuery } from "./data";
+import { PropertyReviews } from "../reviews/PropertyReviewsPage";
 
 const PAGE_SIZE = 6;
 interface Listing { property_id: string; title: string; city: string; state: string; nightly_price: number; capacity: number }
@@ -39,14 +40,14 @@ function HostListings({ hostId }: { hostId: string }) {
 }
 
 function PropertyWorkspace({ listing, onBack }: { listing: Listing; onBack: () => void }) {
-  const [view, setView] = useState<"reservations" | "calendar">("reservations");
+  const [view, setView] = useState<"reservations" | "calendar" | "reviews">("reservations");
   useLiveProperty(listing.property_id);
   return <section className="space-y-6">
     <Button variant="ghost" onClick={onBack}><span className="inline-flex items-center gap-2"><ChevronLeft aria-hidden="true" className="size-4" />All listings</span></Button>
     <div><h1 className="text-h1 font-semibold break-words">{listing.title}</h1><p className="mt-2 text-ink-2">{listing.city}, {listing.state}</p></div>
-    <nav aria-label="Listing management" className="flex gap-2 border-b border-line pb-3">
-      {(["reservations", "calendar"] as const).map(tab => <Button key={tab} variant={view === tab ? "primary" : "ghost"} aria-current={view === tab ? "page" : undefined} onClick={() => setView(tab)}>{tab === "calendar" ? "Calendar" : "Reservations"}</Button>)}
+    <nav aria-label="Listing management" className="flex flex-wrap gap-2 border-b border-line pb-3">
+      {(["reservations", "calendar", "reviews"] as const).map(tab => <Button key={tab} variant={view === tab ? "primary" : "ghost"} aria-current={view === tab ? "page" : undefined} onClick={() => setView(tab)}>{tab === "calendar" ? "Calendar" : tab === "reviews" ? "Reviews" : "Reservations"}</Button>)}
     </nav>
-    {view === "reservations" ? <Reservations propertyId={listing.property_id} /> : <AvailabilityCalendar propertyId={listing.property_id} />}
+    {view === "reservations" ? <Reservations propertyId={listing.property_id} /> : view === "calendar" ? <AvailabilityCalendar propertyId={listing.property_id} /> : <section className="max-w-3xl"><h2 className="text-h2 font-semibold">Guest reviews</h2><PropertyReviews propertyId={listing.property_id} /></section>}
   </section>;
 }
