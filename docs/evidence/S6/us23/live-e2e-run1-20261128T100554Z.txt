@@ -1,0 +1,11 @@
+# US-23 two-browser test, run 1, 2026-11-28, P3's machine: REAL user, property and booking services, booking-worker, BOTH outbox relays, realtime gateway, MySQL, Kafka, Vite; no API responses mocked.
+# Latencies are local development numbers, from the moment the request or approval returned (the worker and both relays are in the path) to the change being visible in the page, with no page reload.
+# What went wrong on the way (all fixed): the property outbox relay was not part of 'make services-up', so availability.updated never reached Kafka (2,078 old rows were waiting); and the first versions of the script reused one listing for 20 reservations (the host list pages at 10) and created listings after the host page had loaded its list.
+$ BASE_URL=http://127.0.0.1:5173 EVIDENCE_DIR=<empty folder> node frontend/e2e/live.e2e.mjs
+ok: 1 booking page warns when another guest takes the nights (request sent to warning visible): 10 rounds, p50=195 ms, p95=303 ms, max=303 ms
+ok: 2 status page turns confirmed when the host approves (approve returned to page updated): 10 rounds, p50=177 ms, p95=280 ms, max=280 ms
+ok: 3 host's list shows a new request (request sent to row visible, includes the worker): 10 rounds, p50=196 ms, p95=298 ms, max=298 ms
+ok: 4 host's calendar marks the nights reserved (request sent to night marked, includes the worker): 8 rounds, p50=198 ms, p95=309 ms, max=309 ms
+ok: booking.status pushes: 58 frames, event to browser p50=119 ms, p95=200 ms, max=218 ms
+ok: availability.changed pushes: 18 frames, event to browser p50=74 ms, p95=163 ms, max=163 ms
+4 live checks passed

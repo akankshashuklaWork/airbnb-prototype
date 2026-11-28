@@ -29,7 +29,7 @@ make topics                     # create the 21 topics + 21 dead-letter topics
 make test                       # unit tests (no Docker needed)
 make test-services              # each service's tests (database tests skip if the database is not running)
 make smoke                      # S0 evidence against the real broker -> docs/evidence/S0/
-make services-up                # user :8001, property :8002, booking :8003 + booking-worker + booking-relay, in the background
+make services-up                # user :8001, property :8002, booking :8003, booking-worker, both outbox relays and the realtime gateway :8008, in the background
 ```
 `make services-status` shows what is running, `make services-logs` follows every log (they live in `.run/`, git-ignored) and
 `make services-down` stops them gracefully (the worker finishes its message and commits its offset first). Run `make up` and

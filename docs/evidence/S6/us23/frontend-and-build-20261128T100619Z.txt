@@ -1,0 +1,21 @@
+# US-23 part 2 (frontend), checks on the branch, 2026-11-28, P3's machine
+
+$ npx vitest run   (whole frontend suite)
+ Test Files  21 passed (21)
+      Tests  257 passed (257)
+$ npx vitest run src/booking/live.test.tsx src/host/host.test.tsx   (the live tests)
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+$ npx tsc --noEmit && npm run build
+✓ built in 140ms
+$ ruff check .
+All checks passed!
+$ pytest services/realtime-gateway/tests tests/unit (gateway part 1 on this branch)
+155 passed, 1 warning in 3.01s
+
+# Deliberate bugs on the frontend (each must make tests fail):
+- the status page ignores the push: 1 failed
+- the overlap treats the check-out day as taken: 1 failed
+- a refresh of the same host query blanks the list again: 1 failed (the render-recording hook test; it was NOT caught by the first version of the test, which looked only at the final render)
+- the host console is not wired to the live hook: 4 failed
+- another query shows the old query's data: 1 failed (an existing test of the author's)

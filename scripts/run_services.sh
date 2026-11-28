@@ -2,7 +2,9 @@
 # Start / stop the application processes on this machine, one command (the databases and Kafka come from `make up`).
 #
 #   scripts/run_services.sh up        user-service :8001, property-service :8002, booking-service :8003,
-#                                     booking-worker, booking-relay      (safe to run twice: running ones are kept)
+#                                     booking-worker, booking-relay, property-relay (publishes property.updated and
+#                                     availability.updated: without it nothing live about nights ever reaches Kafka),
+#                                     realtime-gateway :8008      (safe to run twice: running ones are kept)
 #   scripts/run_services.sh status    which are running
 #   scripts/run_services.sh logs [x]  follow every log (or just service x)
 #   scripts/run_services.sh down      stop them all gracefully (SIGTERM: the worker finishes its message and commits first)
@@ -32,6 +34,8 @@ property-service|services/property-service|-m uvicorn app.main:app --port 8002 -
 booking-service|services/booking-service|-m uvicorn app.main:app --port 8003 --log-level warning|http://127.0.0.1:8003/health
 booking-worker|services/booking-service|-m app.worker.run|-
 booking-relay|services/booking-service|-m app.worker.relay|-
+property-relay|workers/property-worker|outbox_relay.py|-
+realtime-gateway|services/realtime-gateway|-m uvicorn app.main:create_gateway_app --factory --port 8008 --log-level warning|http://127.0.0.1:8008/health
 "
 
 each() { echo "$SERVICES" | grep -v '^$'; }

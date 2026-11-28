@@ -1,0 +1,8 @@
+# Same script, second run on the SAME databases (new people and listings per run).
+ok: 1 booking page warns when another guest takes the nights (request sent to warning visible): 10 rounds, p50=201 ms, p95=306 ms, max=306 ms
+ok: 2 status page turns confirmed when the host approves (approve returned to page updated): 10 rounds, p50=176 ms, p95=177 ms, max=177 ms
+ok: 3 host's list shows a new request (request sent to row visible, includes the worker): 10 rounds, p50=194 ms, p95=298 ms, max=298 ms
+ok: 4 host's calendar marks the nights reserved (request sent to night marked, includes the worker): 8 rounds, p50=200 ms, p95=312 ms, max=312 ms
+ok: booking.status pushes: 58 frames, event to browser p50=115 ms, p95=153 ms, max=223 ms
+ok: availability.changed pushes: 18 frames, event to browser p50=99 ms, p95=210 ms, max=210 ms
+4 live checks passed

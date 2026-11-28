@@ -36,7 +36,8 @@ BookingStatusPage: section > aria-live region(StatusPill + h1 + reason + sentenc
 ## 6 States
 * Loading: skeleton and "Loading your stay…" while the listing loads. Listing not ACTIVE: "This stay is unavailable". Listing load failure: error with retry and trace id.
 * Sending: the button shows "Sending request…" and is disabled; a second click is ignored.
-* Status page polls `/bookings/get`: every 1 s while PROCESSING, every 5 s while PENDING, and stops at any final status. A 404 is retried for up to 30 s (the worker has not saved the row yet) before "We can't find this request yet". Polling is not live (no WebSocket); live status is US-23 and is not part of this page yet.
+* **Live (US-23).** The status page listens on the guest's own `user:<id>` channel of the realtime gateway. A `booking.status` push for this reservation makes it re-read `/bookings/get` at once (the push is a hint; what is shown is always what the server returns). The page also re-reads after a reconnect. Polling stays as the fallback if the socket is down: every 1 s while PROCESSING, every 5 s while PENDING, stopping at any final status. A 404 is retried for up to 30 s (the worker has not saved the row yet) before "We can't find this request yet".
+* **Nights taken meanwhile (REQ-RT-01).** The booking page listens on the listing's `property:<id>` channel. When nights that overlap the chosen dates are reserved or blocked (`availability.changed`), an alert says "Some of these nights were just taken by someone else. Choose different dates, or request anyway and we will tell you right away." It follows the dates currently chosen, and clears when those nights are released or unblocked. Nights are half-open: a stay that starts the day this one ends does not conflict. The request itself is still judged by the worker (a taken night is rejected there).
 * Error: server message with `trace_id`; the status page offers a read-only retry.
 
 ## 7 Accessibility notes
