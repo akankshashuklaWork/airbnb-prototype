@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 const base = process.env.BASE_URL ?? "http://127.0.0.1:5174";
 assert.ok(["localhost", "127.0.0.1"].includes(new URL(base).hostname), "This fixture-creating test is local only");
 const out = process.env.EVIDENCE_DIR;
-assert.ok(out, "Set EVIDENCE_DIR to a private folder outside Git");
+assert.ok(out, "Set EVIDENCE_DIR to an empty folder. accounts.json (demo passwords) is written there and is git-ignored; copy only the other files into docs/evidence/S10/");
 await mkdir(out, { recursive: true });
 const checkNames = [], samples = [], captures = [], errors = [];
 const check = async (name, run) => { await run(); checkNames.push(name); console.log(`ok: ${name}`); };
@@ -20,8 +20,9 @@ let fixture;
 try { fixture = JSON.parse(await readFile(`${out}/accounts.json`, "utf8")); } catch { /* first run */ }
 if (!fixture) {
   const id = crypto.randomUUID().slice(0, 8);
-  fixture = { accounts: {} };
-  for (const [key, role, profile] of [["guest", "guest", { first_name: "Maya", last_name: "Rao" }], ["host", "host", { name: "Dev Patel" }], ["outsider", "guest", { first_name: "Ravi", last_name: "Sen" }]]) {
+  // Names are unique per run: a second run on the same local databases must not meet the first run's accounts.
+  fixture = { accounts: {}, names: { guest: `Maya Rao${id}`, host: `Dev Patel ${id}` } };
+  for (const [key, role, profile] of [["guest", "guest", { first_name: "Maya", last_name: `Rao${id}` }], ["host", "host", { name: `Dev Patel ${id}` }], ["outsider", "guest", { first_name: "Ravi", last_name: "Sen" }]]) {
     const account = { email: `${key}.${id}@example.test`, password: `Demo-${crypto.randomUUID()}`, role };
     await api(`/${role}s/create`, { ...profile, email: account.email, password: account.password }, undefined, 201);
     fixture.accounts[key] = account;
@@ -32,7 +33,7 @@ for (const account of Object.values(fixture.accounts)) {
   account.session = { token: login.token, expiresAt: Date.now() + login.expires_in * 1000, user: login.user };
 }
 const guest = fixture.accounts.guest.session, host = fixture.accounts.host.session, outsider = fixture.accounts.outsider.session;
-if (!fixture.property) fixture.property = await api("/properties/create", { title: "Willow courtyard studio", description: "Generated local messaging demo listing.", property_type: "APARTMENT", address_line: "12 Willow Lane", city: "Mountain View", state: "CA", capacity: 2, bedrooms: 1, bathrooms: 1, nightly_price: "125.00", amenities: ["wifi", "kitchen"] }, host.token, 201);
+if (!fixture.property) fixture.property = await api("/properties/create", { title: `Willow courtyard studio ${crypto.randomUUID().slice(0, 6)}` /* unique per run: a fixed title makes a second run on the same databases ambiguous */, description: "Generated local messaging demo listing.", property_type: "APARTMENT", address_line: "12 Willow Lane", city: "Mountain View", state: "CA", capacity: 2, bedrooms: 1, bathrooms: 1, nightly_price: "125.00", amenities: ["wifi", "kitchen"] }, host.token, 201);
 await writeFile(`${out}/accounts.json`, JSON.stringify(fixture, null, 2), { mode: 0o600 });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
 async function pageFor(session, viewport = { width: 1280, height: 900 }) {
@@ -83,7 +84,7 @@ try {
     await row.getByRole("button", { name: "Message host" }).click();
     await g.waitForURL(/\/messages\/thread-/);
     fixture.threadId = new URL(g.url()).pathname.split("/").pop();
-    await g.getByRole("heading", { name: "Dev Patel", exact: true }).waitFor();
+    await g.getByRole("heading", { name: fixture.names.host, exact: true }).waitFor();
     await g.getByText("Messages update live", { exact: true }).waitFor();
   });
   const hello = `Hello! Could we arrive around six? ${Date.now()}`;
@@ -92,11 +93,11 @@ try {
     await h.goto(base + "/messages");
     await h.getByText("Messages update live", { exact: true }).waitFor();
     await sendUi(g, hello);
-    const row = h.getByRole("complementary", { name: "Conversations" }).getByRole("link").filter({ hasText: "Willow courtyard studio" });
+    const row = h.getByRole("complementary", { name: "Conversations" }).getByRole("link").filter({ hasText: fixture.property.title });
     await row.getByLabel(/unread messages/).waitFor();
     await row.click();
     await historyText(h, hello).waitFor();
-    await h.getByRole("heading", { name: "Maya Rao", exact: true }).waitFor();
+    await h.getByRole("heading", { name: fixture.names.guest, exact: true }).waitFor();
     assert.equal((await api("/threads/get", { thread_id: fixture.threadId }, host.token)).unread_count, 0);
   });
   await check("host reply arrives live and survives a browser refresh", async () => {
@@ -144,7 +145,7 @@ try {
     await h.goto(base + "/messages/new");
     await h.getByLabel("Guest name").fill(fixture.accounts.guest.email);
     await h.getByRole("main").getByRole("button", { name: "Search", exact: true }).click();
-    await h.getByRole("listitem").filter({ hasText: "Maya Rao" }).getByRole("button", { name: "Message guest" }).click();
+    await h.getByRole("listitem").filter({ hasText: fixture.names.guest }).getByRole("button", { name: "Message guest" }).click();
     await h.waitForURL(/\/messages\/thread-/);
     fixture.latencyThreadId = new URL(h.url()).pathname.split("/").pop();
   });
@@ -210,9 +211,9 @@ try {
     await g.getByRole("heading", { name: fixture.property.title, exact: true }).waitFor();
     await capture(g, "messages-desktop-new");
     await h.goto(base + "/messages/new");
-    await h.getByLabel("Guest name").fill("Maya");
+    await h.getByLabel("Guest name").fill(fixture.names.guest.split(" ")[1]) /* user-service matches the START of a name: use the unique last name */;
     await h.getByRole("main").getByRole("button", { name: "Search", exact: true }).click();
-    await h.getByRole("heading", { name: "Maya Rao", exact: true }).waitFor();
+    await h.getByRole("heading", { name: fixture.names.guest, exact: true }).waitFor();
     await capture(h, "messages-mobile-new");
     assert.ok(captures.every(capture => capture.axeViolations === 0), "All messaging layouts must pass accessibility checks");
   });

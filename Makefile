@@ -1,7 +1,7 @@
 # Convenience commands. Everything here is a thin wrapper — read the recipe to see exactly what runs.
 PY := .venv/bin/python
 
-.PHONY: venv up down wipe topics topics-check mongo-init test test-services test-reliability lint smoke logs ps services-up services-down services-status services-logs
+.PHONY: venv up down wipe topics topics-check mongo-init mongo-migrate test test-services test-reliability lint smoke logs ps services-up services-down services-status services-logs
 
 venv:                ## create .venv (Python 3.12) and install dev dependencies; uses uv when installed, else plain venv
 	@if command -v uv >/dev/null 2>&1; then \
@@ -28,6 +28,9 @@ topics-check:        ## compare the broker's topics with topics.yaml
 
 mongo-init:          ## re-apply MongoDB collections/indexes (idempotent)
 	docker exec rental-mongo mongosh --quiet --file /docker-entrypoint-initdb.d/001_init.js
+
+mongo-migrate:       ## US-04: swap the old messaging thread index for the new one. Run ONCE on a database created before it (safe to repeat)
+	cd services/messaging-service && PYTHONPATH="$(CURDIR)/shared/event-contracts/src:$(CURDIR)/shared/platform/src:$(CURDIR)/shared/api-contract/src" "$(CURDIR)/$(PY)" -m app.migrate
 
 test:                ## unit tests (no Docker needed)
 	$(PY) -m pytest tests/unit -q

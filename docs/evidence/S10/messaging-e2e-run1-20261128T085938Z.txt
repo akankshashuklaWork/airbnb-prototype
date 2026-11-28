@@ -1,0 +1,16 @@
+# US-04 messaging browser run 1, 2026-11-28, P3's machine: REAL user, property, booking and messaging services, realtime gateway, MySQL, MongoDB and Kafka; no API responses mocked.
+# Messaging ran on a throwaway Mongo database (rental_mongo was not touched). Branch = PR 87 merged with main, plus the review fixes.
+$ BASE_URL=http://127.0.0.1:5174 EVIDENCE_DIR=<empty folder> node frontend/e2e/messaging.e2e.mjs
+ok: empty inbox offers a way to start
+ok: guest opens a conversation from a real listing
+ok: host receives an unread message and opens it
+ok: host reply arrives live and survives a browser refresh
+ok: nonparticipant cannot read or send
+ok: lost send response retries without a duplicate
+ok: reconnect catches up a message while keeping the draft
+ok: host starts a conversation with a real guest
+Live latency: p50=211ms, p95=222ms, max=225ms
+ok: 50 messages meet the two-second p95 live delivery requirement
+ok: older message history remains readable
+ok: desktop and mobile layouts are accessible without overflow
+11 browser checks passed

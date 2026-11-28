@@ -471,6 +471,17 @@ db.messages.createIndex({ message_id: 1 }, { unique: true });
 db.messages.createIndex({ thread_id: 1, timestamp: 1 });
 db.messages.createIndex({ sender_id: 1, client_message_id: 1 }, { unique: true, partialFilterExpression: { client_message_id: { $type: 'string' } } });
 db.messages.createIndex({ published: 1, timestamp: 1 });
+// thread document: { thread_id, guest_id, host_id, property_id (null = a general conversation), reservation_id (null if none),
+//   participants: [{user_id, role}] (exactly one guest and one host), created_datetime,
+//   message_clock (date: the last message timestamp handed out; each new message takes max(now, clock + 1 ms), so timestamps
+//   are unique per thread and the timestamp-only "before" paging loses no ties) }.
+//   guest_id, host_id and property_id together are the unique key, so a host can talk to many guests about one property.
+//   `last_message_at` is not written by messaging-service (inbox order comes from the latest message), so that index is unused.
+// message document: { message_id, thread_id, sender_id, receiver_id, timestamp (date), message_text (1-4000 characters),
+//   delivery_status (SENT when stored, READ when the receiver lists it; DELIVERED is reserved and not set today),
+//   client_message_id (optional: a retry with the same sender and id returns the stored message; the same id with other text
+//   is refused with 409), event (the validated message.sent envelope, stored in the same insert as the message),
+//   published (false until the relay has sent `event` to Kafka; the relay only flips this flag and never rewrites the message) }.
 
 // ---- observability / analytics ----
 db.createCollection('event_log');             // every Kafka message seen by analytics-logger (+ DLQ)

@@ -27,7 +27,9 @@ class MongoStore:
 
     def ensure_indexes(self):
         if LEGACY_INDEX in self.threads.index_information():
-            raise RuntimeError("Run python -m app.migrate before starting messaging-service")
+            raise RuntimeError(
+                "This database still has the old thread index: run `make mongo-migrate` once, then start messaging-service"
+            )
         self.threads.create_index("thread_id", unique=True)
         ensure_thread_pair_index(self.threads)
         self.threads.create_index([("participants.user_id", 1), ("last_message_at", -1)])

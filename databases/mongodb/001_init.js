@@ -65,6 +65,7 @@ messages.createIndex({ message_id: 1 }, { unique: true });
 messages.createIndex({ thread_id: 1, timestamp: 1 });
 messages.createIndex({ sender_id: 1, client_message_id: 1 }, { unique: true, partialFilterExpression: { client_message_id: { $type: 'string' } } });
 messages.createIndex({ published: 1, timestamp: 1 });
+// Document shapes (thread and message fields, the unique-key reasoning and the outbox flag): docs/database-design.md, next to the same indexes.
 
 // ---------------- observability / analytics ----------------
 const eventLog = ensure('event_log');                       // every Kafka message seen by analytics-logger (+ DLQ)

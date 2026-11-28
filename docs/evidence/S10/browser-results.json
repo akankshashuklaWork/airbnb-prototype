@@ -1,0 +1,54 @@
+{
+  "checks": [
+    "empty inbox offers a way to start",
+    "guest opens a conversation from a real listing",
+    "host receives an unread message and opens it",
+    "host reply arrives live and survives a browser refresh",
+    "nonparticipant cannot read or send",
+    "lost send response retries without a duplicate",
+    "reconnect catches up a message while keeping the draft",
+    "host starts a conversation with a real guest",
+    "50 messages meet the two-second p95 live delivery requirement",
+    "older message history remains readable",
+    "desktop and mobile layouts are accessible without overflow"
+  ],
+  "captures": [
+    {
+      "name": "messages-desktop",
+      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-desktop.png",
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "name": "messages-mobile-conversation",
+      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-conversation.png",
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "name": "messages-mobile-inbox",
+      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-inbox.png",
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "name": "messages-mobile-empty",
+      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-empty.png",
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "name": "messages-desktop-new",
+      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-desktop-new.png",
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "name": "messages-mobile-new",
+      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-new.png",
+      "axeViolations": 0,
+      "overflow": false
+    }
+  ],
+  "runtimeErrors": []
+}
