@@ -1,6 +1,6 @@
 # Home and search results: category chips, filter drawer, results grid — page brief
 
-Story US-43 (home and search polish), on top of US-42 (the header search bar) · Requirements: UI-03, REQ-SRCH-01 to 04 (search by city, dates, guests, price, type, amenities, rating; sort), REQ-UI-07 (responsive) · Calls `POST /properties/search`, `POST /properties/facets` (public) and `POST /properties/save` (guest only).
+Story US-43 (home and search polish), on top of US-42 (the header search bar) · Requirements: REQ-UI-03 (home/search page, chips, card grid, filter drawer; acceptance: all 5.1 filters reachable in the drawer, skeleton, empty and error states, checked at 375/768/1280) and R-5.1.2 (guest search and filter) · Calls `POST /properties/search`, `POST /properties/facets` (public) and `POST /properties/save` (guest only).
 
 **Provenance:** US-43 was merged in #92 without a page brief (ui-spec 10). This brief was written from the code on 2026-11-28 and checked against a real browser run, so the team can review it. It describes what the code does today. Where the story asked for something the code does not do, section 8 says so.
 
@@ -54,5 +54,6 @@ One `h1`. The count line and the drawer footer are polite live regions; the inva
 ## 8 Known gaps (not hidden)
 * The story lists a date picker, price slider and guest stepper in the drawer: all three exist (sliders for price, the shared calendar for dates, a stepper for guests). The browser run does not exercise the sliders, the calendar inside the drawer or the signed-in save heart; those are covered only by the component tests.
 * The previous results disappear while a new search loads (skeletons); keeping them visible during a refresh, as the host console does, would feel smoother.
+* REQ-UI-03 also asks for card hover and focus states. The browser run did not check them (the component tests cover the card's accessible names only).
 * There is no `favicon.ico`, so the browser logs a 404 for it on every page.
 * The cards are not links yet. `Home` passes no `href` to `PropertyCard`, so the city line is plain text and a guest cannot open a listing from the results. The US-44 pull request (#93, the listing detail page) adds the `href`; until it merges the search-to-booking journey is broken in the UI.
