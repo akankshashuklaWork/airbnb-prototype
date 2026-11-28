@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { useLive } from "../auth/useLive";
 import { ApiError } from "../lib/api";
 import { Button, ErrorState, StatusPill } from "../ui";
 import { rejectionMessage, type ReservationStatus } from "../ui/StatusPill";
@@ -33,6 +34,13 @@ function ReservationView({ reservationId }: { reservationId: string }) {
   const [reservation, setReservation] = useState<Reservation | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [retry, setRetry] = useState(0);
+  // US-23: the gateway says "this reservation changed" the moment the worker or the host decides; the page then re-reads
+  // it over REST (the push is a hint, never the answer). Polling stays as the fallback if the socket is down.
+  useLive(
+    session ? [`user:${session.user.id}`] : [],
+    frame => { if (frame?.type === "booking.status" && frame.data?.reservation_id === reservationId) setRetry(n => n + 1); },
+    () => setRetry(n => n + 1),
+  );
   useEffect(() => {
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Check, MapPin } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
+import { useLive } from "../auth/useLive";
 import { ApiError } from "../lib/api";
 import { Button, EmptyState, ErrorState, Skeleton, TextField } from "../ui";
 import { estimatePrice, formatDate, nightsBetween, readAttempt, saveAttempt, today, validateTrip, type Attempt, type BookingRequest, type Listing } from "./booking";
@@ -34,6 +35,14 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
   const [error, setError] = useState<ApiError | null>(null);
   const [validation, setValidation] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  // US-23 (REQ-RT-01): nights somebody else just took or blocked, from the property's live channel. Pairs "start/end".
+  const [taken, setTaken] = useState<string[]>([]);
+  useLive([`property:${propertyId}`], frame => {
+    if (frame?.type !== "availability.changed" || !frame.data?.start_date) return;
+    const night = `${frame.data.start_date}/${frame.data.end_date}`;
+    if (frame.data.action === "RESERVE" || frame.data.action === "BLOCK") setTaken(current => [...new Set([...current, night])].slice(-20));
+    else if (frame.data.action === "RELEASE" || frame.data.action === "UNBLOCK") setTaken(current => current.filter(item => item !== night));
+  });
   const busy = useRef(false);
   const mounted = useRef(true);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -90,6 +99,10 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
   if (loadError && !attempt) return <ErrorState title="We couldn’t load this stay" message={loadError.message} traceId={loadError.traceId} onRetry={() => setRetry(n => n + 1)} />;
   if (!listing && !attempt) return <div role="status" className="space-y-6"><span>Loading your stay…</span><Skeleton className="h-16 w-2/3" /><Skeleton className="h-64 w-full" /></div>;
   if (listing?.status !== "ACTIVE" && !attempt) return <EmptyState title="This stay is unavailable" description="This listing is not accepting requests right now." action={<Link className="inline-flex min-h-11 items-center text-accent underline" to="/">Explore stays</Link>} />;
+  const datesTaken = !attempt && !!trip.check_in && !!trip.check_out && taken.some(item => {
+    const [start, end] = item.split("/");
+    return start < trip.check_out && end > trip.check_in;  // the same overlap the calendar uses: [check_in, check_out)
+  });
   const nights = nightsBetween(trip.check_in, trip.check_out);
   const price = listing && Number.isInteger(nights) && nights > 0 && nights <= 30 ? estimatePrice(nights, listing.nightly_price, listing.cleaning_fee) : null;
   return <section className="mx-auto max-w-5xl">
@@ -101,6 +114,7 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
       <div>
         <h1 ref={heading} tabIndex={-1} className="text-h1 font-semibold">{STEPS[step].heading}</h1>
+        {datesTaken && <p role="alert" className="mt-4 rounded-md border border-line bg-surface-muted p-4 text-small">Some of these nights were just taken by someone else. Choose different dates, or request anyway and we will tell you right away.</p>}
         <div className="my-6 border-b border-line pb-6"><h2 className="text-h3 font-semibold">{listing?.title ?? "Your selected stay"}</h2>{listing && <p className="mt-2 flex items-center gap-2 text-small text-ink-2"><MapPin className="size-4" aria-hidden="true" />{listing.city}, {listing.state}</p>}</div>
         {step === 0 && <form noValidate onSubmit={advance} className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">

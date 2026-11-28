@@ -1,11 +1,12 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { AuthProvider } from "../auth/AuthContext";
 import { fail, log, ok, server } from "../test/helpers";
 import { ToastProvider } from "../ui";
+import { propertyChanged, useHostQuery } from "./data";
 import { HostConsole } from "./HostConsole";
 
 const listing = { property_id: "prop-1", title: "Garden studio", city: "San Jose", state: "CA", nightly_price: 125, capacity: 2 };
@@ -311,4 +312,101 @@ it("refreshes the current calendar when a block finishes after tab navigation", 
   blocked = true;
   await act(async () => finish(new Response(JSON.stringify({ data: {} }))));
   expect(await screen.findByRole("button", { name: `${long(2)}, Blocked` })).toBeDisabled();
+});
+
+
+// ---------------------------------------------------------------------------------------------------- US-23: live updates
+class Sock {
+  static all: Sock[] = [];
+  onopen: (() => void) | null = null;
+  onmessage: ((event: { data: string }) => void) | null = null;
+  onclose: (() => void) | null = null;
+  sent: object[] = [];
+  constructor(readonly url: string) { Sock.all.push(this); }
+  send(data: string) { this.sent.push(JSON.parse(data)); }
+  close() {}
+  open() { act(() => this.onopen?.()); }
+  push(frame: object) { act(() => this.onmessage?.({ data: JSON.stringify(frame) })); }
+}
+const live = () => { Sock.all = []; vi.stubGlobal("WebSocket", Sock); };
+const calls = (path: string) => log.calls.filter(call => call.path === path).length;
+afterEach(() => vi.unstubAllGlobals());
+
+it("shows a new request the moment its push arrives, without blanking the list", async () => {
+  live();
+  let rows: object[] = [booking];
+  server({ ...routes(), "/bookings/byProperty": () => ok(rows) });
+  mount(); await manage();
+  const socket = Sock.all.at(-1)!; socket.open();
+  expect(socket.sent).toContainEqual({ action: "subscribe", channel: "user:host-1" });
+  expect(socket.sent).toContainEqual({ action: "subscribe", channel: "property:prop-1" });
+  rows = [booking, { ...booking, reservation_id: "res-2", guest_id: "guest-2" }];
+  const before = calls("/bookings/byProperty");
+  socket.push({ type: "booking.status", channel: "user:host-1", data: { reservation_id: "res-2", property_id: "prop-1", status: "PENDING" } });
+  expect(screen.getByText("Reservation res-1")).toBeInTheDocument(); // still on screen while it reloads
+  expect(screen.queryByText("Loading reservations…")).not.toBeInTheDocument();
+  expect(await screen.findByText("Reservation res-2")).toBeInTheDocument();
+  expect(calls("/bookings/byProperty")).toBe(before + 1);
+});
+
+it("does not reload for a booking push about another listing, or for a push that is not a booking or availability change", async () => {
+  live();
+  server(routes());
+  mount(); await manage();
+  const socket = Sock.all.at(-1)!; socket.open();
+  const before = calls("/bookings/byProperty");
+  socket.push({ type: "booking.status", channel: "user:host-1", data: { reservation_id: "res-9", property_id: "prop-2", status: "PENDING" } });
+  socket.push({ type: "message.new", channel: "user:host-1", data: { thread_id: "t" } });
+  socket.push({ type: "pong" });
+  await act(async () => {});
+  expect(calls("/bookings/byProperty")).toBe(before);
+});
+
+it("reloads the calendar when the nights of the open listing change", async () => {
+  live();
+  server(routes());
+  mount(); await calendar();
+  const socket = Sock.all.at(-1)!; socket.open();
+  const before = calls("/properties/availability");
+  socket.push({ type: "availability.changed", channel: "property:prop-1", data: { start_date: day(10), end_date: day(12), action: "RESERVE", availability_version: 8 } });
+  await waitFor(() => expect(calls("/properties/availability")).toBeGreaterThan(before));
+  expect(screen.queryByText("Loading availability…")).not.toBeInTheDocument();
+});
+
+it("catches up over REST after the socket reconnects, so a missed push costs nothing", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    live();
+    server(routes());
+    mount(); await manage();
+    const first = Sock.all.at(-1)!; first.open();
+    const before = calls("/bookings/byProperty");
+    act(() => first.onclose?.()); // the connection drops...
+    await act(async () => { await vi.advanceTimersByTimeAsync(1100); }); // ...and the hook reconnects after its first delay
+    Sock.all.at(-1)!.open();
+    await waitFor(() => expect(calls("/bookings/byProperty")).toBeGreaterThan(before));
+  } finally { vi.useRealTimers(); }
+});
+
+it("a refresh of the same query never renders an empty frame, but a different query never shows the old one's data", async () => {
+  server({ "/bookings/byProperty": () => ok([booking]) });
+  const seen: boolean[] = []; // for every render: was there data on screen?
+  const { result, rerender } = renderHook(({ page }) => {
+    const query = useHostQuery<unknown[]>("/bookings/byProperty", { property_id: "prop-1", page }, "prop-1");
+    seen.push(!!query.result);
+    return query;
+  }, { initialProps: { page: 1 } });
+  await waitFor(() => expect(result.current.result).toBeTruthy());
+
+  seen.length = 0;
+  const before = calls("/bookings/byProperty");
+  act(() => propertyChanged("prop-1")); // the same query, refreshed (a live push)
+  await waitFor(() => expect(calls("/bookings/byProperty")).toBe(before + 1));
+  await act(async () => {});
+  expect(seen.length).toBeGreaterThan(1);
+  expect(seen.every(Boolean)).toBe(true); // no render in between had nothing to show
+
+  seen.length = 0;
+  rerender({ page: 2 }); // another page: the old page's rows must not be shown for it
+  expect(seen[0]).toBe(false);
 });

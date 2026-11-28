@@ -34,20 +34,23 @@ export function useHostQuery<T>(path: string, body: unknown, propertyId?: string
   const [revision, setRevision] = useState(0);
   useEffect(() => propertyId ? onPropertyChanged(propertyId, () => setRevision(v => v + 1)) : undefined, [propertyId]);
   const key = JSON.stringify([path, body, revision]);
-  const [state, setState] = useState<{ key: string; result?: ApiResult<T>; error?: ApiError }>({ key: "" });
+  const base = JSON.stringify([path, body]);
+  const [state, setState] = useState<{ key: string; base: string; result?: ApiResult<T>; error?: ApiError }>({ key: "", base: "" });
   useEffect(() => {
-    setState({ key });
+    // Same query, only refreshed (a push, or the host's own action): keep what is on screen until the new answer arrives.
+    setState(previous => ({ key, base, result: previous.base === base ? previous.result : undefined }));
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     let active = true;
     const [url, payload] = JSON.parse(key);
     post<T>(url, payload, { signal: controller.signal }).then(
-      result => { if (active) setState({ key, result }); },
-      error => { if (active) setState({ key, error: controller.signal.aborted ? new ApiError(0, "TIMEOUT", "Loading took too long. Please try again.") : error }); },
+      result => { if (active) setState({ key, base, result }); },
+      error => { if (active) setState({ key, base, error: controller.signal.aborted ? new ApiError(0, "TIMEOUT", "Loading took too long. Please try again.") : error }); },
     ).finally(() => clearTimeout(timer));
     return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, [key]);
-  const current = state.key === key ? state : undefined;
+  // A different query (another filter or page) never shows the previous one's data; a refresh of this one does.
+  const current = state.key === key || state.base === base ? state : undefined;
   return { result: current?.result, error: current?.error, reload: () => setRevision(v => v + 1) };
 }
 
