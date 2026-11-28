@@ -35,6 +35,7 @@ Listing cards: 1 column on phones, 2 from `sm`, 3 from `lg`. Reservation rows wr
 * Loading: "Loading your listings…", "Loading reservations…", "Loading availability…". Empty: "No listings to show", "No reservations to show". Error: the server message with `trace_id` and a retry.
 * While a decision is open, the status filter, paging and other actions are disabled so the saved action cannot be changed under the host.
 * Busy buttons show a spinner and ignore a second click.
+* **Live (US-23).** With a listing open, the page listens on the host's `user:<id>` channel and the listing's `property:<id>` channel. A `booking.status` push for this listing (a new request, a cancellation) or an `availability.changed` push reloads the reservation list and the calendar without a page refresh; the rows already on screen stay until the new answer arrives (no flash of "Loading…"), while a different filter or page never shows the previous one's rows. After a reconnect it reloads too.
 
 ## 7 Accessibility notes
 One `h1` per view; the tabs mark the current one with `aria-current`; the status filter is a labelled select; day buttons carry their date and state in their accessible name; errors use `role="alert"`. The browser run includes an axe scan of listings, reservations, calendar and recovery views, desktop and mobile, with no violations.

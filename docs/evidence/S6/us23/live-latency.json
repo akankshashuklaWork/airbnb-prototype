@@ -1,0 +1,94 @@
+{
+  "rounds": 10,
+  "limit_ms": 2000,
+  "started_at": "2026-11-28T10:03:50.551Z",
+  "1 booking page warns when another guest takes the nights (request sent to warning visible)": {
+    "n": 10,
+    "p50": 195,
+    "p95": 303,
+    "max": 303,
+    "samples": [
+      196,
+      93,
+      105,
+      296,
+      303,
+      195,
+      194,
+      195,
+      100,
+      195
+    ]
+  },
+  "2 status page turns confirmed when the host approves (approve returned to page updated)": {
+    "n": 10,
+    "p50": 177,
+    "p95": 280,
+    "max": 280,
+    "samples": [
+      280,
+      74,
+      177,
+      177,
+      279,
+      175,
+      176,
+      174,
+      178,
+      178
+    ]
+  },
+  "3 host's list shows a new request (request sent to row visible, includes the worker)": {
+    "n": 10,
+    "p50": 196,
+    "p95": 298,
+    "max": 298,
+    "samples": [
+      298,
+      101,
+      297,
+      208,
+      194,
+      193,
+      198,
+      296,
+      196,
+      194
+    ]
+  },
+  "4 host's calendar marks the nights reserved (request sent to night marked, includes the worker)": {
+    "n": 8,
+    "p50": 198,
+    "p95": 309,
+    "max": 309,
+    "samples": [
+      309,
+      105,
+      298,
+      198,
+      197,
+      199,
+      197,
+      300
+    ]
+  },
+  "push booking.status": {
+    "n": 58,
+    "p50": 119,
+    "p95": 200,
+    "max": 218
+  },
+  "push availability.changed": {
+    "n": 18,
+    "p50": 74,
+    "p95": 163,
+    "max": 163
+  },
+  "checks": [
+    "1 booking page warns when another guest takes the nights (request sent to warning visible)",
+    "2 status page turns confirmed when the host approves (approve returned to page updated)",
+    "3 host's list shows a new request (request sent to row visible, includes the worker)",
+    "4 host's calendar marks the nights reserved (request sent to night marked, includes the worker)"
+  ],
+  "finished_at": "2026-11-28T10:04:07.162Z"
+}

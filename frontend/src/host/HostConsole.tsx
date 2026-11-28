@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { Button, EmptyState } from "../ui";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
+import { useLiveProperty } from "./live";
 import { Reservations } from "./Reservations";
 import { money, Pagination, QueryError, useHostQuery } from "./data";
 
@@ -39,6 +40,7 @@ function HostListings({ hostId }: { hostId: string }) {
 
 function PropertyWorkspace({ listing, onBack }: { listing: Listing; onBack: () => void }) {
   const [view, setView] = useState<"reservations" | "calendar">("reservations");
+  useLiveProperty(listing.property_id);
   return <section className="space-y-6">
     <Button variant="ghost" onClick={onBack}><span className="inline-flex items-center gap-2"><ChevronLeft aria-hidden="true" className="size-4" />All listings</span></Button>
     <div><h1 className="text-h1 font-semibold break-words">{listing.title}</h1><p className="mt-2 text-ink-2">{listing.city}, {listing.state}</p></div>
