@@ -20,7 +20,6 @@ Identity = Annotated[Caller, Depends(get_caller)]
 def _authorize(request: Request, caller: Caller, owner: str, role: str) -> str:
     if caller.role != role or caller.sub != owner:
         raise ApiError.forbidden("You can only read your own dashboard", ErrorCode.NOT_OWNER)
-    # get_caller already verified this exact bearer token, including its signature and expiry.
     return request.headers["authorization"].partition(" ")[2].strip()
 
 
