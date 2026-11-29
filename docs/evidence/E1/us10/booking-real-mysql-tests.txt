@@ -1,0 +1,65 @@
+# US-10 booking-service tests against a REAL MySQL 8.0 (fresh container, V001+V002+users init, host port 3399)
+# date: 2026-11-29T08:23:44Z
+# command (from services/booking-service): MYSQL_PORT=3399 python -m pytest tests/test_waitlist.py tests/test_waitlist_mysql.py tests/test_worker_mysql.py tests/test_actions_mysql.py tests/test_cancel_mysql.py tests/test_instant_book_mysql.py tests/test_reads_mysql.py -v
+# NOT covered here: the *_e2e.py and test_recovery.py files need the full compose stack with Kafka and services; they fail the same way on unmodified main against this scratch database, so they are left to CI (Integration job).
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /private/tmp/wt101
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 48 items
+tests/test_waitlist.py::test_join_rejects_available_dates_and_duplicates_and_persists_guest_count PASSED [  2%]
+tests/test_waitlist.py::test_cancellation_offer_is_fifo_idempotent_and_protects_the_hold_from_new_bookings PASSED [  4%]
+tests/test_waitlist.py::test_concurrent_duplicate_cancellations_create_only_one_overlapping_offer PASSED [  6%]
+tests/test_waitlist.py::test_cancellation_before_release_is_retried_when_availability_release_arrives PASSED [  8%]
+tests/test_waitlist.py::test_offer_expiry_releases_hold_and_advances_fifo_queue PASSED [ 10%]
+tests/test_waitlist.py::test_leave_during_offer_releases_the_hold_and_accept_uses_saved_guest_count PASSED [ 12%]
+tests/test_waitlist.py::test_offer_only_applies_when_the_full_waitlisted_stay_can_be_reserved PASSED [ 14%]
+tests/test_waitlist.py::test_accept_key_cannot_be_reused_for_another_waitlist_entry PASSED [ 16%]
+tests/test_waitlist.py::test_waitlist_routes_enforce_guest_auth_validation_and_return_statuses PASSED [ 18%]
+tests/test_waitlist_mysql.py::test_join_writes_entry_and_outbox_together_and_reports_position PASSED [ 20%]
+tests/test_waitlist_mysql.py::test_duplicate_join_is_rejected_and_leaves_no_second_event PASSED [ 22%]
+tests/test_waitlist_mysql.py::test_claim_next_is_first_in_first_out_and_skips_non_overlapping_dates PASSED [ 25%]
+tests/test_waitlist_mysql.py::test_concurrent_claims_never_offer_the_same_waiter_twice PASSED [ 27%]
+tests/test_waitlist_mysql.py::test_accept_is_idempotent_and_emits_one_booking_request PASSED [ 29%]
+tests/test_waitlist_mysql.py::test_same_idempotency_key_cannot_accept_two_different_offers PASSED [ 31%]
+tests/test_waitlist_mysql.py::test_expired_offer_moves_to_releasing_then_expired_with_one_event PASSED [ 33%]
+tests/test_waitlist_mysql.py::test_leaving_an_active_offer_releases_it_before_marking_left PASSED [ 35%]
+tests/test_worker_mysql.py::test_a_pending_request_writes_reservation_history_and_outbox_together PASSED [ 37%]
+tests/test_worker_mysql.py::test_a_rejection_is_saved_too PASSED         [ 39%]
+tests/test_worker_mysql.py::test_redelivery_of_the_same_message_adds_nothing PASSED [ 41%]
+tests/test_worker_mysql.py::test_ten_workers_handling_one_message_at_once_make_exactly_one_reservation PASSED [ 43%]
+tests/test_worker_mysql.py::test_a_failure_in_the_middle_of_the_transaction_saves_nothing PASSED [ 45%]
+tests/test_worker_mysql.py::test_duplicate_detection_uses_the_real_table PASSED [ 47%]
+tests/test_worker_mysql.py::test_ai_booking_needs_an_approval_row PASSED [ 50%]
+tests/test_actions_mysql.py::test_approve_writes_confirmed_history_and_event_in_one_transaction PASSED [ 52%]
+tests/test_actions_mysql.py::test_approving_auto_declines_the_overlapping_pending_requests PASSED [ 54%]
+tests/test_actions_mysql.py::test_a_failure_part_way_through_rolls_back_every_change_and_keeps_the_hold_for_the_retry PASSED [ 56%]
+tests/test_actions_mysql.py::test_decline_writes_one_history_row_and_one_event PASSED [ 58%]
+tests/test_actions_mysql.py::test_ten_concurrent_approvals_never_confirm_two_overlapping_stays[same nights] PASSED [ 60%]
+tests/test_actions_mysql.py::test_ten_concurrent_approvals_never_confirm_two_overlapping_stays[sliding window] PASSED [ 62%]
+tests/test_cancel_mysql.py::test_a_guest_cancelling_a_pending_request_writes_row_history_and_event_together PASSED [ 64%]
+tests/test_cancel_mysql.py::test_a_host_cancels_a_confirmed_stay_and_the_database_keeps_the_reason PASSED [ 66%]
+tests/test_cancel_mysql.py::test_the_database_itself_refuses_a_host_cancellation_without_a_reason PASSED [ 68%]
+tests/test_cancel_mysql.py::test_the_window_uses_the_clock_on_real_rows PASSED [ 70%]
+tests/test_cancel_mysql.py::test_a_failure_part_way_rolls_back_and_nothing_is_cancelled PASSED [ 72%]
+tests/test_cancel_mysql.py::test_a_release_failure_is_finished_by_repeating_the_same_request_through_the_real_idempotency_table PASSED [ 75%]
+tests/test_cancel_mysql.py::test_simultaneous_cancellations_of_one_reservation_cancel_it_exactly_once[guest and host together] PASSED [ 77%]
+tests/test_cancel_mysql.py::test_simultaneous_cancellations_of_one_reservation_cancel_it_exactly_once[ten guests together] PASSED [ 79%]
+tests/test_instant_book_mysql.py::test_an_instant_book_request_is_confirmed_with_row_history_and_event_in_one_transaction PASSED [ 81%]
+tests/test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[same nights] PASSED [ 83%]
+tests/test_instant_book_mysql.py::test_fifty_simultaneous_instant_book_requests_never_double_book[sliding window] PASSED [ 85%]
+tests/test_instant_book_mysql.py::test_a_failure_after_the_hold_rolls_back_the_rows_and_the_retry_confirms_once PASSED [ 87%]
+tests/test_reads_mysql.py::test_get_returns_the_saved_reservation_and_its_history PASSED [ 89%]
+tests/test_reads_mysql.py::test_by_guest_orders_filters_and_pages_on_real_rows PASSED [ 91%]
+tests/test_reads_mysql.py::test_upcoming_and_review_prompt_use_the_stay_dates PASSED [ 93%]
+tests/test_reads_mysql.py::test_by_property_lists_for_the_owner_inside_a_date_window PASSED [ 95%]
+tests/test_reads_mysql.py::test_the_memory_and_mysql_repositories_give_identical_answers PASSED [ 97%]
+tests/test_reads_mysql.py::test_by_guest_never_shows_another_guests_reservations PASSED [100%]
+=============================== warnings summary ===============================
+../../../../../Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+    from starlette.testclient import TestClient as TestClient  # noqa
+services/booking-service/tests/test_waitlist.py::test_waitlist_routes_enforce_guest_auth_validation_and_return_statuses
+services/booking-service/tests/test_waitlist.py::test_waitlist_routes_enforce_guest_auth_validation_and_return_statuses
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 48 passed, 3 warnings in 8.01s ========================

@@ -97,10 +97,10 @@ Example — `RESERVE` conflict → `409`:
 | `POST /bookings/approve` | host (owner) · `Idempotency-Key` required | `reservation_id*`, `expected_row_version?` | 200 reservation `CONFIRMED`; emits `booking.approved`; auto-declines overlapping `PENDING` reservations | 403, 404, 409 `INVALID_STATE_TRANSITION`, 409 `DATES_UNAVAILABLE` (reservation becomes `DECLINED`), 409 `STALE_VERSION`, 503 `DEPENDENCY_UNAVAILABLE` (property-service down; state unchanged) |
 | `POST /bookings/decline` | host (owner) · `Idempotency-Key` required | `reservation_id*`, `reason?` | 200 reservation `DECLINED`; emits `booking.declined` | 403, 404, 409 `INVALID_STATE_TRANSITION` |
 | `POST /bookings/cancel` | guest (own) or host (owner) · `Idempotency-Key` required | `reservation_id*`, `reason?` (**required if host**) | 200 reservation `CANCELLED`; releases nights if it was `CONFIRMED`; emits `booking.cancelled` | 403, 404, 409 `INVALID_STATE_TRANSITION`, 422 `CANCELLATION_WINDOW_CLOSED` (guest < 48 h before check-in), 422 `REASON_REQUIRED` |
-| `POST /waitlist/join` **[ours, E1]** | guest | `property_id*`, `check_in*`, `check_out*` | 201 `{waitlist_id, position, status:"WAITING"}` | 409 `ALREADY_ON_WAITLIST`; 422 `VALIDATION_ERROR` if the dates are currently available ("book instead" — the waitlist is only for unavailable dates) |
-| `POST /waitlist/leave` **[ours, E1]** | guest | `waitlist_id*` | 200 | 404 |
-| `POST /waitlist/byGuest` **[ours, E1]** | guest | `page?` | 200 list | — |
-| `POST /waitlist/accept` **[ours, E1]** | guest · `Idempotency-Key` required | `waitlist_id*` | 202 `{reservation_id, status:"PROCESSING"}` (internally behaves exactly like `/bookings/request` for the offered dates) | 409 `INVALID_STATE_TRANSITION` (offer expired) |
+| `POST /waitlist/join` **[ours, E1]** | guest | `property_id*`, `check_in*`, `check_out*`, `guest_count*` | 201 `{waitlist_id, position, status:"WAITING"}` | 409 `ALREADY_ON_WAITLIST`; 422 `VALIDATION_ERROR` if dates are available or guest count exceeds capacity |
+| `POST /waitlist/leave` **[ours, E1]** | guest | `waitlist_id*` | 200; an active offer hold is released and the next eligible waiter is considered | 404, 409 `INVALID_STATE_TRANSITION` after acceptance |
+| `POST /waitlist/byGuest` **[ours, E1]** | guest | `page?`, `page_size?` | 200 `{entries:[...], page, page_size, total}` | 422 |
+| `POST /waitlist/accept` **[ours, E1]** | guest · `Idempotency-Key` required | `waitlist_id*` | 202 `{reservation_id, status:"PROCESSING"}`; creates a normal booking request with saved guest count and the existing 15-minute hold | 409 `INVALID_STATE_TRANSITION` if expired or already accepted with a different key |
 
 **Booking request lifecycle the client sees:** `202 PROCESSING` → WebSocket `booking.status` with `PENDING` (or `CONFIRMED` for instant-book, or `REJECTED` with `reason_code`) → later `CONFIRMED`/`DECLINED`/`CANCELLED`.
 
