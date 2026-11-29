@@ -1,0 +1,39 @@
+# US-29 explainer: ai-service tests with a real MongoDB, nothing skipped; date 20261129T213654Z
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+382 passed, 1 warning in 13.01s
+## new files only (grounding validator, 50 explanations, harness check)
+tests/test_grounding.py::test_text_made_of_the_facts_is_grounded PASSED 
+tests/test_grounding.py::test_plain_connecting_words_do_not_need_a_fact PASSED
+tests/test_grounding.py::test_an_invented_number_is_reported PASSED     
+tests/test_grounding.py::test_the_same_number_written_differently_is_still_the_same_number PASSED
+tests/test_grounding.py::test_an_invented_property_id_or_name_is_reported PASSED
+tests/test_grounding.py::test_a_sentence_with_nothing_behind_it_is_reported PASSED
+tests/test_grounding.py::test_empty_text_or_no_facts_is_refused PASSED  
+tests/test_grounding.py::test_the_shape_of_evidence_facts PASSED        
+tests/test_grounding.py::test_a_comma_or_full_stop_inside_the_closing_quote_is_not_a_different_name PASSED
+tests/test_explainer.py::test_fifty_explanations_contain_no_invented_property_id_number_or_name PASSED
+tests/test_explainer.py::test_the_explanation_names_the_winner_the_price_the_votes_and_the_remaining_risks PASSED
+tests/test_explainer.py::test_risk_signals_are_quoted_from_the_stored_evidence_and_clear_ones_are_left_out PASSED
+tests/test_explainer.py::test_a_missing_agent_is_a_stated_limitation_and_no_risk_signals_is_stated_too PASSED
+tests/test_explainer.py::test_a_no_match_result_is_explained_without_a_property PASSED
+tests/test_explainer.py::test_a_grounded_model_text_is_used_and_labelled_with_its_model PASSED
+tests/test_explainer.py::test_a_model_text_that_invents_something_is_replaced_by_the_template[We recommend \u201cGarden loft\u201d because it costs only $1 per night.] PA
+tests/test_explainer.py::test_a_model_text_that_invents_something_is_replaced_by_the_template[Also consider \u201cMoonlight villa\u201d which has a pool.] PASSED
+tests/test_explainer.py::test_a_model_text_that_invents_something_is_replaced_by_the_template[Take a look at property-424242 as well.] PASSED
+tests/test_explainer.py::test_a_model_text_that_invents_something_is_replaced_by_the_template[The area is famous for its lively nightlife, museums and sandy beaches.] PAS
+tests/test_explainer.py::test_a_model_text_that_invents_something_is_replaced_by_the_template[] PASSED
+tests/test_explainer.py::test_an_unavailable_model_falls_back_to_the_template PASSED
+tests/test_explainer.py::test_the_ollama_writer_strips_thinking_and_reports_failures PASSED
+tests/test_explainer.py::test_the_harness_rejects_an_ungrounded_or_malformed_explanation_from_any_agent PASSED
+tests/test_explainer.py::test_the_runner_publishes_a_valid_explanation_and_the_guard_allows_what_the_explainer_does PASSED
+tests/test_explainer.py::test_without_a_pool_the_explainer_fails_permanently_and_with_an_unreadable_pool_it_retries PASSED
+tests/test_explainer.py::test_a_recommended_property_that_is_not_in_the_stored_pool_is_refused PASSED
+tests/test_explainer.py::test_template_text_keeps_facts_in_sections_and_ends_every_sentence PASSED
+tests/test_explainer.py::test_the_facts_quote_the_stored_values_not_just_something_self_consistent PASSED
+============================== 28 passed in 0.57s ==============================
+## ruff
+All checks passed!
+## mutation checks done by hand (each made the named tests fail, then was reverted):
+  MIN_SHARED_WORDS 0.6 -> 0.0: 3 tests failed (sentence check)
+  harness UNGROUNDED check removed: 2 tests failed
+  template adds 7 to the price: 2 tests failed (the facts-match-the-stored-values test)

@@ -11,6 +11,7 @@ import { Button, EmptyState, ErrorState, Rating, Skeleton } from "../ui";
 import { useToast } from "../ui/Toast";
 import { BookingCard } from "../property/BookingCard";
 import { PropertyGallery } from "../property/PropertyGallery";
+import { PropertyReviews } from "../reviews/PropertyReviewsPage";
 import {
   invalidDetailResponse,
   isHostDetail,
@@ -315,7 +316,7 @@ export function PropertyDetailPage() {
       <PropertyGallery propertyId={property.property_id} title={property.title} images={property.images} />
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           <section aria-labelledby="property-overview" className="border-b border-line pb-6">
             <h2 id="property-overview" className="text-h2 font-semibold">{titleCase(property.property_type)} stay</h2>
             <p className="mt-2 text-body text-ink-2">
@@ -377,12 +378,7 @@ export function PropertyDetailPage() {
 
           <section aria-labelledby="property-reviews">
             <h2 id="property-reviews" className="text-h2 font-semibold">Reviews</h2>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Rating value={property.rating} count={property.review_count} />
-              {property.review_count === 0
-                ? <p className="text-small text-ink-2">No guest reviews yet.</p>
-                : <p className="text-small text-ink-2">Individual review text is not available right now.</p>}
-            </div>
+            <PropertyReviews propertyId={property.property_id} />
           </section>
         </div>
 

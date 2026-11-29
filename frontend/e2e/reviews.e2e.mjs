@@ -11,7 +11,7 @@ const evidence = process.env.EVIDENCE_DIR;
 if (evidence) await mkdir(evidence, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
 const errors = [];
-const listing = { property_id: "place-1", host_id: "host-1", title: "Garden apartment near downtown", city: "San Jose", state: "CA", capacity: 4, nightly_price: 100, cleaning_fee: 25, status: "ACTIVE" };
+const listing = { property_id: "place-1", host_id: "host-1", title: "Garden apartment near downtown", description: "A quiet city stay", property_type: "APARTMENT", city: "San Jose", state: "CA", country: "US", capacity: 4, bedrooms: 2, bathrooms: 1, nightly_price: 100, cleaning_fee: 25, rating: 5, review_count: 1, amenities: [], images: [], status: "ACTIVE", instant_book: false };
 const stay = { reservation_id: "stay-1", property_id: "place-1", guest_id: "guest-1", check_in: "2025-06-01", check_out: "2025-06-04", guest_count: 2, status: "CONFIRMED", price_breakdown: {}, history: [] };
 const review = { review_id: "review-1", reservation_id: "stay-1", property_id: "place-1", guest_id: "guest-1", host_id: "host-1", rating: 5, review_text: "A peaceful stay, with space to relax after exploring the city.\nWe enjoyed the quiet garden.", created_datetime: "2025-06-05T10:00:00Z", response_text: null, response_datetime: null };
 const envelope = data => ({ data });
@@ -21,8 +21,11 @@ async function open(width, role, path, state = { rows: [] }) {
   const page = await context.newPage();
   page.on("pageerror", error => errors.push(error.message));
   await page.routeWebSocket("**/ws*", () => {});
+  await page.route("**/analytics/**", route => route.fulfill({ status: 503, json: { error: { code: "UNAVAILABLE", message: "Analytics are unavailable in this review fixture." } } }));
   await page.route("**/properties/facets", route => route.fulfill({ json: envelope({ cities: [], amenities: [], property_types: [] }) }));
   await page.route("**/properties/get", route => route.fulfill({ json: envelope(listing) }));
+  await page.route("**/hosts/get", route => route.fulfill({ json: envelope({ name: "Morgan Host", profile_photo_url: null, verification_status: "VERIFIED", host_since: "2020-01-01", response_rate: 0.9, response_time: 60 }) }));
+  await page.route("**/properties/availability", route => route.fulfill({ json: envelope({ availability_version: 1, is_available: true, conflicting_nights: [] }) }));
   await page.route("**/properties/search", route => route.fulfill({ json: envelope([listing]) }));
   await page.route("**/properties/saved", route => route.fulfill({ json: envelope([]) }));
   await page.route("**/threads/byUser", route => route.fulfill({ json: envelope([]) }));
@@ -62,10 +65,12 @@ async function open(width, role, path, state = { rows: [] }) {
 async function inspect(page, name) {
   await page.evaluate(async () => { await document.fonts.ready; scrollTo({ top: 0, behavior: "instant" }); });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name}: overflow`);
-  for (const control of await page.locator("main button, main select, main textarea").all()) {
+  const detailReviews = page.locator('section[aria-labelledby="property-reviews"]');
+  const controls = await detailReviews.count() ? detailReviews : page.locator("main");
+  for (const control of await controls.locator("button, select, textarea").all()) {
     if (!(await control.isVisible())) continue;
     const box = await control.boundingBox();
-    assert.ok(box && box.width >= 44 && box.height >= 44, `${name}: touch target`);
+    assert.ok(box && box.width >= 44 && box.height >= 44, `${name}: touch target ${await control.getAttribute("aria-label") ?? await control.innerText()} ${JSON.stringify(box)}`);
   }
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   const violations = await page.evaluate(async () => (await window.axe.run(document.querySelector("main"))).violations);
@@ -135,15 +140,15 @@ try {
     await inspect(host, `reviews-host-replied-${label}`);
     await host.context().close();
 
-    const visitor = await open(width, null, "/property/place-1/reviews", state);
+    const visitor = await open(width, null, "/property/place-1", state);
     await visitor.getByText("Thank you for staying. We hope to welcome you back.", { exact: true }).waitFor();
     assert.equal(await visitor.getByLabel("Your reply", { exact: true }).count(), 0);
-    await inspect(visitor, `reviews-public-reply-${label}`);
+    await inspect(visitor, `reviews-property-detail-${label}`);
     await visitor.context().close();
   }
 
   const pages = { rows: Array.from({ length: 6 }, (_, i) => ({ ...review, review_id: `review-${i}`, reservation_id: `stay-${i}`, review_text: i === 5 ? "Last review page." : `Guest experience ${i + 1}. ${"Longword".repeat(80)}` })) };
-  const paged = await open(375, null, "/property/place-1/reviews", pages);
+  const paged = await open(375, null, "/property/place-1", pages);
   await paged.getByText(/Guest experience 1/).waitFor();
   await inspect(paged, "reviews-pagination-mobile");
   await paged.getByRole("button", { name: "Next", exact: true }).focus(); await paged.keyboard.press("Enter");
@@ -153,7 +158,7 @@ try {
   await paged.context().close();
 
   const unavailable = { rows: [], readError: true };
-  const failed = await open(375, null, "/property/place-1/reviews", unavailable);
+  const failed = await open(375, null, "/property/place-1", unavailable);
   await failed.getByText("Reviews are temporarily unavailable.", { exact: true }).waitFor();
   assert.equal(await failed.getByText("No reviews yet", { exact: true }).count(), 0);
   await inspect(failed, "reviews-error-mobile");

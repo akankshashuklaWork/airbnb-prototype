@@ -192,6 +192,7 @@ debate.round.1.challenge:
   consolidated_ranking: arr
   evidence_refs: arr
   respond_by: ts
+  audit_context: obj?
 
 debate.round.2.response:
   task_id: str
@@ -227,6 +228,7 @@ ai.results.final:
   decision_rule_applied: str
   availability_verified_at: ts
   status: enum[AWAITING_APPROVAL]
+  decision_inputs: obj?
 
 ai.results.explained:
   task_id: str

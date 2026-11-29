@@ -1,0 +1,44 @@
+# US-05 on the property-detail page (#113): reviews.e2e.mjs (mocked API, 19 captures with axe-core including colour contrast) and property-detail.e2e.mjs (real property-service and stack from this branch, 53 checks). The one finding it prints, label-content-name-mismatch on the shared header search button, is US-42 and exists on main.
+# US-05 reviews on the property-detail page: real Chrome (headless), this branch's Vite server, API mocked by the script (not a backend integration test)
+# date: 2026-11-29T22:28:34Z
+## BASE_URL=http://127.0.0.1:5277 node e2e/reviews.e2e.mjs
+ok reviews-failed-input-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-saved-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-public-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-reply-validation-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-host-form-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-host-replied-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-property-detail-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-pagination-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-last-page-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-error-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-empty-mobile: controlled test data; no overflow or accessibility violations
+ok review entry points, persisted create/reply, failure retention, duplicate recovery, paging, keyboard and owner guards; controlled fixtures only
+## #113 frontend suite + tsc + build on the merged tree; 2026-11-29T22:28:09Z
+ Test Files  31 passed (31)
+      Tests  350 passed (350)
+tsc exit=0
+✓ built in 206ms
+## BASE_URL=http://127.0.0.1:5277 node e2e/property-detail.e2e.mjs /tmp/shots113 (real property-service, review-service and the rest of the stack running from this branch; screenshots kept outside the repo)
+ok: desktop REAL: title row shows the listing (IT loft)
+ok: desktop REAL: overview, description, amenities, host and reviews sections are present
+ok: desktop REAL: no horizontal page scroll
+FOUND in the shared header (not US-44): label-content-name-mismatch (serious) x4: button[aria-label="Where: Anywhere"]
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop REAL page (31 rules passed, 0 need a human look, 1 header finding(s) reported above)
+ok: desktop REAL: the real availability answer for the chosen nights says available
+ok: desktop REAL: booking card shows the real availability, the price breakdown and the request button
+ok: desktop REAL: a listing with one photo fills the whole width of the gallery (1200px of 1200px)
+ok: desktop REAL: "Request to book" carries the trip into the booking flow (/book/property-044144c3-62f9-40e1-b77a-0248a14635e2?check_in=2026-12-20&check_out=2026-12-23&guests=2)
+ok: desktop REAL: an unknown listing shows "This stay could not be found"
+ok: desktop MOCK: the booking card sticks near the top while the long page scrolls (card top 112px at scroll 1200, card height 674px)
+ok: desktop MOCK: the request button stays in view while the card is stuck (button bottom 761px of a 800px window, card 674px high)
+ok: desktop MOCK: the price breakdown stays in view while the card is stuck
+ok: desktop MOCK: taken dates show "These dates are unavailable" and the request button is disabled
+ok: desktop MOCK: photo opens the lightbox with focus on "Close photos"
+ok: desktop MOCK: ArrowRight moves to the next photo (1 of 6 -> 2 of 6)
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop lightbox (32 rules passed, 1 need a human look, 1 header finding(s) reported above)
+ok: desktop MOCK: Tab stays inside the lightbox (12 presses)
+ok: desktop MOCK: Escape closes the lightbox
+ok: desktop: no console or page errors
+
+53 checks passed; 1 finding(s) in the shared header (US-42) reported above
