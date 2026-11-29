@@ -46,6 +46,13 @@ describe("buildDebate", () => {
     expect(agents).toEqual({ parser: "COMPLETED", matcher: "COMPLETED", risk: "COMPLETED", value: "TIMED_OUT", auditor: "COMPLETED", chair: "COMPLETED" });
   });
 
+  it("recognizes missing agents in the API contract object shape", () => {
+    const d = buildDebate([
+      msg("ai.results.final", 10, { missing_agents: [{ agent: "risk", reason: "no response before the deadline" }] }),
+    ], []);
+    expect(d.agents.risk).toBe("TIMED_OUT");
+  });
+
   it("keeps challenged agents processing until all of their challenge responses arrive", () => {
     const messages = [
       msg("debate.round.0.opinion", 3, { agent: "risk", top1: "p2", confidence: 0.6, reasons: [] }),
@@ -98,6 +105,21 @@ describe("buildDebate", () => {
     const d = buildDebate([msg("something.else", 1, { x: 1 }), msg("debate.round.0.opinion", 2, {})], []);
     expect(d.opinions).toHaveLength(1);
     expect(d.opinions[0].reasons).toEqual([]);
+    expect(d.opinions[0].ranking).toEqual([]);
+  });
+
+  it("keeps only valid matcher ranking scores for recommendation comparison", () => {
+    const d = buildDebate([msg("debate.round.0.opinion", 2, {
+      agent: "matcher",
+      ranking: [
+        { property_id: "p1", score: 0.82 },
+        { property_id: "p2", score: 1 },
+        { property_id: "p3", score: -0.1 },
+        { property_id: "p4", score: "0.5" },
+        { score: 0.4 },
+      ],
+    })], []);
+    expect(d.opinions[0].ranking).toEqual([{ propertyId: "p1", score: 0.82 }, { propertyId: "p2", score: 1 }]);
   });
 
   it("keeps the guest's decision when there is one", () => {

@@ -23,7 +23,7 @@ const change = (state: string, s: number): StateChange => ({ type: "state_change
 
 const DEBATE = [
   msg("ai.requests.parsed", 1, { requirements: { city: "San Jose", guests: 2, amenities: ["parking", "kitchen"], notes: { deep: 1 } } }),
-  msg("debate.round.0.opinion", 3, { agent: "matcher", top1: "property-0001", confidence: 0.82, reasons: ["cheap", "has parking"] }),
+  msg("debate.round.0.opinion", 3, { agent: "matcher", top1: "property-0001", confidence: 0.82, reasons: ["cheap", "has parking"], ranking: [{ property_id: "property-0001", score: 0.82 }, { property_id: "property-0002", score: 0.7 }] }),
   msg("debate.round.0.opinion", 4, { agent: "risk", top1: "property-0002", confidence: 0.6, reasons: ["safer host"] }),
   msg("debate.round.1.challenge", 6, { challenge_id: "c1", to_agent: "risk", kind: "DISAGREEMENT", question: "Why not property-0001?", subject_property_id: "property-0002", rival_property_id: "property-0001", disagreement: { score: 0.5 } }),
   msg("debate.round.1.challenge", 6, { challenge_id: "c2", to_agent: "auditor", kind: "AUDIT", question: "Is the ranking fair?", subject_property_id: "property-0001", disagreement: {} }),
@@ -31,7 +31,7 @@ const DEBATE = [
   msg("debate.round.2.response", 7, { challenge_id: "c2", agent: "auditor", answer: "The ranking is fair" }),
   msg("debate.round.2.vote", 8, { agent: "matcher", vote: "SWITCH", chosen_property_id: "property-0002", reason: "safer" }),
   msg("debate.round.2.vote", 9, { agent: "auditor", vote: "ABSTAIN", reason: "not enough evidence" }),
-  msg("ai.results.final", 11, { recommended_property_id: "property-0002", runner_up_property_id: "property-0001", confidence: 0.7, outcome: "RESOLVED_BY_RULE", rationale: ["safer host"], risks: ["pricier"], dissent: [{ agent: "matcher", reason: "preferred the cheaper one" }], missing_agents: ["value"], limitations: ["value analyst did not answer"] }),
+  msg("ai.results.final", 11, { recommended_property_id: "property-0002", runner_up_property_id: "property-0001", confidence: 0.7, outcome: "RESOLVED_BY_RULE", rationale: ["safer host"], risks: ["pricier"], dissent: [{ agent: "matcher", reason: "preferred the cheaper one" }], missing_agents: [{ agent: "value", reason: "value analyst did not answer" }], limitations: ["value analyst did not answer"] }),
   msg("ai.results.explained", 12, { explanation_text: "We picked the safer place.", evidence_facts: [{ fact: "Host cancels 12% of stays", source_ref: "x" }] }),
 ];
 const FULL = buildDebate(DEBATE, [change("WAITING", 0), change("IN_DEBATE", 3), change("AWAITING_APPROVAL", 11)]);
@@ -88,15 +88,21 @@ describe("pieces of the debate screen", () => {
   it("shows the verdict with its reasons, dissent and limits, and keeps the generated explanation apart from measured evidence", () => {
     render(<Verdict debate={FULL} />);
     expect(screen.getByText("Decided by the written rule after a disagreement")).toBeInTheDocument();
-    expect(screen.getByText("property-0002")).toBeInTheDocument();
+    expect(screen.getAllByText("property-0002")).toHaveLength(2);
     expect(screen.getByText(/70% confident/)).toBeInTheDocument();
-    expect(screen.getByText("Runner-up: property-0001")).toBeInTheDocument();
+    expect(screen.getByText("property-0001")).toBeInTheDocument();
     expect(screen.getByText("Matcher: preferred the cheaper one")).toBeInTheDocument();
-    expect(screen.getByText("Value analyst")).toBeInTheDocument(); // did not answer in time
+    expect(screen.getByText("Value analyst: value analyst did not answer")).toBeInTheDocument();
     expect(screen.getByText("We picked the safer place.")).toBeInTheDocument();
-    expect(screen.getByText(/written for you, not a measurement/)).toBeInTheDocument();
+    expect(screen.getByText("This explanation is generated text, not a measured fact.")).toBeInTheDocument();
     expect(screen.getByText("Host cancels 12% of stays")).toBeInTheDocument();
-    expect(screen.getByText(/next screen to be built/)).toBeInTheDocument();
+    expect(screen.getByText("Matcher score: 70%")).toBeInTheDocument();
+    expect(screen.getByText("Matcher score: 82%")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Fairness review" })).toBeInTheDocument();
+    expect(screen.getByText("Auditor vote: Abstain")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Measured evidence" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Generated explanation" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Approve recommendation" })).not.toBeInTheDocument();
   });
 
   it("says so when there is nothing to recommend, and what the guest decided", () => {
