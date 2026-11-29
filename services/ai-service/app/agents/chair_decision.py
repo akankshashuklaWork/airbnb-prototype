@@ -269,6 +269,27 @@ def make_decision(
     }
 
 
+def final_decision(
+    opinions: dict[str, dict[str, Any]],
+    votes: dict[str, dict[str, Any]],
+    candidates: dict[str, float],
+    available: set[str],
+    challenged_agents: set[str],
+    responding_agents: set[str],
+    availability_checked: bool,
+) -> dict[str, Any]:
+    missing = set(ANALYSIS_AGENTS.difference(opinions))
+    missing.update(challenged_agents - votes.keys())
+    missing.update(challenged_agents - responding_agents)
+    missing_agents = sorted(missing)
+    final = make_decision(opinions, votes, candidates, available, missing_agents)
+    if missing_agents and final["outcome"] != "NO_MATCH":
+        final["outcome"] = "PARTIAL"
+    if not availability_checked:
+        final["limitations"].append("Availability could not be rechecked because valid stay dates are missing.")
+    return final
+
+
 def _validate_candidates(candidates: dict[str, float]) -> dict[str, float]:
     prices = {}
     for property_id, price in candidates.items():

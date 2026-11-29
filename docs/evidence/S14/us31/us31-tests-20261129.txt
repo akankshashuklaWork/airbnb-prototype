@@ -1,0 +1,22 @@
+# US-31 test run on the dev stack, 2026-11-29
+## services/ai-service tests, MONGO_URL=mongodb://127.0.0.1:27017 (real MongoDB, real Kafka), application services stopped
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+372 passed, 1 warning in 13.77s
+## repo unit tests
+137 passed, 1 warning in 0.29s
+## ruff
+All checks passed!
+## concurrency tests repeated 25 times (tests/test_concurrent_debates.py and tests/test_debate_check.py)
+  25 18 passed
+## real-stack runs (make up, make topics, scripts/run_services.sh up; Kafka, MongoDB, MySQL in Docker; every agent as a separate process; no Ollama, so the parser used its rules only)
+cd services/ai-service
+python -m app.harness.debate_check run --debates 3 --rounds 1 --contamination   -> concurrent-3-debates-20261129T211815Z.json
+  3 requests submitted within 0.05 ms, debate windows overlap, 2 debates on the same Kafka partition
+  tasks_checked 3, isolated 3, replayed 3, replay_matches 3
+  forged vote (real trace, property from another debate) detected as PROPERTY_FOREIGN and DUPLICATE_VOTE, replay still matches
+python -m app.harness.debate_check run --debates 3 --rounds 17   -> concurrent-51-debates-replay-20261129T211840Z.json
+  17 of 17 rounds overlapping in time, 51 AWAITING_APPROVAL
+  tasks_checked 51, isolated 51, replayed 51, replay_matches 51
+RUN_AI_STACK=1 python -m pytest tests/concurrency -q   -> 1 passed
+## known, not caused by this change
+services/ai-service/tests/test_requests_real.py fails while the AI agents are running (also on main): it reads payload["guest_id"] from every ai.requests message, and the running parser publishes ai.requests.parsed, which has no guest_id. It passes with the agents stopped (run above).

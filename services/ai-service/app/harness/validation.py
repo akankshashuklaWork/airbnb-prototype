@@ -115,5 +115,15 @@ def check_output(envelope: dict[str, Any], *, task: dict[str, Any], pool_ids: se
             known(p["runner_up_property_id"], "runner-up")
         if not _in_unit(p["confidence"]):
             bad.append(("CONFIDENCE_RANGE", "confidence must be between 0 and 1"))
+        inputs = p.get("decision_inputs")
+        if inputs is not None:
+            available = inputs.get("available_property_ids")
+            if not isinstance(available, list):
+                bad.append(("DECISION_INPUTS", "decision_inputs.available_property_ids must be a list"))
+            else:
+                for pid in available:
+                    known(pid, "available property")
+            if task.get("pool_id") and inputs.get("pool_id") != task["pool_id"]:
+                bad.append(("POOL_MISMATCH", "decision_inputs.pool_id is not this task's pool"))
     if bad:
         raise InvalidOutput(bad)
