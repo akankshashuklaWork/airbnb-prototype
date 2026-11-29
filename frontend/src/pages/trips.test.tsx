@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { configureAxe } from "vitest-axe";
 
 import { TripsPage } from "./TripsPage";
 import { post } from "../lib/api";
@@ -22,6 +23,8 @@ vi.mock("../lib/useWebSocket", () => ({
   gatewayUrl: vi.fn(() => "ws://localhost/ws"),
   useWebSocket: vi.fn(),
 }));
+
+const axe = configureAxe({ rules: { region: { enabled: false } } });
 
 const offeredEntry = {
   waitlist_id: "waitlist-1",
@@ -76,5 +79,29 @@ describe("TripsPage waitlist actions", () => {
     const options = vi.mocked(useWebSocket).mock.calls[0][0];
     act(() => options.onMessage({ type: "waitlist.offer" }));
     await waitFor(() => expect(post).toHaveBeenCalledTimes(2));
+  });
+
+  it("has no accessibility violations with an offer, a waiting entry and an expired entry", async () => {
+    vi.mocked(post).mockImplementation(async (path) => {
+      if (path === "/waitlist/byGuest") {
+        return {
+          data: {
+            entries: [
+              offeredEntry,
+              { ...offeredEntry, waitlist_id: "waitlist-2", status: "WAITING" as const, offer_expires_at: null },
+              { ...offeredEntry, waitlist_id: "waitlist-3", status: "EXPIRED" as const },
+            ],
+            page: 1,
+            page_size: 100,
+            total: 3,
+          },
+          traceId: "trace-trips-0002",
+        };
+      }
+      return { data: {} };
+    });
+    const { container } = renderPage();
+    await screen.findByRole("button", { name: "Accept offer" });
+    expect((await axe(container)).violations).toEqual([]);
   });
 });
