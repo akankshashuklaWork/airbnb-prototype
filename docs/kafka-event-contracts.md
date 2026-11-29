@@ -267,7 +267,7 @@ Count of DLQ messages and of "rejected envelopes" (`failure_reason` starting wit
 | `property-cache-invalidator` | `property.updated`, `availability.updated` | 1 | Redis namespace bump (safety net) |
 | `property-rating-updater` | `review.created` | 1 | Recomputes rating/review_count |
 | `review-reservation-facts` | `booking.approved`, `booking.cancelled` | 1 | Local replica for review validation |
-| `waitlist-worker` (E1) | `booking.cancelled`, `waitlist.expired` | 1 | |
+| `waitlist-worker` (E1) | `booking.cancelled`, `availability.updated`, `waitlist.expired` | 1 | Durable offer state in MySQL |
 | `booking-ai-approvals` | `ai.results` | 1 | Maintains `ai_approvals` table for booking guard |
 | `analytics-logger` | all topics incl. `.dlq` (regex) | 1 | Writes `event_log` |
 | `realtime-gw-<uuid>` | booking.*, availability/property.updated, message.sent, waitlist.offered | per instance (broadcast) | |

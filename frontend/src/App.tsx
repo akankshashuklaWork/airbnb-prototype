@@ -12,6 +12,7 @@ import { BookingStatusPage } from "./booking/BookingStatusPage";
 import { MessagesPage } from "./messages/MessagesPage";
 import { NewConversation } from "./messages/NewConversation";
 import { ComingSoon } from "./pages/ComingSoon";
+import { TripsPage } from "./pages/TripsPage";
 import { DesignShowcase } from "./pages/DesignShowcase";
 import { Home } from "./pages/Home";
 import { HostConsole } from "./host/HostConsole";
@@ -43,7 +44,7 @@ export default function App() {
                   <Route path="/property/:propertyId" element={<PropertyDetailPage />} />
                   <Route element={<ProtectedRoute />}>
                     <Route path="/account" element={<Account />} />
-                    <Route path="/trips" element={<ComingSoon title="Trips" story="the booking stories (US-19, US-20)" />} />
+                    <Route path="/trips" element={                    <TripsPage />} />
                     <Route path="/saved" element={<ComingSoon title="Saved" story="story US-06" />} />
                     <Route path="/messages" element={<MessagesPage />} />
                     <Route path="/messages/new" element={<NewConversation />} />
