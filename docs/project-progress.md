@@ -2,6 +2,18 @@
 
 _Last updated: 2026-11-28 (US-04 messaging and US-15 part 1 merged) · Nothing below is marked complete without linked evidence._
 
+## Assigned-story integration check — 2026-11-29
+
+This check supersedes older “not started” and dependency notes below for these stories; the dated results remain as historical evidence.
+
+- **Already merged:** US-45 booking (#71, #83), US-47 host console (#74), US-04 messaging and US-48 inbox (#87), US-46 dashboard foundation (#102), US-05 reviews and replies (#103), US-08 real dashboards (#104), and US-17 presence (#105). US-21 booking safety is implemented and owned by Akanksha in the current team assignment sheet.
+- **US-16 measurements complete:** #106, #108, #109 and #110 include the comparable JMeter runs, same-workload no-index control and measured Kafka invalidator latency. Current commands and evidence references are in [the performance guide](../tests/performance/README.md). Earlier Locust results describe their original runs.
+- **Integration follow-ups, merged 2026-11-29:** persisted reviews and host replies on the property-detail page ([US-05, #113](https://github.com/akankshashuklaWork/airbnb-prototype/pull/113)); signed-in guest viewer counts on that page ([US-17, #114](https://github.com/akankshashuklaWork/airbnb-prototype/pull/114)); independently paginated past-stay review cards and property-detail links from Saved ([US-46, #116](https://github.com/akankshashuklaWork/airbnb-prototype/pull/116)). These use the existing review, booking and presence contracts. Cancelled reservations retain already-published reviews. The Reviews total counts past stays, not a separate guest-wide review index.
+- **Local verification:** 359 frontend tests, type checking and the production build passed. Controlled Chrome checks cover dashboard, reviews and presence at desktop/mobile widths, including full-page axe and overflow scans. Real fixture services verified persisted reviews/replies on detail and dashboard pages, distinct-guest counting across tabs, and removal after the final tab closed. Screenshots stay outside Git. During review the page briefs and the browser-check and test output for these three PRs were saved in the repository (`docs/ui-pages/`, `docs/evidence/S11/`, `S4/`, `S12/`); the claims about real fixture services and the two-tab counting in this paragraph are the author's and their raw logs are not in the repository.
+- **US-08 after the chair merged (#111):** an isolated HTTP/Kafka/MongoDB/MySQL run generated a selected-property matcher score of 0.75 and chair confidence of 0.45; guest analytics correctly returned `avg_match_score: 0.75`. A separate run without risk inputs produced `NO_MATCH` and a null score. The positive run used explicitly controlled risk-input fixtures; production code generated the matcher scores, votes, final result and analytics value. This closes the selected-score integration check, while real-source risk feature aggregation remains upstream work. Reviewer check, 2026-11-29, on the merged tree with all agents as processes: one request gave a final `CONSENSUS` at confidence 0.55, and guest analytics returned `avg_match_score: 0.35`, equal to the matcher's score for the recommended property in that debate's stored opinion (the risk data was the synthetic seed). The author's 0.75 and 0.45 figures were not repeated.
+
+Individual recommendation-task history and anonymous viewer counting require additional contracts and are not part of the current story acceptance criteria.
+
 ## Stage status
 
 | Stage | Name | Status | Approved by team? |
@@ -166,7 +178,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 | Extension | Owner | Status | Test | Evidence |
 |---|---|---|---|---|
 | E1 Waitlist with Auto-Offer | P1 | ⬜ | — | — |
-| E2 "Why Not This Property?" | P4 | ⬜ | — | — |
+| E2 "Why Not This Property?" | P4 | Done (US-32, backend and check script; no UI panel): `GET /ai/tasks/{task_id}/why-not/{property_id}` explains a property that was not recommended from the stored debate (factor deltas against the recommendation, filtered or unavailable reasons, listings the search left out) and finds the single change that would make it rank first by re-running the agents' scoring | `tests/test_why_not*.py`, `tests/test_property_lookup.py`; `python -m app.harness.why_not_check --limit 10` on stored debates: 10 of 10 runner-ups with deltas equal to the stored scores and recomputed scores equal to the stored ones, 8 of 8 flipping changes confirmed by an independent re-run (60 of 60 and 41 of 41 over every decided task) | `docs/evidence/E2/us32/` |
 | E3 Live Viewer Presence | P2 | ⬜ | — | — |
 
 ## Mandatory core challenges (R-13.14b)

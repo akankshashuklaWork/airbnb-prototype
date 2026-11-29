@@ -2,6 +2,7 @@ import { Heart, MapPin, Share2, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { ViewerCount } from "../presence/ViewerCount";
 import { postWithDeadline } from "../booking/api";
 import { today, validateTrip, type BookingRequest } from "../booking/booking";
 import { ApiError, post } from "../lib/api";
@@ -10,6 +11,7 @@ import { Button, EmptyState, ErrorState, Rating, Skeleton } from "../ui";
 import { useToast } from "../ui/Toast";
 import { BookingCard } from "../property/BookingCard";
 import { PropertyGallery } from "../property/PropertyGallery";
+import { PropertyReviews } from "../reviews/PropertyReviewsPage";
 import {
   invalidDetailResponse,
   isHostDetail,
@@ -297,6 +299,7 @@ export function PropertyDetailPage() {
             <Rating value={property.rating} count={property.review_count} />
             <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden="true" />{property.city}, {property.state}</span>
           </div>
+          <ViewerCount propertyId={property.property_id} />
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="secondary" disabled={saving} aria-pressed={saved} aria-label={saved ? "Remove stay from saved" : "Save stay"} onClick={save}>
@@ -313,7 +316,7 @@ export function PropertyDetailPage() {
       <PropertyGallery propertyId={property.property_id} title={property.title} images={property.images} />
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           <section aria-labelledby="property-overview" className="border-b border-line pb-6">
             <h2 id="property-overview" className="text-h2 font-semibold">{titleCase(property.property_type)} stay</h2>
             <p className="mt-2 text-body text-ink-2">
@@ -375,12 +378,7 @@ export function PropertyDetailPage() {
 
           <section aria-labelledby="property-reviews">
             <h2 id="property-reviews" className="text-h2 font-semibold">Reviews</h2>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Rating value={property.rating} count={property.review_count} />
-              {property.review_count === 0
-                ? <p className="text-small text-ink-2">No guest reviews yet.</p>
-                : <p className="text-small text-ink-2">Individual review text is not available right now.</p>}
-            </div>
+            <PropertyReviews propertyId={property.property_id} />
           </section>
         </div>
 

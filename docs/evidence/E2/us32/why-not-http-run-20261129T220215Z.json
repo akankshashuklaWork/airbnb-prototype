@@ -1,0 +1,932 @@
+{
+  "run_id": "20261129T220215Z",
+  "note": "Real HTTP run on the dev stack: user-service, property-service, ai-service and every agent as separate processes, Kafka and MongoDB in Docker; risk features from the synthetic seed; new listings have no reviews yet, so every rating is 0.",
+  "request_text_city_is_generated": true,
+  "task_id": "task-20904cef-d0e4-41be-a66c-9d53b32c5b7d",
+  "state": "AWAITING_APPROVAL",
+  "recommended_property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+  "outcome": "CONSENSUS",
+  "small_listing_id": "property-14100ac7-cb5e-474d-95d7-093ad5501f69",
+  "why_not": {
+    "property-64b8001c-0963-4791-ab6f-163bbb0b9c87": {
+      "http_status": 200,
+      "body": {
+        "task_id": "task-20904cef-d0e4-41be-a66c-9d53b32c5b7d",
+        "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+        "rank": 1,
+        "recommended_property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+        "outcome": "CONSENSUS",
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected property-64b8001c-0963-4791-ab6f-163bbb0b9c87.",
+        "availability": {
+          "recorded": false,
+          "checked": null,
+          "available": null
+        },
+        "constraints": [],
+        "scores": null,
+        "agent_scores": [],
+        "factor_deltas": [],
+        "changes_tested": [],
+        "flipping_change": null,
+        "flipping_changes": [],
+        "recomputed": null,
+        "evidence_source": "Stored round-0 opinions, the stored property pool and the final result; scores recomputed by the matcher, value and risk scoring with the stored data.",
+        "status": "RECOMMENDED",
+        "measured_evidence": [],
+        "explanation_text": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87 is the recommended property."
+      }
+    },
+    "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2": {
+      "http_status": 200,
+      "body": {
+        "task_id": "task-20904cef-d0e4-41be-a66c-9d53b32c5b7d",
+        "property_id": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+        "rank": 3,
+        "recommended_property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+        "outcome": "CONSENSUS",
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected property-64b8001c-0963-4791-ab6f-163bbb0b9c87.",
+        "availability": {
+          "recorded": false,
+          "checked": null,
+          "available": null
+        },
+        "constraints": [],
+        "scores": {
+          "this": 0.545455,
+          "winner": 0.583333,
+          "gap": 0.037878,
+          "ranked_count": 4,
+          "agents": [
+            "matcher",
+            "risk",
+            "value"
+          ]
+        },
+        "agent_scores": [
+          {
+            "agent": "matcher",
+            "this": 0.686364,
+            "winner": 0.75,
+            "delta": -0.063636,
+            "this_ranked": true,
+            "winner_ranked": true
+          },
+          {
+            "agent": "risk",
+            "this": 0.8,
+            "winner": 1.0,
+            "delta": -0.2,
+            "this_ranked": true,
+            "winner_ranked": true
+          },
+          {
+            "agent": "value",
+            "this": 0.15,
+            "winner": 0.0,
+            "delta": 0.15,
+            "this_ranked": true,
+            "winner_ranked": true
+          }
+        ],
+        "factor_deltas": [
+          {
+            "agent": "matcher",
+            "factor": "amenity_fit",
+            "this": 0.4,
+            "winner": 0.4,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "matcher",
+            "factor": "price_fit",
+            "this": 0.286364,
+            "winner": 0.35,
+            "delta": -0.063636,
+            "consolidated_delta": -0.021212
+          },
+          {
+            "agent": "matcher",
+            "factor": "rating_fit",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "cleanliness_complaints",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "missing_requested_amenities",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "repeated_host_cancellations",
+            "this": 0.0,
+            "winner": 0.2,
+            "delta": -0.2,
+            "consolidated_delta": -0.066667
+          },
+          {
+            "agent": "risk",
+            "factor": "unresponsive_host",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "unusual_nightly_price",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "value",
+            "factor": "amenity_extras",
+            "this": 0.15,
+            "winner": 0.0,
+            "delta": 0.15,
+            "consolidated_delta": 0.05
+          },
+          {
+            "agent": "value",
+            "factor": "rating_price_ratio",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "value",
+            "factor": "review_confidence",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          }
+        ],
+        "changes_tested": [
+          {
+            "change": "nightly_price",
+            "from": 110.0,
+            "to": 74.0,
+            "factor": "nightly_price",
+            "needed_change": "lower the nightly price from $110.00 to $74.00",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.566667,
+            "new_leader": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "new_leader_score": 0.566667,
+            "step": 1.0
+          },
+          {
+            "change": "risk_signal",
+            "signal": "repeated_host_cancellations",
+            "from": {
+              "host_cancel_rate": 0.121
+            },
+            "to": {
+              "host_cancel_rate": 0.099
+            },
+            "factor": "repeated_host_cancellations",
+            "needed_change": "clear the repeated host cancellations risk signal",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.612121,
+            "new_leader": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "new_leader_score": 0.612121
+          }
+        ],
+        "flipping_change": {
+          "change": "nightly_price",
+          "from": 110.0,
+          "to": 74.0,
+          "factor": "nightly_price",
+          "needed_change": "lower the nightly price from $110.00 to $74.00",
+          "flips": true,
+          "new_rank": 1,
+          "new_score": 0.566667,
+          "new_leader": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+          "new_leader_score": 0.566667,
+          "step": 1.0
+        },
+        "flipping_changes": [
+          {
+            "change": "nightly_price",
+            "from": 110.0,
+            "to": 74.0,
+            "factor": "nightly_price",
+            "needed_change": "lower the nightly price from $110.00 to $74.00",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.566667,
+            "new_leader": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "new_leader_score": 0.566667,
+            "step": 1.0
+          },
+          {
+            "change": "risk_signal",
+            "signal": "repeated_host_cancellations",
+            "from": {
+              "host_cancel_rate": 0.121
+            },
+            "to": {
+              "host_cancel_rate": 0.099
+            },
+            "factor": "repeated_host_cancellations",
+            "needed_change": "clear the repeated host cancellations risk signal",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.612121,
+            "new_leader": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "new_leader_score": 0.612121
+          }
+        ],
+        "recomputed": {
+          "available": true,
+          "matches_stored": true,
+          "error": null,
+          "differences": []
+        },
+        "evidence_source": "Stored round-0 opinions, the stored property pool and the final result; scores recomputed by the matcher, value and risk scoring with the stored data.",
+        "status": "OUTSCORED",
+        "measured_evidence": [
+          {
+            "measure": "combined_score",
+            "property_id": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "value": 0.545455,
+            "source": "average of the stored round-0 agent scores"
+          },
+          {
+            "measure": "combined_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.583333,
+            "source": "average of the stored round-0 agent scores"
+          },
+          {
+            "measure": "matcher_score",
+            "property_id": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "value": 0.686364,
+            "source": "stored round-0 opinion of the matcher agent"
+          },
+          {
+            "measure": "matcher_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.75,
+            "source": "stored round-0 opinion of the matcher agent"
+          },
+          {
+            "measure": "risk_score",
+            "property_id": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "value": 0.8,
+            "source": "stored round-0 opinion of the risk agent"
+          },
+          {
+            "measure": "risk_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 1.0,
+            "source": "stored round-0 opinion of the risk agent"
+          },
+          {
+            "measure": "value_score",
+            "property_id": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "value": 0.15,
+            "source": "stored round-0 opinion of the value agent"
+          },
+          {
+            "measure": "value_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.0,
+            "source": "stored round-0 opinion of the value agent"
+          },
+          {
+            "measure": "rank_after_change",
+            "property_id": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "change": "lower the nightly price from $110.00 to $74.00",
+            "value": 1,
+            "source": "matcher, value and risk scoring re-run with the change applied"
+          },
+          {
+            "measure": "rank_after_change",
+            "property_id": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2",
+            "change": "clear the repeated host cancellations risk signal",
+            "value": 1,
+            "source": "matcher, value and risk scoring re-run with the change applied"
+          }
+        ],
+        "explanation_text": "property-cf5571fd-b8a4-495b-aa3b-fc7bbee30bc2 ranked 3 of 4 with a combined score of 0.545; property-64b8001c-0963-4791-ab6f-163bbb0b9c87 scored 0.583. The largest gaps were repeated host cancellations for the risk agent (-0.067) and price fit for the matcher agent (-0.021). It would rank first if its nightly price were $74.00 instead of $110.00. It would also rank first if its repeated host cancellations risk signal were cleared."
+      }
+    },
+    "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc": {
+      "http_status": 200,
+      "body": {
+        "task_id": "task-20904cef-d0e4-41be-a66c-9d53b32c5b7d",
+        "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+        "rank": 2,
+        "recommended_property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+        "outcome": "CONSENSUS",
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected property-64b8001c-0963-4791-ab6f-163bbb0b9c87.",
+        "availability": {
+          "recorded": false,
+          "checked": null,
+          "available": null
+        },
+        "constraints": [],
+        "scores": {
+          "this": 0.580769,
+          "winner": 0.583333,
+          "gap": 0.002564,
+          "ranked_count": 4,
+          "agents": [
+            "matcher",
+            "risk",
+            "value"
+          ]
+        },
+        "agent_scores": [
+          {
+            "agent": "matcher",
+            "this": 0.642308,
+            "winner": 0.75,
+            "delta": -0.107692,
+            "this_ranked": true,
+            "winner_ranked": true
+          },
+          {
+            "agent": "risk",
+            "this": 0.8,
+            "winner": 1.0,
+            "delta": -0.2,
+            "this_ranked": true,
+            "winner_ranked": true
+          },
+          {
+            "agent": "value",
+            "this": 0.3,
+            "winner": 0.0,
+            "delta": 0.3,
+            "this_ranked": true,
+            "winner_ranked": true
+          }
+        ],
+        "factor_deltas": [
+          {
+            "agent": "matcher",
+            "factor": "amenity_fit",
+            "this": 0.4,
+            "winner": 0.4,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "matcher",
+            "factor": "price_fit",
+            "this": 0.242308,
+            "winner": 0.35,
+            "delta": -0.107692,
+            "consolidated_delta": -0.035897
+          },
+          {
+            "agent": "matcher",
+            "factor": "rating_fit",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "cleanliness_complaints",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "missing_requested_amenities",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "repeated_host_cancellations",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "unresponsive_host",
+            "this": 0.0,
+            "winner": 0.2,
+            "delta": -0.2,
+            "consolidated_delta": -0.066667
+          },
+          {
+            "agent": "risk",
+            "factor": "unusual_nightly_price",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "value",
+            "factor": "amenity_extras",
+            "this": 0.3,
+            "winner": 0.0,
+            "delta": 0.3,
+            "consolidated_delta": 0.1
+          },
+          {
+            "agent": "value",
+            "factor": "rating_price_ratio",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "value",
+            "factor": "review_confidence",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          }
+        ],
+        "changes_tested": [
+          {
+            "change": "nightly_price",
+            "from": 130.0,
+            "to": 125.0,
+            "factor": "nightly_price",
+            "needed_change": "lower the nightly price from $130.00 to $125.00",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.584,
+            "new_leader": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "new_leader_score": 0.584,
+            "step": 1.0
+          },
+          {
+            "change": "risk_signal",
+            "signal": "unresponsive_host",
+            "from": {
+              "response_rate": 66.73,
+              "response_time": 297
+            },
+            "to": {
+              "response_rate": 80.0,
+              "response_time": 297
+            },
+            "factor": "unresponsive_host",
+            "needed_change": "clear the unresponsive host risk signal",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.647436,
+            "new_leader": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "new_leader_score": 0.647436
+          }
+        ],
+        "flipping_change": {
+          "change": "nightly_price",
+          "from": 130.0,
+          "to": 125.0,
+          "factor": "nightly_price",
+          "needed_change": "lower the nightly price from $130.00 to $125.00",
+          "flips": true,
+          "new_rank": 1,
+          "new_score": 0.584,
+          "new_leader": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+          "new_leader_score": 0.584,
+          "step": 1.0
+        },
+        "flipping_changes": [
+          {
+            "change": "nightly_price",
+            "from": 130.0,
+            "to": 125.0,
+            "factor": "nightly_price",
+            "needed_change": "lower the nightly price from $130.00 to $125.00",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.584,
+            "new_leader": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "new_leader_score": 0.584,
+            "step": 1.0
+          },
+          {
+            "change": "risk_signal",
+            "signal": "unresponsive_host",
+            "from": {
+              "response_rate": 66.73,
+              "response_time": 297
+            },
+            "to": {
+              "response_rate": 80.0,
+              "response_time": 297
+            },
+            "factor": "unresponsive_host",
+            "needed_change": "clear the unresponsive host risk signal",
+            "flips": true,
+            "new_rank": 1,
+            "new_score": 0.647436,
+            "new_leader": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "new_leader_score": 0.647436
+          }
+        ],
+        "recomputed": {
+          "available": true,
+          "matches_stored": true,
+          "error": null,
+          "differences": []
+        },
+        "evidence_source": "Stored round-0 opinions, the stored property pool and the final result; scores recomputed by the matcher, value and risk scoring with the stored data.",
+        "status": "OUTSCORED",
+        "measured_evidence": [
+          {
+            "measure": "combined_score",
+            "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "value": 0.580769,
+            "source": "average of the stored round-0 agent scores"
+          },
+          {
+            "measure": "combined_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.583333,
+            "source": "average of the stored round-0 agent scores"
+          },
+          {
+            "measure": "matcher_score",
+            "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "value": 0.642308,
+            "source": "stored round-0 opinion of the matcher agent"
+          },
+          {
+            "measure": "matcher_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.75,
+            "source": "stored round-0 opinion of the matcher agent"
+          },
+          {
+            "measure": "risk_score",
+            "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "value": 0.8,
+            "source": "stored round-0 opinion of the risk agent"
+          },
+          {
+            "measure": "risk_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 1.0,
+            "source": "stored round-0 opinion of the risk agent"
+          },
+          {
+            "measure": "value_score",
+            "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "value": 0.3,
+            "source": "stored round-0 opinion of the value agent"
+          },
+          {
+            "measure": "value_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.0,
+            "source": "stored round-0 opinion of the value agent"
+          },
+          {
+            "measure": "rank_after_change",
+            "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "change": "lower the nightly price from $130.00 to $125.00",
+            "value": 1,
+            "source": "matcher, value and risk scoring re-run with the change applied"
+          },
+          {
+            "measure": "rank_after_change",
+            "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "change": "clear the unresponsive host risk signal",
+            "value": 1,
+            "source": "matcher, value and risk scoring re-run with the change applied"
+          }
+        ],
+        "explanation_text": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc ranked 2 of 4 with a combined score of 0.581; property-64b8001c-0963-4791-ab6f-163bbb0b9c87 scored 0.583. The largest gaps were unresponsive host for the risk agent (-0.067) and price fit for the matcher agent (-0.036). It would rank first if its nightly price were $125.00 instead of $130.00. It would also rank first if its unresponsive host risk signal were cleared."
+      }
+    },
+    "property-69b64574-c81d-4b58-b193-3321f0bf6f70": {
+      "http_status": 200,
+      "body": {
+        "task_id": "task-20904cef-d0e4-41be-a66c-9d53b32c5b7d",
+        "property_id": "property-69b64574-c81d-4b58-b193-3321f0bf6f70",
+        "rank": 4,
+        "recommended_property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+        "outcome": "CONSENSUS",
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected property-64b8001c-0963-4791-ab6f-163bbb0b9c87.",
+        "availability": {
+          "recorded": false,
+          "checked": null,
+          "available": null
+        },
+        "constraints": [],
+        "scores": {
+          "this": 0.32,
+          "winner": 0.583333,
+          "gap": 0.263333,
+          "ranked_count": 4,
+          "agents": [
+            "matcher",
+            "risk",
+            "value"
+          ]
+        },
+        "agent_scores": [
+          {
+            "agent": "matcher",
+            "this": 0.21,
+            "winner": 0.75,
+            "delta": -0.54,
+            "this_ranked": true,
+            "winner_ranked": true
+          },
+          {
+            "agent": "risk",
+            "this": 0.6,
+            "winner": 1.0,
+            "delta": -0.4,
+            "this_ranked": true,
+            "winner_ranked": true
+          },
+          {
+            "agent": "value",
+            "this": 0.15,
+            "winner": 0.0,
+            "delta": 0.15,
+            "this_ranked": true,
+            "winner_ranked": true
+          }
+        ],
+        "factor_deltas": [
+          {
+            "agent": "matcher",
+            "factor": "amenity_fit",
+            "this": 0.0,
+            "winner": 0.4,
+            "delta": -0.4,
+            "consolidated_delta": -0.133333
+          },
+          {
+            "agent": "matcher",
+            "factor": "price_fit",
+            "this": 0.21,
+            "winner": 0.35,
+            "delta": -0.14,
+            "consolidated_delta": -0.046667
+          },
+          {
+            "agent": "matcher",
+            "factor": "rating_fit",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "cleanliness_complaints",
+            "this": 0.0,
+            "winner": 0.2,
+            "delta": -0.2,
+            "consolidated_delta": -0.066667
+          },
+          {
+            "agent": "risk",
+            "factor": "missing_requested_amenities",
+            "this": 0.0,
+            "winner": 0.2,
+            "delta": -0.2,
+            "consolidated_delta": -0.066667
+          },
+          {
+            "agent": "risk",
+            "factor": "repeated_host_cancellations",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "unresponsive_host",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "risk",
+            "factor": "unusual_nightly_price",
+            "this": 0.2,
+            "winner": 0.2,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "value",
+            "factor": "amenity_extras",
+            "this": 0.15,
+            "winner": 0.0,
+            "delta": 0.15,
+            "consolidated_delta": 0.05
+          },
+          {
+            "agent": "value",
+            "factor": "rating_price_ratio",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          },
+          {
+            "agent": "value",
+            "factor": "review_confidence",
+            "this": 0.0,
+            "winner": 0.0,
+            "delta": 0.0,
+            "consolidated_delta": 0.0
+          }
+        ],
+        "changes_tested": [
+          {
+            "change": "nightly_price",
+            "from": 150.0,
+            "to": 1.0,
+            "factor": "nightly_price",
+            "needed_change": "lower the nightly price from $150.00 to $1.00",
+            "flips": false,
+            "new_rank": 4,
+            "new_score": 0.3,
+            "new_leader": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+            "new_leader_score": 0.500897,
+            "step": 1.0
+          },
+          {
+            "change": "amenities",
+            "add": [
+              "wifi"
+            ],
+            "factor": "amenities",
+            "needed_change": "offer wifi",
+            "flips": false,
+            "new_rank": 4,
+            "new_score": 0.52,
+            "new_leader": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "new_leader_score": 0.583333
+          },
+          {
+            "change": "risk_signal",
+            "signal": "cleanliness_complaints",
+            "from": {
+              "cleanliness_complaint_rate": 0.2429
+            },
+            "to": {
+              "cleanliness_complaint_rate": 0.099
+            },
+            "factor": "cleanliness_complaints",
+            "needed_change": "clear the cleanliness complaints risk signal",
+            "flips": false,
+            "new_rank": 4,
+            "new_score": 0.386667,
+            "new_leader": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "new_leader_score": 0.583333
+          }
+        ],
+        "flipping_change": null,
+        "flipping_changes": [],
+        "recomputed": {
+          "available": true,
+          "matches_stored": true,
+          "error": null,
+          "differences": []
+        },
+        "evidence_source": "Stored round-0 opinions, the stored property pool and the final result; scores recomputed by the matcher, value and risk scoring with the stored data.",
+        "status": "OUTSCORED",
+        "measured_evidence": [
+          {
+            "measure": "combined_score",
+            "property_id": "property-69b64574-c81d-4b58-b193-3321f0bf6f70",
+            "value": 0.32,
+            "source": "average of the stored round-0 agent scores"
+          },
+          {
+            "measure": "combined_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.583333,
+            "source": "average of the stored round-0 agent scores"
+          },
+          {
+            "measure": "matcher_score",
+            "property_id": "property-69b64574-c81d-4b58-b193-3321f0bf6f70",
+            "value": 0.21,
+            "source": "stored round-0 opinion of the matcher agent"
+          },
+          {
+            "measure": "matcher_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.75,
+            "source": "stored round-0 opinion of the matcher agent"
+          },
+          {
+            "measure": "risk_score",
+            "property_id": "property-69b64574-c81d-4b58-b193-3321f0bf6f70",
+            "value": 0.6,
+            "source": "stored round-0 opinion of the risk agent"
+          },
+          {
+            "measure": "risk_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 1.0,
+            "source": "stored round-0 opinion of the risk agent"
+          },
+          {
+            "measure": "value_score",
+            "property_id": "property-69b64574-c81d-4b58-b193-3321f0bf6f70",
+            "value": 0.15,
+            "source": "stored round-0 opinion of the value agent"
+          },
+          {
+            "measure": "value_score",
+            "property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+            "value": 0.0,
+            "source": "stored round-0 opinion of the value agent"
+          }
+        ],
+        "explanation_text": "property-69b64574-c81d-4b58-b193-3321f0bf6f70 ranked 4 of 4 with a combined score of 0.320; property-64b8001c-0963-4791-ab6f-163bbb0b9c87 scored 0.583. The largest gaps were amenity fit for the matcher agent (-0.133) and cleanliness complaints for the risk agent (-0.067). None of the single changes that were tested would make it rank first."
+      }
+    },
+    "property-14100ac7-cb5e-474d-95d7-093ad5501f69": {
+      "http_status": 200,
+      "body": {
+        "task_id": "task-20904cef-d0e4-41be-a66c-9d53b32c5b7d",
+        "property_id": "property-14100ac7-cb5e-474d-95d7-093ad5501f69",
+        "status": "EXCLUDED_BY_SEARCH",
+        "rank": null,
+        "recommended_property_id": "property-64b8001c-0963-4791-ab6f-163bbb0b9c87",
+        "outcome": "CONSENSUS",
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected property-64b8001c-0963-4791-ab6f-163bbb0b9c87.",
+        "availability": {
+          "recorded": false,
+          "checked": true,
+          "available": true
+        },
+        "constraints": [
+          {
+            "constraint": "guests",
+            "requested": 2,
+            "property_value": 1
+          }
+        ],
+        "candidate_count": 4,
+        "search_limit": 40,
+        "listed_after_search": false,
+        "scores": null,
+        "agent_scores": [],
+        "factor_deltas": [],
+        "changes_tested": [],
+        "flipping_change": null,
+        "flipping_changes": [],
+        "recomputed": null,
+        "evidence_source": "The stored request and candidate pool, the listing as property-service returns it now, and a property-service availability query for the requested dates.",
+        "measured_evidence": [
+          {
+            "measure": "guests",
+            "property_id": "property-14100ac7-cb5e-474d-95d7-093ad5501f69",
+            "requested": 2,
+            "value": 1,
+            "source": "stored request and listing facts"
+          }
+        ],
+        "explanation_text": "property-14100ac7-cb5e-474d-95d7-093ad5501f69 was not considered because it sleeps 1 and you asked for 2 guests."
+      }
+    }
+  },
+  "refusals": {
+    "other_guest": 403,
+    "no_token": 401,
+    "unknown_property": 404
+  }
+}
