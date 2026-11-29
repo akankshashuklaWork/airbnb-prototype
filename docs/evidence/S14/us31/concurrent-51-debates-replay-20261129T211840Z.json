@@ -1,0 +1,1355 @@
+{
+  "run_id": "20261129T211840Z",
+  "debates_per_round": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "task_ids": [
+        "task-84e49585-d79f-4f15-bccc-a5bc1f08ffb6",
+        "task-bdb83c65-4cbe-4558-a0de-99942a70a9d6",
+        "task-3e8a8c8c-1d94-4413-834c-64c6d37a8f2b"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:41.992548+00:00",
+        "2026-11-29T21:18:41.992555+00:00",
+        "2026-11-29T21:18:41.992533+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:41.998000+00:00",
+          "2026-11-29T21:18:42.716000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:41.998000+00:00",
+          "2026-11-29T21:18:42.533000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:41.999000+00:00",
+          "2026-11-29T21:18:42.906000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-84e49585-d79f-4f15-bccc-a5bc1f08ffb6",
+          "trace_id": "trace-10b4ecac-029d-4442-a833-b1dd2597420c",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-bdb83c65-4cbe-4558-a0de-99942a70a9d6",
+          "trace_id": "trace-65e5ddd7-17e4-47b0-bdea-944d18087374",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-3e8a8c8c-1d94-4413-834c-64c6d37a8f2b",
+          "trace_id": "trace-4dcbac63-0c14-405f-aaf6-09d8ac3fd8fc",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "task_ids": [
+        "task-d78e593f-af61-4b5e-9aad-9a31ce599692",
+        "task-4f4131a0-0b94-4142-b6e3-30e261b4fae7",
+        "task-443be021-941a-4ec5-9cf1-921859313f7c"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:43.581803+00:00",
+        "2026-11-29T21:18:43.581790+00:00",
+        "2026-11-29T21:18:43.581559+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:43.588000+00:00",
+          "2026-11-29T21:18:43.840000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:43.588000+00:00",
+          "2026-11-29T21:18:44.014000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:43.587000+00:00",
+          "2026-11-29T21:18:43.929000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-d78e593f-af61-4b5e-9aad-9a31ce599692",
+          "trace_id": "trace-915be37c-996d-4f27-9ebb-2f465a4335bf",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-4f4131a0-0b94-4142-b6e3-30e261b4fae7",
+          "trace_id": "trace-854fcf44-9e20-4546-b144-3467e6861113",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-443be021-941a-4ec5-9cf1-921859313f7c",
+          "trace_id": "trace-c3870b4b-9e5a-4ce3-87e3-0bd72ee1c080",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "task_ids": [
+        "task-b012f5fe-ede2-4033-99b0-765e5ba42622",
+        "task-69518962-98e3-484d-b905-4353112b6d40",
+        "task-b33aa1fd-bf69-4cb0-bc4a-537ad9fa4f88"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:44.639834+00:00",
+        "2026-11-29T21:18:44.640139+00:00",
+        "2026-11-29T21:18:44.639806+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:44.645000+00:00",
+          "2026-11-29T21:18:44.887000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:44.646000+00:00",
+          "2026-11-29T21:18:44.974000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:44.646000+00:00",
+          "2026-11-29T21:18:45.054000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-b012f5fe-ede2-4033-99b0-765e5ba42622",
+          "trace_id": "trace-73f5060a-eb4f-4d76-9af8-ea409074a9af",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-69518962-98e3-484d-b905-4353112b6d40",
+          "trace_id": "trace-06e07a16-3947-4051-a20e-e1b1cc29de4b",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-b33aa1fd-bf69-4cb0-bc4a-537ad9fa4f88",
+          "trace_id": "trace-5ca15d72-2421-4f74-b0c4-8b0aa0c6f2a1",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "task_ids": [
+        "task-6186e291-929e-4779-9f5c-6638eed95188",
+        "task-88e0cabe-f044-4ac9-8c74-405ad7e58526",
+        "task-88006b44-4b77-4515-ad6a-38f85369876c"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:45.716582+00:00",
+        "2026-11-29T21:18:45.716620+00:00",
+        "2026-11-29T21:18:45.716002+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:45.726000+00:00",
+          "2026-11-29T21:18:46.100000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:45.725000+00:00",
+          "2026-11-29T21:18:45.942000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:45.726000+00:00",
+          "2026-11-29T21:18:46.020000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-6186e291-929e-4779-9f5c-6638eed95188",
+          "trace_id": "trace-808f38c1-32cc-4ca2-9b8e-9e5359111b6f",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-88e0cabe-f044-4ac9-8c74-405ad7e58526",
+          "trace_id": "trace-4096b135-8a10-45fb-93fe-940a1269ab7a",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-88006b44-4b77-4515-ad6a-38f85369876c",
+          "trace_id": "trace-5fb2dd28-a039-468a-8deb-91b4bee3d318",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "task_ids": [
+        "task-82a82b37-097e-48ce-9019-bdb5fdbb2713",
+        "task-811f4724-9c1f-4134-85ac-e616a7252e14",
+        "task-5f9bdf78-8710-406b-9c2e-a2dbe8c97730"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:46.790983+00:00",
+        "2026-11-29T21:18:46.790621+00:00",
+        "2026-11-29T21:18:46.790591+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:46.797000+00:00",
+          "2026-11-29T21:18:47.443000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:46.796000+00:00",
+          "2026-11-29T21:18:47.267000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:46.798000+00:00",
+          "2026-11-29T21:18:47.561000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-82a82b37-097e-48ce-9019-bdb5fdbb2713",
+          "trace_id": "trace-0336c1c5-27f4-4884-9432-9ed3bed99182",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-811f4724-9c1f-4134-85ac-e616a7252e14",
+          "trace_id": "trace-c3ca4855-0fc8-4760-8417-134a4a6b4fcd",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-5f9bdf78-8710-406b-9c2e-a2dbe8c97730",
+          "trace_id": "trace-7896a82b-27d4-480d-a841-a245f5ebf89d",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "task_ids": [
+        "task-6671d689-cadf-4fe2-be6d-a27c71cb63f0",
+        "task-9bf55e6e-9c13-428f-b177-bd87f94a1ac8",
+        "task-e326cdb5-e588-4f92-a78d-d53dba63386b"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:48.139024+00:00",
+        "2026-11-29T21:18:48.139045+00:00",
+        "2026-11-29T21:18:48.138758+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:48.144000+00:00",
+          "2026-11-29T21:18:48.872000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:48.144000+00:00",
+          "2026-11-29T21:18:49.062000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:48.144000+00:00",
+          "2026-11-29T21:18:48.660000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-6671d689-cadf-4fe2-be6d-a27c71cb63f0",
+          "trace_id": "trace-726f376c-be9b-48fc-b954-c3eb7d47e94b",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-9bf55e6e-9c13-428f-b177-bd87f94a1ac8",
+          "trace_id": "trace-e5394bdf-73dc-4242-9397-726079366fa3",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-e326cdb5-e588-4f92-a78d-d53dba63386b",
+          "trace_id": "trace-7532fc71-74ca-4403-a620-6da0aff1b68d",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "task_ids": [
+        "task-b66dc9d7-93ef-4754-9d2a-c551e435eb2b",
+        "task-db915413-9426-4232-b0da-0eca138d4829",
+        "task-d6a5cafa-f843-4e09-98c5-6fe0928b745f"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:49.728805+00:00",
+        "2026-11-29T21:18:49.729378+00:00",
+        "2026-11-29T21:18:49.728773+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:49.735000+00:00",
+          "2026-11-29T21:18:49.916000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:49.735000+00:00",
+          "2026-11-29T21:18:50.113000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:49.735000+00:00",
+          "2026-11-29T21:18:50.036000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-b66dc9d7-93ef-4754-9d2a-c551e435eb2b",
+          "trace_id": "trace-d2edc6f9-62cc-4342-9024-90285ddd28e8",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-db915413-9426-4232-b0da-0eca138d4829",
+          "trace_id": "trace-6eb748ec-890c-434f-9c2f-0cac686e8fb8",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-d6a5cafa-f843-4e09-98c5-6fe0928b745f",
+          "trace_id": "trace-af7ff32a-0f67-4387-887d-639a72762f4e",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "task_ids": [
+        "task-7db661ea-11d5-405d-9530-3909fad15bbe",
+        "task-be9fcc1c-66e8-4bda-b208-cb2f28bc378b",
+        "task-d41aba1b-8340-4e87-b034-40bd6f703ed6"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:50.799555+00:00",
+        "2026-11-29T21:18:50.798841+00:00",
+        "2026-11-29T21:18:50.798809+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:50.804000+00:00",
+          "2026-11-29T21:18:51.106000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:50.804000+00:00",
+          "2026-11-29T21:18:50.973000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:50.804000+00:00",
+          "2026-11-29T21:18:51.190000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-7db661ea-11d5-405d-9530-3909fad15bbe",
+          "trace_id": "trace-c04df146-bc64-46f7-9621-2952c135b685",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-be9fcc1c-66e8-4bda-b208-cb2f28bc378b",
+          "trace_id": "trace-b33800cb-4ed7-46a1-bedb-134e7760979c",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-d41aba1b-8340-4e87-b034-40bd6f703ed6",
+          "trace_id": "trace-fae8683f-2d83-4171-b752-a76b215a8ac6",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "task_ids": [
+        "task-4a871c3b-26a7-425a-abc1-640e766729b0",
+        "task-84597c2f-84a4-4091-9c30-d4476c811db6",
+        "task-a7b24eee-915f-4b22-b727-ae23218664d7"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:51.879753+00:00",
+        "2026-11-29T21:18:51.878677+00:00",
+        "2026-11-29T21:18:51.878615+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:51.888000+00:00",
+          "2026-11-29T21:18:52.111000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:51.887000+00:00",
+          "2026-11-29T21:18:52.278000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:51.888000+00:00",
+          "2026-11-29T21:18:52.364000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-4a871c3b-26a7-425a-abc1-640e766729b0",
+          "trace_id": "trace-a325bb6b-f6a0-4152-8906-e02b23f41120",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-84597c2f-84a4-4091-9c30-d4476c811db6",
+          "trace_id": "trace-33cf6d7d-9e44-4858-98e9-08a4639b939e",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-a7b24eee-915f-4b22-b727-ae23218664d7",
+          "trace_id": "trace-4238a911-1ff0-4bea-8d47-705197de2d86",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "task_ids": [
+        "task-6297941e-ed65-478b-b8a2-68856877bfa3",
+        "task-4282649d-3e19-4f04-b1fe-50881d99da6b",
+        "task-76dc4f05-dc39-46f8-a3db-4e8ec74610c0"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:52.955885+00:00",
+        "2026-11-29T21:18:52.956193+00:00",
+        "2026-11-29T21:18:52.955859+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:52.961000+00:00",
+          "2026-11-29T21:18:53.584000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:52.961000+00:00",
+          "2026-11-29T21:18:53.714000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:52.961000+00:00",
+          "2026-11-29T21:18:53.386000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-6297941e-ed65-478b-b8a2-68856877bfa3",
+          "trace_id": "trace-40433125-c159-4ab0-8b4f-f1320d4c2c21",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-4282649d-3e19-4f04-b1fe-50881d99da6b",
+          "trace_id": "trace-5dc531e0-d390-4ac8-a531-d055498067b4",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-76dc4f05-dc39-46f8-a3db-4e8ec74610c0",
+          "trace_id": "trace-d5e9885e-5a5e-466e-9f87-151c2e3b8a52",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "task_ids": [
+        "task-748be628-fe6b-4bf9-a2ed-82183df7260e",
+        "task-f52d6c18-68b2-4895-9bc2-cadd9d4e0ab0",
+        "task-2783ea0a-e64d-454f-b5c5-8f7016b44dcf"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:54.281791+00:00",
+        "2026-11-29T21:18:54.282479+00:00",
+        "2026-11-29T21:18:54.281763+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:54.289000+00:00",
+          "2026-11-29T21:18:54.466000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:54.290000+00:00",
+          "2026-11-29T21:18:54.677000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:54.289000+00:00",
+          "2026-11-29T21:18:54.600000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-748be628-fe6b-4bf9-a2ed-82183df7260e",
+          "trace_id": "trace-00a573c4-719e-444f-8a5f-5007c5f19657",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-f52d6c18-68b2-4895-9bc2-cadd9d4e0ab0",
+          "trace_id": "trace-60ac22d6-4584-4418-bd87-8a7b0be6300a",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-2783ea0a-e64d-454f-b5c5-8f7016b44dcf",
+          "trace_id": "trace-d7fc462c-3933-409a-aeb2-d75c874e60c3",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "task_ids": [
+        "task-8780c631-34e7-4630-8224-f59a83cd3686",
+        "task-f70be521-d2e7-4482-9ba8-356d2af2d57b",
+        "task-94d6683b-c321-4e22-b9bb-5782a3d6dd49"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:55.369754+00:00",
+        "2026-11-29T21:18:55.370422+00:00",
+        "2026-11-29T21:18:55.369709+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:55.379000+00:00",
+          "2026-11-29T21:18:55.747000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:55.379000+00:00",
+          "2026-11-29T21:18:55.668000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:55.378000+00:00",
+          "2026-11-29T21:18:55.564000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-8780c631-34e7-4630-8224-f59a83cd3686",
+          "trace_id": "trace-f36d5ec8-94a3-4f23-8d60-fdab25c9698e",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-f70be521-d2e7-4482-9ba8-356d2af2d57b",
+          "trace_id": "trace-12c58496-a5f6-46ba-99d4-be50d79d9c3a",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-94d6683b-c321-4e22-b9bb-5782a3d6dd49",
+          "trace_id": "trace-68a55694-b3ee-4d83-803e-83bc62437118",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "task_ids": [
+        "task-8763aeec-c3d3-4ec8-b965-8ad7fba8876d",
+        "task-0870ba11-403a-4394-856f-383c5c1f7e86",
+        "task-5144a05e-9d34-47ff-b6e7-a65f74d213b2"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:56.446782+00:00",
+        "2026-11-29T21:18:56.446080+00:00",
+        "2026-11-29T21:18:56.446035+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:56.458000+00:00",
+          "2026-11-29T21:18:56.820000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:56.457000+00:00",
+          "2026-11-29T21:18:56.993000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:56.458000+00:00",
+          "2026-11-29T21:18:56.643000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-8763aeec-c3d3-4ec8-b965-8ad7fba8876d",
+          "trace_id": "trace-984c1057-1749-4caf-9e87-25c923ef5b52",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-0870ba11-403a-4394-856f-383c5c1f7e86",
+          "trace_id": "trace-0d3e6175-69df-488e-bb30-170ba65b00e3",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-5144a05e-9d34-47ff-b6e7-a65f74d213b2",
+          "trace_id": "trace-01267982-e4e3-4d57-a3f4-18f199f444b6",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "task_ids": [
+        "task-a117a7bf-d87c-42fd-b725-69ae7bbdf9e0",
+        "task-8abd324e-89df-4733-8712-d1ec519f8134",
+        "task-7818d09b-8664-4dec-9013-16b8ba75d210"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:57.519152+00:00",
+        "2026-11-29T21:18:57.518824+00:00",
+        "2026-11-29T21:18:57.518792+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:57.524000+00:00",
+          "2026-11-29T21:18:58.109000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:57.524000+00:00",
+          "2026-11-29T21:18:57.953000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:57.524000+00:00",
+          "2026-11-29T21:18:58.223000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-a117a7bf-d87c-42fd-b725-69ae7bbdf9e0",
+          "trace_id": "trace-5de35606-c19e-4990-9dc3-3c0df404809a",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-8abd324e-89df-4733-8712-d1ec519f8134",
+          "trace_id": "trace-16c21652-4d91-49a7-a9a0-386abe7246b6",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-7818d09b-8664-4dec-9013-16b8ba75d210",
+          "trace_id": "trace-7a8fa48b-c835-4b4d-8a36-3211d7999245",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 15,
+      "task_ids": [
+        "task-d93c332d-387c-4e8a-bbbf-395357b10670",
+        "task-ab6d4434-4dd8-4a20-a2cc-68566705916a",
+        "task-e20f628c-cc23-4ab8-905d-40c9f5b5570e"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:58.849382+00:00",
+        "2026-11-29T21:18:58.849755+00:00",
+        "2026-11-29T21:18:58.849354+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:58.854000+00:00",
+          "2026-11-29T21:18:59.026000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:58.854000+00:00",
+          "2026-11-29T21:18:59.127000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:58.854000+00:00",
+          "2026-11-29T21:18:59.206000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-d93c332d-387c-4e8a-bbbf-395357b10670",
+          "trace_id": "trace-e2c57fab-45c4-42a7-88fe-ae15bedf5c91",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-ab6d4434-4dd8-4a20-a2cc-68566705916a",
+          "trace_id": "trace-93295ab5-e652-44d5-bce4-42efed037070",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-e20f628c-cc23-4ab8-905d-40c9f5b5570e",
+          "trace_id": "trace-efa729dd-6f43-41dd-860c-58422e1a0266",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 16,
+      "task_ids": [
+        "task-d993efb4-0fa4-44b0-88d4-b21afcd7d617",
+        "task-f460bf03-52e0-4f5c-a8fb-44b631adbf51",
+        "task-1472b264-c5db-4266-a53c-3d06e0578cf6"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:18:59.910627+00:00",
+        "2026-11-29T21:18:59.910738+00:00",
+        "2026-11-29T21:18:59.910402+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:18:59.917000+00:00",
+          "2026-11-29T21:19:00.221000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:59.917000+00:00",
+          "2026-11-29T21:19:00.304000+00:00"
+        ],
+        [
+          "2026-11-29T21:18:59.917000+00:00",
+          "2026-11-29T21:19:00.119000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-d993efb4-0fa4-44b0-88d4-b21afcd7d617",
+          "trace_id": "trace-575bf678-ae37-4af3-b793-8cca92d73517",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-f460bf03-52e0-4f5c-a8fb-44b631adbf51",
+          "trace_id": "trace-c12556e4-99a0-405d-adda-0638207ed810",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-1472b264-c5db-4266-a53c-3d06e0578cf6",
+          "trace_id": "trace-52a6230c-05e4-4cfb-9fbf-79ad20f513b5",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    },
+    {
+      "round": 17,
+      "task_ids": [
+        "task-769b7dbf-8566-42ae-9ced-de4ad844f8ca",
+        "task-4a58d709-7740-448f-b59b-fe9d4451340e",
+        "task-9710e2b2-6e23-4c27-a711-572796589eb2"
+      ],
+      "cities": [
+        "Corvale Nmykfq",
+        "Ostrava Zlewub",
+        "Quillmont Jfeqmw"
+      ],
+      "states": [
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL",
+        "AWAITING_APPROVAL"
+      ],
+      "submitted_at": [
+        "2026-11-29T21:19:00.965800+00:00",
+        "2026-11-29T21:19:00.965525+00:00",
+        "2026-11-29T21:19:00.965497+00:00"
+      ],
+      "debate_windows": [
+        [
+          "2026-11-29T21:19:00.969000+00:00",
+          "2026-11-29T21:19:01.336000+00:00"
+        ],
+        [
+          "2026-11-29T21:19:00.969000+00:00",
+          "2026-11-29T21:19:01.512000+00:00"
+        ],
+        [
+          "2026-11-29T21:19:00.969000+00:00",
+          "2026-11-29T21:19:01.695000+00:00"
+        ]
+      ],
+      "all_debates_overlap_in_time": true,
+      "reports": [
+        {
+          "task_id": "task-769b7dbf-8566-42ae-9ced-de4ad844f8ca",
+          "trace_id": "trace-cda7c95f-2d91-4f6e-b263-ffe8df79f6cb",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-4a58d709-7740-448f-b59b-fe9d4451340e",
+          "trace_id": "trace-fb5e88b8-001e-4d1d-9719-c85c7aadd40e",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        },
+        {
+          "task_id": "task-9710e2b2-6e23-4c27-a711-572796589eb2",
+          "trace_id": "trace-c037b775-43c6-43d8-be93-922e5aebb8d7",
+          "state": "AWAITING_APPROVAL",
+          "messages": 18,
+          "violations": [],
+          "isolated": true,
+          "replay": {
+            "matches": true,
+            "error": null,
+            "differences": {}
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "tasks_checked": 51,
+    "isolated": 51,
+    "replayed": 51,
+    "replay_matches": 51
+  }
+}

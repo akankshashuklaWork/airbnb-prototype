@@ -34,7 +34,7 @@ Format: **As a** role **I want** goal **so that** objective. Priority A/B/C = St
 | US-13 | As a **host** I want to block/unblock dates and as the **system** reserve nights atomically so that nobody is double-booked | A | 2.5 | HW-03, PROP-03/04 | US-11 | property-service · `availability.updated` · property_db | Concurrency (`RESERVE`); version conflict |
 | US-14 | As the **platform** I want a transactional outbox and shared idempotency helpers so that events are never lost | A | 1.5 | PROP-05, KAF-10 | US-18 | property-worker · all outbox topics · property_db | Relay restart; rollback ⇒ no event |
 | US-15 | As a **guest** I want fast, fresh search results (Redis) so that browsing is responsive and never stale | A | 2.0 | CACHE-01..03 | US-12, US-14 | property-service · `property.updated` · Redis | Hit/miss; race; Redis-down |
-| US-16 | As the **team** I want measured evidence for cache, indexes and search strategies | A | 1.5 | CACHE-04/05, PERF-01/05 | US-15 | tests/performance · — · MySQL/Redis | Locust CSV + graphs |
+| US-16 | As the **team** I want measured evidence for cache, indexes and search strategies | A | 1.5 | CACHE-04/05, PERF-01/05 | US-15 | tests/performance · — · MySQL/Redis | JMeter CSV + graphs; same-workload index control; invalidator latency |
 | US-17 | **E3** As a **guest** I want to see how many people are viewing a listing so that I understand demand | C | 1.0 | EXT-03 | US-23 | realtime/property · — · Redis | Two-browser e2e; Redis-down |
 
 ### M3 — Booking, Reliability, Real-time, Platform (P3)

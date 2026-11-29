@@ -40,6 +40,9 @@ class Server:
         server = self
 
         class Handler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"  # keep connections open as a real service does; closing each one made JMeter
+            # open tens of thousands of sockets in a few seconds and run out of local ports (BindException)
+
             def log_message(self, *args):
                 pass
 
@@ -77,7 +80,9 @@ class Server:
 
 
 def run(tmp_path: Path, behaviour: str, mode: str = "uncached"):
-    args = Namespace(jmeter="jmeter", seconds=3, timeout=5.0)
+    # JMeter and its Groovy validator start slowly on a busy CI machine, so the window is generous and the checks below
+    # ask for "several samples" rather than a rate.
+    args = Namespace(jmeter="jmeter", seconds=6, timeout=5.0)
     with Server(behaviour) as server:
         command, jtl, env = cc.start_jmeter(f"http://127.0.0.1:{server.port}", mode, 2, args, tmp_path, BODIES)
         done = subprocess.run(command, env=env, capture_output=True, text=True, timeout=120)
@@ -88,7 +93,7 @@ def run(tmp_path: Path, behaviour: str, mode: str = "uncached"):
 @pytest.mark.skipif(not HAVE_JMETER, reason="JMeter and a JDK are not installed")
 def test_good_answers_are_recorded_with_cache_metadata_and_one_digest_per_workload(tmp_path):
     rows, elapsed = run(tmp_path, "good")
-    assert len(rows) > 50 and elapsed >= 2.5
+    assert len(rows) >= 10 and elapsed >= 2.5, (len(rows), elapsed)
     assert {r["workload"] for r in rows} == {"1", "2", "3", "4", "5"}  # every user cycles through all five searches
     assert all(r["error"] == "" and r["status"] == "200" for r in rows), [r for r in rows if r["error"]][:3]
     assert {(r["cache"], r["strategy"]) for r in rows} == {("BYPASS", "mysql_indexed")}
@@ -109,6 +114,7 @@ def test_wrong_cache_behaviour_fails_every_sample(tmp_path, behaviour, message):
 @pytest.mark.skipif(not HAVE_JMETER, reason="JMeter and a JDK are not installed")
 def test_a_result_that_changes_between_requests_is_flagged(tmp_path):
     rows, _ = run(tmp_path, "changing_result")
+    assert len(rows) >= 12, len(rows)  # two users, five searches: enough to see one search answered twice
     assert any(r["error"] == "result changed for the same workload/dataset" for r in rows)
 
 

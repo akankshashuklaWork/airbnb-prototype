@@ -1,0 +1,2418 @@
+{
+ "messages": {
+  "data": {
+   "count": 19,
+   "messages": [
+    {
+     "agent": "guest-4b8381d2-97bc-44f5-bbb3-f622c1ec8567",
+     "event_type": "ai.requests.created",
+     "payload": {
+      "guest_id": "guest-4b8381d2-97bc-44f5-bbb3-f622c1ec8567",
+      "request_text": "Two guests in San Jose from 2027-06-01 to 2027-06-04, budget 200 dollars a night, wifi and kitchen",
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+     },
+     "round": null,
+     "seq": 1,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.687Z",
+     "topic": "ai.requests",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "agent-parser",
+     "event_type": "ai.requests.parsed",
+     "payload": {
+      "parser": {
+       "method": "rules",
+       "model": "deterministic-rules",
+       "version": "1"
+      },
+      "pool_id": "pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "pool_size": 40,
+      "requirements": {
+       "check_in": "2027-06-01",
+       "check_out": "2027-06-04",
+       "city": "San Jose",
+       "guests": 2,
+       "max_price_per_night": 200.0,
+       "min_rating": null,
+       "nights": 3,
+       "property_types": [],
+       "required_amenities": [
+        "wifi",
+        "kitchen"
+       ],
+       "soft_preferences": []
+      },
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "warnings": [
+       "AI parsing was unavailable; deterministic rules were used."
+      ]
+     },
+     "round": null,
+     "seq": 2,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.721Z",
+     "topic": "ai.requests",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "value",
+     "event_type": "debate.round.0.opinion",
+     "payload": {
+      "agent": "value",
+      "agent_version": "value-v1",
+      "confidence": 0.3,
+      "pool_id": "pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "ranking": [
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-044144c3-62f9-40e1-b77a-0248a14635e2",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-571ab022-092b-4634-bccb-ef23af226fda",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-8c89cd88-d166-421e-804d-ee1d8ef3c50d",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-a121f5b4-9335-4962-928a-fd27a61b0a84",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-ba447798-56c1-4ce4-8177-83407f974dda",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-c5c56dbc-4f2d-4bcb-a53f-6eb83c634f58",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-f5494587-5c41-41d1-9902-f754bafbe583",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.3,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-f69e6a53-66fd-4e5d-8bf5-76a5b4231c41",
+        "score": 0.3
+       },
+       {
+        "factors": {
+         "amenity_extras": 0.0,
+         "rating_price_ratio": 0.0,
+         "review_confidence": 0.0
+        },
+        "property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+        "score": 0.0
+       }
+      ],
+      "reasons": [
+       "The value ranking balances rating relative to price, extra amenities, and review-count confidence.",
+       "The score is the sum of the three weighted value contributions."
+      ],
+      "reflection": {
+       "action": "KEEP",
+       "checks": [
+        {
+         "name": "weighted_factors_sum_to_score",
+         "note": "The rounded contributions sum to each ranking score.",
+         "passed": true
+        }
+       ],
+       "cycles": 0
+      },
+      "round": 0,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "top1": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+     },
+     "round": 0,
+     "seq": 3,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.727Z",
+     "topic": "debate.round.0",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "matcher",
+     "event_type": "debate.round.0.opinion",
+     "payload": {
+      "agent": "matcher",
+      "agent_version": "matcher-v1",
+      "confidence": 0.35,
+      "pool_id": "pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "ranking": [
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-00da931f-ce8b-4912-b631-884b449a5fde",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-00de0c94-886c-4de0-b9d4-014450c62fc7",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-00f4382f-15ee-46c7-a159-ab76463e10cc",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-012064bb-2bbc-438a-876b-d66388345cd9",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-015046cd-fff2-4d66-8f40-9ab5de03afc5",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-01744c1a-f15f-4d31-9035-ce5e2ba93797",
+        "score": 0.35
+       },
+       {
+        "factors": {
+         "amenity_fit": 0.0,
+         "price_fit": 0.35,
+         "rating_fit": 0.0
+        },
+        "property_id": "property-01822f25-6cbf-453c-9dbd-3d9cbd5206be",
+        "score": 0.35
+       }
+      ],
+      "reasons": [
+       "The ranking combines affordability, requested amenities, and rating using the documented matcher weights.",
+       "City, date availability, and guest capacity are applied when the parser builds the candidate pool."
+      ],
+      "reflection": {
+       "action": "KEEP",
+       "checks": [
+        {
+         "name": "weighted_factors_sum_to_score",
+         "note": "The rounded contributions sum to each ranking score.",
+         "passed": true
+        }
+       ],
+       "cycles": 0
+      },
+      "round": 0,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "top1": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71"
+     },
+     "round": 0,
+     "seq": 4,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.727Z",
+     "topic": "debate.round.0",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "risk",
+     "event_type": "debate.round.0.opinion",
+     "payload": {
+      "agent": "risk",
+      "agent_version": "risk-v1",
+      "confidence": 1.0,
+      "pool_id": "pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "ranking": [
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 0.0% across 10 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 3.9% across 27 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 100% and median response time is 543 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-01f2ef13-da4d-48e5-8a3b-8bc80233577b",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 3.9% across 25 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 1.4% across 12 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 93.43% and median response time is 820 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-027d2bc8-25a0-46ee-ab24-4025bead8cc5",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 0.4% across 16 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 0.1% across 25 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 99.16% and median response time is 511 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-02b07e71-4293-42a4-91b4-b5eabe9cc26a",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 3.1% across 29 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 2.6% across 11 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 90.33% and median response time is 683 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-0393f03d-cfce-4273-ba1b-5bace019123c",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 0.4% across 18 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 4.6% across 35 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 98.17% and median response time is 753 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-04eeda34-643e-49b3-83b6-0ce34c93ca71",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 0.1% across 37 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 0.0% across 37 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 95.59% and median response time is 70 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-05a55919-f7de-4766-8483-991f17285abe",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 2.6% across 20 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 0.0% across 37 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 100% and median response time is 699 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 0.1% across 19 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 1.5% across 8 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 99.99 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 98.01% and median response time is 41 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 1.0,
+        "factors": {
+         "cleanliness_complaints": 0.2,
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.2,
+         "unresponsive_host": 0.2,
+         "unusual_nightly_price": 0.2
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-a121f5b4-9335-4962-928a-fd27a61b0a84",
+        "score": 0.8,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 0.7% across 14 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Complaint rate is 4.2% across 7 cleanliness reviews.",
+          "name": "cleanliness_complaints",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 99.99 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 99.69% and median response time is 30 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       },
+       {
+        "confidence": 0.8,
+        "factors": {
+         "missing_requested_amenities": 0.0,
+         "repeated_host_cancellations": 0.25,
+         "unresponsive_host": 0.25,
+         "unusual_nightly_price": 0.25
+        },
+        "flags": [
+         "missing_requested_amenities"
+        ],
+        "property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e",
+        "score": 0.75,
+        "signals": [
+         {
+          "evidence": "Cancellation rate is 1.7% across 14 host stays.",
+          "name": "repeated_host_cancellations",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Only 3 cleanliness reviews are available; 5 are required.",
+          "name": "cleanliness_complaints",
+          "status": "INSUFFICIENT_DATA"
+         },
+         {
+          "evidence": "Missing requested amenities: kitchen, wifi.",
+          "name": "missing_requested_amenities",
+          "status": "FLAGGED"
+         },
+         {
+          "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 120.",
+          "name": "unusual_nightly_price",
+          "status": "CLEAR"
+         },
+         {
+          "evidence": "Host response rate is 99.48% and median response time is 432 minutes.",
+          "name": "unresponsive_host",
+          "status": "CLEAR"
+         }
+        ]
+       }
+      ],
+      "reasons": [
+       "Flagged risk signals for property-006b318c-9d69-49b2-8ea1-da494eb174dc: missing_requested_amenities.",
+       "Risk evidence covers 5 of 5 signals for property-006b318c-9d69-49b2-8ea1-da494eb174dc."
+      ],
+      "reflection": {
+       "action": "KEEP",
+       "checks": [
+        {
+         "name": "risk_flags_match_signal_status",
+         "note": "Every flag in the ranking is a signal whose status is FLAGGED, and no flagged signal is missing.",
+         "passed": true
+        }
+       ],
+       "cycles": 0
+      },
+      "round": 0,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "top1": "property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+     },
+     "round": 0,
+     "seq": 5,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.728Z",
+     "topic": "debate.round.0",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "agent-chair",
+     "event_type": "debate.round.1.challenge",
+     "payload": {
+      "challenge_id": "challenge-c66929fd74be5ed896c8be21e8fbbe4e",
+      "consolidated_ranking": [
+       {
+        "avg_score": 0.383333,
+        "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-a121f5b4-9335-4962-928a-fd27a61b0a84"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-01f2ef13-da4d-48e5-8a3b-8bc80233577b"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-027d2bc8-25a0-46ee-ab24-4025bead8cc5"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-02b07e71-4293-42a4-91b4-b5eabe9cc26a"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-0393f03d-cfce-4273-ba1b-5bace019123c"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-04eeda34-643e-49b3-83b6-0ce34c93ca71"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-05a55919-f7de-4766-8483-991f17285abe"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00da931f-ce8b-4912-b631-884b449a5fde"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00de0c94-886c-4de0-b9d4-014450c62fc7"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00f4382f-15ee-46c7-a159-ab76463e10cc"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-012064bb-2bbc-438a-876b-d66388345cd9"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-015046cd-fff2-4d66-8f40-9ab5de03afc5"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01744c1a-f15f-4d31-9035-ce5e2ba93797"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01822f25-6cbf-453c-9dbd-3d9cbd5206be"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-571ab022-092b-4634-bccb-ef23af226fda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-8c89cd88-d166-421e-804d-ee1d8ef3c50d"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-ba447798-56c1-4ce4-8177-83407f974dda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-c5c56dbc-4f2d-4bcb-a53f-6eb83c634f58"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f5494587-5c41-41d1-9902-f754bafbe583"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f69e6a53-66fd-4e5d-8bf5-76a5b4231c41"
+       }
+      ],
+      "disagreement": {
+       "consolidated_leader": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+       "score": 0.933333,
+       "top1_by_agent": {
+        "matcher": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+        "risk": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+        "value": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       }
+      },
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "kind": "DISAGREEMENT",
+      "question": "Explain why your top choice property-005959d6-a8c2-48d3-abc3-51a7e2663d71 differs from the consolidated leader property-006b318c-9d69-49b2-8ea1-da494eb174dc, using only the cited pool evidence.",
+      "respond_by": "2026-11-29T22:06:07.741Z",
+      "rival_property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+      "round": 1,
+      "subject_property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "to_agent": "matcher"
+     },
+     "round": 1,
+     "seq": 6,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.746Z",
+     "topic": "debate.round.1",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "agent-chair",
+     "event_type": "debate.round.1.challenge",
+     "payload": {
+      "challenge_id": "challenge-4e159ece19d45685a93075b15c0694b8",
+      "consolidated_ranking": [
+       {
+        "avg_score": 0.383333,
+        "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-a121f5b4-9335-4962-928a-fd27a61b0a84"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-01f2ef13-da4d-48e5-8a3b-8bc80233577b"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-027d2bc8-25a0-46ee-ab24-4025bead8cc5"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-02b07e71-4293-42a4-91b4-b5eabe9cc26a"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-0393f03d-cfce-4273-ba1b-5bace019123c"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-04eeda34-643e-49b3-83b6-0ce34c93ca71"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-05a55919-f7de-4766-8483-991f17285abe"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00da931f-ce8b-4912-b631-884b449a5fde"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00de0c94-886c-4de0-b9d4-014450c62fc7"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00f4382f-15ee-46c7-a159-ab76463e10cc"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-012064bb-2bbc-438a-876b-d66388345cd9"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-015046cd-fff2-4d66-8f40-9ab5de03afc5"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01744c1a-f15f-4d31-9035-ce5e2ba93797"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01822f25-6cbf-453c-9dbd-3d9cbd5206be"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-571ab022-092b-4634-bccb-ef23af226fda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-8c89cd88-d166-421e-804d-ee1d8ef3c50d"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-ba447798-56c1-4ce4-8177-83407f974dda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-c5c56dbc-4f2d-4bcb-a53f-6eb83c634f58"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f5494587-5c41-41d1-9902-f754bafbe583"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f69e6a53-66fd-4e5d-8bf5-76a5b4231c41"
+       }
+      ],
+      "disagreement": {
+       "consolidated_leader": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+       "score": 0.933333,
+       "top1_by_agent": {
+        "matcher": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+        "risk": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+        "value": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       }
+      },
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "kind": "DISAGREEMENT",
+      "question": "Defend the consolidated leader property-006b318c-9d69-49b2-8ea1-da494eb174dc against the strongest available alternative property-009f6ee6-4574-486c-b714-c4fa2dbf148e, using only the cited pool evidence.",
+      "respond_by": "2026-11-29T22:06:07.741Z",
+      "rival_property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e",
+      "round": 1,
+      "subject_property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "to_agent": "risk"
+     },
+     "round": 1,
+     "seq": 7,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.747Z",
+     "topic": "debate.round.1",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "agent-chair",
+     "event_type": "debate.round.1.challenge",
+     "payload": {
+      "challenge_id": "challenge-3e5d9ae674755204bdf8bba1ead8e501",
+      "consolidated_ranking": [
+       {
+        "avg_score": 0.383333,
+        "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-a121f5b4-9335-4962-928a-fd27a61b0a84"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-01f2ef13-da4d-48e5-8a3b-8bc80233577b"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-027d2bc8-25a0-46ee-ab24-4025bead8cc5"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-02b07e71-4293-42a4-91b4-b5eabe9cc26a"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-0393f03d-cfce-4273-ba1b-5bace019123c"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-04eeda34-643e-49b3-83b6-0ce34c93ca71"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-05a55919-f7de-4766-8483-991f17285abe"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00da931f-ce8b-4912-b631-884b449a5fde"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00de0c94-886c-4de0-b9d4-014450c62fc7"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00f4382f-15ee-46c7-a159-ab76463e10cc"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-012064bb-2bbc-438a-876b-d66388345cd9"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-015046cd-fff2-4d66-8f40-9ab5de03afc5"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01744c1a-f15f-4d31-9035-ce5e2ba93797"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01822f25-6cbf-453c-9dbd-3d9cbd5206be"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-571ab022-092b-4634-bccb-ef23af226fda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-8c89cd88-d166-421e-804d-ee1d8ef3c50d"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-ba447798-56c1-4ce4-8177-83407f974dda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-c5c56dbc-4f2d-4bcb-a53f-6eb83c634f58"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f5494587-5c41-41d1-9902-f754bafbe583"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f69e6a53-66fd-4e5d-8bf5-76a5b4231c41"
+       }
+      ],
+      "disagreement": {
+       "consolidated_leader": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+       "score": 0.933333,
+       "top1_by_agent": {
+        "matcher": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+        "risk": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+        "value": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       }
+      },
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "kind": "DISAGREEMENT",
+      "question": "Explain why your top choice property-044144c3-62f9-40e1-b77a-0248a14635e2 differs from the consolidated leader property-006b318c-9d69-49b2-8ea1-da494eb174dc, using only the cited pool evidence.",
+      "respond_by": "2026-11-29T22:06:07.741Z",
+      "rival_property_id": "property-044144c3-62f9-40e1-b77a-0248a14635e2",
+      "round": 1,
+      "subject_property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "to_agent": "value"
+     },
+     "round": 1,
+     "seq": 8,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.748Z",
+     "topic": "debate.round.1",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "agent-chair",
+     "event_type": "debate.round.1.challenge",
+     "payload": {
+      "audit_context": {
+       "pool_id": "pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+       "properties": [
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-044144c3-62f9-40e1-b77a-0248a14635e2",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-571ab022-092b-4634-bccb-ef23af226fda",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-8c89cd88-d166-421e-804d-ee1d8ef3c50d",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-a121f5b4-9335-4962-928a-fd27a61b0a84",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-ba447798-56c1-4ce4-8177-83407f974dda",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-c5c56dbc-4f2d-4bcb-a53f-6eb83c634f58",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-f5494587-5c41-41d1-9902-f754bafbe583",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [
+          "pool"
+         ],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 99.99,
+         "property_id": "property-f69e6a53-66fd-4e5d-8bf5-76a5b4231c41",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 100.0,
+         "property_id": "property-919c5565-7f95-489e-9065-5943c63688ce",
+         "property_type": "APARTMENT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-00da931f-ce8b-4912-b631-884b449a5fde",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-00de0c94-886c-4de0-b9d4-014450c62fc7",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-00f4382f-15ee-46c7-a159-ab76463e10cc",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-012064bb-2bbc-438a-876b-d66388345cd9",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-015046cd-fff2-4d66-8f40-9ab5de03afc5",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-01744c1a-f15f-4d31-9035-ce5e2ba93797",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-01822f25-6cbf-453c-9dbd-3d9cbd5206be",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-01a977ed-db4d-4684-ae36-2911f98175d0",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-01f2ef13-da4d-48e5-8a3b-8bc80233577b",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-027d2bc8-25a0-46ee-ab24-4025bead8cc5",
+         "property_type": "APARTMENT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-028f5efc-42a5-402c-91bc-bf83defe36ce",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-02b07e71-4293-42a4-91b4-b5eabe9cc26a",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 2,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-02cc36f8-96d7-414a-8d4f-34463897fffc",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-0366081d-5e1b-496d-b042-7f5a2b8ba562",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-03876e78-652d-40b1-af73-0be77ba2d12a",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-0393f03d-cfce-4273-ba1b-5bace019123c",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-03d4553a-538c-468b-bc41-67bbceb2e0a9",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-04364b9c-953d-4e57-836f-b228e437fa98",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-04779729-a51d-44af-af66-dd7891c60a13",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-048117e8-8964-4f7b-a0d8-66f031ae6b36",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-04b1dfb9-9c2f-454a-aaab-31b7015e9f55",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-04cfef30-0b08-4b32-aea7-bca92c7ada5c",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-04e32050-e2d4-4319-ab91-d9a9c75fdbe8",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-04eeda34-643e-49b3-83b6-0ce34c93ca71",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-052c0d57-c04b-43e7-b6da-853c7d3cfa67",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-05a55919-f7de-4766-8483-991f17285abe",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        },
+        {
+         "amenities": [],
+         "capacity": 4,
+         "city": "San Jose",
+         "nightly_price": 120.0,
+         "property_id": "property-0663f53b-cdba-4f7a-ab87-b75cab404734",
+         "property_type": "LOFT",
+         "rating": 0.0,
+         "review_count": 0
+        }
+       ],
+       "requirements": {
+        "check_in": "2027-06-01",
+        "check_out": "2027-06-04",
+        "city": "San Jose",
+        "guests": 2,
+        "max_price_per_night": 200.0,
+        "min_rating": null,
+        "nights": 3,
+        "property_types": [],
+        "required_amenities": [
+         "wifi",
+         "kitchen"
+        ],
+        "soft_preferences": []
+       }
+      },
+      "challenge_id": "challenge-ab10664c4dd85d85aa1bbd00c9cc253d",
+      "consolidated_ranking": [
+       {
+        "avg_score": 0.383333,
+        "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e"
+       },
+       {
+        "avg_score": 0.366667,
+        "property_id": "property-a121f5b4-9335-4962-928a-fd27a61b0a84"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-01f2ef13-da4d-48e5-8a3b-8bc80233577b"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-027d2bc8-25a0-46ee-ab24-4025bead8cc5"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-02b07e71-4293-42a4-91b4-b5eabe9cc26a"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-0393f03d-cfce-4273-ba1b-5bace019123c"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-04eeda34-643e-49b3-83b6-0ce34c93ca71"
+       },
+       {
+        "avg_score": 0.266667,
+        "property_id": "property-05a55919-f7de-4766-8483-991f17285abe"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00da931f-ce8b-4912-b631-884b449a5fde"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00de0c94-886c-4de0-b9d4-014450c62fc7"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-00f4382f-15ee-46c7-a159-ab76463e10cc"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-012064bb-2bbc-438a-876b-d66388345cd9"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-015046cd-fff2-4d66-8f40-9ab5de03afc5"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01744c1a-f15f-4d31-9035-ce5e2ba93797"
+       },
+       {
+        "avg_score": 0.116667,
+        "property_id": "property-01822f25-6cbf-453c-9dbd-3d9cbd5206be"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-571ab022-092b-4634-bccb-ef23af226fda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-8c89cd88-d166-421e-804d-ee1d8ef3c50d"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-ba447798-56c1-4ce4-8177-83407f974dda"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-c5c56dbc-4f2d-4bcb-a53f-6eb83c634f58"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f5494587-5c41-41d1-9902-f754bafbe583"
+       },
+       {
+        "avg_score": 0.1,
+        "property_id": "property-f69e6a53-66fd-4e5d-8bf5-76a5b4231c41"
+       }
+      ],
+      "disagreement": {
+       "consolidated_leader": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+       "score": 0.933333,
+       "top1_by_agent": {
+        "matcher": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71",
+        "risk": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+        "value": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+       }
+      },
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "kind": "AUDIT",
+      "question": "Audit the leader and its strongest available alternative for unsupported risk penalties and safer near-tied options.",
+      "respond_by": "2026-11-29T22:06:07.741Z",
+      "rival_property_id": "property-009f6ee6-4574-486c-b714-c4fa2dbf148e",
+      "round": 1,
+      "subject_property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "to_agent": "auditor"
+     },
+     "round": 1,
+     "seq": 9,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.749Z",
+     "topic": "debate.round.1",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "matcher",
+     "event_type": "debate.round.2.response",
+     "payload": {
+      "agent": "matcher",
+      "answer": "Abstained because confidence or stored decision evidence is insufficient.",
+      "challenge_id": "challenge-c66929fd74be5ed896c8be21e8fbbe4e",
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "factors_considered": {
+       "agent_best_score": 0.35,
+       "confidence": 0.35,
+       "leader_safety": 0.8,
+       "rival_score": 0.35
+      },
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+     },
+     "round": 2,
+     "seq": 10,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.752Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "matcher",
+     "event_type": "debate.round.2.vote",
+     "payload": {
+      "agent": "matcher",
+      "chosen_property_id": null,
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "vote": "ABSTAIN"
+     },
+     "round": 2,
+     "seq": 11,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.754Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "risk",
+     "event_type": "debate.round.2.response",
+     "payload": {
+      "agent": "risk",
+      "answer": "Kept property-006b318c-9d69-49b2-8ea1-da494eb174dc because the safety and score thresholds for switching were not both met.",
+      "challenge_id": "challenge-4e159ece19d45685a93075b15c0694b8",
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "factors_considered": {
+       "agent_best_score": 0.8,
+       "confidence": 1.0,
+       "leader_safety": 0.8,
+       "rival_score": 0.75
+      },
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+     },
+     "round": 2,
+     "seq": 12,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.755Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "risk",
+     "event_type": "debate.round.2.vote",
+     "payload": {
+      "agent": "risk",
+      "chosen_property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "reason": "Kept property-006b318c-9d69-49b2-8ea1-da494eb174dc because the safety and score thresholds for switching were not both met.",
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "vote": "KEEP"
+     },
+     "round": 2,
+     "seq": 13,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.756Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "value",
+     "event_type": "debate.round.2.response",
+     "payload": {
+      "agent": "value",
+      "answer": "Abstained because confidence or stored decision evidence is insufficient.",
+      "challenge_id": "challenge-3e5d9ae674755204bdf8bba1ead8e501",
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "factors_considered": {
+       "agent_best_score": 0.3,
+       "confidence": 0.3,
+       "leader_safety": 0.8,
+       "rival_score": 0.3
+      },
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+     },
+     "round": 2,
+     "seq": 14,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.759Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "value",
+     "event_type": "debate.round.2.vote",
+     "payload": {
+      "agent": "value",
+      "chosen_property_id": null,
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "vote": "ABSTAIN"
+     },
+     "round": 2,
+     "seq": 15,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.760Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "auditor",
+     "event_type": "debate.round.2.response",
+     "payload": {
+      "agent": "auditor",
+      "answer": "Abstained because the objection does not identify a safe, eligible alternative.",
+      "challenge_id": "challenge-ab10664c4dd85d85aa1bbd00c9cc253d",
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "factors_considered": {
+       "checks": [
+        {
+         "category": "price",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "price_and_rating",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "rating",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "amenities",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "extra_amenities",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "area_popularity",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "review_or_host_history",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "property_type",
+         "verdict": "acceptable"
+        },
+        {
+         "category": "ignored_candidate",
+         "verdict": "unfair"
+        },
+        {
+         "category": "unrecognized_factor",
+         "verdict": "acceptable"
+        }
+       ],
+       "consolidated_score_gap": 0.01666599999999996,
+       "fairness_verdict": "unfair",
+       "findings": [
+        {
+         "evidence": {
+          "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+          "values": {
+           "required_amenities": []
+          }
+         },
+         "property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+         "rule": "leader_violates_user_requirement",
+         "verdict": "unfair",
+         "violations": [
+          "required_amenities"
+         ]
+        }
+       ],
+       "leader_safety": 0.8,
+       "rival_safety": 0.75
+      },
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+     },
+     "round": 2,
+     "seq": 16,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.765Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "auditor",
+     "event_type": "debate.round.2.vote",
+     "payload": {
+      "agent": "auditor",
+      "chosen_property_id": null,
+      "evidence_refs": [
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk",
+       "debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+      ],
+      "reason": "Abstained because the objection does not identify a safe, eligible alternative.",
+      "round": 2,
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "vote": "ABSTAIN"
+     },
+     "round": 2,
+     "seq": 17,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:57.766Z",
+     "topic": "debate.round.2",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "debate_message"
+    },
+    {
+     "agent": "agent-chair",
+     "event_type": "ai.results.final",
+     "payload": {
+      "availability_verified_at": "2026-11-29T22:05:58.178Z",
+      "confidence": 0.55,
+      "decision_rule_applied": "A strict majority (1 of 1 non-abstaining votes) selected property-006b318c-9d69-49b2-8ea1-da494eb174dc.",
+      "dissent": [
+       {
+        "agent": "auditor",
+        "chosen_property_id": null,
+        "reason": "Abstained because the objection does not identify a safe, eligible alternative.",
+        "vote": "ABSTAIN"
+       },
+       {
+        "agent": "matcher",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+        "vote": "ABSTAIN"
+       },
+       {
+        "agent": "value",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+        "vote": "ABSTAIN"
+       }
+      ],
+      "limitations": [],
+      "missing_agents": [],
+      "outcome": "CONSENSUS",
+      "plan_id": "plan-6894a996-d802-40be-8138-1fab23ee0f10",
+      "rationale": [
+       "A strict majority (1 of 1 non-abstaining votes) selected property-006b318c-9d69-49b2-8ea1-da494eb174dc."
+      ],
+      "recommended_property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+      "risks": [
+       "missing_requested_amenities is flagged by the risk assessment."
+      ],
+      "runner_up_property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e",
+      "status": "AWAITING_APPROVAL",
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "vote_tally": {
+       "ABSTAIN": 3,
+       "KEEP": 1,
+       "SWITCH": 0,
+       "by_property": {
+        "property-006b318c-9d69-49b2-8ea1-da494eb174dc": 1
+       }
+      }
+     },
+     "round": null,
+     "seq": 18,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:58.181Z",
+     "topic": "ai.results",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "final"
+    },
+    {
+     "agent": "agent-explainer",
+     "event_type": "ai.results.explained",
+     "payload": {
+      "evidence_facts": [
+       {
+        "fact": "The recommended stay is \u201cE2E loft\u201d in San Jose.",
+        "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+       },
+       {
+        "fact": "It costs $120 per night.",
+        "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-006b318c-9d69-49b2-8ea1-da494eb174dc/nightly_price"
+       },
+       {
+        "fact": "That is within your budget of $200 per night.",
+        "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/requirements/max_price_per_night"
+       },
+       {
+        "fact": "It sleeps up to 4 guests.",
+        "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-006b318c-9d69-49b2-8ea1-da494eb174dc/capacity"
+       },
+       {
+        "fact": "The matcher agent placed it number 2 of 10 with a score of 0.35.",
+        "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher"
+       },
+       {
+        "fact": "The value agent did not rank it in its top 10.",
+        "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+       },
+       {
+        "fact": "The risk agent placed it number 1 of 10 with a score of 0.8.",
+        "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk"
+       },
+       {
+        "fact": "The final votes were keep 1, switch 0 and abstain 3.",
+        "source_ref": "final:task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/vote_tally"
+       },
+       {
+        "fact": "A strict majority (1 of 1 non-abstaining votes) selected \u201cE2E loft\u201d.",
+        "source_ref": "final:task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/decision_rule_applied"
+       },
+       {
+        "fact": "The runner-up was \u201cIT loft\u201d at $99.99 per night.",
+        "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-7d71ee7c-d777-4b9b-8cae-759e289faa6e"
+       },
+       {
+        "fact": "The overall confidence is 0.55 on a scale from 0 to 1.",
+        "source_ref": "final:task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/confidence"
+       },
+       {
+        "fact": "Flagged: Missing requested amenities: kitchen, wifi.",
+        "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk"
+       }
+      ],
+      "explanation_text": "The recommended stay is \u201cE2E loft\u201d in San Jose. It costs $120 per night. That is within your budget of $200 per night. It sleeps up to 4 guests.\n\nThe debate: The matcher agent placed it number 2 of 10 with a score of 0.35. The value agent did not rank it in its top 10. The risk agent placed it number 1 of 10 with a score of 0.8. The final votes were keep 1, switch 0 and abstain 3. A strict majority (1 of 1 non-abstaining votes) selected \u201cE2E loft\u201d. The runner-up was \u201cIT loft\u201d at $99.99 per night. The overall confidence is 0.55 on a scale from 0 to 1.\n\nRemaining risks: Flagged: Missing requested amenities: kitchen, wifi.",
+      "generated_by": {
+       "method": "template"
+      },
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+     },
+     "round": null,
+     "seq": 19,
+     "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+     "timestamp": "2026-11-29T22:05:58.189Z",
+     "topic": "ai.results",
+     "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+     "type": "explained"
+    }
+   ],
+   "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+  },
+  "trace_id": "trace-3304e856-6c14-4556-9563-d3407c185b94"
+ },
+ "note": "Raw API responses of a real run on the dev stack (all agents separate processes, Kafka, Mongo, MySQL; risk features from the synthetic seed; Ollama not running). Test guest account.",
+ "result": {
+  "data": {
+   "approval": null,
+   "explanation": {
+    "evidence_facts": [
+     {
+      "fact": "The recommended stay is \u201cE2E loft\u201d in San Jose.",
+      "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+     },
+     {
+      "fact": "It costs $120 per night.",
+      "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-006b318c-9d69-49b2-8ea1-da494eb174dc/nightly_price"
+     },
+     {
+      "fact": "That is within your budget of $200 per night.",
+      "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/requirements/max_price_per_night"
+     },
+     {
+      "fact": "It sleeps up to 4 guests.",
+      "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-006b318c-9d69-49b2-8ea1-da494eb174dc/capacity"
+     },
+     {
+      "fact": "The matcher agent placed it number 2 of 10 with a score of 0.35.",
+      "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-matcher"
+     },
+     {
+      "fact": "The value agent did not rank it in its top 10.",
+      "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-value"
+     },
+     {
+      "fact": "The risk agent placed it number 1 of 10 with a score of 0.8.",
+      "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk"
+     },
+     {
+      "fact": "The final votes were keep 1, switch 0 and abstain 3.",
+      "source_ref": "final:task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/vote_tally"
+     },
+     {
+      "fact": "A strict majority (1 of 1 non-abstaining votes) selected \u201cE2E loft\u201d.",
+      "source_ref": "final:task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/decision_rule_applied"
+     },
+     {
+      "fact": "The runner-up was \u201cIT loft\u201d at $99.99 per night.",
+      "source_ref": "pool:pool-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/property-7d71ee7c-d777-4b9b-8cae-759e289faa6e"
+     },
+     {
+      "fact": "The overall confidence is 0.55 on a scale from 0 to 1.",
+      "source_ref": "final:task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a/confidence"
+     },
+     {
+      "fact": "Flagged: Missing requested amenities: kitchen, wifi.",
+      "source_ref": "message:debate.round.0.opinion-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a-risk"
+     }
+    ],
+    "explanation_text": "The recommended stay is \u201cE2E loft\u201d in San Jose. It costs $120 per night. That is within your budget of $200 per night. It sleeps up to 4 guests.\n\nThe debate: The matcher agent placed it number 2 of 10 with a score of 0.35. The value agent did not rank it in its top 10. The risk agent placed it number 1 of 10 with a score of 0.8. The final votes were keep 1, switch 0 and abstain 3. A strict majority (1 of 1 non-abstaining votes) selected \u201cE2E loft\u201d. The runner-up was \u201cIT loft\u201d at $99.99 per night. The overall confidence is 0.55 on a scale from 0 to 1.\n\nRemaining risks: Flagged: Missing requested amenities: kitchen, wifi.",
+    "generated_by": {
+     "method": "template"
+    },
+    "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a"
+   },
+   "final": {
+    "availability_verified_at": "2026-11-29T22:05:58.178Z",
+    "confidence": 0.55,
+    "decision_rule_applied": "A strict majority (1 of 1 non-abstaining votes) selected property-006b318c-9d69-49b2-8ea1-da494eb174dc.",
+    "dissent": [
+     {
+      "agent": "auditor",
+      "chosen_property_id": null,
+      "reason": "Abstained because the objection does not identify a safe, eligible alternative.",
+      "vote": "ABSTAIN"
+     },
+     {
+      "agent": "matcher",
+      "chosen_property_id": null,
+      "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+      "vote": "ABSTAIN"
+     },
+     {
+      "agent": "value",
+      "chosen_property_id": null,
+      "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+      "vote": "ABSTAIN"
+     }
+    ],
+    "limitations": [],
+    "missing_agents": [],
+    "outcome": "CONSENSUS",
+    "plan_id": "plan-6894a996-d802-40be-8138-1fab23ee0f10",
+    "rationale": [
+     "A strict majority (1 of 1 non-abstaining votes) selected property-006b318c-9d69-49b2-8ea1-da494eb174dc."
+    ],
+    "recommended_property_id": "property-006b318c-9d69-49b2-8ea1-da494eb174dc",
+    "risks": [
+     "missing_requested_amenities is flagged by the risk assessment."
+    ],
+    "runner_up_property_id": "property-7d71ee7c-d777-4b9b-8cae-759e289faa6e",
+    "status": "AWAITING_APPROVAL",
+    "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+    "vote_tally": {
+     "ABSTAIN": 3,
+     "KEEP": 1,
+     "SWITCH": 0,
+     "by_property": {
+      "property-006b318c-9d69-49b2-8ea1-da494eb174dc": 1
+     }
+    }
+   }
+  },
+  "trace_id": "trace-08e7f04a-9195-4a5a-b170-1621d5305ce6"
+ },
+ "task": {
+  "data": {
+   "agents": {
+    "auditor": {
+     "status": "COMPLETED"
+    },
+    "chair": {
+     "status": "COMPLETED"
+    },
+    "matcher": {
+     "confidence": 0.35,
+     "published_at": "2026-11-29T22:05:57.727Z",
+     "status": "COMPLETED",
+     "top1": "property-005959d6-a8c2-48d3-abc3-51a7e2663d71"
+    },
+    "parser": {
+     "published_at": "2026-11-29T22:05:57.721Z",
+     "status": "COMPLETED"
+    },
+    "risk": {
+     "confidence": 1.0,
+     "published_at": "2026-11-29T22:05:57.728Z",
+     "status": "COMPLETED",
+     "top1": "property-006b318c-9d69-49b2-8ea1-da494eb174dc"
+    },
+    "value": {
+     "confidence": 0.3,
+     "published_at": "2026-11-29T22:05:57.727Z",
+     "status": "COMPLETED",
+     "top1": "property-044144c3-62f9-40e1-b77a-0248a14635e2"
+    }
+   },
+   "challenges_count": 4,
+   "missing_agents": [],
+   "plan": {
+    "changes": [],
+    "plan_id": "plan-6894a996-d802-40be-8138-1fab23ee0f10",
+    "status": "COMPLETED",
+    "steps": [
+     {
+      "agent": "parser",
+      "expected_output": "structured requirements",
+      "input_ref": "request text",
+      "name": "Read dates and requirements",
+      "status": "DONE",
+      "step_id": 1
+     },
+     {
+      "agent": "parser",
+      "expected_output": "pool_id, 1+ properties",
+      "input_ref": "requirements",
+      "name": "Retrieve available properties (pool snapshot)",
+      "status": "DONE",
+      "step_id": 2
+     },
+     {
+      "agent": "matcher+risk+value",
+      "expected_output": "3 opinions (at least 2 required)",
+      "input_ref": "pool",
+      "name": "Independent rankings",
+      "status": "DONE",
+      "step_id": 3
+     },
+     {
+      "agent": "chair",
+      "expected_output": "disagreement score, challenge list",
+      "input_ref": "opinions",
+      "name": "Identify disagreements",
+      "status": "DONE",
+      "step_id": 4
+     },
+     {
+      "agent": "chair+agents+auditor",
+      "expected_output": "votes, responses",
+      "input_ref": "challenges",
+      "name": "Challenges and responses and votes",
+      "status": "DONE",
+      "step_id": 5
+     },
+     {
+      "agent": "chair",
+      "expected_output": "availability_verified_at",
+      "input_ref": "top choice",
+      "name": "Verify availability again",
+      "status": "DONE",
+      "step_id": 6
+     },
+     {
+      "agent": "chair+explainer",
+      "expected_output": "final result and explanation",
+      "input_ref": "tally",
+      "name": "Prepare recommendation for human approval",
+      "status": "DONE",
+      "step_id": 7
+     }
+    ]
+   },
+   "requirements": {
+    "check_in": "2027-06-01",
+    "check_out": "2027-06-04",
+    "city": "San Jose",
+    "guests": 2,
+    "max_price_per_night": 200.0,
+    "min_rating": null,
+    "nights": 3,
+    "property_types": [],
+    "required_amenities": [
+     "wifi",
+     "kitchen"
+    ],
+    "soft_preferences": []
+   },
+   "result_available": true,
+   "round": 2,
+   "state": "AWAITING_APPROVAL",
+   "state_history": [
+    {
+     "at": "2026-11-29T22:05:57.687Z",
+     "state": "WAITING"
+    },
+    {
+     "at": "2026-11-29T22:05:57.721Z",
+     "reason": "request parsed",
+     "state": "PLANNING"
+    },
+    {
+     "at": "2026-11-29T22:05:57.727Z",
+     "reason": "first opinion published",
+     "state": "IN_DEBATE"
+    },
+    {
+     "at": "2026-11-29T22:05:58.181Z",
+     "reason": "chair decided",
+     "state": "AWAITING_APPROVAL"
+    }
+   ],
+   "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+   "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+   "votes_count": 4,
+   "warnings": [
+    "AI parsing was unavailable; deterministic rules were used."
+   ]
+  },
+  "trace_id": "trace-76475fe4-c0bd-46e0-b27d-4123fd961c96"
+ }
+}

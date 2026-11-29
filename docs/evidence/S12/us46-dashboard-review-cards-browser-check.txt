@@ -1,0 +1,22 @@
+# Notes: dashboard.e2e.mjs has 6 captures including the review-service failure; activity.e2e.mjs is rerun because the dashboard hosts the analytics sections (#104). The API is mocked, so this does not prove the dashboard against the real review service; the real property-detail run in docs/evidence/S11/ covers the same review route.
+# US-46 dashboard reviews section (#116): real Chrome (headless), this branch's Vite server, API mocked by the script (not a backend integration test); axe-core includes colour contrast
+# date: 2026-11-29T23:04:43Z; merged tree includes #113 and #114
+## BASE_URL=http://127.0.0.1:5277 node e2e/dashboard.e2e.mjs
+ok dashboard-desktop: no overflow or accessibility violations
+ok dashboard-tablet: no overflow or accessibility violations
+ok dashboard-mobile: no overflow or accessibility violations
+ok dashboard-empty-mobile: no overflow or accessibility violations
+ok dashboard-partial-error: no overflow or accessibility violations
+ok dashboard-review-error-mobile: no overflow or accessibility violations
+ok keyboard section links, independent pagination, persisted reviews/replies, local retry, host guard and zero runtime errors
+## BASE_URL=http://127.0.0.1:5277 node e2e/activity.e2e.mjs
+ok guest-activity-desktop: controlled data; no overflow or accessibility violations
+ok host-activity-desktop: controlled data; no overflow or accessibility violations
+ok guest-activity-mobile: controlled data; no overflow or accessibility violations
+ok host-activity-mobile: controlled data; no overflow or accessibility violations
+ok guest-activity-error-mobile: controlled data; no overflow or accessibility violations
+## #116 frontend suite + tsc + build on the merged tree; 2026-11-29T23:04:23Z
+ Test Files  32 passed (32)
+      Tests  359 passed (359)
+tsc exit=0
+✓ built in 121ms

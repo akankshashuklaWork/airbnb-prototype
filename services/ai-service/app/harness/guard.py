@@ -21,7 +21,7 @@ ALLOWED: dict[str, frozenset[str]] = {
     "auditor": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.2"}),
     "chair": frozenset({"read_pool", "read_features", "read_debate_messages", "read_availability", "write_plan",
                         "publish:debate.round.1", "publish:ai.results"}),
-    "explainer": frozenset({"read_pool", "read_features", "publish:ai.results"}),
+    "explainer": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:ai.results"}),
 }
 
 
