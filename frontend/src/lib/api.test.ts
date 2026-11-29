@@ -11,6 +11,10 @@ afterEach(() => {
 });
 
 describe("api client", () => {
+  it("preserves the review summary separately from page totals", async () => {
+    vi.stubGlobal("fetch", respond(200, { data: [], page: { page: 2, page_size: 5, total: 8 }, summary: { count: 8, average: 4.125 } }));
+    expect((await post("/reviews/byProperty", { property_id: "place-1", page: 2 })).summary).toEqual({ count: 8, average: 4.125 });
+  });
   it("sends JSON, the bearer token and the idempotency key, and returns data + trace id + page", async () => {
     const fetchMock = respond(200, { data: [1], trace_id: "trace-1", page: { page: 1, page_size: 20, total: 1 } });
     vi.stubGlobal("fetch", fetchMock);
@@ -39,6 +43,21 @@ describe("api client", () => {
     expect(onUnauthorized).toHaveBeenCalledWith("TOKEN_EXPIRED");
     onUnauthorized.mockClear();
     await expect(post("/auth/login", {})).rejects.toBeInstanceOf(ApiError);
+    expect(onUnauthorized).not.toHaveBeenCalled();
+  });
+
+  it("does not sign out a new session when an abandoned request returns a late 401", async () => {
+    let finish!: (response: Response) => void;
+    let token = "old-token";
+    const onUnauthorized = vi.fn();
+    configureApi({ getToken: () => token, onUnauthorized });
+    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(resolve => { finish = resolve; })));
+    const controller = new AbortController();
+    const pending = post("/reviews/create", {}, { signal: controller.signal });
+    token = "new-token";
+    controller.abort();
+    finish(new Response(JSON.stringify({ error: { code: "TOKEN_EXPIRED", message: "Expired" } }), { status: 401 }));
+    await expect(pending).rejects.toBeInstanceOf(ApiError);
     expect(onUnauthorized).not.toHaveBeenCalled();
   });
 

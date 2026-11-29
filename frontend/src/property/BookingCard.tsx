@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useLive } from "../auth/useLive";
-import { ApiError } from "../lib/api";
+import { ApiError, post } from "../lib/api";
 import { postWithDeadline } from "../booking/api";
 import { estimatePrice, formatDate, nightsBetween, today, validateTrip, type BookingRequest, type Price } from "../booking/booking";
 import { PriceBreakdown } from "../booking/PriceSummary";
@@ -61,6 +61,9 @@ function BookingFields({
   onChange,
   onRetry,
   onBook,
+  onJoinWaitlist,
+  waitlistState,
+  waitlistError,
   pinned = false,
 }: {
   property: PropertyDetail;
@@ -72,6 +75,9 @@ function BookingFields({
   onChange: Props["onChange"];
   onRetry: () => void;
   onBook: () => void;
+  onJoinWaitlist?: () => void;
+  waitlistState: "idle" | "joining" | "joined";
+  waitlistError: string | null;
   /** The sticky desktop card: dates and guests scroll inside it, so the status, price breakdown and request button never leave the window. */
   pinned?: boolean;
 }) {
@@ -121,12 +127,25 @@ function BookingFields({
       {availability.loading && datesValid && <p role="status" aria-live="polite" className="text-small text-ink-2">Checking availability...</p>}
       {availability.error && <ErrorState title="Availability could not be checked" message={availability.error.message} traceId={availability.error.traceId} onRetry={onRetry} className="px-4 py-6" />}
       {availability.data?.is_available === false && (
-        <p role="alert" className="rounded-md border border-danger bg-danger-bg/40 p-3 text-small text-danger">
-          These dates are unavailable. Choose a different date range.
-        </p>
+        <>
+          <p role="alert" className="rounded-md border border-danger bg-danger-bg/40 p-3 text-small text-danger">
+            These dates are unavailable. Choose a different date range.
+          </p>
+          {onJoinWaitlist && (
+            <div>
+              <Button type="button" className="w-full" disabled={waitlistState === "joining" || waitlistState === "joined"} onClick={onJoinWaitlist}>
+                {waitlistState === "joining" ? "Joining waitlist..." : waitlistState === "joined" ? "Joined waitlist" : "Join waitlist"}
+              </Button>
+              {waitlistError && <p role="alert" className="mt-2 text-small text-danger">{waitlistError}</p>}
+            </div>
+          )}
+        </>
       )}
       {availability.data?.is_available === true && !availability.loading && (
         <p role="status" aria-live="polite" className="text-small text-ink-2">These dates are available.</p>
+      )}
+      {waitlistState === "joined" && (
+        <p role="status" className="text-small text-ink-2">You are on the waitlist. Check Trips for your offer status.</p>
       )}
 
       {price && (
@@ -151,11 +170,44 @@ export function BookingCard({ property, selection, selectionError, onChange }: P
   const navigate = useNavigate();
   const [availability, setAvailability] = useState<AvailabilityState>({ loading: false });
   const [retry, setRetry] = useState(0);
+  const [waitlistState, setWaitlistState] = useState<"idle" | "joining" | "joined">("idle");
+  const [waitlistError, setWaitlistError] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const dialogId = useId();
   const sheet = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const openButton = useRef<HTMLButtonElement>(null);
+
+  const joinWaitlist = async () => {
+    if (!session || session.user.role !== "guest") {
+      setWaitlistError("Sign in with a guest account to join this waitlist.");
+      return;
+    }
+    if (!selection.checkIn || !selection.checkOut) {
+      setWaitlistError("Choose check-in and check-out dates before joining.");
+      return;
+    }
+    setWaitlistState("joining");
+    setWaitlistError(null);
+    try {
+      await post("/waitlist/join", {
+        property_id: property.property_id,
+        check_in: selection.checkIn,
+        check_out: selection.checkOut,
+        guest_count: selection.guests,
+      });
+      setWaitlistState("joined");
+    } catch (error) {
+      setWaitlistState("idle");
+      setWaitlistError(error instanceof ApiError ? error.message : "Could not join this waitlist.");
+    }
+  };
+
+  const updateSelection = (next: typeof selection) => {
+    setWaitlistState("idle");
+    setWaitlistError(null);
+    onChange(next);
+  };
   const trip: BookingRequest = {
     property_id: property.property_id,
     check_in: selection.checkIn,
@@ -264,9 +316,12 @@ export function BookingCard({ property, selection, selectionError, onChange }: P
           validationError={validationError}
           availability={availability}
           price={price}
-          onChange={onChange}
+          onChange={updateSelection}
           onRetry={() => setRetry((value) => value + 1)}
           onBook={book}
+          onJoinWaitlist={session?.user.role === "guest" ? joinWaitlist : undefined}
+          waitlistState={waitlistState}
+          waitlistError={waitlistError}
           pinned
         />
       </aside>
@@ -313,9 +368,12 @@ export function BookingCard({ property, selection, selectionError, onChange }: P
               validationError={validationError}
               availability={availability}
               price={price}
-              onChange={onChange}
+              onChange={updateSelection}
               onRetry={() => setRetry((value) => value + 1)}
               onBook={book}
+              onJoinWaitlist={session?.user.role === "guest" ? joinWaitlist : undefined}
+              waitlistState={waitlistState}
+              waitlistError={waitlistError}
             />
           </div>
         </div>,

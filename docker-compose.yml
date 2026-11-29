@@ -19,6 +19,7 @@ services:
       - ./databases/mysql/user_db/V001__init.sql:/docker-entrypoint-initdb.d/10_user_db.sql:ro
       - ./databases/mysql/property_db/V001__init.sql:/docker-entrypoint-initdb.d/20_property_db.sql:ro
       - ./databases/mysql/booking_db/V001__init.sql:/docker-entrypoint-initdb.d/30_booking_db.sql:ro
+      - ./databases/mysql/booking_db/V002__waitlist_offer_lifecycle.sql:/docker-entrypoint-initdb.d/35_booking_db_waitlist.sql:ro
       - ./databases/mysql/99_create_users.sh:/docker-entrypoint-initdb.d/99_create_users.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]

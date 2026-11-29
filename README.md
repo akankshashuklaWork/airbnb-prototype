@@ -29,7 +29,7 @@ make topics                     # create the 21 topics + 21 dead-letter topics
 make test                       # unit tests (no Docker needed)
 make test-services              # each service's tests (database tests skip if the database is not running)
 make smoke                      # S0 evidence against the real broker -> docs/evidence/S0/
-make services-up                # user :8001, property :8002, booking :8003, booking-worker, both outbox relays and the realtime gateway :8008, in the background
+make services-up                # user :8001, property :8002, booking :8003, reviews :8005, gateway :8008 and their workers/relays
 ```
 `make services-status` shows what is running, `make services-logs` follows every log (they live in `.run/`, git-ignored) and
 `make services-down` stops them gracefully (the worker finishes its message and commits its offset first). Run `make up` and
@@ -37,6 +37,43 @@ make services-up                # user :8001, property :8002, booking :8003, boo
 the booking-worker starts on a Kafka that still holds old test messages it replays them, which takes a minute.
 Host ports: MySQL **3307**, Redis **6380**, MongoDB 27017, Kafka 9092 (3306/6379 are often already taken — edit `.env` if needed).
 `make down` stops everything (data kept). `make wipe` **deletes all data volumes**.
+
+## Reviews
+
+Completed stays support one guest review and one reply from the property's host. The review service stores each write
+and its pending Kafka event in one Mongo document. The property rating worker reads the exact review aggregate and saves
+the rating, count and replay marker in one MySQL transaction. The booking-facts worker keeps cancellation terminal when
+events arrive out of order; review eligibility still uses the authoritative booking API.
+
+`make services-up` starts the review API, rating updater and booking-facts consumer. See the
+[review service guide](services/review-service/README.md) for settings and API behavior. Booking history uses `REVIEW_URL`
+to suppress already-reviewed stays. If that lookup is unavailable, eligible history requests return a retryable error.
+The frozen API has no batch review-status route, so this lookup pages through reviews for each relevant property with a
+three-second overall deadline; very large histories may require a future batch contract.
+
+```bash
+python -m pytest services/review-service/tests -q
+python -m pytest workers/property-worker/tests workers/review-worker/tests -q
+RUN_INTEGRATION=1 python -m pytest tests/integration/test_reviews_pipeline.py -q -s
+```
+
+The pipeline test starts isolated HTTP services and uses real MongoDB, Kafka and MySQL. It checks review submission,
+host reply, prompt removal, rating propagation within five seconds, and replay without double counting. Run booking
+failure-recovery tests with other booking workers and outbox relays stopped: otherwise they can process the test's
+messages and invalidate its deliberate outage/crash assertions.
+
+## Account analytics
+
+`make services-up` starts messaging, analytics and the event logger alongside the existing booking, review and realtime services. Analytics runs on port 8006. Keep `JWT_SECRET` consistent across services; configure `BOOKING_BASE_URL`, `PROPERTY_BASE_URL`, `MONGO_URL` and `MONGO_DB` for authorized snapshots and recorded events.
+
+Guest and host dashboards combine current records with recorded activity. [Metric definitions and limits](services/analytics-service/README.md) explain each field. Full guest review/task history still needs suitable query contracts.
+
+```bash
+python -m pytest services/analytics-service/tests -q
+RUN_INTEGRATION=1 python -m pytest tests/integration/test_activity_pipeline.py -q -s
+```
+
+The activity test uses unique accounts, rows, Mongo database and consumer groups; it checks independent accounts, a new booking after a dashboard poll, and dependency outages. Set `ACTIVITY_EVIDENCE_DIR` to an external directory. Existing booking concurrency tests need an isolated MySQL/Kafka stack because their fixtures drain pending outbox events.
 
 ## Layout
 ```

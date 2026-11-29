@@ -1,6 +1,6 @@
 # Realtime gateway — live messages, booking status and availability
 
-This implements the WebSocket contract on port 8008 (api-specification 9.1): `message.new` (US-04), and `booking.status` and `availability.changed` (US-23). US-17 adds distinct guest viewer counts; waitlist offers remain separate work.
+This implements the WebSocket contract on port 8008 (api-specification 9.1): `message.new` (US-04), `booking.status` and `availability.changed` (US-23), private `waitlist.offer` and `waitlist.expired` notifications (US-10), and distinct guest viewer counts (US-17).
 
 From the repository root, install `requirements-dev.txt`, start Kafka and create the topics. Run:
 

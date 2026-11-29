@@ -79,6 +79,17 @@ class Hub:
             data = {key: payload.get(key) for key in ("start_date", "end_date", "action", "availability_version")}
             # no reservation id in it: a property channel is open to every signed-in user
             self._deliver(channel, self._frame("availability.changed", channel, event, data))
+        elif kind == "waitlist.offered":
+            channel = "user:" + payload["guest_id"]
+            data = {
+                key: payload.get(key)
+                for key in ("waitlist_id", "property_id", "check_in", "check_out", "offer_expires_at")
+            }
+            self._deliver(channel, self._frame("waitlist.offer", channel, event, data))
+        elif kind == "waitlist.expired":
+            channel = "user:" + payload["guest_id"]
+            data = {key: payload.get(key) for key in ("waitlist_id", "property_id", "reason")}
+            self._deliver(channel, self._frame("waitlist.expired", channel, event, data))
 
     @staticmethod
     def _frame(frame_type, channel, event, data):

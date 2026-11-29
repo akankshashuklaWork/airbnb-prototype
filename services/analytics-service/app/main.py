@@ -14,7 +14,8 @@ from api_contract import create_app
 from fastapi import FastAPI
 from platform_kit.steplog import Sink, StepLogger
 
-from .api import ai, events, platform, trace
+from .api import ai, dashboards, events, platform, trace
+from .clients.snapshots import SnapshotClient
 from .config import Settings, load_settings
 from .domain.ingest import IngestService
 from .events.kafka_stats import ConfluentKafkaStats, KafkaStats
@@ -29,6 +30,7 @@ def create_analytics_app(
     store: TraceStore | None = None,
     kafka_stats: KafkaStats | None = None,
     clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+    snapshots: SnapshotClient | None = None,
 ) -> FastAPI:
     settings = settings or load_settings()
     if publisher is None:
@@ -42,9 +44,11 @@ def create_analytics_app(
     app.state.store = store
     app.state.kafka_stats = kafka_stats or ConfluentKafkaStats(settings.kafka_bootstrap)
     app.state.clock = clock
+    app.state.snapshots = snapshots or SnapshotClient(settings)
     app.state.ingest = IngestService(publisher, StepLogger("analytics-service", step_sink))
     app.include_router(events.router)
     app.include_router(trace.router)
     app.include_router(platform.router)
     app.include_router(ai.router)
+    app.include_router(dashboards.router)
     return app

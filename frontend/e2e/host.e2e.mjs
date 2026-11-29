@@ -76,10 +76,10 @@ try {
   await page.getByLabel("Email", { exact: true }).fill(hostEmail);
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Log in", exact: true }).click();
-  await page.getByRole("button", { name: "Manage Garden studio" }).waitFor();
+  await page.getByRole("button", { name: "Manage listing: Garden studio" }).waitFor();
   check("Host login returns to own three listings", await page.getByRole("article").count() === 3);
   await snapshot("desktop-listings");
-  await page.getByRole("button", { name: "Manage Garden studio" }).click();
+  await page.getByRole("button", { name: "Manage listing: Garden studio" }).click();
   await row(0).waitFor();
   await snapshot("desktop-reservations");
   await row(0).getByRole("button", { name: "Approve request" }).click();
@@ -143,7 +143,7 @@ try {
   await page.getByRole("button", { name: "Confirm cancellation" }).click();
   await page.getByRole("button", { name: "Check cancellation result" }).waitFor();
   await page.reload();
-  await page.getByRole("button", { name: "Manage Garden studio" }).click();
+  await page.getByRole("button", { name: "Manage listing: Garden studio" }).click();
   await row(0).getByText("Cancelled", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Check cancellation result" }).waitFor();
   await snapshot("mobile-recovery");
@@ -161,7 +161,7 @@ try {
   await page.getByRole("button", { name: "All listings" }).click();
   await snapshot("mobile-listings");
   await page.reload();
-  await page.getByRole("button", { name: "Manage Garden studio" }).click();
+  await page.getByRole("button", { name: "Manage listing: Garden studio" }).click();
   await row(0).getByText("Cancelled", { exact: true }).waitFor();
   check("Saved reservation state survives a full browser reload");
   if (output) {

@@ -116,7 +116,9 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
       <div>
         <h1 ref={heading} tabIndex={-1} className="text-h1 font-semibold">{STEPS[step].heading}</h1>
         {datesTaken && <p role="alert" className="mt-4 rounded-md border border-line bg-surface-muted p-4 text-small">Some of these nights were just taken by someone else. Choose different dates, or request anyway and we will tell you right away.</p>}
-        <div className="my-6 border-b border-line pb-6"><h2 className="text-h3 font-semibold">{listing?.title ?? "Your selected stay"}</h2>{listing && <p className="mt-2 flex items-center gap-2 text-small text-ink-2"><MapPin className="size-4" aria-hidden="true" />{listing.city}, {listing.state}</p>}</div>
+        <div className="my-6 border-b border-line pb-6"><h2 className="text-h3 font-semibold">{listing?.title ?? "Your selected stay"}</h2>{listing && <p className="mt-2 flex items-center gap-2 text-small text-ink-2"><MapPin className="size-4" aria-hidden="true" />{listing.city}, {listing.state}</p>}
+          <Link className="mt-2 inline-flex min-h-11 items-center rounded-md text-accent underline underline-offset-4" to={`/property/${encodeURIComponent(propertyId)}/reviews`}>Read guest reviews</Link>
+        </div>
         <ViewerCount propertyId={propertyId} />
         {step === 0 && <form noValidate onSubmit={advance} className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">

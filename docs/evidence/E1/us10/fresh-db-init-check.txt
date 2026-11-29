@@ -1,0 +1,27 @@
+# US-10 fresh-database init check (fix for CI 'No database selected')
+# date: 2026-11-29T08:10:14Z
+# container: mysql:8.0 fresh, mounted V001 as 30_booking_db.sql and V002 as 35_booking_db_waitlist.sql (same as docker-compose.yml)
+## entrypoint log lines containing ERROR (empty = none):
+## entrypoint line for V002:
+2026-11-29 08:09:56+00:00 [Note] [Entrypoint]: /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/35_booking_db_waitlist.sql
+## schema_migrations:
+V002__waitlist_offer_lifecycle.sql
+## waitlist_entries.status and offer columns:
+waitlist_id	varchar(48)
+property_id	varchar(48)
+guest_id	varchar(48)
+guest_count	smallint
+check_in	date
+check_out	date
+status	enum('WAITING','OFFERING','OFFERED','ACCEPTED','RELEASING','EXPIRED','LEFT')
+joined_at	datetime(3)
+offer_expires_at	datetime(3)
+trace_id	varchar(48)
+offer_reservation_id	varchar(48)
+offer_triggered_by_reservation_id	varchar(48)
+offer_trace_id	varchar(48)
+offer_release_target	enum('LEFT','EXPIRED')
+offer_release_reason	enum('OFFER_TIMEOUT','DATES_TAKEN')
+accept_idempotency_key	varchar(100)
+accepted_at	datetime(3)
+## before the fix CI log showed: ERROR 1046 (3D000) at line 1: No database selected (run 46212298833, job 141188555712)

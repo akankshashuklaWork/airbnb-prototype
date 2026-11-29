@@ -306,6 +306,8 @@ def test_the_gateway_consumes_every_topic_it_pushes():
         "booking.declined",
         "booking.cancelled",
         "availability.updated",
+        "waitlist.offered",
+        "waitlist.expired",
     }
 
 

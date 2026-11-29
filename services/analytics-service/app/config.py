@@ -12,6 +12,8 @@ class Settings:
     mongo_url: str = "mongodb://127.0.0.1:27017"
     mongo_db: str = "rental_mongo"
     mongo_timeout_ms: int = 2000
+    booking_base_url: str = "http://127.0.0.1:8003"
+    property_base_url: str = "http://127.0.0.1:8002"
 
 
 def load_settings() -> Settings:
@@ -21,4 +23,6 @@ def load_settings() -> Settings:
         kafka_bootstrap=os.getenv("KAFKA_BOOTSTRAP", d.kafka_bootstrap),
         mongo_url=os.getenv("MONGO_URL", d.mongo_url),
         mongo_db=os.getenv("MONGO_DB", d.mongo_db),
+        booking_base_url=os.getenv("BOOKING_BASE_URL", d.booking_base_url),
+        property_base_url=os.getenv("PROPERTY_BASE_URL", d.property_base_url),
     )
