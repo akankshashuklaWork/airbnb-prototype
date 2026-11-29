@@ -10,6 +10,7 @@ import { Button, EmptyState, ErrorState, Rating, Skeleton } from "../ui";
 import { useToast } from "../ui/Toast";
 import { BookingCard } from "../property/BookingCard";
 import { PropertyGallery } from "../property/PropertyGallery";
+import { ViewerCount } from "../presence/ViewerCount";
 import {
   invalidDetailResponse,
   isHostDetail,
@@ -297,6 +298,7 @@ export function PropertyDetailPage() {
             <Rating value={property.rating} count={property.review_count} />
             <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden="true" />{property.city}, {property.state}</span>
           </div>
+          <ViewerCount propertyId={property.property_id} />
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="secondary" disabled={saving} aria-pressed={saved} aria-label={saved ? "Remove stay from saved" : "Save stay"} onClick={save}>

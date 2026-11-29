@@ -316,8 +316,8 @@ describe("property detail page", () => {
 
     expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
     await waitFor(() => expect(TestSocket.all.length).toBeGreaterThan(0));
-    const socket = TestSocket.all.at(-1)!;
-    socket.open();
+    TestSocket.all.forEach(socket => socket.open());
+    const socket = TestSocket.all.find(socket => socket.sent.some(frame => "action" in frame && frame.action === "subscribe"))!;
     expect(socket.sent).toContainEqual({ action: "subscribe", channel: "property:property-1" });
     current = { ...available, is_available: false, conflicting_nights: ["2099-06-02"] };
     socket.push({
@@ -336,8 +336,8 @@ describe("property detail page", () => {
 
     expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
     await waitFor(() => expect(TestSocket.all.length).toBeGreaterThan(0));
-    const socket = TestSocket.all.at(-1)!;
-    socket.open();
+    TestSocket.all.forEach(socket => socket.open());
+    const socket = TestSocket.all.find(socket => socket.sent.some(frame => "action" in frame && frame.action === "subscribe"))!;
     const before = log.calls.filter((call) => call.path === "/properties/availability").length;
     socket.push({
       type: "availability.changed",
