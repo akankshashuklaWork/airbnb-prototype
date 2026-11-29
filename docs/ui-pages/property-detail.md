@@ -39,7 +39,7 @@ BookingCard:        desktop (from lg): aside "Booking" (sticky, top 7rem, never 
 
 ## 6 States
 * Loading: skeleton with "Loading property details". Not found (404 from the service): "This stay could not be found" with a link home. A listing that is not accepting requests: "This stay is unavailable". Other errors: message, trace id, retry.
-* Reviews: the rating and count come from the listing; "No guest reviews yet." when the count is 0, otherwise "Individual review text is not available right now." (the reviews service, `/reviews/byProperty`, is not built).
+* Reviews (US-05, #113): the "Reviews" section is the `PropertyReviews` component of `docs/ui-pages/reviews.md`: the exact average and count from the review service, the persisted reviews with owner replies, five per page with Previous and Next, and a reply form for the property's own host. If the review service fails, the section shows its own error with a retry and the booking card still works. Long review text wraps on a phone.
 * Host: loading skeleton, alert with "Retry host details", the profile, or the sign-in line.
 * Lightbox: counter "n of m", Previous/Next (disabled with one photo), Close; the page behind does not scroll.
 
@@ -47,7 +47,7 @@ BookingCard:        desktop (from lg): aside "Booking" (sticky, top 7rem, never 
 One `h1`; sections are labelled by their headings. Status lines are `role="status"`, problems `role="alert"`. The lightbox and the booking sheet are `role="dialog"` with `aria-modal`; focus moves to their close button, Tab stays inside (12 presses checked), Escape closes, and focus returns to the control that opened them. In a real browser, axe (WCAG 2 A and AA) found no violation in the page content on the page, the sheet and the lightbox at all three widths. A screen-reader pass has not been done, and axe was not run with a signed-in session.
 
 ## 8 Known gaps (not hidden)
-* **Reviews are a count only** (see section 6).
+* **Reviews are the persisted reviews** (the count-only wording in the first version of this brief is out of date since #113).
 * **Not run in a browser:** the signed-in host card, the save heart and the share button (component tests only; the saved lookup is tested including a stay on a second page and a failing list); a real listing with several photos (a controlled response with six photos was used); hover and focus styling; the live push; a screen reader; the swipe gesture on a touch screen.
 * **Sticky card, measured:** with a long listing at 1280 by 800 the card sticks at 112 px, is 674 px high, and "Request to book" ends at 761 px of the 800 px window. Windows much shorter than that are not tested.
 * **Size:** the pull request adds about 1400 lines of product code and tests, over the 400-line rule. It was not split after the fact.
