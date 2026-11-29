@@ -20,6 +20,7 @@ class Settings:
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:8b"
     parser_timeout_s: float = 8.0
+    ai_reviewer_token: str | None = None
 
 
 def load_settings() -> Settings:
@@ -35,4 +36,5 @@ def load_settings() -> Settings:
         ollama_url=os.getenv("OLLAMA_URL", d.ollama_url),
         ollama_model=os.getenv("OLLAMA_MODEL", d.ollama_model),
         parser_timeout_s=float(os.getenv("PARSER_TIMEOUT_S", d.parser_timeout_s)),
+        ai_reviewer_token=os.getenv("AI_REVIEWER_TOKEN"),
     )

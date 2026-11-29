@@ -1,6 +1,6 @@
 # US-06 part 1 — /properties/save, /properties/saved, saved flag on search; one property.saved outbox event per REAL change
 # Run: 2026-11-26T07:31:06Z  MySQL: 8.0.46-0ubuntu0.24.04.5  schema: property_db/V001__init.sql as committed; user property_svc
-# Environment: Claude's Linux workspace, native mysqld on 127.0.0.1:3307 (not docker compose; same schema and grants)
+# Environment: Linux test machine, native mysqld on 127.0.0.1:3307 (not docker compose; same schema and grants)
 # Command: python -m pytest services/property-service/tests/test_saved.py services/property-service/tests/test_saved_mysql.py -v
 
 services/property-service/tests/test_saved.py::test_save_then_unsave_writes_one_valid_event_each PASSED [  6%]

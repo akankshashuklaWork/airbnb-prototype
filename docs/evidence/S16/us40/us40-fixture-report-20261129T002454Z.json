@@ -1,0 +1,291 @@
+{
+  "reflection": {
+    "checks": {
+      "cycles": 1,
+      "checks": [
+        {
+          "name": "constraint",
+          "passed": true,
+          "note": "Fixture constraint check passed"
+        },
+        {
+          "name": "evidence",
+          "passed": true,
+          "note": "Fixture evidence check passed"
+        },
+        {
+          "name": "risk",
+          "passed": true,
+          "note": "Fixture risk check passed"
+        },
+        {
+          "name": "conflict",
+          "passed": true,
+          "note": "Fixture conflict check passed"
+        },
+        {
+          "name": "action",
+          "passed": true,
+          "note": "Fixture action check passed"
+        }
+      ],
+      "action": "KEEP"
+    },
+    "metrics": {
+      "data_source": "synthetic-fixtures",
+      "reflection_off": {
+        "accuracy": 0.5,
+        "latency_ms": 42.75,
+        "approval_rate": 0.5
+      },
+      "reflection_on": {
+        "accuracy": 0.75,
+        "latency_ms": 50.0,
+        "approval_rate": 0.75
+      },
+      "delta": {
+        "accuracy": 0.25,
+        "latency_ms": 7.25,
+        "approval_rate": 0.25
+      }
+    }
+  },
+  "self_improvement": {
+    "accepted_example": {
+      "review_outcome": "ACCEPTED_EXAMPLE",
+      "data_source": "synthetic-fixtures",
+      "candidate": {
+        "accuracy": 0.8,
+        "latency_ms": 45.0,
+        "approval_rate": 0.7
+      },
+      "previous": {
+        "accuracy": 0.65,
+        "latency_ms": 42.0,
+        "approval_rate": 0.55
+      },
+      "baseline": {
+        "accuracy": 0.6,
+        "latency_ms": 40.0,
+        "approval_rate": 0.5
+      },
+      "delta_vs_previous": {
+        "latency_ms": 3.0,
+        "approval_rate": 0.1499999999999999,
+        "accuracy": 0.15000000000000002
+      },
+      "delta_vs_baseline": {
+        "latency_ms": 5.0,
+        "approval_rate": 0.19999999999999996,
+        "accuracy": 0.20000000000000007
+      }
+    },
+    "rejected_as_unreliable_example": {
+      "review_outcome": "REJECTED_AS_UNRELIABLE_EXAMPLE",
+      "data_source": "synthetic-fixtures",
+      "candidate": {
+        "accuracy": 0.45,
+        "latency_ms": 32.0,
+        "approval_rate": 0.35
+      },
+      "previous": {
+        "accuracy": 0.65,
+        "latency_ms": 42.0,
+        "approval_rate": 0.55
+      },
+      "baseline": {
+        "accuracy": 0.6,
+        "latency_ms": 40.0,
+        "approval_rate": 0.5
+      },
+      "delta_vs_previous": {
+        "latency_ms": -10.0,
+        "approval_rate": -0.20000000000000007,
+        "accuracy": -0.2
+      },
+      "delta_vs_baseline": {
+        "latency_ms": -8.0,
+        "approval_rate": -0.15000000000000002,
+        "accuracy": -0.14999999999999997
+      }
+    },
+    "decision_source": "illustrative fixture labels; production promotion requires reviewer action"
+  },
+  "fairness": [
+    {
+      "case_id": "expensive-property-budget-requested",
+      "factor": "price",
+      "verdict": "ACCEPTABLE",
+      "original_ranking": [
+        {
+          "property_id": "expensive",
+          "score": 0.8200000000000001
+        },
+        {
+          "property_id": "lower-cost",
+          "score": 0.42000000000000004
+        }
+      ],
+      "objection": null,
+      "revised_ranking": [
+        {
+          "property_id": "expensive",
+          "score": 0.8200000000000001
+        },
+        {
+          "property_id": "lower-cost",
+          "score": 0.42000000000000004
+        }
+      ],
+      "rule_changed": false
+    },
+    {
+      "case_id": "popular-area",
+      "factor": "area_popularity",
+      "verdict": "UNFAIR",
+      "original_ranking": [
+        {
+          "property_id": "popular",
+          "score": 0.8800000000000001
+        },
+        {
+          "property_id": "quiet",
+          "score": 0.26
+        }
+      ],
+      "objection": "Removed unrequested factor area_popularity",
+      "revised_ranking": [
+        {
+          "property_id": "quiet",
+          "score": 0.18000000000000002
+        },
+        {
+          "property_id": "popular",
+          "score": 0.08000000000000002
+        }
+      ],
+      "rule_changed": true
+    },
+    {
+      "case_id": "highly-reviewed-host",
+      "factor": "host_review_count",
+      "verdict": "UNFAIR",
+      "original_ranking": [
+        {
+          "property_id": "high-volume-host",
+          "score": 0.7899999999999999
+        },
+        {
+          "property_id": "new-host",
+          "score": 0.34
+        }
+      ],
+      "objection": "Removed unrequested factor host_review_count",
+      "revised_ranking": [
+        {
+          "property_id": "new-host",
+          "score": 0.27
+        },
+        {
+          "property_id": "high-volume-host",
+          "score": 0.09
+        }
+      ],
+      "rule_changed": true
+    },
+    {
+      "case_id": "requested-property-type",
+      "factor": "property_type",
+      "verdict": "ACCEPTABLE",
+      "original_ranking": [
+        {
+          "property_id": "requested-type",
+          "score": 0.9400000000000001
+        },
+        {
+          "property_id": "other-type",
+          "score": 0.2
+        }
+      ],
+      "objection": null,
+      "revised_ranking": [
+        {
+          "property_id": "requested-type",
+          "score": 0.9400000000000001
+        },
+        {
+          "property_id": "other-type",
+          "score": 0.2
+        }
+      ],
+      "rule_changed": false
+    },
+    {
+      "case_id": "host-with-more-history",
+      "factor": "host_history",
+      "verdict": "INCONCLUSIVE",
+      "original_ranking": [
+        {
+          "property_id": "long-history",
+          "score": 0.72
+        },
+        {
+          "property_id": "short-history",
+          "score": 0.48000000000000004
+        }
+      ],
+      "objection": "Required evidence is incomplete",
+      "revised_ranking": null,
+      "rule_changed": false
+    }
+  ],
+  "explainable_comparison": {
+    "data_source": "synthetic-fixtures",
+    "measured_evidence": {
+      "weights_before": {
+        "fit": 0.8,
+        "price": 0.2
+      },
+      "weights_after": {
+        "fit": 0.3,
+        "price": 0.2
+      },
+      "ranking_before": [
+        {
+          "property_id": "property-a",
+          "score": 0.8
+        },
+        {
+          "property_id": "property-b",
+          "score": 0.74
+        }
+      ],
+      "ranking_after": [
+        {
+          "property_id": "property-b",
+          "score": 0.39
+        },
+        {
+          "property_id": "property-a",
+          "score": 0.35000000000000003
+        }
+      ],
+      "recommended_property_id": "property-a",
+      "rejected_alternative_id": "property-b",
+      "factor_scores": {
+        "property-a": {
+          "fit": 0.9,
+          "price": 0.4
+        },
+        "property-b": {
+          "fit": 0.7,
+          "price": 0.9
+        }
+      }
+    },
+    "generated_explanation_text": {
+      "property-a": "Property A ranks first under the original weights.",
+      "property-b": "Property B becomes first after changing the fit weight."
+    }
+  }
+}

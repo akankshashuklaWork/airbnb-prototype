@@ -8,37 +8,40 @@ export interface PropertyCardProps {
   title: string;
   city: string;
   state: string;
-  /** Short category / description line, e.g. "Apartment - 2 guests". */
   category: string;
   nightlyPrice: number;
   rating: number;
   reviewCount: number;
-  /** Optional, e.g. "Available Dec 2-4" when dates were searched. */
   availabilityText?: string;
   saved: boolean;
   onToggleSave: (id: string, saved: boolean) => void;
-  href: string;
+  href?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  savePending?: boolean;
   className?: string;
 }
 
-/**
- * Marketplace-style card: large rounded image, save heart, location + rating, category, price.
- * The whole card is one link (the title); the heart sits above it and stays a separate button.
- */
 export function PropertyCard({ className, ...p }: PropertyCardProps) {
+  const fallbackPhoto = generatedPhoto(p.id);
   return (
     <article className={cn("group relative flex flex-col gap-3", className)}>
       <div className="relative overflow-hidden rounded-lg">
         <img
-          src={generatedPhoto(p.id)}
-          alt={`Photo of ${p.title}`}
+          src={p.imageUrl || fallbackPhoto}
+          alt={p.imageAlt || `Photo of ${p.title}`}
           loading="lazy"
+          onError={(event) => {
+            if (event.currentTarget.src !== fallbackPhoto) event.currentTarget.src = fallbackPhoto;
+          }}
           className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <button
           type="button"
+          disabled={p.savePending}
           aria-pressed={p.saved}
-          aria-label={p.saved ? `Remove ${p.title} from saved` : `Save ${p.title}`}
+          aria-busy={p.savePending || undefined}
+          aria-label={p.savePending ? `Updating saved status for ${p.title}` : p.saved ? `Remove ${p.title} from saved` : `Save ${p.title}`}
           onClick={() => p.onToggleSave(p.id, !p.saved)}
           className="absolute right-3 top-3 z-10 inline-flex size-11 items-center justify-center rounded-full bg-white/90 shadow-sm transition-colors hover:bg-white"
         >
@@ -48,9 +51,9 @@ export function PropertyCard({ className, ...p }: PropertyCardProps) {
       <div className="flex flex-col gap-0.5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-body font-semibold">
-            <a href={p.href} className="after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-lg">
-              {p.city}, {p.state}
-            </a>
+            {p.href
+              ? <a href={p.href} className="after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-lg">{p.city}, {p.state}</a>
+              : <span>{p.city}, {p.state}</span>}
           </h3>
           <Rating value={p.rating} count={p.reviewCount} className="shrink-0" />
         </div>

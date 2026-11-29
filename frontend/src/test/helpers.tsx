@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-type Handler = (body: any) => { status?: number; body: unknown };
+type Handler = (body: any) => { status?: number; body: unknown } | Promise<{ status?: number; body: unknown }>;
 export const log: { calls: { path: string; body: any }[] } = { calls: [] };
 
 /** A fake API: answers by route and records what was sent. */
@@ -12,7 +12,7 @@ export function server(routes: Record<string, Handler>) {
       const body = JSON.parse(String(init.body));
       log.calls.push({ path, body });
       const handler = routes[path];
-      const out = handler ? handler(body) : { status: 404, body: { error: { code: "NOT_FOUND", message: "nope" } } };
+      const out = handler ? await handler(body) : { status: 404, body: { error: { code: "NOT_FOUND", message: "nope" } } };
       return new Response(JSON.stringify(out.body), { status: out.status ?? 200 });
     }),
   );
