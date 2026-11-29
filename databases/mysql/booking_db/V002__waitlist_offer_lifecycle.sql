@@ -1,3 +1,6 @@
+-- booking_db waitlist offer lifecycle (applied after V001; docker-entrypoint runs files without a default schema)
+USE booking_db;
+
 CREATE TABLE IF NOT EXISTS schema_migrations (
   version      VARCHAR(100) NOT NULL,
   applied_at   DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
