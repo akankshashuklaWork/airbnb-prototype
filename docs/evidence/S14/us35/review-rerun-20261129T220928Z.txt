@@ -1,0 +1,5 @@
+# US-35 (#112) rerun by the reviewer after merging main (incl. #111, #119); date 20261129T220928Z
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+395 passed, 1 warning in 12.87s
+All checks passed!
+real run: see real-run-*.json in this folder (task, result, 19 stored messages)

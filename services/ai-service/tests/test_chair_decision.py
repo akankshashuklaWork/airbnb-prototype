@@ -38,6 +38,31 @@ def three_opinions():
     }
 
 
+def audit_context(opinions, requirements=None):
+    property_ids = sorted({
+        row["property_id"]
+        for item in opinions.values()
+        for row in item["ranking"]
+    })
+    return {
+        "pool_id": "pool-1",
+        "requirements": requirements or {},
+        "properties": [
+            {
+                "property_id": property_id,
+                "city": "San Jose",
+                "property_type": "APARTMENT",
+                "nightly_price": 100.0,
+                "capacity": 2,
+                "rating": 4.5,
+                "review_count": 10,
+                "amenities": [],
+            }
+            for property_id in property_ids
+        ],
+    }
+
+
 def test_disagreement_is_one_minus_mean_pairwise_top_three_jaccard():
     identical = {
         "matcher": opinion("matcher", [("p1", 0.9), ("p2", 0.8), ("p3", 0.7)]),
@@ -87,8 +112,9 @@ def test_challenges_are_stable_addressed_and_include_the_evidence_refs():
     refs = {agent: f"message-{agent}" for agent in opinions}
     now = datetime(2026, 12, 1, tzinfo=UTC)
 
-    first = build_challenges("task-1", opinions, refs, now)
-    second = build_challenges("task-1", opinions, refs, now + timedelta(seconds=1))
+    context = audit_context(opinions)
+    first = build_challenges("task-1", opinions, refs, now, context)
+    second = build_challenges("task-1", opinions, refs, now + timedelta(seconds=1), context)
     challenges = {challenge["to_agent"]: challenge for challenge in first}
 
     assert set(challenges) == {"matcher", "risk", "value", "auditor"}
@@ -108,7 +134,13 @@ def test_challenges_are_stable_addressed_and_include_the_evidence_refs():
 def test_one_candidate_challenges_omit_a_missing_rival():
     opinions = {"matcher": opinion("matcher", [("p1", 0.9)])}
 
-    challenges = build_challenges("task-1", opinions, {"matcher": "message-1"}, datetime.now(UTC))
+    challenges = build_challenges(
+        "task-1",
+        opinions,
+        {"matcher": "message-1"},
+        datetime.now(UTC),
+        audit_context(opinions),
+    )
 
     assert len(challenges) == 2
     assert all("rival_property_id" not in challenge for challenge in challenges)
