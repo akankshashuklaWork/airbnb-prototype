@@ -228,6 +228,7 @@ ai.results.final:
   decision_rule_applied: str
   availability_verified_at: ts
   status: enum[AWAITING_APPROVAL]
+  decision_inputs: obj?
 
 ai.results.explained:
   task_id: str
