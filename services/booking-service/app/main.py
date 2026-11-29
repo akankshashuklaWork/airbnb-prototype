@@ -70,8 +70,9 @@ def create_booking_app(
     )
     directory = directory or property_http
     app.state.queries = ReservationQueries(store, directory, reviews or HttpReviewReader(settings.review_service_url))
+    ledger = ledger or property_http
     app.state.actions = BookingActions(
-        store, cast(TransactionalReservations, store), repo, directory, ledger or property_http,
+        store, cast(TransactionalReservations, store), repo, directory, ledger,
         clock or (lambda: datetime.now(UTC)),
     )
 

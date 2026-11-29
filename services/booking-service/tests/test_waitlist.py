@@ -542,3 +542,13 @@ def test_waitlist_routes_enforce_guest_auth_validation_and_return_statuses():
     assert replayed.json()["data"]["reservation_id"] == accepted.json()["data"]["reservation_id"]
     leave_accepted = client.post("/waitlist/leave", json={"waitlist_id": waitlist_id}, headers=token())
     assert leave_accepted.status_code == 409
+
+
+def test_production_wiring_gives_the_waitlist_service_a_ledger():
+    """The service-level tests above build WaitlistService by hand. `create_booking_app` is how it runs, and it once
+    passed the raw `ledger` argument (None by default), so leaving an active offer or accepting an expired one crashed."""
+    from app.main import create_booking_app
+
+    app = create_booking_app(waitlist_repo=MemoryWaitlistRepository())
+    ledger = app.state.waitlist._ledger
+    assert ledger is not None and callable(getattr(ledger, "release", None))
