@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from api_contract import ok, paged
+from api_contract import get_trace_id, ok, paged
 from fastapi import APIRouter, Depends, Request
 
 from ..domain.queries import ReservationQueries
@@ -30,7 +30,7 @@ def get_booking(body: BookingRef, request: Request, claims: Caller, queries: Que
 
 @router.post("/bookings/byGuest")
 def bookings_by_guest(body: ByGuestRequest, request: Request, claims: Caller, queries: Queries):
-    items, total = queries.by_guest(claims, body)
+    items, total = queries.by_guest(claims, body, get_trace_id(request))
     return paged(request, items, page=body.page, page_size=body.page_size, total=total)
 
 

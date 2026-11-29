@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import uuid
+from dataclasses import replace
 from datetime import UTC, datetime
 
 import pytest
@@ -24,17 +25,19 @@ SETTINGS = Settings(mongo_url=URL, mongo_timeout_ms=1500)
 
 @pytest.fixture
 def store():
-    s = MongoStore.connect(SETTINGS)
+    s = MongoStore.connect(replace(SETTINGS, mongo_db=f"trace_test_{uuid.uuid4().hex}"))
     try:
         s.step_log.database.client.admin.command("ping")
     except Exception as exc:  # noqa: BLE001
         pytest.skip(f"MongoDB not reachable on {URL}: {exc}")
-    created = []
-    s.created = created
-    yield s
-    for tid in created:
-        s.step_log.delete_many({"trace_id": tid})
-        s.event_log.delete_many({"trace_id": tid})
+    s.step_log.create_index("timestamp", expireAfterSeconds=14 * 86400)
+    s.created = []
+    try:
+        yield s
+    finally:
+        database = s.event_log.database
+        database.client.drop_database(database.name)
+        database.client.close()
 
 
 def test_the_step_log_row_is_stored_with_a_real_date_so_the_ttl_index_can_expire_it(store):

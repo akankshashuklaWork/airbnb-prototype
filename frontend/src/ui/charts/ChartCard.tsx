@@ -1,5 +1,5 @@
 import { Table2, ChartColumn } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import { EmptyState, ErrorState, Skeleton } from "../States";
 
@@ -142,9 +142,12 @@ const FALLBACK_WIDTH = 560; // jsdom and the first paint have no layout
 function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(FALLBACK_WIDTH);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
+    if (!el) return;
+    const initialWidth = Math.round(el.getBoundingClientRect().width);
+    if (initialWidth > 0) setWidth(initialWidth);
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => {
       const w = Math.round(entry.contentRect.width);
       if (w > 0) setWidth(w);

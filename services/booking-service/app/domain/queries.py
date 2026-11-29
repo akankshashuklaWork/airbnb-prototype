@@ -9,12 +9,13 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Any
 
 from api_contract import ApiError, ErrorCode
 from platform_kit import PermanentError, TransientError
 
+from ..clients.review_client import ReviewReader
 from ..models.query import ByGuestRequest, ByPropertyRequest
 from ..repository.reads import ReservationReader, format_history, format_reservation
 from .security import Claims
@@ -23,11 +24,13 @@ from .worker import PropertyDirectory
 
 class ReservationQueries:
     def __init__(
-        self, repo: ReservationReader, directory: PropertyDirectory, today: Callable[[], date] = date.today
+        self, repo: ReservationReader, directory: PropertyDirectory, reviews: ReviewReader,
+        today: Callable[[], date] = lambda: datetime.now(UTC).date(),
     ) -> None:
         self._repo = repo
         self._directory = directory
         self._today = today
+        self._reviews = reviews
 
     def get(self, claims: Claims, reservation_id: str) -> dict[str, Any]:
         row = self._repo.get_reservation(reservation_id)
@@ -42,14 +45,20 @@ class ReservationQueries:
             raise ApiError.forbidden("This reservation is not yours", ErrorCode.NOT_OWNER)
         return {**format_reservation(row), "history": [format_history(h) for h in self._repo.get_history(reservation_id)]}
 
-    def by_guest(self, claims: Claims, req: ByGuestRequest) -> tuple[list[dict[str, Any]], int]:
+    def by_guest(self, claims: Claims, req: ByGuestRequest, trace_id: str | None = None) -> tuple[list[dict[str, Any]], int]:
         if claims.role != "guest" or claims.sub != req.guest_id:
             raise ApiError.forbidden("You can only list your own reservations", ErrorCode.NOT_OWNER)
         today = self._today()
         rows, total = self._repo.list_by_guest(
             req.guest_id, req.status, req.upcoming, today, req.page_size, (req.page - 1) * req.page_size
         )
-        return [self._summary(r, today) for r in rows], total
+        items = [self._summary(r, today) for r in rows]
+        candidates = [item for item in items if item["review_prompt"]]
+        if candidates:
+            reviewed = self._reviews.reviewed_reservations({item["property_id"] for item in candidates}, trace_id)
+            for item in candidates:
+                item["review_prompt"] = item["reservation_id"] not in reviewed
+        return items, total
 
     def by_property(self, claims: Claims, req: ByPropertyRequest) -> tuple[list[dict[str, Any]], int]:
         if claims.role != "host":
@@ -72,6 +81,6 @@ class ReservationQueries:
     @staticmethod
     def _summary(row: dict[str, Any], today: date) -> dict[str, Any]:
         item = format_reservation(row)
-        # a finished, confirmed stay invites a review (whether one exists already is checked once reviews exist: US-05)
+        # Guest lists enrich this eligibility flag with persisted review status.
         item["review_prompt"] = item["status"] == "CONFIRMED" and row["check_out"] <= today
         return item

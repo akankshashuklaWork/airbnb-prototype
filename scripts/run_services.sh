@@ -2,9 +2,11 @@
 # Start / stop the application processes on this machine, one command (the databases and Kafka come from `make up`).
 #
 #   scripts/run_services.sh up        user-service :8001, property-service :8002, booking-service :8003,
-#                                     booking-worker, booking-relay, property-relay (publishes property.updated and
-#                                     availability.updated: without it nothing live about nights ever reaches Kafka),
-#                                     realtime-gateway :8008      (safe to run twice: running ones are kept)
+#                                     messaging :8004, reviews :8005, analytics :8006, gateway :8008,
+#                                     event-logger, booking-worker, booking-relay, property-relay (property/availability events),
+#                                     property-rating-updater, review-reservation-facts,
+#                                     cache-invalidator (search-cache safety net, US-15), user-counter (saved count, US-06)
+#                                     (safe to run twice: running ones are kept)
 #   scripts/run_services.sh status    which are running
 #   scripts/run_services.sh logs [x]  follow every log (or just service x)
 #   scripts/run_services.sh down      stop them all gracefully (SIGTERM: the worker finishes its message and commits first)
@@ -25,6 +27,10 @@ export KAFKA_BOOTSTRAP="${KAFKA_BOOTSTRAP:-localhost:9092}"
 export MYSQL_HOST="${MYSQL_HOST:-127.0.0.1}"
 export MYSQL_PORT="${MYSQL_PORT:-3307}"
 export PROPERTY_SERVICE_URL="${PROPERTY_SERVICE_URL:-http://127.0.0.1:8002}"
+export REVIEW_URL="${REVIEW_URL:-http://127.0.0.1:8005}"
+export BOOKING_BASE_URL="${BOOKING_BASE_URL:-http://127.0.0.1:8003}"
+export PROPERTY_BASE_URL="${PROPERTY_BASE_URL:-http://127.0.0.1:8002}"
+export MONGO_URL="${MONGO_URL:-mongodb://127.0.0.1:27017}"
 export PYTHONPATH="$ROOT/shared/event-contracts/src:$ROOT/shared/platform/src:$ROOT/shared/api-contract/src"
 
 # name | folder | command (after the interpreter) | health URL ('-' = no HTTP port)
@@ -32,9 +38,18 @@ SERVICES="
 user-service|services/user-service|-m uvicorn app.main:app --port 8001 --log-level warning|http://127.0.0.1:8001/health
 property-service|services/property-service|-m uvicorn app.main:app --port 8002 --log-level warning|http://127.0.0.1:8002/health
 booking-service|services/booking-service|-m uvicorn app.main:app --port 8003 --log-level warning|http://127.0.0.1:8003/health
+messaging-service|services/messaging-service|-m uvicorn app.main:create_messaging_app --factory --port 8004 --log-level warning|http://127.0.0.1:8004/ready
+analytics-service|services/analytics-service|-m uvicorn app.main:create_analytics_app --factory --port 8006 --log-level warning|http://127.0.0.1:8006/ready
+event-logger|services/analytics-service|-m app.logger.run|-
+review-service|services/review-service|-m uvicorn app.main:create_review_app --factory --port 8005 --log-level warning|http://127.0.0.1:8005/ready
+property-rating-updater|workers/property-worker|property_rating.py|-
+review-reservation-facts|workers/review-worker|reservation_facts.py|-
 booking-worker|services/booking-service|-m app.worker.run|-
+waitlist-worker|services/booking-service|-m app.worker.waitlist_run|-
 booking-relay|services/booking-service|-m app.worker.relay|-
 property-relay|workers/property-worker|outbox_relay.py|-
+cache-invalidator|workers/property-worker|cache_invalidator.py|-
+user-counter|workers/user-worker|user_counter.py|-
 realtime-gateway|services/realtime-gateway|-m uvicorn app.main:create_gateway_app --factory --port 8008 --log-level warning|http://127.0.0.1:8008/health
 "
 

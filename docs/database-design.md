@@ -320,14 +320,26 @@ CREATE TABLE waitlist_entries (                                  -- Extension E1
   waitlist_id      VARCHAR(48) NOT NULL,
   property_id      VARCHAR(48) NOT NULL,
   guest_id         VARCHAR(48) NOT NULL,
+  guest_count      SMALLINT NOT NULL,
   check_in         DATE NOT NULL,
   check_out        DATE NOT NULL,
-  status           ENUM('WAITING','OFFERED','ACCEPTED','EXPIRED','LEFT') NOT NULL DEFAULT 'WAITING',
+  status           ENUM('WAITING','OFFERING','OFFERED','ACCEPTED','RELEASING','EXPIRED','LEFT') NOT NULL DEFAULT 'WAITING',
   joined_at        DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   offer_expires_at DATETIME(3) NULL,
+  trace_id         VARCHAR(48) NULL,
+  offer_reservation_id VARCHAR(48) NULL,
+  offer_triggered_by_reservation_id VARCHAR(48) NULL,
+  offer_trace_id   VARCHAR(48) NULL,
+  offer_release_target ENUM('LEFT','EXPIRED') NULL,
+  offer_release_reason ENUM('OFFER_TIMEOUT','DATES_TAKEN') NULL,
+  accept_idempotency_key VARCHAR(100) NULL,
+  accepted_at      DATETIME(3) NULL,
   PRIMARY KEY (waitlist_id),
   UNIQUE KEY uq_wait_entry (property_id, guest_id, check_in, check_out),
+  UNIQUE KEY uq_waitlist_offer_reservation (offer_reservation_id),
+  UNIQUE KEY uq_waitlist_accept_idempotency (guest_id, accept_idempotency_key),
   KEY idx_wait_queue (property_id, check_in, check_out, status, joined_at),
+  KEY idx_waitlist_offer_expiry (status, offer_expires_at),
   CONSTRAINT chk_wait_dates CHECK (check_out > check_in)
 ) ENGINE=InnoDB;
 
@@ -506,9 +518,11 @@ db.property_pools.createIndex({ trace_id: 1 });
 db.createCollection('property_features');     // "feature store lite": per-property risk/quality signals the agents read (written by seed script + analytics-logger)
 db.property_features.createIndex({ property_id: 1 }, { unique: true });
 db.property_features.createIndex({ host_id: 1 });
-// doc: { property_id, host_id, host_response_rate, host_response_time_min, host_cancellation_rate,
-//        cancellation_complaints, cleanliness_complaints, review_count, avg_rating,
-//        price_vs_city_median, last_review_age_days, updated_datetime }
+// doc (what the risk agent reads, US-27): { property_id, host_id, host_cancel_rate (0-1), host_stay_count,
+//        cleanliness_complaint_rate (0-1), cleanliness_review_count, response_rate (percent 0-100, as hosts.response_rate),
+//        response_time (median minutes, as hosts.response_time), source, updated_datetime }
+//        Rates with fewer than 5 observations are INSUFFICIENT_DATA, not clear. Until a real feature pipeline exists the
+//        documents come from `python -m app.agents.seed_features POOL_ID`, marked source "synthetic-seed".
 
 db.createCollection('ai_tasks');
 db.ai_tasks.createIndex({ task_id: 1 }, { unique: true });
@@ -535,9 +549,10 @@ db.createCollection('feedback');              // R-7.5.4 feedback history
 db.feedback.createIndex({ trace_id: 1 });
 db.feedback.createIndex({ decision: 1, created_datetime: -1 });
 
-db.createCollection('agent_versions');        // matcher-v1, matcher-v2, … with weights + status (ACTIVE/CANDIDATE/REJECTED/ROLLED_BACK)
+db.createCollection('agent_versions');
 db.agent_versions.createIndex({ version_id: 1 }, { unique: true });
 db.agent_versions.createIndex({ agent: 1, status: 1 });
+db.agent_versions.createIndex({ agent: 1 }, { unique: true, partialFilterExpression: { status: 'ACTIVE' } });
 
 db.createCollection('eval_requests');         // 50 benchmark requests (+ labels A, B, adjudicated)
 db.eval_requests.createIndex({ request_id: 1 }, { unique: true });

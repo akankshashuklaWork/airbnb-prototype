@@ -152,11 +152,11 @@ def mongo():
         client.admin.command("ping")
     except Exception as exc:  # noqa: BLE001
         pytest.skip(f"MongoDB not reachable: {exc}")
-    db = client["ai_dashboard_test"]
-    for name in ("debate_messages", "approvals", "eval_runs"):
-        db[name].delete_many({})
+    name = f"ai_dashboard_test_{uuid.uuid4().hex}"
+    db = client[name]
     yield db
-    client.drop_database("ai_dashboard_test")
+    client.drop_database(name)
+    client.close()
 
 
 def test_the_numbers_equal_what_mongos_own_aggregation_says(mongo):

@@ -1,0 +1,11 @@
+# US-08 analytics backend tests rerun after merging main (incl. #101-#103); date: 2026-11-29T09:36:36Z
+## analytics-service + API contract (MONGO_URL=mongodb://127.0.0.1:27017)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+119 passed, 1 warning in 10.17s
+## ruff
+All checks passed!
+## integration: activity pipeline (RUN_INTEGRATION=1)
+Real HTTP -> Kafka -> booking MySQL and event_log Mongo -> analytics HTTP: 1.084s; two exact account calculations and self-only authorization passed. Evidence: /Users/akanksha/code/agent_outputs/airbnb-remaining-stories/verification/activity/f30b8d3965d34c3680ffb5a8ebae22fb
+.
+1 passed in 5.45s

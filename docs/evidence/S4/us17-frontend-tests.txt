@@ -1,0 +1,5 @@
+## frontend suite + tsc + build after merging main; 2026-11-29T09:53:35Z
+ Test Files  31 passed (31)
+      Tests  349 passed (349)
+tsc exit=0
+✓ built in 134ms

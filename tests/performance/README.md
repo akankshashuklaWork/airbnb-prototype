@@ -1,8 +1,9 @@
 # Performance tests
 
 Scripts measure the running system. Historical results remain in `docs/evidence/perf/` and
-`docs/performance-report.md`. Save new run artifacts outside the repository, for example
-`~/code/agent_outputs/airbnb-performance/`. Load tests are not part of `make test` or CI.
+`docs/performance-report.md`. Write full run output (per-request CSVs are large) outside the repository, for example
+`~/code/agent_outputs/airbnb-performance/`, and commit the small summary (`summary.csv`, `metadata.json`, the graphs) under
+`docs/evidence/<slice>/` so results can be checked later. Load tests are not part of `make test` or CI.
 
 ## Comparable search measurements (REQ-CACHE-04/05, REQ-PERF-01)
 

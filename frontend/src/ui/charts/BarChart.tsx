@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChartCard, ChartTooltip, type ChartState } from "./ChartCard";
 import { CHROME, seriesColor } from "./palette";
-import { columnPath, formatNumber, niceTicks, tickFormatter } from "./scale";
+import { barPath, columnPath, formatNumber, niceTicks, tickFormatter } from "./scale";
 
 export interface BarSeries {
   name: string;
@@ -16,6 +16,7 @@ interface BarChartProps {
   width: number;
   height?: number;
   valueFormat?: (n: number) => string;
+  tickFormat?: (category: string) => string;
   label: string;
 }
 
@@ -24,7 +25,7 @@ const MAX_BAR = 24; // never fill the slot: let the band's leftover be air
 const GAP = 2; // surface gap between touching bars
 
 /** Columns from one baseline: thin bars, 4px rounded tops, hairline grid, tooltip on hover and keyboard focus. */
-export function BarChart({ categories, series, width, height = 220, valueFormat = formatNumber, label }: BarChartProps) {
+export function BarChart({ categories, series, width, height = 220, valueFormat = formatNumber, tickFormat, label }: BarChartProps) {
   const [active, setActive] = useState<number | null>(null);
   const plotW = Math.max(width - M.left - M.right, 40);
   const plotH = height - M.top - M.bottom;
@@ -78,7 +79,7 @@ export function BarChart({ categories, series, width, height = 220, valueFormat 
               )}
               {c % labelEvery === 0 && (
                 <text x={M.left + c * band + band / 2} y={height - 8} textAnchor="middle" fontSize={12} fill={CHROME.ink2}>
-                  {cat}
+                  {tickFormat ? tickFormat(cat) : cat}
                 </text>
               )}
             </g>
@@ -105,6 +106,8 @@ interface BarChartCardProps {
   categories: string[];
   series: BarSeries[];
   valueFormat?: (n: number) => string;
+  tickFormat?: (category: string) => string;
+  horizontal?: boolean;
   state?: ChartState;
   emptyText?: string;
   error?: { message: string; traceId?: string; onRetry?: () => void };
@@ -112,7 +115,7 @@ interface BarChartCardProps {
 }
 
 /** A BarChart inside a ChartCard, with its legend and table view built from the same data. */
-export function BarChartCard({ title, categoryLabel = "Category", description, categories, series, valueFormat = formatNumber, state, emptyText, error, height }: BarChartCardProps) {
+export function BarChartCard({ title, categoryLabel = "Category", description, categories, series, valueFormat = formatNumber, tickFormat, horizontal = false, state, emptyText, error, height }: BarChartCardProps) {
   const empty = categories.length === 0 || series.length === 0;
   return (
     <ChartCard
@@ -127,7 +130,27 @@ export function BarChartCard({ title, categoryLabel = "Category", description, c
         rows: categories.map((cat, c) => [cat, ...series.map((s) => valueFormat(s.values[c] ?? 0))]),
       }}
     >
-      {(width) => <BarChart label={title} categories={categories} series={series} width={width} height={height} valueFormat={valueFormat} />}
+      {(width) => horizontal
+        ? <HorizontalBarChart label={title} categories={categories} series={series} width={width} valueFormat={valueFormat} />
+        : <BarChart label={title} categories={categories} series={series} width={width} height={height} valueFormat={valueFormat} tickFormat={tickFormat} />}
     </ChartCard>
   );
+}
+
+function HorizontalBarChart({ label, categories, series, width, valueFormat = formatNumber }: BarChartProps) {
+  const maximum = Math.max(1, ...series.flatMap(item => item.values));
+  const plotWidth = Math.max(1, width - 154);
+  return <div role="group" aria-label={label} className="space-y-3 py-2">
+    {categories.map((category, index) => <div key={category} role="img"
+      aria-label={`${category}: ${series.map(item => `${item.name} ${valueFormat(item.values[index] ?? 0)}`).join(", ")}`}
+      className="grid grid-cols-[90px_minmax(0,1fr)] items-center gap-3 text-small">
+      <span className="text-ink-2">{category}</span>
+      <div className="space-y-1">{series.map((item, slot) => <div key={item.name} className="flex items-center gap-3">
+        <svg width={plotWidth} height={18} aria-hidden="true" className="min-w-0 flex-1">
+          <path d={barPath(0, 0, plotWidth * (item.values[index] ?? 0) / maximum, 18)} fill={seriesColor(item.colorIndex ?? slot)} />
+        </svg>
+        <span className="w-10 shrink-0 text-right tabular-nums">{valueFormat(item.values[index] ?? 0)}</span>
+      </div>)}</div>
+    </div>)}
+  </div>;
 }
