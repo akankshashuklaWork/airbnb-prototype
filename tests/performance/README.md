@@ -140,7 +140,7 @@ A fresh read-only comparison used the same 185 active listings, five fixed query
 | 1 | 15.32 ms | 3.16 ms | 99.31 | 506.91 | 100% |
 | 5 | 22.01 ms | 6.31 ms | 292.07 | 1168.36 | 99.91% |
 
-These short local measurements validate the runner and comparison; they are not production capacity estimates. CPU/RSS samples cover only the supplied API process. Raw CSV, logs and graphs remain outside Git at the owner's request. The Kafka invalidator's end-to-end cost and a common-workload no-index comparison remain follow-ups; the older index experiment is not combined into these figures.
+These short local measurements validate the runner and comparison; they are not production capacity estimates. CPU/RSS samples cover only the supplied API process. Raw CSV, logs and graphs remain outside Git at the owner's request. The Kafka invalidator's end-to-end cost and the common-workload no-index comparison are recorded below. The older index experiment is not combined into these figures.
 
 ## Same-workload no-index control and the invalidator's cost (US-16 follow-ups)
 
