@@ -17,6 +17,7 @@ import { DesignShowcase } from "./pages/DesignShowcase";
 import { Home } from "./pages/Home";
 import { HostConsole } from "./host/HostConsole";
 import { Login } from "./pages/Login";
+import { PropertyDetailPage } from "./pages/PropertyDetailPage";
 import { Register } from "./pages/Register";
 import { HeaderSearch } from "./search/HeaderSearch";
 import { PropertyReviewsPage } from "./reviews/PropertyReviewsPage";
@@ -42,6 +43,7 @@ export default function App() {
                   <Route path="/register/host" element={<Register role="host" />} />
                   <Route path="/design" element={<DesignShowcase />} />
                   <Route path="/property/:propertyId/reviews" element={<PropertyReviewsPage />} />
+                  <Route path="/property/:propertyId" element={<PropertyDetailPage />} />
                   <Route element={<ProtectedRoute />}>
                     <Route path="/account" element={<Account />} />
                     <Route path="/trips" element={<ComingSoon title="Trips" story="the booking stories (US-19, US-20)" />} />

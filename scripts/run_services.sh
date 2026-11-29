@@ -3,8 +3,9 @@
 #
 #   scripts/run_services.sh up        user-service :8001, property-service :8002, booking-service :8003,
 #                                     review-service :8005, realtime-gateway :8008,
-#                                     booking-worker, booking-relay, property-relay,
-#                                     property-rating-updater, review-reservation-facts
+#                                     booking-worker, booking-relay, property-relay (property/availability events),
+#                                     property-rating-updater, review-reservation-facts,
+#                                     cache-invalidator (search-cache safety net, US-15), user-counter (saved count, US-06)
 #                                     (safe to run twice: running ones are kept)
 #   scripts/run_services.sh status    which are running
 #   scripts/run_services.sh logs [x]  follow every log (or just service x)
@@ -41,6 +42,8 @@ review-reservation-facts|workers/review-worker|reservation_facts.py|-
 booking-worker|services/booking-service|-m app.worker.run|-
 booking-relay|services/booking-service|-m app.worker.relay|-
 property-relay|workers/property-worker|outbox_relay.py|-
+cache-invalidator|workers/property-worker|cache_invalidator.py|-
+user-counter|workers/user-worker|user_counter.py|-
 realtime-gateway|services/realtime-gateway|-m uvicorn app.main:create_gateway_app --factory --port 8008 --log-level warning|http://127.0.0.1:8008/health
 "
 
