@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="white"/>
+<text x="360.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">Search throughput</text>
+<line x1="70" y1="360.0" x2="570" y2="360.0" stroke="#e5e7eb"/>
+<text x="62" y="364.0" text-anchor="end">0</text>
+<line x1="70" y1="298.0" x2="570" y2="298.0" stroke="#e5e7eb"/>
+<text x="62" y="302.0" text-anchor="end">264</text>
+<line x1="70" y1="236.0" x2="570" y2="236.0" stroke="#e5e7eb"/>
+<text x="62" y="240.0" text-anchor="end">527</text>
+<line x1="70" y1="174.0" x2="570" y2="174.0" stroke="#e5e7eb"/>
+<text x="62" y="178.0" text-anchor="end">791</text>
+<line x1="70" y1="112.0" x2="570" y2="112.0" stroke="#e5e7eb"/>
+<text x="62" y="116.0" text-anchor="end">1,054</text>
+<line x1="70" y1="50.0" x2="570" y2="50.0" stroke="#e5e7eb"/>
+<text x="62" y="54.0" text-anchor="end">1,318</text>
+<text x="70.0" y="380" text-anchor="middle">1</text>
+<text x="570.0" y="380" text-anchor="middle">5</text>
+<text x="320.0" y="406" text-anchor="middle">virtual users</text>
+<text x="16" y="210.0" transform="rotate(-90 16 210.0)" text-anchor="middle">requests per second</text>
+<polyline points="70.0,340.3 570.0,295.9" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="70.0" cy="340.3" r="3.5" fill="#0f766e"/>
+<circle cx="570.0" cy="295.9" r="3.5" fill="#0f766e"/>
+<rect x="584" y="50" width="12" height="12" fill="#0f766e"/>
+<text x="602" y="61">uncached rps</text>
+<polyline points="70.0,212.0 570.0,78.2" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="70.0" cy="212.0" r="3.5" fill="#1d4ed8"/>
+<circle cx="570.0" cy="78.2" r="3.5" fill="#1d4ed8"/>
+<rect x="584" y="68" width="12" height="12" fill="#1d4ed8"/>
+<text x="602" y="79">cached rps</text>
+</svg>
