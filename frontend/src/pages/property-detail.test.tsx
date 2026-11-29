@@ -4,9 +4,14 @@ import { MemoryRouter, Route, Routes, useParams, useSearchParams } from "react-r
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { configureAxe } from "vitest-axe";
 import { AuthProvider } from "../auth/AuthContext";
-import { fail, log, ok, server } from "../test/helpers";
+import { fail, log, ok, server as apiServer } from "../test/helpers";
 import { ToastProvider } from "../ui/Toast";
 import { PropertyDetailPage } from "./PropertyDetailPage";
+
+const review = { review_id: "review-1", reservation_id: "stay-1", property_id: "property-1", guest_id: "guest-1", host_id: "host-1", rating: 5, review_text: "A peaceful stay by the garden.", response_text: "Thank you for staying with us.", created_datetime: "2026-11-20T10:00:00Z", response_datetime: "2026-11-21T10:00:00Z" };
+function server(routes: Parameters<typeof apiServer>[0]) {
+  apiServer({ "/reviews/byProperty": () => ({ body: { data: [review], summary: { count: 1, average: 5 }, page: { page: 1, page_size: 5, total: 1 } } }), ...routes });
+}
 
 const property = {
   property_id: "property-1",
@@ -137,10 +142,32 @@ describe("property detail page", () => {
     expect(screen.getByRole("heading", { name: "What this place offers" })).toBeInTheDocument();
     expect(screen.getByText("Wifi")).toBeInTheDocument();
     expect(screen.getByText("Kitchen")).toBeInTheDocument();
-    expect(screen.getByText("Individual review text is not available right now.")).toBeInTheDocument();
+    expect(await screen.findByText(review.review_text)).toBeInTheDocument();
+    expect(screen.getByText(review.response_text)).toBeInTheDocument();
+    expect(screen.getByText("5.00 out of 5 · 1 review")).toBeInTheDocument();
     expect(screen.getByText("Sign in to see host profile details.")).toBeInTheDocument();
-    expect(log.calls.some((call) => call.path === "/reviews/byProperty")).toBe(false);
+    expect(log.calls.some((call) => call.path === "/reviews/byProperty" && call.body.property_id === property.property_id)).toBe(true);
     expect(log.calls.some((call) => call.path === "/hosts/get")).toBe(false);
+  });
+
+  it("pages persisted listing reviews and keeps booking usable when reviews fail", async () => {
+    let failReviews = true;
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ok(available),
+      "/reviews/byProperty": body => failReviews ? fail(503, "UNAVAILABLE", "Reviews are offline.") : { body: { data: [{ ...review, review_id: `review-${body.page}`, review_text: body.page === 1 ? "First review page" : "Second review page" }], summary: { count: 6, average: 5 }, page: { page: body.page, page_size: 5, total: 6 } } },
+    });
+    renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2");
+    expect(await screen.findByText("Reviews are offline.")).toBeInTheDocument();
+    const booking = screen.getByRole("complementary", { name: "Booking" });
+    expect(await within(booking).findByText("These dates are available.")).toBeInTheDocument();
+    expect(within(booking).getByRole("button", { name: "Request to book" })).toBeEnabled();
+    failReviews = false;
+    await userEvent.click(within(screen.getByRole("region", { name: "Reviews" })).getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("First review page")).toBeInTheDocument();
+    await userEvent.click(within(screen.getByRole("navigation", { name: "Review pages" })).getByRole("button", { name: "Next" }));
+    expect(await screen.findByText("Second review page")).toBeInTheDocument();
+    expect(screen.queryByText("First review page")).not.toBeInTheDocument();
   });
 
   it("loads public host fields only for a signed-in guest", async () => {
@@ -210,7 +237,8 @@ describe("property detail page", () => {
     expect(await screen.findByText("Listings are unavailable.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByRole("heading", { name: "Garden cabin" })).toBeInTheDocument();
-    expect(attempts).toBe(2);
+    await screen.findByText(review.review_text);
+    expect(attempts).toBe(3); // The reviews section also checks property ownership.
   });
 
   it("does not allow requests for inactive listings", async () => {
@@ -269,10 +297,11 @@ describe("property detail page", () => {
     renderDetail("/property/property-1?check_in=2099-06-01&check_out=2099-06-04&guests=2");
 
     expect(await screen.findByText("Calendar is unavailable.")).toBeInTheDocument();
+    const propertyReads = log.calls.filter((call) => call.path === "/properties/get").length;
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
     expect(attempts).toBe(2);
-    expect(log.calls.filter((call) => call.path === "/properties/get")).toHaveLength(1);
+    expect(log.calls.filter((call) => call.path === "/properties/get")).toHaveLength(propertyReads);
   });
 
   it("opens and closes the mobile booking sheet with focus restoration", async () => {
@@ -316,8 +345,8 @@ describe("property detail page", () => {
 
     expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
     await waitFor(() => expect(TestSocket.all.length).toBeGreaterThan(0));
-    const socket = TestSocket.all.at(-1)!;
-    socket.open();
+    TestSocket.all.forEach(socket => socket.open());
+    const socket = TestSocket.all.find(socket => socket.sent.some(frame => "action" in frame && frame.action === "subscribe"))!;
     expect(socket.sent).toContainEqual({ action: "subscribe", channel: "property:property-1" });
     current = { ...available, is_available: false, conflicting_nights: ["2099-06-02"] };
     socket.push({
@@ -336,8 +365,8 @@ describe("property detail page", () => {
 
     expect(await screen.findByText("These dates are available.")).toBeInTheDocument();
     await waitFor(() => expect(TestSocket.all.length).toBeGreaterThan(0));
-    const socket = TestSocket.all.at(-1)!;
-    socket.open();
+    TestSocket.all.forEach(socket => socket.open());
+    const socket = TestSocket.all.find(socket => socket.sent.some(frame => "action" in frame && frame.action === "subscribe"))!;
     const before = log.calls.filter((call) => call.path === "/properties/availability").length;
     socket.push({
       type: "availability.changed",

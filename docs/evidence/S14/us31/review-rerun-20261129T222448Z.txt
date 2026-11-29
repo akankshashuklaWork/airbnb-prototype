@@ -1,0 +1,6 @@
+# US-31 (#118) rerun by the reviewer after merging main (incl. #111, #119, #112); date 20261129T222448Z
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+413 passed, 1 warning in 14.19s
+All checks passed!
+real runs on the dev stack (all agents as processes): debate_check run --debates 3 --rounds 1 --contamination -> tasks_checked 3, isolated 3, replayed 3, replay_matches 3; the planted forged vote was detected and the replay still matched (reviewer-rerun-concurrent-3-*.json)
+debate_check audit --recent 12 -> 9 tasks: the 2 post-merge tasks isolated with replay equal; 6 older tasks (made before decision_inputs existed) reported NOT_REPLAYABLE, not faked; 1 forged-vote task flagged PROPERTY_FOREIGN and DUPLICATE_VOTE (reviewer-audit-recent-*.json)

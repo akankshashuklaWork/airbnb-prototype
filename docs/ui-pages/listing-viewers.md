@@ -8,7 +8,7 @@ Story US-17 (extension E3, presence) · Requirement: REQ-EXT-03 · Code: `fronte
 Show a signed-in guest who is planning a stay how many distinct guests are looking at the same listing right now ("3 guests viewing · including you").
 
 ## 2 Where and for whom
-A line under the listing title on `/book/:propertyId`. Only signed-in guest accounts join and see it; hosts and anonymous visitors neither count nor see a number. The count is per listing, not per date range. The future property-detail page (US-44, `docs/ui-pages/property-detail.md`) does not mount the badge yet.
+A line under the listing title on `/book/:propertyId` and on `/property/:propertyId`. Only signed-in guest accounts join and see it; hosts and anonymous visitors neither count nor see a number. The count is per listing, not per date range. The same component is mounted on the property-detail page `/property/:propertyId` (US-44, #114), next to the title: the page joins the listing's room when it opens and leaves it when the guest navigates to another listing, so moving from one listing to the next never leaves the old count behind.
 
 ## 3 Project-specific requirements
 * **Distinct guests.** Several tabs or devices of one guest count once; the gateway counts distinct guest ids across connections in Redis, shared by every gateway instance.
@@ -26,4 +26,4 @@ A single line of text; it wraps with the title block. The browser check passes a
 `role="status"` so a changed count is announced politely; text uses the secondary ink colour. axe-core (colour contrast included) reports no violations in both captures.
 
 ## 7 Not done
-Hosts and anonymous visitors are not counted; no capacity test of the gateway (short local runs only); the badge is not on the property-detail page.
+Hosts and anonymous visitors are not counted; no capacity test of the gateway (short local runs only); the badge is not shown on the guest dashboard or in search results.
