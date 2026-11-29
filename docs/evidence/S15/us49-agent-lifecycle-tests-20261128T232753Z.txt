@@ -1,0 +1,61 @@
+# US-49 follow-up: agent status lifecycle (PR #95), frontend tests on feature/us49-agent-status-lifecycle merged with main (commit 637d27b)
+# Run: 20261128T232753Z  node v26.3.0  machine: Darwin arm64
+# Not run: a browser run against the real ai-service (the real debate agents and chair are not built); stand-in agents were not used here.
+
+$ npx tsc --noEmit -p .
+tsc exit code: 0
+
+$ npx vitest run src/lib/debate.test.ts src/assistant/assistant.test.tsx --reporter=verbose
+
+ RUN  v5.1.0 /private/tmp/p95/frontend
+
+ ✓ src/lib/debate.test.ts > buildDebate > shows every part of a whole debate 2ms
+ ✓ src/lib/debate.test.ts > buildDebate > retains parser warnings from the stream 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > marks agents by what they sent, and a missing agent in the final result as timed out 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > keeps challenged agents processing until all of their challenge responses arrive 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > closes challenged agents as timed out or failed when the task ends 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > an agent that has said nothing is waiting 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > a timed-out or failed task shows its silent agents that way, and keeps those that answered 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > goes by when things were sent, not the order they arrived in 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > drops a message it already holds (a reconnect replays everything) and shows each once 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > ignores messages it does not know and survives missing fields 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > keeps the guest's decision when there is one 0ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows what was understood as chips, skipping empty and nested values 25ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows parser warnings so the guest can complete missing requirements 1ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > lists all six agents with a word for their state, not colour alone 5ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows opinions, challenges with their answers, and votes in plain words 3ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > says nothing yet in each round before anything arrived 2ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows the verdict with its reasons, dissent and limits, and keeps the generated explanation apart from measured evidence 2ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > says so when there is nothing to recommend, and what the guest decided 2ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows no raw codes anywhere and has no accessibility violations 40ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > turns whatever a list item is into words 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > is silent for the first screen and for nothing new 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > says one short sentence for each real change 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > turns a long replay into one sentence instead of reading everything aloud 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > names an agent that timed out or failed 0ms
+ ✓ src/assistant/assistant.test.tsx > request form > asks for a little more text before sending anything 31ms
+ ✓ src/assistant/assistant.test.tsx > request form > sends the question and goes to the live page of the new task 64ms
+ ✓ src/assistant/assistant.test.tsx > request form > shows the service's own message when it refuses, and lets the guest try again 62ms
+ ✓ src/assistant/assistant.test.tsx > live task page > starts with the agents waiting and fills in as the stream delivers, saying in words where things stand 41ms
+ ✓ src/assistant/assistant.test.tsx > live task page > announces a change through the page's single status line, and nowhere else 12ms
+ ✓ src/assistant/assistant.test.tsx > live task page > tells the guest when the connection drops, and that nothing will be missed 7ms
+ ✓ src/assistant/assistant.test.tsx > live task page > close code 4404 shows its own page 6ms
+ ✓ src/assistant/assistant.test.tsx > live task page > close code 4401 shows its own page 5ms
+ ✓ src/assistant/assistant.test.tsx > live task page > is for guests: a host gets the guest-only page and no connection is made 2ms
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  15:27:53
+   Duration  898ms (environment 36%, tests 30%, import 19%, transform 10%, setup 5%)
+
+
+$ npx vitest run (whole suite)
+ Test Files  24 passed (24)
+      Tests  303 passed (303)
+   Start at  15:27:55
+   Duration  4.26s (tests 48%, environment 24%, import 19%, transform 5%, setup 4%)
+
+    Isolate  24 workers spawned · ~406ms startup each (spawn + environment, per file)
+             at least ~344ms faster with isolate: false — reuses workers across files instead of one per file
+

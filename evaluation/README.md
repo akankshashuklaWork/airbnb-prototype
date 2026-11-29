@@ -78,3 +78,19 @@ Decide before the full-debate runs. The labels stay valid either way, because th
 ## Current completion boundary
 
 The code and generated dataset are ready for team labeling. The benchmark results are intentionally not present until two people complete the independent labels, an adjudicator resolves them, and all four real system configurations produce timestamped rankings. Those human tasks and live system runs are not completed by generating this tooling.
+
+## US-40 fixture evaluation
+
+Run the isolated extras fixtures from the repository root:
+
+```sh
+python -m evaluation.us40_extras --output /tmp/us40-fixture-results.json
+```
+
+The report covers the five one-cycle reflection checks, reflection-on and reflection-off accuracy, latency, and approval rate, five adversarial fairness cases, a rejected-alternative comparison with a weight perturbation, and example candidate-version metrics against a previous version and a baseline. The output labels these values as `synthetic-fixtures`. They are not measurements of the recommendation agents.
+
+The fairness evaluator removes an unrequested factor for its counterfactual ranking. A changed ranking is marked `UNFAIR` and includes the revised ranking. Requested factors are retained. Missing evidence is `INCONCLUSIVE`. The comparison report stores scores and rankings separately from explanation text.
+
+The AI service stores owner-submitted feedback with its task trace, recommendation, decision, and reason. Reviewer version routes require `AI_REVIEWER_TOKEN` in the `X-Reviewer-Token` header. Configure that secret outside the repository. A candidate record in `agent_versions` must have `status: CANDIDATE` and an `evaluation` object containing `candidate`, `previous`, and `baseline` metrics. Promotion is a reviewer action. Rollback targets the currently active version and restores the version named by its `previous_version_id`.
+
+The fixtures do not replace the pending human labels, adjudication, real agent runs, or the real reflection hook. The current base branch does not contain the matcher, value, and risk agents needed to measure their performance or apply fairness revisions to production ranking behavior. Candidate creation from a completed real benchmark is also not wired to an API endpoint.
