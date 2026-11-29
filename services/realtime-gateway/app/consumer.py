@@ -13,7 +13,7 @@ log = logging.getLogger(__name__)
 TOPICS = [
     "message.sent",
     "booking.pending", "booking.rejected", "booking.approved", "booking.declined", "booking.cancelled",
-    "availability.updated",
+    "availability.updated", "waitlist.offered", "waitlist.expired",
 ]
 
 
