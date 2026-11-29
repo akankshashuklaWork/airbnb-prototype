@@ -21,6 +21,7 @@ import { Login } from "./pages/Login";
 import { PropertyDetailPage } from "./pages/PropertyDetailPage";
 import { Register } from "./pages/Register";
 import { HeaderSearch } from "./search/HeaderSearch";
+import { PropertyReviewsPage } from "./reviews/PropertyReviewsPage";
 import { ErrorBoundary, Footer, Header, SkipLink, ToastProvider } from "./ui";
 
 /** Routes are added by each slice's story (ui-spec 1). */
@@ -42,6 +43,7 @@ export default function App() {
                   <Route path="/register/guest" element={<Register role="guest" />} />
                   <Route path="/register/host" element={<Register role="host" />} />
                   <Route path="/design" element={<DesignShowcase />} />
+                  <Route path="/property/:propertyId/reviews" element={<PropertyReviewsPage />} />
                   <Route path="/property/:propertyId" element={<PropertyDetailPage />} />
                   <Route element={<ProtectedRoute />}>
                     <Route path="/account" element={<Account />} />

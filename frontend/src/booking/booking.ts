@@ -29,6 +29,8 @@ export interface Price {
 }
 export interface Reservation extends BookingRequest {
   reservation_id: string;
+  guest_id?: string;
+  review_prompt?: boolean;
   status: ReservationStatus;
   price_breakdown: Partial<Price>;
   history: { to_status: string; reason: string | null }[];

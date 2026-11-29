@@ -1,0 +1,22 @@
+# US-05 reviews UI browser check: real Chrome (headless) against this branch's Vite dev server, API mocked by the script (not a backend integration test)
+# date: 2026-11-29T09:16:47Z  command: BASE_URL=http://127.0.0.1:5277 node e2e/reviews.e2e.mjs
+ok reviews-public-desktop: controlled test data; no overflow or accessibility violations
+ok reviews-reply-validation-desktop: controlled test data; no overflow or accessibility violations
+ok reviews-host-form-desktop: controlled test data; no overflow or accessibility violations
+ok reviews-host-replied-desktop: controlled test data; no overflow or accessibility violations
+ok reviews-public-reply-desktop: controlled test data; no overflow or accessibility violations
+ok reviews-form-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-rating-validation-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-text-validation-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-failed-input-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-saved-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-public-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-reply-validation-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-host-form-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-host-replied-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-public-reply-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-pagination-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-last-page-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-error-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-empty-mobile: controlled test data; no overflow or accessibility violations
+ok review entry points, persisted create/reply, failure retention, duplicate recovery, paging, keyboard and owner guards; controlled fixtures only

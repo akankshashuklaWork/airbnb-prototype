@@ -93,7 +93,7 @@ jobs:
           python scripts/create_topics.py --check
       - name: Real-broker test (produce, duplicate, retry, dead-letter)
         run: RUN_INTEGRATION=1 python -m pytest tests -q
-      - name: Service tests against the real stack (user, property, booking, analytics, ai)
+      - name: Service tests against the real stack
         # Every service's integration tests skip themselves when their database or Kafka cannot be reached. In CI that
         # would hide a broken setup behind a green tick, so any such skip fails this step.
         shell: bash
@@ -106,6 +106,8 @@ jobs:
             echo "::error::a service test was skipped because a database, Kafka or a topic was not available"
             exit 1
           fi
+      - name: Review projection tests against the real stack
+        run: python -m pytest workers/property-worker/tests workers/review-worker/tests -q
       - name: Database constraint evidence
         run: sh scripts/verify_databases.sh | tee docs/evidence/S0/ci-databases.txt
       - name: Upload evidence

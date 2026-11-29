@@ -17,6 +17,7 @@ export interface ApiResult<T> {
   data: T;
   traceId?: string;
   page?: { page: number; page_size: number; total: number };
+  summary?: { count: number; average: number };
 }
 
 interface Config {
@@ -67,8 +68,8 @@ async function call<T>(method: "GET" | "POST", path: string, body: unknown, opti
       traceId,
       payload?.error?.details,
     );
-    if (response.status === 401 && path !== "/auth/login") config.onUnauthorized(error.code);
+    if (response.status === 401 && path !== "/auth/login" && !options.signal?.aborted && config.getToken() === token) config.onUnauthorized(error.code);
     throw error;
   }
-  return { data: payload.data as T, traceId, page: payload.page };
+  return { data: payload.data as T, traceId, page: payload.page, ...(payload.summary ? { summary: payload.summary } : {}) };
 }

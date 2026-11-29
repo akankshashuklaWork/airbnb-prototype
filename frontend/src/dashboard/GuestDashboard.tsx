@@ -53,7 +53,7 @@ function Dashboard({ guestId }: { guestId: string }) {
       path="/threads/byUser" body={{ user_id: guestId }} empty="No conversations yet"
       row={thread => <ThreadRow key={thread.thread_id} thread={thread} guestId={guestId} />}
       action={<Link className={LINK} to="/messages">Open inbox</Link>} />
-    <Panel title="Reviews"><p className="text-ink-2">Review history is not available yet.</p><p className="mt-2 text-small text-ink-2">Reviews and host replies will appear here when this feature is ready.</p></Panel>
+    <Panel title="Reviews"><p className="text-ink-2">Your reviews and host replies live with your completed trips.</p><a href="#history" className={`${LINK} mt-3`}>Find a trip in History</a></Panel>
     <Panel title="Recommendation activity"><p className="text-ink-2">Your recommendation history is not available yet.</p><Link className={`${LINK} mt-3`} to="/assistant">Find a stay with the assistant</Link></Panel>
     <Panel title="Analytics"><p className="text-ink-2">Your activity charts are not available yet.</p><p className="mt-2 text-small text-ink-2">Booking trends, reservation statuses, saved activity, match scores and recommendation decisions will appear here when activity reporting is ready.</p></Panel>
   </div>;
@@ -111,6 +111,7 @@ function StayRow({ stay }: { stay: Reservation }) {
     <div className="min-w-0 flex-1 break-words"><Link className={`${LINK} font-semibold`} to={`/trips/${encodeURIComponent(stay.reservation_id)}`}>{label}</Link>
       <p className="text-small text-ink-2">{formatDate(stay.check_in)} – {formatDate(stay.check_out)} · {stay.guest_count} {stay.guest_count === 1 ? "guest" : "guests"}</p>
       <p className="mt-1 break-all text-caption text-ink-3">Reference: {stay.reservation_id}</p>
+      {stay.review_prompt && <Link className={`${LINK} mt-1`} to={`/trips/${encodeURIComponent(stay.reservation_id)}#review`}>Review your stay</Link>}
     </div><StatusPill kind="reservation" status={stay.status} />
   </li>;
 }
