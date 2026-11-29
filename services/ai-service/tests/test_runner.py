@@ -45,7 +45,12 @@ class Clock:
 
 def opinion(**over):
     p = {"agent": "matcher", "pool_id": "pool-1", "top1": "property-2", "confidence": 0.8, "reasons": ["cheap"],
-         "ranking": [{"property_id": "property-2", "score": 0.9}, {"property_id": "property-1", "score": 0.4}]}
+         "ranking": [
+             {"property_id": "property-2", "score": 0.9,
+              "factors": {"price_fit": 0.315, "amenity_fit": 0.36, "rating_fit": 0.225}},
+             {"property_id": "property-1", "score": 0.4,
+              "factors": {"price_fit": 0.14, "amenity_fit": 0.16, "rating_fit": 0.1}},
+         ]}
     return Output("debate.round.0.opinion", {**p, **over, "round": 0, "agent_version": "matcher-v1", "reflection": {}})
 
 

@@ -1,0 +1,42 @@
+# US-50 recommendation decision card (PR #97, base commit ca8414c with main merged): real Chrome (headless) against a Vite dev server :5175
+# Run: 20261128T235502Z  Command: cd frontend && BASE_URL=http://127.0.0.1:5175 node e2e/recommendation-decision.e2e.mjs ../docs/evidence/S15/us50
+# EVERYTHING the page talks to is a controlled stand-in made in the browser (debate stream, approve/reject routes, the live-update socket), because the real debate agents and chair are not built. This proves the page, not the backend.
+# NOT covered: the edit flow in a browser, a real approval, the real stream, a screen reader.
+
+
+== mobile 375x812
+ok: mobile: the decision card offers Approve, Edit and Reject
+ok: mobile: the explanation and the measured evidence are both shown
+ok: mobile: no horizontal page scroll
+ok: axe: no WCAG 2 A/AA violations in the page content on mobile card (22 rules passed, 0 need a human look)
+ok: mobile: reject without a category or a reason is refused and nothing is sent
+ok: axe: no WCAG 2 A/AA violations in the page content on mobile reject form (25 rules passed, 0 need a human look)
+ok: mobile: approve sends one request to /approve with an Idempotency-Key (key b38668b9...)
+ok: mobile: the streamed approval closes the decision card
+ok: mobile: no console or page errors
+
+== tablet 768x1024
+ok: tablet: the decision card offers Approve, Edit and Reject
+ok: tablet: the explanation and the measured evidence are both shown
+ok: tablet: no horizontal page scroll
+ok: axe: no WCAG 2 A/AA violations in the page content on tablet card (22 rules passed, 0 need a human look)
+ok: tablet: reject without a category or a reason is refused and nothing is sent
+ok: axe: no WCAG 2 A/AA violations in the page content on tablet reject form (25 rules passed, 0 need a human look)
+ok: tablet: approve sends one request to /approve with an Idempotency-Key (key cce3be4e...)
+ok: tablet: the streamed approval closes the decision card
+ok: tablet: no console or page errors
+
+== desktop 1280x800
+ok: desktop: the decision card offers Approve, Edit and Reject
+ok: desktop: the explanation and the measured evidence are both shown
+ok: desktop: no horizontal page scroll
+FOUND in the shared header (US-42, not this page): label-content-name-mismatch (serious) x4: button[aria-label="Where: Anywhere"]
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop card (22 rules passed, 0 need a human look)
+ok: desktop: reject without a category or a reason is refused and nothing is sent
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop reject form (25 rules passed, 0 need a human look)
+ok: desktop: after a dropped connection the retry sends the same Idempotency-Key and body (key 01d49549...)
+ok: desktop: the streamed approval closes the decision card
+ok: desktop: no console or page errors
+
+27 checks passed; 1 shared-header finding(s) reported above
+exit code: 0

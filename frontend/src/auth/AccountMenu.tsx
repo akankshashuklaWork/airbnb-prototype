@@ -13,7 +13,7 @@ const GUEST = [
 ];
 const HOST = [
   { to: "/host", text: "Host console", phoneOnly: true }, { to: "/messages", text: "Messages" },
-  { to: "/account", text: "Profile" }, { to: "/dashboard", text: "Dashboard" },
+  { to: "/account", text: "Profile" }, { to: "/host", text: "Dashboard" },
 ];
 
 /** Avatar button with a menu of the signed-in user's pages (ui-spec 9). A dot on the button says a live update arrived.

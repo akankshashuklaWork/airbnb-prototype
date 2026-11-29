@@ -1,0 +1,7 @@
+# US-10 frontend recheck after merging main + adding axe test; date: 2026-11-29T08:45:41Z
+# note: axe in jsdom does not evaluate colour contrast; no real-browser pass was run for the waitlist UI
+## vitest
+ Test Files  27 passed (27)
+      Tests  316 passed (316)
+## tsc exit:
+0

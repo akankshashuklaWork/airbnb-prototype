@@ -41,6 +41,19 @@ describe("LineChartCard", () => {
     await userEvent.click(screen.getByRole("button", { name: "Show table" }));
     expect(within(screen.getByRole("table")).getByRole("rowheader", { name: "Nov 3" }).closest("tr")).toHaveTextContent("Nov 39020");
   });
+
+  it("leaves missing observations as gaps in the line, tooltip and table", async () => {
+    render(<LineChartCard title="Ratings" categories={DAYS} series={[{ name: "Stars", values: [4, null, 5, null] }]} area />);
+    const chart = screen.getByRole("group", { name: "Ratings" });
+    const line = chart.querySelector('path[fill="none"]')!;
+    expect(line.getAttribute("d")?.match(/M/g)).toHaveLength(2);
+    expect(chart.querySelectorAll("circle")).toHaveLength(2); // two isolated observations, none at either missing date
+    fireEvent.focus(screen.getByRole("img", { name: /^Ratings/ }));
+    expect(screen.getByText("No observation")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show table" }));
+    expect(screen.getByRole("rowheader", { name: "Nov 2" }).closest("tr")).toHaveTextContent("No observation");
+    expect(screen.getByRole("rowheader", { name: "Nov 3" }).closest("tr")).toHaveTextContent("5");
+  });
 });
 
 describe("FunnelCard", () => {
@@ -64,6 +77,22 @@ describe("FunnelCard", () => {
   it("is empty when the first step is zero", () => {
     render(<FunnelCard title="Booking funnel" stages={[{ name: "Views", value: 0 }]} />);
     expect(screen.getByText("No data yet")).toBeInTheDocument();
+  });
+
+  it("keeps later activity visible with zero initial views and unavailable ratios", async () => {
+    render(<FunnelCard title="Recorded activity" stages={[{ name: "Views", value: 0 }, { name: "Requests", value: 5 }]} />);
+    expect(screen.getByRole("img", { name: /Requests: 5, Not available of Views/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show table" }));
+    expect(screen.getByRole("rowheader", { name: "Requests" }).closest("tr")).toHaveTextContent("Not available");
+  });
+
+  it("bounds bars when later activity is larger than the first stage", () => {
+    render(<FunnelCard title="Recorded activity" stages={[{ name: "Views", value: 2 }, { name: "Requests", value: 5 }]} />);
+    const chart = screen.getByRole("group", { name: "Recorded activity" });
+    expect(screen.getByRole("img", { name: /Requests: 5, 250% of Views/ })).toBeInTheDocument();
+    const width = Number(chart.getAttribute("width"));
+    const paths = [...chart.querySelectorAll("path")].map(path => path.getAttribute("d")!);
+    expect(paths.every(path => [...path.matchAll(/[HL]([\d.]+)/g)].every(match => Number(match[1]) <= width))).toBe(true);
   });
 });
 

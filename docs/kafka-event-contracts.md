@@ -177,7 +177,7 @@ Notation: `*` = required, `?` = optional. Dates are `YYYY-MM-DD`; money is decim
 **Consumers must handle `pool_size: 0`** (nothing to rank; read `warnings` for why) and a missing `city` or `guests`. The parser does not invent a city or guest count. If either is missing or invalid, or explicitly requested dates are invalid or cannot be resolved, it does not search for properties and returns an empty pool with a warning. If Ollama is unavailable or returns invalid data, the parser uses deterministic rules and records `method:"rules"`.
 
 **`debate.round.0.opinion`** — producers matcher/risk/value — idempotency_key = `debate.round.0.opinion-<task_id>-<agent>`
-`task_id*`, `round*=0`, `agent*` ∈ {`matcher`,`risk`,`value`}, `agent_version*` (e.g. `matcher-v1`), `pool_id*`, `ranking*` (array ≤10 of {`property_id*`,`score*`(0–1),`factors*`(object name→number),`flags?`(array)}), `top1*` (property_id), `reasons*` (array of strings), `confidence*` (0–1), `reflection*` {`cycles`(int ≤1),`checks`(array of {`name`,`passed`,`note`}),`action`∈{`KEEP`,`REVISE`,`REJECT`}}
+`task_id*`, `round*=0`, `agent*` ∈ {`matcher`,`risk`,`value`}, `agent_version*` (e.g. `matcher-v1`), `pool_id*`, `ranking*` (array ≤10 of {`property_id*`,`score*`(0–1),`factors*`(object of named 0–1 weighted contributions that sum to `score`),`flags?`(array)}), `top1*` (property_id), `reasons*` (array of strings), `confidence*` (0–1), `reflection*` {`cycles`(int ≤1),`checks`(array of {`name`,`passed`,`note`}),`action`∈{`KEEP`,`REVISE`,`REJECT`}}
 
 **`debate.round.1.challenge`** — producer chair — idempotency_key = `debate.round.1.challenge-<task_id>-<challenge_id>`
 `task_id*`, `round*=1`, `challenge_id*`, `to_agent*` ∈ {`matcher`,`risk`,`value`,`auditor`}, `kind*` ∈ {`DISAGREEMENT`,`AUDIT`}, `disagreement*` {`score`(0–1),`top1_by_agent`(object agent→property_id)}, `question*`, `subject_property_id*`, `rival_property_id?`, `consolidated_ranking*` (array of {`property_id`,`avg_score`}) , `evidence_refs*` (array of debate message ids), `respond_by*` (timestamp)
@@ -267,7 +267,7 @@ Count of DLQ messages and of "rejected envelopes" (`failure_reason` starting wit
 | `property-cache-invalidator` | `property.updated`, `availability.updated` | 1 | Redis namespace bump (safety net) |
 | `property-rating-updater` | `review.created` | 1 | Recomputes rating/review_count |
 | `review-reservation-facts` | `booking.approved`, `booking.cancelled` | 1 | Local replica for review validation |
-| `waitlist-worker` (E1) | `booking.cancelled`, `waitlist.expired` | 1 | |
+| `waitlist-worker` (E1) | `booking.cancelled`, `availability.updated`, `waitlist.expired` | 1 | Durable offer state in MySQL |
 | `booking-ai-approvals` | `ai.results` | 1 | Maintains `ai_approvals` table for booking guard |
 | `analytics-logger` | all topics incl. `.dlq` (regex) | 1 | Writes `event_log` |
 | `realtime-gw-<uuid>` | booking.*, availability/property.updated, message.sent, waitlist.offered | per instance (broadcast) | |

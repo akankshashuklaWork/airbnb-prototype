@@ -11,6 +11,7 @@ latency can be measured (api-specification 9.1, R-13.4).
 import asyncio
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from uuid import uuid4
 
 # The status a booking event means for the people involved (the values `/bookings/get` returns).
 BOOKING_STATUS = {
@@ -27,6 +28,10 @@ class Connection:
     user: str
     channels: set[str] = field(default_factory=set)
     queue: asyncio.Queue = field(default_factory=lambda: asyncio.Queue(maxsize=100))
+    id: str = field(default_factory=lambda: uuid4().hex)
+    property_id: str | None = None
+    presence_joined: bool = False
+    presence_unavailable: set[str] = field(default_factory=set)
 
 
 class Hub:
@@ -43,6 +48,12 @@ class Hub:
     async def unavailable(self):
         self.ready = False
         for connection in list(self.connections):
+            self.stop_connection(connection)
+
+    def enqueue(self, connection, frame):
+        try:
+            connection.queue.put_nowait(frame)
+        except asyncio.QueueFull:
             self.stop_connection(connection)
 
     async def publish(self, event):
@@ -68,6 +79,17 @@ class Hub:
             data = {key: payload.get(key) for key in ("start_date", "end_date", "action", "availability_version")}
             # no reservation id in it: a property channel is open to every signed-in user
             self._deliver(channel, self._frame("availability.changed", channel, event, data))
+        elif kind == "waitlist.offered":
+            channel = "user:" + payload["guest_id"]
+            data = {
+                key: payload.get(key)
+                for key in ("waitlist_id", "property_id", "check_in", "check_out", "offer_expires_at")
+            }
+            self._deliver(channel, self._frame("waitlist.offer", channel, event, data))
+        elif kind == "waitlist.expired":
+            channel = "user:" + payload["guest_id"]
+            data = {key: payload.get(key) for key in ("waitlist_id", "property_id", "reason")}
+            self._deliver(channel, self._frame("waitlist.expired", channel, event, data))
 
     @staticmethod
     def _frame(frame_type, channel, event, data):
@@ -84,7 +106,4 @@ class Hub:
     def _deliver(self, channel, frame):
         for connection in list(self.connections):
             if channel in connection.channels:
-                try:
-                    connection.queue.put_nowait(frame)
-                except asyncio.QueueFull:
-                    self.stop_connection(connection)
+                self.enqueue(connection, frame)

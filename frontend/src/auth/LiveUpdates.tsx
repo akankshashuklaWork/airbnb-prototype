@@ -14,7 +14,9 @@ export function toastFor(message: any): { title: string; description?: string } 
       return null;
     }
     case "waitlist.offer":
-      return { title: "Dates are available again", description: "Open your trips to claim them." };
+      return { title: "Dates are available again", description: "Open Trips within 15 minutes to claim them." };
+    case "waitlist.expired":
+      return { title: "Your waitlist offer expired", description: "A new offer may appear in Trips if dates become available." };
     case "message.new":
       return { title: "You have a new message" };
     default:

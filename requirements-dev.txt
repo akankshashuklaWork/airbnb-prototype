@@ -25,3 +25,4 @@ websockets>=13
 # Locust search comparison and service-process CPU/RSS measurements
 locust>=2.32
 psutil>=5.9
+-r services/realtime-gateway/requirements.txt
