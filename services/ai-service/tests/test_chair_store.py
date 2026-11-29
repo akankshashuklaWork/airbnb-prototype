@@ -127,3 +127,30 @@ def test_switch_vote_is_rejected_when_the_challenge_has_no_rival():
             {"vote": "SWITCH", "chosen_property_id": "leader"},
             {"subject_property_id": "leader"},
         )
+
+
+def test_audit_switch_may_name_an_ignored_property_other_than_the_rival():
+    challenge = {"kind": "AUDIT", "subject_property_id": "leader", "rival_property_id": "rival"}
+    for choice in ("rival", "ignored"):
+        validate_vote_for_challenge({"vote": "SWITCH", "chosen_property_id": choice}, challenge)
+    validate_vote_for_challenge(
+        {"vote": "SWITCH", "chosen_property_id": "ignored"},
+        {"kind": "AUDIT", "subject_property_id": "leader"},
+    )
+
+
+@pytest.mark.parametrize("choice", ["leader", None, ""])
+def test_audit_switch_cannot_name_the_leader_or_nothing(choice):
+    with pytest.raises(PermanentError):
+        validate_vote_for_challenge(
+            {"vote": "SWITCH", "chosen_property_id": choice},
+            {"kind": "AUDIT", "subject_property_id": "leader", "rival_property_id": "rival"},
+        )
+
+
+def test_analysis_agent_switch_still_must_name_its_rival():
+    with pytest.raises(PermanentError):
+        validate_vote_for_challenge(
+            {"vote": "SWITCH", "chosen_property_id": "ignored"},
+            {"kind": "DISAGREEMENT", "subject_property_id": "leader", "rival_property_id": "rival"},
+        )

@@ -1,0 +1,23 @@
+# US-39 timeout and invalid-output proof, 20261129T231356Z
+## services/ai-service tests, MONGO_URL=mongodb://127.0.0.1:27017 (real MongoDB and Kafka), application services stopped
+437 passed, 1 warning in 14.75s
+## fault-injection debate tests repeated 20 times (tests/test_fault_injection_debates.py)
+  20 10 passed
+## repo unit tests
+137 passed, 1 warning in 0.30s
+## ruff
+All checks passed!
+## real-stack runs (make up, make topics, AI_FAULT_INJECTION=1 scripts/run_services.sh up from this branch; Kafka, MongoDB, MySQL in Docker; every agent as a separate process; no Ollama, so the parser used its rules only; risk features from the synthetic seed)
+cd services/ai-service && python -m app.harness.fault_check   (run twice)
+  fault-check-20261129T231307Z.json: 3 of 3 scenarios passed
+    baseline CONSENSUS 0.17 s, missing []
+    invalid:matcher PARTIAL 15.433 s, missing [matcher], matcher harness log INVALID_OUTPUT, no matcher opinion stored, confidence -0.358 against the baseline
+    delay:risk:30 PARTIAL 15.365 s, missing [risk], risk harness log LATE_DROPPED (took longer than 15s), no risk opinion stored, confidence -0.421
+  fault-check-20261129T231356Z.json: 3 of 3 scenarios passed
+    baseline CONSENSUS 0.137 s; invalid:matcher PARTIAL 15.313 s; delay:risk:30 PARTIAL 15.273 s
+  both faulty debates finish about 15 s after the baseline (the 15 s round-zero deadline), well inside the 60 s limit
+python -m app.harness.debate_check run --debates 3 --rounds 3 --contamination   -> us31-regression-20261129T231456Z.json
+  9 of 9 isolated, 9 of 9 replays match, contamination detected (US-31 still holds with the chair changes)
+## found on the real stack and fixed in this branch
+1. A missing risk agent ended the debate as NO_MATCH (every other agent abstains without safety evidence and the written rule required a safety score). The written rule now recommends from the remaining agents' combined ranking when the risk agent itself is missing, outcome PARTIAL, with the limitation that safety was not assessed.
+2. The chair rejected the fairness auditor's SWITCH vote whenever it named an ignored property other than the challenge rival (DLQ_PERMANENT "SWITCH vote must name the challenged rival"), so the auditor was counted as missing and the debate waited 10 more seconds. An AUDIT challenge's SWITCH vote may now name any pool property except the leader; analysis agents keep the rival rule. After the fix the chair logged 0 rejected messages across both runs.
