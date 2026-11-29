@@ -1,0 +1,10 @@
+# US-28 chair (#111) rerun by the reviewer after merging main (incl. #98 to #110); date: 20261129T204635Z
+## services/ai-service tests, MONGO_URL=mongodb://127.0.0.1:27017 (real MongoDB), nothing skipped
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+354 passed, 1 warning in 12.51s
+## ruff
+All checks passed!
+## real run (scripts/run_services.sh up from this branch; Kafka, Mongo, MySQL in Docker; all agents as separate processes; no Ollama, so the parser used its rules only)
+files: real-run-*.json in this folder hold the raw API responses (task, result, all 18 messages)
+first request, no risk features for the pool: state AWAITING_APPROVAL, missing_agents [risk], 14 messages, 7 of 7 plan steps DONE
+after python -m app.agents.seed_features <pool> (synthetic data): second request AWAITING_APPROVAL in about 4 s, missing_agents [], 3 opinions with 3 different top choices, 4 challenges, 4 responses, 4 votes, final outcome CONSENSUS, vote_tally KEEP 2 ABSTAIN 2

@@ -1,0 +1,37 @@
+# US-40 extras (PR #100): tests on feature/us40-extras merged with main, plus the review fixes (base commit 5c3526b)
+# Run: 20261129T002454Z  Python 3.12.13  machine: Darwin arm64  MongoDB: local docker rental-mongo :27017 (the store tests use their own database learning_test)
+# IMPORTANT: the fixture report (us40-fixture-report-20261129T002454Z.json) is made from SYNTHETIC fixtures (its data_source says so). It shows the evaluation code works; it is NOT a measurement of the real agents. No real agent run, no real feedback, no reviewer labels were used.
+
+$ ruff check services/ai-service tests
+All checks passed!
+
+$ pytest tests/test_us40_extras.py services/ai-service/tests/test_learning.py services/ai-service/tests/test_learning_mongo.py -v
+tests/test_us40_extras.py::test_reflection_requires_five_named_checks_and_limits_the_result_to_one_cycle PASSED [  5%]
+tests/test_us40_extras.py::test_reflection_comparison_reports_accuracy_latency_and_approval_rate PASSED [ 10%]
+tests/test_us40_extras.py::test_fairness_fixtures_cover_requested_unrequested_and_missing_evidence_cases PASSED [ 15%]
+tests/test_us40_extras.py::test_explainable_comparison_keeps_evidence_separate_and_demonstrates_weight_change PASSED [ 20%]
+tests/test_us40_extras.py::test_version_metrics_include_previous_and_baseline_without_automatic_acceptance PASSED [ 25%]
+tests/test_us40_extras.py::test_fairness_case_requires_evidence_and_unrequested_factor_is_removed PASSED [ 30%]
+test_learning.py::test_feedback_stores_owner_trace_recommendation_decision_and_reason PASSED [ 35%]
+test_learning.py::test_feedback_requires_ownership_valid_body_and_a_final_recommendation PASSED [ 40%]
+test_learning.py::test_version_routes_require_reviewer_token_and_handle_unconfigured_auth PASSED [ 45%]
+test_learning.py::test_manual_promotion_keeps_the_previous_version_and_rollback_restores_it PASSED [ 50%]
+test_learning.py::test_promotion_rejects_missing_evaluation_and_unknown_versions PASSED [ 55%]
+test_learning.py::test_candidate_listing_is_reviewer_only PASSED [ 60%]
+test_learning_mongo.py::test_promote_supersedes_the_active_version_and_rollback_restores_it PASSED [ 65%]
+test_learning_mongo.py::test_a_rolled_back_or_active_version_cannot_be_promoted_again PASSED [ 70%]
+test_learning_mongo.py::test_rollback_needs_an_active_version_with_a_previous_one PASSED [ 75%]
+test_learning_mongo.py::test_a_candidate_must_carry_evaluation_against_the_previous_version_and_the_baseline PASSED [ 80%]
+test_learning_mongo.py::test_versions_of_different_agents_are_independent PASSED [ 85%]
+test_learning_mongo.py::test_the_index_allows_only_one_active_version_per_agent PASSED [ 90%]
+test_learning_mongo.py::test_promotions_at_the_same_moment_never_leave_two_active_versions PASSED [ 95%]
+test_learning_mongo.py::test_feedback_is_stored_with_its_trace_and_listed_versions_are_newest_first PASSED [100%]
+======================== 20 passed, 1 warning in 0.50s =========================
+
+$ pytest services/ai-service -q (whole service suite)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+291 passed, 1 warning in 12.08s
+
+$ pytest tests -q (root tests)
+SKIPPED [1] tests/integration/test_user_counter.py:205: set RUN_INTEGRATION=1 with the compose stack running
+133 passed, 5 skipped, 1 warning in 1.25s

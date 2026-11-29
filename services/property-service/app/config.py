@@ -17,6 +17,8 @@ class Settings:
     redis_url: str = "redis://127.0.0.1:6380/0"  # compose maps Redis to 6380; set REDIS_URL="" to run without a cache
     redis_timeout: float = 0.05  # 50 ms per call (ADR-006): a slow Redis must not slow search down
     search_cache_ttl: int = 60
+    # Benchmark only (US-16, R-9.5 control): search ignores the three listing indexes. Never set it in a real deployment.
+    search_ignore_indexes: bool = False
 
 
 def load_settings() -> Settings:
@@ -29,4 +31,5 @@ def load_settings() -> Settings:
         redis_url=env.get("REDIS_URL", Settings.redis_url),
         redis_timeout=float(env.get("REDIS_TIMEOUT_SECONDS", Settings.redis_timeout)),
         search_cache_ttl=int(env.get("SEARCH_CACHE_TTL_SECONDS", Settings.search_cache_ttl)),
+        search_ignore_indexes=env.get("SEARCH_IGNORE_INDEXES", "").lower() in ("1", "true", "yes"),
     )

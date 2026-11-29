@@ -6,7 +6,7 @@ from platform_kit import PermanentError
 
 from ..harness.runner import Context, Output
 from .evidence import DebateEvidenceReader
-from .pool_access import PoolReader, eligible_candidates, load_pool, requested_amenities, validated_number
+from .pool_access import PoolReader, eligible_candidates, factors_sum_check, load_pool, requested_amenities, validated_number
 from .round2 import respond_and_vote
 
 WEIGHTS = {"price_fit": 0.35, "amenity_fit": 0.40, "rating_fit": 0.25}
@@ -49,6 +49,7 @@ class MatcherAgent:
         ranking.sort(key=lambda item: (-item["score"], item["property_id"]))
         ranking = ranking[:10]
         top = ranking[0]
+        check = factors_sum_check(ranking)
         return [Output("debate.round.0.opinion", {
             "round": 0,
             "agent": self.name,
@@ -63,11 +64,7 @@ class MatcherAgent:
             "confidence": top["score"],
             "reflection": {
                 "cycles": 0,
-                "checks": [{
-                    "name": "weighted_factors_sum_to_score",
-                    "passed": True,
-                    "note": "The rounded contributions sum to each ranking score.",
-                }],
-                "action": "KEEP",
+                "checks": [check],
+                "action": "KEEP" if check["passed"] else "REJECT",
             },
         })]

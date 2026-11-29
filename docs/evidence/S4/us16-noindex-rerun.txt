@@ -1,0 +1,11 @@
+# US-16 follow-ups (#108) rerun by the reviewer after merging main (incl. #107); date: 2026-11-29T19:42:16Z
+## unit: cache_compare + invalidator_latency
+27 passed in 0.06s
+## property-service suite
+154 passed, 1 warning in 6.08s
+## integration: real MySQL no-index (RUN_INTEGRATION=1)
+.......                                                                  [100%]
+7 passed in 0.33s
+## api contract + ruff
+22 passed, 1 warning in 0.18s
+All checks passed!

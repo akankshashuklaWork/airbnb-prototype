@@ -37,6 +37,7 @@ export function ErrorState({
   traceId,
   onRetry,
   className,
+  headingLevel = 3,
 }: {
   title?: string;
   message: string;
@@ -44,7 +45,9 @@ export function ErrorState({
   traceId?: string;
   onRetry?: () => void;
   className?: string;
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -57,7 +60,7 @@ export function ErrorState({
   return (
     <section role="alert" className={cn("flex flex-col items-center gap-3 rounded-lg border border-danger-bg bg-danger-bg/40 px-6 py-12 text-center", className)}>
       <CircleAlert className="size-10 text-danger" aria-hidden="true" />
-      <h3 className="text-h3 font-semibold">{title}</h3>
+      <Heading className="text-h3 font-semibold">{title}</Heading>
       <p className="max-w-md text-body text-ink-2">{message}</p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         {onRetry && <Button onClick={onRetry}>Try again</Button>}

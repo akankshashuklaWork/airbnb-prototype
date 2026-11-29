@@ -3,7 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 import pytest
-from app.agents.risk import RiskAgent
+from app.agents.risk import RiskAgent, flags_match_signals_check
 from app.agents.run_risk import INPUT_TOPICS
 from app.harness.guard import ActionGuard
 from app.harness.runner import AgentRunner, Context
@@ -279,3 +279,17 @@ def test_harness_publishes_a_valid_risk_opinion():
     assert envelope["event_type"] == "debate.round.0.opinion"
     assert envelope["payload"]["agent"] == "risk"
     assert [step["status"] for step in steps] == ["PUBLISHED"]
+
+
+def test_the_reflection_check_is_computed_and_notices_flags_that_do_not_match_the_signals():
+    flagged = {"name": "unresponsive_host", "status": "FLAGGED"}
+    clear = {"name": "unusual_nightly_price", "status": "CLEAR"}
+    good = [{"flags": ["unresponsive_host"], "signals": [flagged, clear]}]
+    bad = good + [{"flags": [], "signals": [flagged, clear]}]
+    assert flags_match_signals_check(good)["passed"] is True
+    failed = flags_match_signals_check(bad)
+    assert failed["passed"] is False and failed["name"] == "risk_flags_match_signal_status"
+    pool = pool_with([property_item("property-1"), property_item("property-2", amenities=["kitchen"])])
+    [output] = run_direct(pool, [feature_item("property-1"), feature_item("property-2")])
+    assert output.payload["reflection"]["checks"] == [flags_match_signals_check(output.payload["ranking"])]
+    assert output.payload["reflection"]["action"] == "KEEP"

@@ -17,6 +17,7 @@ class TraceStore(Protocol):
     def timeline(self, trace_id: str) -> list[dict[str, Any]]: ...
     def window(self, now: datetime, minutes: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]: ...
     def ai_window(self, now: datetime, days: int) -> AiRows: ...
+    def dashboard_events(self, owner: str, role: str, property_ids: list[str], now: datetime) -> list[dict]: ...
 
 
 def to_datetime(value: Any) -> datetime:
@@ -90,3 +91,33 @@ class MongoStore:
                                               {"_id": 0, "decision": 1, "fields.reason_category": 1}))
         run = db["eval_runs"].find_one({}, {"_id": 0}, sort=[("_id", -1)])
         return messages, approvals, run
+
+    def dashboard_events(self, owner: str, role: str, property_ids: list[str], now: datetime) -> list[dict]:
+        """Read only analytics-owned event_log; retain old relationship anchors for in-window activity.
+
+        Timestamps may be BSON or ISO strings, so the domain checks the captured upper bound after reading.
+        Scope every query by account or current inventory, never by the display window alone.
+        """
+        from pymongo import timeout
+
+        # Bound driver work too: the request deadline can stop awaiting its read-only worker thread.
+        with timeout(3):
+            clean = {"malformed": {"$ne": True}, "is_dlq": {"$ne": True}}
+            if role == "host":
+                scope = {"$or": [{"payload.property_id": {"$in": property_ids}},
+                                  {"event_type": "message.sent", "payload.sender_id": owner},
+                                  {"event_type": "message.sent", "payload.receiver_id": owner}]}
+                return list(self.event_log.find({**clean, **scope}, {"_id": 0}))
+            rows = list(self.event_log.find({**clean, "$or": [
+                {"event_type": "property.saved", "payload.guest_id": owner},
+                {"event_type": "ai.requests.created", "payload.guest_id": owner},
+                {"event_type": "ai.results.approval", "payload.decided_by": owner},
+            ]}, {"_id": 0}))
+            tasks = {r["payload"]["task_id"] for r in rows if isinstance(r.get("payload"), dict)
+                     and isinstance(r["payload"].get("task_id"), str)}
+            if tasks:
+                rows.extend(self.event_log.find({**clean, "payload.task_id": {"$in": sorted(tasks)},
+                                                "event_type": {"$in": ["ai.requests.created", "debate.round.0.opinion",
+                                                                       "ai.results.final", "ai.results.approval"]}},
+                                               {"_id": 0}))
+            return rows

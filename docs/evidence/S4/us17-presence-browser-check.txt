@@ -1,0 +1,14 @@
+# US-17 viewer badge browser check: real Chrome (headless), this branch's Vite server, gateway/API mocked by the script
+# date: 2026-11-29T09:53:53Z
+## BASE_URL=http://127.0.0.1:5277 node e2e/presence.e2e.mjs
+ok booking-viewers-desktop: controlled data; no overflow or accessibility violations
+ok booking-viewers-mobile: controlled data; no overflow or accessibility violations
+## BASE_URL=http://127.0.0.1:5277 node e2e/reviews.e2e.mjs
+ok reviews-host-form-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-host-replied-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-public-reply-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-pagination-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-last-page-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-error-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-empty-mobile: controlled test data; no overflow or accessibility violations
+ok review entry points, persisted create/reply, failure retention, duplicate recovery, paging, keyboard and owner guards; controlled fixtures only

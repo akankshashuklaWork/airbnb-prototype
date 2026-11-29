@@ -43,9 +43,18 @@ SCALAR_COLUMNS = (
 )
 
 
+# The same three indexes tests/performance/index_impact.py ignores; the table itself is never changed.
+NO_INDEX_HINT = "IGNORE INDEX (idx_prop_search, idx_prop_rating, idx_prop_host)"
+
+
 class MySQLPropertyRepository:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
+        # Reported in meta.strategy so a benchmark can prove which plan family served it (BYPASS responses only).
+        self.search_strategy = "mysql_no_index" if settings.search_ignore_indexes else "mysql_indexed"
+
+    def search_from(self) -> str:
+        return "properties p " + NO_INDEX_HINT if self._settings.search_ignore_indexes else "properties p"
 
     @contextmanager
     def _transaction(self) -> Iterator[pymysql.cursors.Cursor]:
@@ -277,9 +286,9 @@ class MySQLPropertyRepository:
             params += [c.check_in, c.check_out]
         clause = " AND ".join(where)
         with self._transaction() as cur:
-            cur.execute(f"SELECT COUNT(*) AS total FROM properties p WHERE {clause}", params)
+            cur.execute(f"SELECT COUNT(*) AS total FROM {self.search_from()} WHERE {clause}", params)
             total = cur.fetchone()["total"]
-            cur.execute(f"SELECT p.property_id FROM properties p WHERE {clause} ORDER BY {_ORDER_BY[c.sort]}"
+            cur.execute(f"SELECT p.property_id FROM {self.search_from()} WHERE {clause} ORDER BY {_ORDER_BY[c.sort]}"
                         " LIMIT %s OFFSET %s", [*params, c.limit, c.offset])
             ids = [r["property_id"] for r in cur.fetchall()]
             return self._load_page(cur, ids), total

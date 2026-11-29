@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from app.agents.matcher import MatcherAgent
+from app.agents.pool_access import factors_sum_check
 from app.agents.run_matcher import INPUT_TOPICS as MATCHER_TOPICS
 from app.agents.run_value import INPUT_TOPICS as VALUE_TOPICS
 from app.agents.value import ValueAgent
@@ -314,3 +315,15 @@ def test_value_agent_differs_on_at_least_thirty_percent_of_seeded_benchmark_requ
         f"top1 disagreements={disagreements} rate={rate:.3f}"
     )
     assert rate >= 0.30
+
+
+def test_the_reflection_check_is_computed_and_reports_a_ranking_whose_factors_do_not_add_up():
+    good = [{"property_id": "p1", "score": 0.6, "factors": {"a": 0.25, "b": 0.35}}]
+    bad = good + [{"property_id": "p2", "score": 0.5, "factors": {"a": 0.25, "b": 0.35}}]
+    assert factors_sum_check(good)["passed"] is True
+    failed = factors_sum_check(bad)
+    assert failed["passed"] is False and failed["name"] == "weighted_factors_sum_to_score"
+    for agent_type in (MatcherAgent, ValueAgent):
+        output = run_direct(agent_type, pool_with([property_item("p1"), property_item("p2", price=80)]))[0].payload
+        assert output["reflection"]["checks"] == [factors_sum_check(output["ranking"])]
+        assert output["reflection"]["action"] == "KEEP"

@@ -85,15 +85,39 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Cache Apache JMeter
+        id: jmeter-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/jmeter
+          key: jmeter-5.6.3
+      - name: Install Apache JMeter 5.6.3 (checksum-verified; runs the JMeter plan tests instead of skipping them)
+        if: steps.jmeter-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o /tmp/jmeter.tgz https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz
+          echo "5978a1a35edb5a7d428e270564ff49d2b1b257a65e17a759d259a9283fc17093e522fe46f474a043864aea6910683486340706d745fcdf3db1505fd71e689083  /tmp/jmeter.tgz" | sha512sum -c -
+          mkdir -p ~/jmeter && tar -xzf /tmp/jmeter.tgz -C ~/jmeter --strip-components=1
+      - run: echo "$HOME/jmeter/bin" >> "$GITHUB_PATH"
       - name: Start the stack (healthchecks gate readiness)
         run: docker compose up -d --wait
       - name: Create Kafka topics from topics.yaml and check them
         run: |
           python scripts/create_topics.py
           python scripts/create_topics.py --check
-      - name: Real-broker test (produce, duplicate, retry, dead-letter)
-        run: RUN_INTEGRATION=1 python -m pytest tests -q
-      - name: Service tests against the real stack (user, property, booking, analytics, ai)
+      - name: Real-broker test (produce, duplicate, retry, dead-letter) and the JMeter plan tests
+        run: |
+          jmeter --version 2>&1 | grep -F "5.6.3"
+          RUN_INTEGRATION=1 python -m pytest tests -q -rs -p no:cacheprovider 2>&1 | tee integration-tests.log
+          test "${PIPESTATUS[0]}" -eq 0
+          if grep -q "JMeter and a JDK are not installed" integration-tests.log; then
+            echo "::error::the JMeter plan tests were skipped; JMeter or the JDK is not available"
+            exit 1
+          fi
+      - name: Service tests against the real stack
         # Every service's integration tests skip themselves when their database or Kafka cannot be reached. In CI that
         # would hide a broken setup behind a green tick, so any such skip fails this step.
         shell: bash
@@ -106,6 +130,8 @@ jobs:
             echo "::error::a service test was skipped because a database, Kafka or a topic was not available"
             exit 1
           fi
+      - name: Review projection tests against the real stack
+        run: python -m pytest workers/property-worker/tests workers/review-worker/tests -q
       - name: Database constraint evidence
         run: sh scripts/verify_databases.sh | tee docs/evidence/S0/ci-databases.txt
       - name: Upload evidence

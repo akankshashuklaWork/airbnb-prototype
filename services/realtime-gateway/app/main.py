@@ -15,12 +15,14 @@ from fastapi import WebSocket, WebSocketDisconnect
 
 from .consumer import consume
 from .hub import Connection, Hub
+from .presence import Presence, RedisPresence
 
 
 @dataclass(frozen=True)
 class Settings:
     jwt_secret: str = "change-me-dev-only"
     kafka_bootstrap: str = "127.0.0.1:9092"
+    redis_url: str = "redis://localhost:6380/0"
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     @classmethod
@@ -52,8 +54,9 @@ def change_subscription(connection, action, channel):
     return None
 
 
-def create_gateway_app(*, settings=None, start_consumer=True):
+def create_gateway_app(*, settings=None, start_consumer=True, presence_store=None):
     settings, hub = settings or Settings.from_env(), Hub()
+    presence = Presence(hub, presence_store or RedisPresence(settings.redis_url))
     allowed_origins = {value.strip() for value in settings.allowed_origins.split(",")}
 
     @asynccontextmanager
@@ -64,13 +67,18 @@ def create_gateway_app(*, settings=None, start_consumer=True):
             task = asyncio.create_task(asyncio.to_thread(consume, settings, hub, asyncio.get_running_loop(), stop))
         else:
             hub.ready = True
+        presence_task = asyncio.create_task(presence.run())
         try:
             yield
         finally:
             stop.set()
+            presence_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await presence_task
             await hub.unavailable()
             if task:
                 await task
+            await presence.store.close()
 
     def ready():
         if not hub.ready:
@@ -78,6 +86,7 @@ def create_gateway_app(*, settings=None, start_consumer=True):
 
     app = create_app("realtime-gateway", lifespan=lifespan, readiness_checks={"message_stream": ready})
     app.state.hub = hub
+    app.state.presence = presence
 
     @app.websocket("/ws")
     async def websocket(socket: WebSocket, token: str = ""):
@@ -115,6 +124,10 @@ def create_gateway_app(*, settings=None, start_consumer=True):
                     problem = change_subscription(connection, frame["action"], frame.get("channel"))
                     if problem:
                         await connection.queue.put({"type": "error", "message": problem})
+                    else:
+                        await presence.handle(connection, frame)
+                elif await presence.handle(connection, frame):
+                    pass
                 else:
                     await connection.queue.put({"type": "error", "message": "Send a subscribe, unsubscribe or ping action"})
 
@@ -141,5 +154,6 @@ def create_gateway_app(*, settings=None, start_consumer=True):
                 task.cancel()
                 with suppress(asyncio.CancelledError, WebSocketDisconnect):
                     await task
+            await presence.disconnect(connection)
 
     return app

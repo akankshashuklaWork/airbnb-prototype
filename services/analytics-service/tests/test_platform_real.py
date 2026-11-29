@@ -7,6 +7,7 @@ from __future__ import annotations
 import os
 import time
 import uuid
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -31,13 +32,18 @@ def stack():
 
     try:
         topics = AdminClient({"bootstrap.servers": BOOTSTRAP}).list_topics(timeout=3).topics
-        store = MongoStore.connect(SETTINGS)
+        store = MongoStore.connect(replace(SETTINGS, mongo_db=f"platform_test_{uuid.uuid4().hex}"))
         store.event_log.database.client.admin.command("ping")
     except Exception as exc:  # noqa: BLE001
         pytest.skip(f"Kafka or MongoDB not reachable: {exc}")
     if TOPIC not in topics or f"{TOPIC}.dlq" not in topics:
         pytest.skip("topics missing: run `make topics`")
-    yield store
+    try:
+        yield store
+    finally:
+        database = store.event_log.database
+        database.client.drop_database(database.name)
+        database.client.close()
 
 
 def test_lag_equals_published_minus_committed_and_dlq_count_grows_by_what_we_dead_letter(stack):

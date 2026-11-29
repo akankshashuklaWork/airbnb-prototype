@@ -1,0 +1,294 @@
+{
+  "status": "complete",
+  "when": "2026-11-29T10:08:17.785181+00:00",
+  "runs": [
+    {
+      "mode": "uncached",
+      "endpoint": "http://127.0.0.1:8012",
+      "workload_hash": "e0fa7659dac285aac261a745cc8b5939d006c74ce54fe68fe98d6c5bea89dc77",
+      "preflight": [
+        {
+          "workload": 1,
+          "cache": "BYPASS",
+          "latency_ms": 20.843459002207965
+        },
+        {
+          "workload": 2,
+          "cache": "BYPASS",
+          "latency_ms": 7.336625014431775
+        },
+        {
+          "workload": 3,
+          "cache": "BYPASS",
+          "latency_ms": 16.21216698549688
+        },
+        {
+          "workload": 4,
+          "cache": "BYPASS",
+          "latency_ms": 13.371915963944048
+        },
+        {
+          "workload": 5,
+          "cache": "BYPASS",
+          "latency_ms": 11.856458033435047
+        }
+      ],
+      "dataset": {
+        "count": 1780,
+        "sha256": "d883f62bc764caa00812a165cce798e0e21522b78f1268a4ffb63957d23f2d38",
+        "scope": "all public ACTIVE search rows; availability checked by fixed dated workload"
+      },
+      "result_hashes": [
+        "865a5114655b87b6a1da8fdfe49b05b5053de2910d6fe26b327d503ff566681c",
+        "f8130887de6fd2ddc6f88018aebb10b65d6371900b1d5e43133b53532fb01ac0",
+        "b76df5f0ee67d384ba331957011b4722e94b9fb07ed8725b573216dce1b590b8",
+        "4ff464ea13d0a9f63c17d2811d16ec10ecc67750e3a3b7a890a931cc8e64fe6a",
+        "c994f254f03517196a78850f133952e723e404df2bb0b2861258b96245fa5e2d"
+      ],
+      "cold_miss_ms": null,
+      "levels": [
+        {
+          "mode": "uncached",
+          "users": 1,
+          "elapsed_s": 9.712874000018928,
+          "requests": 815,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 83.90925281213488,
+          "avg_ms": 11.84115270131262,
+          "p50_ms": 11.813208984676749,
+          "p95_ms": 15.961166995111853,
+          "p99_ms": 17.014125012792647,
+          "max_ms": 20.203333988320082,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 815,
+          "hit_ratio": null,
+          "cpu_avg_percent": 41.93333333333334,
+          "rss_peak_bytes": 71974912,
+          "resource_status": "measured",
+          "locust_exit_code": 0,
+          "workload_counts": {
+            "1": 163,
+            "2": 163,
+            "3": 163,
+            "4": 163,
+            "5": 163
+          }
+        },
+        {
+          "mode": "uncached",
+          "users": 5,
+          "elapsed_s": 9.729353624978103,
+          "requests": 2652,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 272.57720319585655,
+          "avg_ms": 18.205254351060702,
+          "p50_ms": 18.157542042899877,
+          "p95_ms": 25.427124986890703,
+          "p99_ms": 27.806040947325528,
+          "max_ms": 37.16583299683407,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 2652,
+          "hit_ratio": null,
+          "cpu_avg_percent": 159.71428571428572,
+          "rss_peak_bytes": 76775424,
+          "resource_status": "measured",
+          "locust_exit_code": 0,
+          "workload_counts": {
+            "1": 532,
+            "2": 532,
+            "3": 532,
+            "4": 528,
+            "5": 528
+          }
+        }
+      ]
+    },
+    {
+      "mode": "cached",
+      "endpoint": "http://127.0.0.1:8013",
+      "workload_hash": "e0fa7659dac285aac261a745cc8b5939d006c74ce54fe68fe98d6c5bea89dc77",
+      "preflight": [
+        {
+          "workload": 1,
+          "cache": "MISS",
+          "latency_ms": 21.486916986759752
+        },
+        {
+          "workload": 2,
+          "cache": "MISS",
+          "latency_ms": 9.902541991323233
+        },
+        {
+          "workload": 3,
+          "cache": "MISS",
+          "latency_ms": 17.400500015355647
+        },
+        {
+          "workload": 4,
+          "cache": "MISS",
+          "latency_ms": 13.916916970629245
+        },
+        {
+          "workload": 5,
+          "cache": "MISS",
+          "latency_ms": 11.676207999698818
+        }
+      ],
+      "dataset": {
+        "count": 1780,
+        "sha256": "d883f62bc764caa00812a165cce798e0e21522b78f1268a4ffb63957d23f2d38",
+        "scope": "all public ACTIVE search rows; availability checked by fixed dated workload"
+      },
+      "result_hashes": [
+        "865a5114655b87b6a1da8fdfe49b05b5053de2910d6fe26b327d503ff566681c",
+        "f8130887de6fd2ddc6f88018aebb10b65d6371900b1d5e43133b53532fb01ac0",
+        "b76df5f0ee67d384ba331957011b4722e94b9fb07ed8725b573216dce1b590b8",
+        "4ff464ea13d0a9f63c17d2811d16ec10ecc67750e3a3b7a890a931cc8e64fe6a",
+        "c994f254f03517196a78850f133952e723e404df2bb0b2861258b96245fa5e2d"
+      ],
+      "cold_miss_ms": [
+        21.486916986759752,
+        9.902541991323233,
+        17.400500015355647,
+        13.916916970629245,
+        11.676207999698818
+      ],
+      "levels": [
+        {
+          "mode": "cached",
+          "users": 1,
+          "elapsed_s": 9.709748667024542,
+          "requests": 6110,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 629.2644855731729,
+          "avg_ms": 1.5418845890284212,
+          "p50_ms": 1.486915978603065,
+          "p95_ms": 1.943291979841888,
+          "p99_ms": 2.2457499871961772,
+          "max_ms": 20.89891699142754,
+          "HIT": 6110,
+          "MISS": 0,
+          "BYPASS": 0,
+          "hit_ratio": 1.0,
+          "cpu_avg_percent": 47.44285714285714,
+          "rss_peak_bytes": 95502336,
+          "resource_status": "measured",
+          "locust_exit_code": 0,
+          "workload_counts": {
+            "1": 1222,
+            "2": 1222,
+            "3": 1222,
+            "4": 1222,
+            "5": 1222
+          }
+        },
+        {
+          "mode": "cached",
+          "users": 5,
+          "elapsed_s": 9.70156333304476,
+          "requests": 11621,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 1197.8481818922312,
+          "avg_ms": 4.0925420516446405,
+          "p50_ms": 4.011042008642107,
+          "p95_ms": 5.1473339553922415,
+          "p99_ms": 5.9234590153209865,
+          "max_ms": 15.126499987673014,
+          "HIT": 11621,
+          "MISS": 0,
+          "BYPASS": 0,
+          "hit_ratio": 1.0,
+          "cpu_avg_percent": 101.4095238095238,
+          "rss_peak_bytes": 95813632,
+          "resource_status": "measured",
+          "locust_exit_code": 0,
+          "workload_counts": {
+            "1": 2326,
+            "2": 2325,
+            "3": 2325,
+            "4": 2324,
+            "5": 2321
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "users": 1,
+      "p50_speedup": 7.9447723709143805,
+      "throughput_ratio": 7.4993455963913584
+    },
+    {
+      "users": 5,
+      "p50_speedup": 4.52688902379432,
+      "throughput_ratio": 4.394528111111089
+    }
+  ],
+  "workload": [
+    {
+      "city": "San Jose"
+    },
+    {
+      "city": "San Francisco",
+      "min_price": 80,
+      "max_price": 250,
+      "property_type": "APARTMENT"
+    },
+    {
+      "city": "San Jose",
+      "check_in": "2027-06-01",
+      "check_out": "2027-06-04",
+      "guests": 2
+    },
+    {
+      "amenities": [
+        "wifi",
+        "kitchen"
+      ],
+      "min_rating": 4,
+      "sort": "price_asc"
+    },
+    {
+      "page": 3,
+      "page_size": 20
+    }
+  ],
+  "workload_hash": "e0fa7659dac285aac261a745cc8b5939d006c74ce54fe68fe98d6c5bea89dc77",
+  "users": [
+    1,
+    5
+  ],
+  "seconds": 10,
+  "source_revision": "97d4ea1bf82ce8c8bbba4388d096ee9ac2254502",
+  "source_dirty": false,
+  "runner_sha256": "6ffb0ef3ac7c08be9cafa0e01cfc66d0cd028543db255e66a5c3c6c3b3cdebe3",
+  "service_config": "one uvicorn worker per mode; dev MySQL in local Docker; cached mode uses a scratch Redis 7 container (REDIS_URL set), uncached REDIS_URL empty",
+  "colocation": "same-machine",
+  "machine": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "cpus": 14
+  },
+  "resources": {
+    "method": "psutil process CPU delta and resident set bytes; first CPU sample discarded",
+    "interval_s": 0.5,
+    "scope": "exact supplied PID only, excluding DB/Redis/children",
+    "window": "Locust subprocess lifetime, including startup and graceful shutdown",
+    "cpu_unit": "percent of one logical CPU, may exceed 100",
+    "pid": 1302,
+    "cached_pid": 1304
+  },
+  "invalidation": {
+    "status": "unavailable",
+    "reason": "not requested or cache not available",
+    "measurements": null
+  },
+  "cache_dependency": null
+}
