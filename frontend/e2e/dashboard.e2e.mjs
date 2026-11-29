@@ -20,6 +20,7 @@ async function open(width, mode = "populated", role = "guest") {
   await page.routeWebSocket("**/ws*", () => {});
   await page.route("**/properties/facets", route => route.fulfill({ json: { data: { cities: [], amenities: [], property_types: [] } } }));
   await page.route("**/properties/get", route => route.fulfill({ json: { data: { title: "Garden apartment near downtown", city: "San Jose" } } }));
+  await page.route("**/analytics/**", route => route.fulfill({ status: 503, json: { error: { code: "UNAVAILABLE", message: "Activity is temporarily unavailable.", trace_id: "dashboard-analytics-trace" } } }));
   await page.route("**/hosts/get", route => route.fulfill({ json: { data: { name: "Dev Patel" } } }));
   for (const path of ["bookings/byGuest", "properties/saved", "threads/byUser"]) {
     await page.route(`**/${path}`, route => {
@@ -74,7 +75,8 @@ try {
   assert.equal(await partial.getByRole("link", { name: /Dev Patel/ }).count(), 1);
   await inspect(partial, "dashboard-partial-error");
   await partial.route("**/properties/saved", route => route.fulfill({ json: { data: [], page: { page: 1, page_size: 3, total: 0 } } }));
-  await partial.getByRole("button", { name: "Try again", exact: true }).click();
+  await partial.getByText("Activity is temporarily unavailable.").waitFor(); // the analytics section fails on its own, as the saved section does
+  await partial.locator("#saved").getByRole("button", { name: "Try again", exact: true }).click();
   await partial.getByText("No saved places yet", { exact: true }).waitFor();
   const before = requests.length;
   await open(375, "empty", "host");

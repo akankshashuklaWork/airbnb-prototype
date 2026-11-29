@@ -117,7 +117,7 @@ try {
 
     state.failReply = true;
     const host = await open(width, "host", "/host", state);
-    await host.getByRole("button", { name: `Manage ${listing.title}`, exact: true }).click();
+    await host.getByRole("button", { name: `Manage listing: ${listing.title}`, exact: true }).click();
     await host.getByRole("button", { name: "Reviews", exact: true }).focus(); await host.keyboard.press("Enter");
     const reply = host.getByLabel("Your reply", { exact: true });
     await reply.waitFor();

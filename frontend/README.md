@@ -40,7 +40,7 @@ Sign in as a host and open `/host`. The page loads that host's listings, includi
 
 The calendar shows reserved nights separately from host blocks. Drag across available nights, click the two endpoints, or enter **First night** and **Last night**, then choose **Block nights**. Both selected nights are included; the API end date is the following day. Selection is limited to the displayed month. **Unblock entire period** removes the full interval shown, including any portion outside the displayed month. It cannot remove a reservation. Conflicts reload availability and show a message.
 
-The Vite proxy expects user, property and booking APIs on ports 8001, 8002 and 8003. Listing creation/editing and analytics dashboards are separate features.
+The Vite proxy expects user, property and booking APIs on ports 8001, 8002 and 8003. Portfolio analytics uses the analytics service on port 8006. Listing creation/editing remains a separate feature.
 
 ```bash
 npm run e2e:host
@@ -52,7 +52,7 @@ This real-service browser check requires the local frontend, those three APIs, M
 
 Sign in as a guest or host and open `/messages`. Guests can start a conversation by selecting a listing; hosts can search for a guest. The inbox shows unread counts, participant and listing names, older message history and sent/read status. Desktop shows the list beside the conversation; mobile has separate views with a back link. Failed sends retain the draft and reuse the same message ID when retried.
 
-Run [messaging-service](../services/messaging-service/README.md) on port 8004 and [realtime-gateway](../services/realtime-gateway/README.md) on 8008, with the same JWT secret as user-service and MongoDB/Kafka available. Vite forwards the messaging REST paths and `/ws`; booking and host-console proxies remain available. The live channel carries notifications; authorized REST reads fetch the message content and catch up after reconnects. This gateway currently serves messaging only.
+Run [messaging-service](../services/messaging-service/README.md) on port 8004 and [realtime-gateway](../services/realtime-gateway/README.md) on 8008, with the same JWT secret as user-service and MongoDB/Kafka available. Vite forwards the messaging REST paths and `/ws`; booking and host-console proxies remain available. The live channel carries notifications; authorized REST reads fetch the message content and catch up after reconnects.
 
 With these services running, `BASE_URL=http://127.0.0.1:5173 EVIDENCE_DIR=/absolute/private/output/folder npm run e2e:messaging` verifies the real guest/host flow, private access, retry/reconnect recovery, 50-message delivery latency and desktop/mobile accessibility. Keep the output outside Git: it contains generated demo credentials as well as test evidence. See the messaging-service README for migration and setup details.
 
@@ -60,7 +60,7 @@ With these services running, `BASE_URL=http://127.0.0.1:5173 EVIDENCE_DIR=/absol
 
 Sign in as a guest and choose **Dashboard** from the account menu, or open `/dashboard`. Upcoming and History use `/bookings/byGuest` with separate check-out date filters; Saved uses `/properties/saved`; Messages uses `/threads/byUser`. Each section loads and pages independently, with a retry when its service fails. Reservation links open the booking status page, active saved places open the booking flow, and conversations open the inbox without marking messages read from the dashboard. Host accounts use `/host` instead.
 
-The Reviews section links to History, where eligible completed trips offer **Review your stay**. Reviews and host replies appear inside the trip. A guest-wide review history awaits a suitable API contract. Recommendation activity and Analytics retain explicit unavailable states; guest analytics, recommendation aggregates and the five required analytics measures remain follow-up work. Individual recommendation history also needs an authenticated task-list contract, which the current AI routes do not expose.
+The Reviews section links to History, where eligible completed trips offer **Review your stay**. Reviews and host replies appear inside the trip. A guest-wide review history awaits a suitable API contract. Recommendation activity and Analytics now use the guest analytics API, including decisions, match score, bookings, statuses and saves. Individual recommendation history also needs an authenticated task-list contract, which the current AI routes do not expose.
 
 Use the user, property, booking and messaging services described above. `npm test -- src/dashboard/dashboard.test.tsx` checks the data boundaries, per-section retry/paging, fractional prices and account isolation. With Vite running, `npm run e2e:dashboard` checks desktop, tablet and mobile layouts, keyboard section links, pagination, error recovery, host access and accessibility. This browser check uses controlled API responses; it is not a backend integration test. `BASE_URL`, `CHROME_PATH` and an external `EVIDENCE_DIR` are optional overrides.
 
@@ -71,3 +71,13 @@ Guests can review their own confirmed stays on `/trips/<reservation_id>` once ch
 Anyone can open `/property/<property_id>/reviews` from **Read guest reviews** on the booking page. The page shows the aggregate rating and count, review pages, and host replies. Hosts can also choose **Reviews** in a listing's management view. Reply controls appear only after the property API confirms the signed-in host owns that listing; each review accepts one reply of up to 2,000 characters. Reviews and replies are public and cannot be edited in this interface.
 
 Run [review-service](../services/review-service/README.md) on port 8005 alongside the existing services. Set `REVIEW_API` to override Vite's review proxy. `npm test -- src/reviews/reviews.test.tsx` checks eligibility, persistence, duplicate recovery, paging, failure handling and account isolation. With Vite running, `npm run e2e:reviews` checks desktop/mobile forms, keyboard use, accessibility, entry points, and overflow using controlled test data. `BASE_URL`, `CHROME_PATH` and an external `EVIDENCE_DIR` are optional; this script does not verify the backend event pipeline.
+
+## Activity dashboards (US-08)
+
+Guest `/dashboard` and host `/host` read their own authenticated analytics endpoint. Choose 7, 30 or 90 UTC calendar days. Panels poll once a second after each completed request while the page is visible; requests stop on unmount/account change. Errors replace stale metrics with a retry. Current reservation statuses and listing prices use all current records; the selected period applies to the other measures. Charts include keyboard interaction and table alternatives. Missing ratings or averages remain unavailable, never fabricated zeros.
+
+Host occupancy uses currently confirmed nights divided by current non-deleted listings × days, including inactive/draft listings and blocked nights. Accommodation revenue uses stored nightly rent and excludes fees/payouts. Listing activity ratios compare counts in the period, so they can exceed 100%; they are not cohort conversion probabilities. Historical activity covers recorded events only. See the [analytics metric definitions](../services/analytics-service/README.md).
+
+`make services-up` starts analytics, its event logger, messaging and the gateway along with booking/reviews. Vite supports `ANALYTICS_API` and `GATEWAY_API` overrides. The analytics service needs booking/property APIs and its Mongo event log; completed booking history also needs reviews.
+
+With Vite running, `npm run e2e:activity` checks controlled desktop/mobile metrics, null ratings, table and keyboard access, error/retry states. Set `EVIDENCE_DIR` to an external directory for screenshots. The separate real-service check is `RUN_INTEGRATION=1 python -m pytest tests/integration/test_activity_pipeline.py -q -s` from the repository root. Its `--serve --output-dir /absolute/external/path` mode exposes isolated fixture services for manual browser verification and cleans its owned rows/processes on SIGTERM.

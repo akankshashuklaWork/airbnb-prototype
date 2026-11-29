@@ -9,6 +9,7 @@ import json
 import os
 import threading
 import uuid
+from dataclasses import replace
 
 import pytest
 
@@ -32,16 +33,19 @@ def stack():
 
     try:
         topics = AdminClient({"bootstrap.servers": BOOTSTRAP}).list_topics(timeout=3).topics
-        store = MongoStore.connect(SETTINGS)
+        store = MongoStore.connect(replace(SETTINGS, mongo_db=f"event_log_test_{uuid.uuid4().hex}"))
         store.event_log.database.client.admin.command("ping")
     except Exception as exc:  # noqa: BLE001
         pytest.skip(f"Kafka or MongoDB not reachable: {exc}")
     if not set(TOPICS) <= set(topics):
         pytest.skip("topics missing: run `make topics`")
     run = f"it{uuid.uuid4().hex[:10]}"
-    yield run, store
-    store.event_log.delete_many({"trace_id": {"$regex": f"^trace-{run}"}})
-    store.event_log.delete_many({"idempotency_key": {"$regex": f"^{run}"}})
+    try:
+        yield run, store
+    finally:
+        database = store.event_log.database
+        database.client.drop_database(database.name)
+        database.client.close()
 
 
 def end_offsets():

@@ -62,6 +62,19 @@ host reply, prompt removal, rating propagation within five seconds, and replay w
 failure-recovery tests with other booking workers and outbox relays stopped: otherwise they can process the test's
 messages and invalidate its deliberate outage/crash assertions.
 
+## Account analytics
+
+`make services-up` starts messaging, analytics and the event logger alongside the existing booking, review and realtime services. Analytics runs on port 8006. Keep `JWT_SECRET` consistent across services; configure `BOOKING_BASE_URL`, `PROPERTY_BASE_URL`, `MONGO_URL` and `MONGO_DB` for authorized snapshots and recorded events.
+
+Guest and host dashboards combine current records with recorded activity. [Metric definitions and limits](services/analytics-service/README.md) explain each field. Full guest review/task history still needs suitable query contracts.
+
+```bash
+python -m pytest services/analytics-service/tests -q
+RUN_INTEGRATION=1 python -m pytest tests/integration/test_activity_pipeline.py -q -s
+```
+
+The activity test uses unique accounts, rows, Mongo database and consumer groups; it checks independent accounts, a new booking after a dashboard poll, and dependency outages. Set `ACTIVITY_EVIDENCE_DIR` to an external directory. Existing booking concurrency tests need an isolated MySQL/Kafka stack because their fixtures drain pending outbox events.
+
 ## Layout
 ```
 shared/event-contracts/   envelope schema, topics.yaml, payloads.yaml, validator  (the contract — change by PR only)
