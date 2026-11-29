@@ -1,4 +1,4 @@
-import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -23,7 +23,7 @@ const routes = () => ({
   "/properties/availability": () => ok(available),
 });
 const mount = (entry = "/host") => render(<AuthProvider><ToastProvider><MemoryRouter initialEntries={[entry]}><HostConsole /></MemoryRouter></ToastProvider></AuthProvider>);
-const manage = async () => { await userEvent.click(await screen.findByRole("button", { name: "Manage Garden studio" })); await screen.findByText("Reservation res-1"); };
+const manage = async () => { await userEvent.click(await screen.findByRole("button", { name: "Manage listing: Garden studio" })); await screen.findByText("Reservation res-1"); };
 const calendar = async () => { await manage(); await userEvent.click(screen.getByRole("button", { name: "Calendar" })); await userEvent.click(screen.getByRole("button", { name: "Next month" })); await screen.findByRole("table", { name: "Nightly availability" }); };
 const fill = (first: number, last: number) => { fireEvent.change(screen.getByLabelText(/^First night/), { target: { value: day(first) } }); fireEvent.change(screen.getByLabelText(/^Last night/), { target: { value: day(last) } }); };
 
@@ -36,7 +36,7 @@ it("loads only the signed-in host's listings and pages beyond the first six", as
   server({ ...routes(), "/properties/search": body => paged([{ ...listing, title: body.page === 1 ? "Garden studio" : "Lake house" }], 7) });
   mount();
   expect(await screen.findByText("Garden studio")).toBeInTheDocument();
-  expect(log.calls[0]).toEqual({ path: "/properties/search", body: { host_id: "host-1", page: 1, page_size: 6 } });
+  expect(log.calls.find(call => call.path === "/properties/search")).toEqual({ path: "/properties/search", body: { host_id: "host-1", page: 1, page_size: 6 } });
   await userEvent.click(screen.getByRole("button", { name: "Next" }));
   expect(await screen.findByText("Lake house")).toBeInTheDocument();
   expect(log.calls.at(-1)?.body).toEqual({ host_id: "host-1", page: 2, page_size: 6 });
@@ -51,7 +51,7 @@ it("shows an empty state and recovers from listing errors with a trace ID", asyn
   server({ ...routes(), "/properties/search": () => failed ? fail(503, "UNAVAILABLE", "Listings unavailable") : ok([]) });
   mount(); expect(await screen.findByText("Listings unavailable")).toBeInTheDocument();
   expect(screen.getByText("trace-err")).toBeInTheDocument(); failed = false;
-  await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+  await userEvent.click(within(screen.getByText("Listings unavailable").closest('[role="alert"]') as HTMLElement).getByRole("button", { name: "Try again" }));
   expect(await screen.findByText("No listings to show")).toBeInTheDocument();
 });
 
@@ -204,10 +204,10 @@ it("ignores a late response from the previously selected property", async () => 
     if (String(path) === "/bookings/byProperty" && JSON.parse(String(init?.body)).property_id === "prop-1") return new Promise<Response>(resolve => { release = resolve; });
     return original(path, init);
   }));
-  mount(); await userEvent.click(await screen.findByRole("button", { name: "Manage Garden studio" }));
+  mount(); await userEvent.click(await screen.findByRole("button", { name: "Manage listing: Garden studio" }));
   await waitFor(() => expect(release).toBeDefined());
   await userEvent.click(screen.getByRole("button", { name: "All listings" }));
-  await userEvent.click(screen.getByRole("button", { name: "Manage Lake house" }));
+  await userEvent.click(screen.getByRole("button", { name: "Manage listing: Lake house" }));
   await screen.findByText("Reservation res-1");
   await act(async () => release(new Response(JSON.stringify({ data: [{ ...booking, reservation_id: "stale-reservation" }] }))));
   expect(screen.queryByText("Reservation stale-reservation")).not.toBeInTheDocument();

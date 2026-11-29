@@ -1,0 +1,4 @@
+.............s.................................                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_kafka_live.py:49: Kafka not reachable: KafkaError{code=_TRANSPORT,val=-195,str="Failed to get metadata: Local: Broker transport failure"}
+46 passed, 1 skipped in 6.25s

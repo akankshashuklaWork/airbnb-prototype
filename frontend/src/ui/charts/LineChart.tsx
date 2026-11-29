@@ -5,7 +5,7 @@ import { formatNumber, niceTicks, tickFormatter } from "./scale";
 
 export interface LineSeries {
   name: string;
-  values: number[];
+  values: (number | null)[];
   /** Stable colour slot for this entity (colour follows the series, not its rank). */
   colorIndex?: number;
 }
@@ -16,6 +16,7 @@ interface LineChartProps {
   width: number;
   height?: number;
   valueFormat?: (n: number) => string;
+  tickFormat?: (category: string) => string;
   /** Soft 10% wash under a single series. */
   area?: boolean;
   label: string;
@@ -24,12 +25,12 @@ interface LineChartProps {
 const M = { top: 16, right: 16, bottom: 28, left: 44 };
 
 /** Change over time: 2px lines, end dots with a surface ring, crosshair that snaps to the nearest point. */
-export function LineChart({ categories, series, width, height = 220, valueFormat = formatNumber, area = false, label }: LineChartProps) {
+export function LineChart({ categories, series, width, height = 220, valueFormat = formatNumber, tickFormat, area = false, label }: LineChartProps) {
   const [active, setActive] = useState<number | null>(null);
   const n = categories.length;
   const plotW = Math.max(width - M.left - M.right, 40);
   const plotH = height - M.top - M.bottom;
-  const ticks = niceTicks(Math.max(0, ...series.flatMap((s) => s.values)));
+  const ticks = niceTicks(Math.max(0, ...series.flatMap((s) => s.values.filter((v): v is number => v !== null))));
   const top = ticks[ticks.length - 1];
   const fmtTick = tickFormatter(top);
   const x = (i: number) => M.left + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
@@ -37,6 +38,16 @@ export function LineChart({ categories, series, width, height = 220, valueFormat
   const colors = series.map((s, i) => seriesColor(s.colorIndex ?? i));
   const labelEvery = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(plotW / 64))));
   const last = n - 1;
+  const segments = (values: (number | null)[]) => {
+    const result: { value: number; index: number }[][] = [];
+    values.forEach((value, index) => {
+      if (value === null) return;
+      if (index === 0 || values[index - 1] === null) result.push([]);
+      result[result.length - 1].push({ value, index });
+    });
+    return result;
+  };
+  const display = (value: number | null | undefined) => value == null ? "No observation" : valueFormat(value);
 
   const onPointerMove = (e: PointerEvent<SVGRectElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
@@ -66,21 +77,22 @@ export function LineChart({ categories, series, width, height = 220, valueFormat
           // every k-th date plus the last one; a regular label too close to the last is dropped so they never collide
           (i % labelEvery === 0 && (i === last || last - i >= labelEvery)) || i === last ? (
             <text key={cat} x={x(i)} y={height - 8} textAnchor={i === 0 ? "start" : i === last ? "end" : "middle"} fontSize={12} fill={CHROME.ink2}>
-              {cat}
+              {tickFormat ? tickFormat(cat) : cat}
             </text>
           ) : null,
         )}
-        {area && series.length === 1 && n > 1 && (
+        {area && series.length === 1 && n > 1 && segments(series[0].values).map((segment, i) => (
           <path
-            d={`M${x(0)},${y(0)}` + series[0].values.map((v, i) => `L${x(i)},${y(v)}`).join("") + `L${x(last)},${y(0)}Z`}
+            key={i}
+            d={`M${x(segment[0].index)},${y(0)}` + segment.map(({ value, index }) => `L${x(index)},${y(value)}`).join("") + `L${x(segment[segment.length - 1].index)},${y(0)}Z`}
             fill={colors[0]}
             opacity={0.1}
           />
-        )}
+        ))}
         {series.map((s, si) => (
           <path
             key={s.name}
-            d={s.values.map((v, i) => `${i === 0 ? "M" : "L"}${x(i)},${y(v)}`).join("")}
+            d={segments(s.values).map(segment => segment.map(({ value, index }, i) => `${i === 0 ? "M" : "L"}${x(index)},${y(value)}`).join("")).join("")}
             fill="none"
             stroke={colors[si]}
             strokeWidth={2}
@@ -88,13 +100,18 @@ export function LineChart({ categories, series, width, height = 220, valueFormat
             strokeLinecap="round"
           />
         ))}
+        {series.flatMap((s, si) => segments(s.values).filter(segment => segment.length === 1).map(([point]) => (
+          <circle key={`${s.name}-${point.index}`} cx={x(point.index)} cy={y(point.value)} r={3} fill={colors[si]} />
+        )))}
         {active !== null && <line x1={x(active)} x2={x(active)} y1={M.top} y2={M.top + plotH} stroke={CHROME.axis} strokeWidth={1} />}
         {series.map((s, si) => {
           const at = active ?? last; // end dots by default, the crosshair's points while reading
-          return <circle key={s.name} cx={x(at)} cy={y(s.values[at] ?? 0)} r={4} fill={colors[si]} stroke={CHROME.surface} strokeWidth={2} />;
+          const value = s.values[at];
+          return value == null ? null : <circle key={s.name} cx={x(at)} cy={y(value)} r={4} fill={colors[si]} stroke={CHROME.surface} strokeWidth={2} />;
         })}
         {series.length === 1 && active === null && (() => {
-          const end = series[0].values[last] ?? 0;
+          const end = series[0].values[last];
+          if (end == null) return null;
           const before = series[0].values[last - 1] ?? end;
           // the label sits on the side the line does NOT arrive from, so the line never crosses it
           const dy = before > end ? 18 : -10;
@@ -128,7 +145,7 @@ export function LineChart({ categories, series, width, height = 220, valueFormat
           x={x(active)}
           y={y(Math.max(...series.map((s) => s.values[active] ?? 0)))}
           title={categories[active]}
-          rows={series.map((s, i) => ({ name: s.name, value: valueFormat(s.values[active] ?? 0), color: colors[i] }))}
+          rows={series.map((s, i) => ({ name: s.name, value: display(s.values[active]), color: colors[i] }))}
         />
       )}
     </div>
@@ -142,6 +159,7 @@ interface LineChartCardProps {
   categories: string[];
   series: LineSeries[];
   valueFormat?: (n: number) => string;
+  tickFormat?: (category: string) => string;
   area?: boolean;
   state?: ChartState;
   emptyText?: string;
@@ -149,7 +167,7 @@ interface LineChartCardProps {
   height?: number;
 }
 
-export function LineChartCard({ title, description, categoryLabel = "Date", categories, series, valueFormat = formatNumber, area, state, emptyText, error, height }: LineChartCardProps) {
+export function LineChartCard({ title, description, categoryLabel = "Date", categories, series, valueFormat = formatNumber, tickFormat, area, state, emptyText, error, height }: LineChartCardProps) {
   const empty = categories.length === 0 || series.length === 0;
   return (
     <ChartCard
@@ -161,10 +179,10 @@ export function LineChartCard({ title, description, categoryLabel = "Date", cate
       legend={series.map((s, i) => ({ name: s.name, color: seriesColor(s.colorIndex ?? i), shape: "line" as const }))}
       table={{
         columns: [categoryLabel, ...series.map((s) => s.name)],
-        rows: categories.map((cat, c) => [cat, ...series.map((s) => valueFormat(s.values[c] ?? 0))]),
+        rows: categories.map((cat, c) => [cat, ...series.map((s) => s.values[c] == null ? "No observation" : valueFormat(s.values[c]))]),
       }}
     >
-      {(width) => <LineChart label={title} categories={categories} series={series} width={width} height={height} valueFormat={valueFormat} area={area} />}
+      {(width) => <LineChart label={title} categories={categories} series={series} width={width} height={height} valueFormat={valueFormat} tickFormat={tickFormat} area={area} />}
     </ChartCard>
   );
 }

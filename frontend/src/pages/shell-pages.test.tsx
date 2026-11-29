@@ -75,6 +75,7 @@ describe("Account, header and live updates", () => {
     expect(toastFor({ type: "booking.status", data: { status: "DECLINED" } })?.title).toBe("Your request was declined");
     expect(toastFor({ type: "booking.status", data: { status: "PENDING" } })).toBeNull();
     expect(toastFor({ type: "waitlist.offer" })?.title).toBe("Dates are available again");
+    expect(toastFor({ type: "waitlist.expired" })?.title).toBe("Your waitlist offer expired");
     expect(toastFor({ type: "message.new" })?.title).toBe("You have a new message");
     expect(toastFor({ type: "presence", data: { count: 3 } })).toBeNull();
     expect(toastFor(null)).toBeNull();

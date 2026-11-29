@@ -7,11 +7,12 @@ Run from the repo root:  .venv/bin/python -m pytest services/booking-service/tes
 from __future__ import annotations
 
 import time
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import jwt
 import pytest
+from api_contract import ApiError, ErrorCode
 from api_contract.conformance import compare_routes, load_endpoints
 from app.config import Settings
 from app.domain.worker import PropertyInfo
@@ -27,7 +28,7 @@ OTHER_GUEST = "guest-22222222-2222-4222-8222-222222222222"
 HOST = "host-33333333-3333-4333-8333-333333333333"
 OTHER_HOST = "host-44444444-4444-4444-8444-444444444444"
 PROPERTY = "property-abc123"
-TODAY = date.today()
+TODAY = datetime.now(UTC).date()
 
 
 class FakeDirectory:
@@ -98,8 +99,19 @@ def directory():
 
 
 @pytest.fixture
-def client(repo, directory):
-    app = create_booking_app(InMemoryIdempotencyRepository(), None, SETTINGS, repo, directory)
+def reviews():
+    class Reviews:
+        reviewed = set()
+
+        def reviewed_reservations(self, properties, trace_id=None):
+            return self.reviewed
+
+    return Reviews()
+
+
+@pytest.fixture
+def client(repo, directory, reviews):
+    app = create_booking_app(InMemoryIdempotencyRepository(), None, SETTINGS, repo, directory, reviews=reviews)
     return TestClient(app, raise_server_exceptions=False)
 
 
@@ -178,6 +190,27 @@ def test_a_finished_confirmed_stay_carries_a_review_prompt(client, repo):
         False,
         False,
     ]
+
+
+def test_reviewed_completed_stay_no_longer_invites_duplicate_review(client, repo, reviews):
+    add(repo, 1, status="CONFIRMED", check_in=TODAY - timedelta(days=2), check_out=TODAY)
+    reviews.reviewed = {"reservation-0001"}
+    result = post(client, "/bookings/byGuest", {"guest_id": GUEST})
+    assert result.status_code == 200
+    assert result.json()["data"][0]["review_prompt"] is False
+
+
+def test_only_eligible_history_requires_available_review_status(client, repo, reviews):
+    def unavailable(*_):
+        raise ApiError.unavailable(ErrorCode.DEPENDENCY_UNAVAILABLE, "Review status unavailable")
+
+    reviews.reviewed_reservations = unavailable
+    add(repo, 1, status="CONFIRMED")
+    assert post(client, "/bookings/byGuest", {"guest_id": GUEST}).status_code == 200
+    add(repo, 2, status="CONFIRMED", check_in=TODAY - timedelta(days=2), check_out=TODAY)
+    failure = post(client, "/bookings/byGuest", {"guest_id": GUEST})
+    assert failure.status_code == 503 and failure.json()["error"]["code"] == "DEPENDENCY_UNAVAILABLE"
+    assert post(client, "/bookings/get", {"reservation_id": "reservation-0002"}).status_code == 200
 
 
 def test_by_guest_pages(client, repo):

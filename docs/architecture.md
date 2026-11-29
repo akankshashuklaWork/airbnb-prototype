@@ -78,7 +78,7 @@ flowchart LR
 | **property-worker** | Outbox relay; cache invalidation safety net; rating updates | `property_db` | (relay publishes outbox) | `property.updated`, `availability.updated`, `review.created` | — | M2 |
 | **booking-service** (API) | `/bookings/*`, `/waitlist/*`; publish `booking.requested`; approve/decline/cancel transactions | MySQL `booking_db` | `booking.requested` (direct), `booking.approved/declined/cancelled` (outbox), `waitlist.joined` | — | property-service `/properties/availability`, `/properties/get` (internal token) | M3 (+M1 waitlist) |
 | **booking-worker** | Consume `booking.requested`; validate; idempotent write; instant-book; outbox relay; AI-approval replica | `booking_db` | `booking.pending/rejected/approved` (outbox) | `booking.requested`, `ai.results` (approval) | property-service `/properties/get`, `/properties/availability` | M3 |
-| **waitlist-worker** (E1) | On cancellation, offer to first waiter; expiry | `booking_db.waitlist_entries` | `waitlist.offered`, `waitlist.expired` | `booking.cancelled`, `waitlist.expired` | property-service QUERY | M1 |
+| **waitlist-worker** (E1) | Reconciles released stays, issues FIFO offers, expires holds | `booking_db.waitlist_entries` | `waitlist.offered`, `waitlist.expired` | `booking.cancelled`, `availability.updated`, `waitlist.expired` | property-service RESERVE/RELEASE | M1 |
 | **messaging-service** | Threads, messages | Mongo `threads`, `messages` | `message.sent` | — | user-service `/hosts/get`, `/guests/get` (validate participants) | M1 |
 | **review-service** | Reviews + host responses | Mongo `reviews`, `reservation_facts` | `review.created`, `review.responded` | `booking.approved`, `booking.cancelled` (via review-worker) | — | M1 |
 | **analytics-service** (API) | `/events/ingest`, dashboard queries, trace view | Mongo `event_log`, `step_log`, `property_features` (reads); Kafka admin API for lag | `property.viewed` | — | — | M1 + panel owners |
@@ -90,7 +90,7 @@ flowchart LR
 | **agent-chair** | Plan, collect opinions with deadlines, disagreement metric, challenges, vote count, decision rule, final result, availability re-check | Mongo `ai_plans`, `ai_tasks` (state) | `debate.round.1.challenge`, `ai.results.final` | `ai.requests`, `debate.round.0`, `debate.round.2` | property-service `/properties/availability` QUERY (tool call) | M4 |
 | **agent-explainer** | Plain-language explanation from evidence (LLM, template fallback) | — | `ai.results.explained` | `ai.results` | Ollama | M4 |
 | **ai-recorder** | Sole writer of `debate_messages` | Mongo `debate_messages` | — | all AI topics | — | M5 |
-| **realtime-gateway** | WebSocket push of booking/availability/message/waitlist events; presence (E3 counter) | Redis presence keys | — | booking.*, availability.updated, property.updated, message.sent, waitlist.offered | — | M3 |
+| **realtime-gateway** | WebSocket push of booking/availability/message/waitlist events; presence (E3 counter) | Redis presence keys | none | booking.*, availability.updated, property.updated, message.sent, waitlist.offered, waitlist.expired | none | M3 |
 | **frontend** | Guest/host UI, dashboards, debate view | — | — | — | all APIs, both WS | all (shell: M1) |
 
 **Error handling & recovery rules common to all services:** shared lib (`shared/`) provides structured logging with `trace_id`, error→HTTP mapping (1.1 of API spec), envelope validation, bounded retry, DLQ publisher, outbox relay, idempotency helpers and the `step_log` writer — so five people do not re-invent these five different ways.

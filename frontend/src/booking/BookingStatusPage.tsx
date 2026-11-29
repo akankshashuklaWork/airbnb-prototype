@@ -8,6 +8,8 @@ import { rejectionMessage, type ReservationStatus } from "../ui/StatusPill";
 import { formatDate, outcomeNote, readAttempt, saveAttempt, type Price, type Reservation } from "./booking";
 import { PriceBreakdown } from "./PriceSummary";
 import { postWithDeadline } from "./api";
+import { ReviewPanel } from "../reviews/ReviewPanel";
+import { utcToday } from "../reviews/data";
 
 const COPY: Record<ReservationStatus, [string, string]> = {
   PROCESSING: ["Checking your request", "We’re checking availability and the final price. This usually takes a few moments."],
@@ -25,7 +27,8 @@ function hasCompletePrice(price: Partial<Price> | undefined): price is Price {
 
 export function BookingStatusPage() {
   const { reservationId = "" } = useParams();
-  return <ReservationView key={reservationId} reservationId={reservationId} />;
+  const { session } = useAuth();
+  return <ReservationView key={`${session?.user.id}:${reservationId}`} reservationId={reservationId} />;
 }
 
 function ReservationView({ reservationId }: { reservationId: string }) {
@@ -65,7 +68,8 @@ function ReservationView({ reservationId }: { reservationId: string }) {
   const status = reservation?.status ?? "PROCESSING";
   // An instant-book listing is confirmed by the worker itself: its first history row is CONFIRMED with reason INSTANT_BOOK.
   const instant = reservation?.history?.some(item => item.to_status === "CONFIRMED" && item.reason === "INSTANT_BOOK");
-  const [title, description] = status === "CONFIRMED" && instant ? [COPY.CONFIRMED[0], "This stay confirms right away, so no host approval was needed. You’re all set for your trip."] : COPY[status];
+  const completed = reservation?.status === "CONFIRMED" && reservation.check_out <= utcToday();
+  const [title, description] = completed ? ["Your stay is complete", "Keep your trip details here and share your experience with other guests."] : status === "CONFIRMED" && instant ? [COPY.CONFIRMED[0], "This stay confirms right away, so no host approval was needed. You’re all set for your trip."] : COPY[status];
   const reason = reservation?.history?.slice().reverse().find(item => item.to_status === "REJECTED")?.reason;
   const price = reservation?.price_breakdown;
   const note = reservation ? outcomeNote(reservation) : null;
@@ -93,6 +97,7 @@ function ReservationView({ reservationId }: { reservationId: string }) {
       </dl></div>
       {hasCompletePrice(price) && <div><h2 className="mb-4 text-h3 font-semibold">Final price</h2><PriceBreakdown price={price} /></div>}
     </div>}
+    {reservation && (reservation.status === "CONFIRMED" || reservation.status === "CANCELLED") && reservation.check_out <= utcToday() && <ReviewPanel reservation={reservation} />}
     <p className="my-6 break-all text-small text-ink-2">Reservation reference: {reservationId}</p>
     <div className="flex flex-wrap items-center gap-3">
       {!error && <Button variant="secondary" onClick={() => setRetry(n => n + 1)}>Refresh status</Button>}

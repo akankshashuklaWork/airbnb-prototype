@@ -1,0 +1,9 @@
+# US-46 guest dashboard browser check, real Chrome (headless) against the Vite dev server of this branch, API responses mocked by the script (not a backend integration test)
+# date: 2026-11-29T08:58:58Z  command: BASE_URL=http://127.0.0.1:5277 node e2e/dashboard.e2e.mjs
+ok dashboard-desktop: no overflow or accessibility violations
+ok dashboard-tablet: no overflow or accessibility violations
+ok dashboard-mobile: no overflow or accessibility violations
+ok dashboard-empty-mobile: no overflow or accessibility violations
+ok dashboard-partial-error: no overflow or accessibility violations
+ok keyboard section links, independent pagination, retry, host guard and zero runtime errors
+# the script ends with the 'ok keyboard section links...' line only if every assertion passed (it throws otherwise); axe-core 'main' scan includes colour contrast
