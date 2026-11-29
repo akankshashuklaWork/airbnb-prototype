@@ -537,9 +537,10 @@ db.createCollection('feedback');              // R-7.5.4 feedback history
 db.feedback.createIndex({ trace_id: 1 });
 db.feedback.createIndex({ decision: 1, created_datetime: -1 });
 
-db.createCollection('agent_versions');        // matcher-v1, matcher-v2, … with weights + status (ACTIVE/CANDIDATE/REJECTED/ROLLED_BACK)
+db.createCollection('agent_versions');
 db.agent_versions.createIndex({ version_id: 1 }, { unique: true });
 db.agent_versions.createIndex({ agent: 1, status: 1 });
+db.agent_versions.createIndex({ agent: 1 }, { unique: true, partialFilterExpression: { status: 'ACTIVE' } });
 
 db.createCollection('eval_requests');         // 50 benchmark requests (+ labels A, B, adjudicated)
 db.eval_requests.createIndex({ request_id: 1 }, { unique: true });
