@@ -2,6 +2,7 @@ import { Heart, MapPin, Share2, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { ViewerCount } from "../presence/ViewerCount";
 import { postWithDeadline } from "../booking/api";
 import { today, validateTrip, type BookingRequest } from "../booking/booking";
 import { ApiError, post } from "../lib/api";
@@ -298,6 +299,7 @@ export function PropertyDetailPage() {
             <Rating value={property.rating} count={property.review_count} />
             <span className="inline-flex items-center gap-1"><MapPin className="size-4" aria-hidden="true" />{property.city}, {property.state}</span>
           </div>
+          <ViewerCount propertyId={property.property_id} />
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="secondary" disabled={saving} aria-pressed={saved} aria-label={saved ? "Remove stay from saved" : "Save stay"} onClick={save}>
