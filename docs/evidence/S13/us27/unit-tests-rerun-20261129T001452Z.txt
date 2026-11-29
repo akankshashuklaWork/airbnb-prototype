@@ -1,0 +1,54 @@
+# US-27 risk agent (PR #99): ai-service tests and the seed script on feature/us27-risk-analysis merged with main, plus the review fixes (base commit a5faa98)
+# Run: 20261129T001452Z  Python 3.12.13  machine: Darwin arm64  MongoDB: local docker rental-mongo :27017 (tests use their own databases; the seed demo below uses a throwaway database that is dropped afterwards)
+# NOT run: the risk agent as a real process against Kafka (CI runs the Kafka tests); no real feature pipeline exists, the features are synthetic.
+
+$ ruff check services/ai-service
+All checks passed!
+
+$ pytest services/ai-service/tests/test_risk_agent.py services/ai-service/tests/test_risk_seed.py -v
+test_risk_agent.py::test_host_and_review_thresholds_flag_only_the_triggered_signal[feature_overrides0-repeated_host_cancellations] PASSED [  3%]
+test_risk_agent.py::test_host_and_review_thresholds_flag_only_the_triggered_signal[feature_overrides1-cleanliness_complaints] PASSED [  6%]
+test_risk_agent.py::test_host_and_review_thresholds_flag_only_the_triggered_signal[feature_overrides2-unresponsive_host] PASSED [ 10%]
+test_risk_agent.py::test_host_and_review_thresholds_flag_only_the_triggered_signal[feature_overrides3-unresponsive_host] PASSED [ 13%]
+test_risk_agent.py::test_host_and_review_values_below_or_at_threshold_are_not_flagged[feature_overrides0-repeated_host_cancellations] PASSED [ 16%]
+test_risk_agent.py::test_host_and_review_values_below_or_at_threshold_are_not_flagged[feature_overrides1-cleanliness_complaints] PASSED [ 20%]
+test_risk_agent.py::test_host_and_review_values_below_or_at_threshold_are_not_flagged[feature_overrides2-unresponsive_host] PASSED [ 23%]
+test_risk_agent.py::test_host_and_review_values_below_or_at_threshold_are_not_flagged[feature_overrides3-unresponsive_host] PASSED [ 26%]
+test_risk_agent.py::test_cleanliness_and_cancellation_rates_need_five_observations PASSED [ 30%]
+test_risk_agent.py::test_missing_requested_amenities_are_flagged_and_present_amenities_are_clear PASSED [ 33%]
+test_risk_agent.py::test_unusual_price_uses_strict_half_to_double_pool_median[prices0-property-3-True] PASSED [ 36%]
+test_risk_agent.py::test_unusual_price_uses_strict_half_to_double_pool_median[prices1-property-3-False] PASSED [ 40%]
+test_risk_agent.py::test_unusual_price_uses_strict_half_to_double_pool_median[prices2-property-3-True] PASSED [ 43%]
+test_risk_agent.py::test_risk_ranking_is_deterministic_scored_with_equal_factors_and_contains_signal_evidence PASSED [ 46%]
+test_risk_agent.py::test_empty_pool_does_not_read_features_or_publish_an_opinion PASSED [ 50%]
+test_risk_agent.py::test_missing_or_invalid_feature_data_fails_explicitly[features0-missing for properties] PASSED [ 53%]
+test_risk_agent.py::test_missing_or_invalid_feature_data_fails_explicitly[features1-host_cancel_rate] PASSED [ 56%]
+test_risk_agent.py::test_missing_or_invalid_feature_data_fails_explicitly[features2-host_cancel_rate] PASSED [ 60%]
+test_risk_agent.py::test_missing_or_invalid_feature_data_fails_explicitly[features3-response_rate] PASSED [ 63%]
+test_risk_agent.py::test_missing_or_invalid_feature_data_fails_explicitly[features4-host_stay_count] PASSED [ 66%]
+test_risk_agent.py::test_missing_or_invalid_feature_data_fails_explicitly[features5-different host] PASSED [ 70%]
+test_risk_agent.py::test_risk_agent_reads_the_feature_store_and_never_subscribes_to_peer_opinions PASSED [ 73%]
+test_risk_agent.py::test_harness_publishes_a_valid_risk_opinion PASSED [ 76%]
+test_risk_agent.py::test_the_reflection_check_is_computed_and_notices_flags_that_do_not_match_the_signals PASSED [ 80%]
+test_risk_seed.py::test_the_same_property_always_gets_the_same_features_and_they_say_they_are_synthetic PASSED [ 83%]
+test_risk_seed.py::test_seeded_features_are_valid_for_the_agent_and_exercise_every_status PASSED [ 86%]
+test_risk_seed.py::test_seeding_a_pool_writes_one_document_per_property_and_is_repeatable PASSED [ 90%]
+test_risk_seed.py::test_dry_run_writes_nothing_and_real_data_is_never_overwritten PASSED [ 93%]
+test_risk_seed.py::test_a_missing_pool_or_a_property_without_a_host_is_refused PASSED [ 96%]
+test_risk_seed.py::test_seed_then_the_real_mongo_reader_then_the_agent_gives_an_opinion_the_harness_accepts PASSED [100%]
+============================== 30 passed in 0.20s ==============================
+
+$ pytest services/ai-service -q (whole service suite)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+277 passed, 1 warning in 12.22s
+
+# The seed script as a real process against a throwaway database (risk_seed_demo_20261129T001452Z)
+inserted a pool of 8 properties
+$ python -m app.agents.seed_features pool-demo --dry-run
+would write 8 synthetic feature document(s) for pool pool-demo
+$ python -m app.agents.seed_features pool-demo
+wrote 8 synthetic feature document(s) for pool pool-demo
+documents in property_features: 8 | sources: ['synthetic-seed']
+one document: {'property_id': 'property-3', 'cleanliness_complaint_rate': 0.0829, 'cleanliness_review_count': 33, 'host_cancel_rate': 0.0005, 'host_id': 'host-0', 'host_stay_count': 15, 'response_rate': 99.78, 'response_time': 221, 'source': 'synthetic-seed'}
+dropped risk_seed_demo_20261129T001452Z
