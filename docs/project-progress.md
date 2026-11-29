@@ -166,7 +166,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 | Extension | Owner | Status | Test | Evidence |
 |---|---|---|---|---|
 | E1 Waitlist with Auto-Offer | P1 | ⬜ | — | — |
-| E2 "Why Not This Property?" | P4 | ⬜ | — | — |
+| E2 "Why Not This Property?" | P4 | Done (US-32, backend and check script; no UI panel): `GET /ai/tasks/{task_id}/why-not/{property_id}` explains a property that was not recommended from the stored debate (factor deltas against the recommendation, filtered or unavailable reasons, listings the search left out) and finds the single change that would make it rank first by re-running the agents' scoring | `tests/test_why_not*.py`, `tests/test_property_lookup.py`; `python -m app.harness.why_not_check --limit 10` on stored debates: 10 of 10 runner-ups with deltas equal to the stored scores and recomputed scores equal to the stored ones, 8 of 8 flipping changes confirmed by an independent re-run (60 of 60 and 41 of 41 over every decided task) | `docs/evidence/E2/us32/` |
 | E3 Live Viewer Presence | P2 | ⬜ | — | — |
 
 ## Mandatory core challenges (R-13.14b)
