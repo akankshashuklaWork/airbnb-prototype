@@ -1,0 +1,84 @@
+# US-50 recommendation decision card (PR #97), feature/us50-recommendation-card merged with main (base commit ca8414c) plus the review fixes
+# Run: 20261128T235521Z  node v26.3.0  machine: Darwin arm64
+
+$ npx tsc --noEmit -p .
+tsc exit code: 0
+
+$ npx vitest run src/assistant src/lib --reporter=verbose
+ ✓ src/lib/debate.test.ts > buildDebate > shows every part of a whole debate 2ms
+ ✓ src/lib/debate.test.ts > buildDebate > retains parser warnings from the stream 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > marks agents by what they sent, and a missing agent in the final result as timed out 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > recognizes missing agents in the API contract object shape 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > keeps challenged agents processing until all of their challenge responses arrive 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > closes challenged agents as timed out or failed when the task ends 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > an agent that has said nothing is waiting 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > a timed-out or failed task shows its silent agents that way, and keeps those that answered 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > goes by when things were sent, not the order they arrived in 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > drops a message it already holds (a reconnect replays everything) and shows each once 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > ignores messages it does not know and survives missing fields 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > keeps only valid matcher ranking scores for recommendation comparison 0ms
+ ✓ src/lib/debate.test.ts > buildDebate > keeps the guest's decision when there is one 0ms
+ ✓ src/lib/api.test.ts > api client > sends JSON, the bearer token and the idempotency key, and returns data + trace id + page 3ms
+ ✓ src/lib/api.test.ts > api client > turns an error envelope into an ApiError with code, message and trace id 1ms
+ ✓ src/lib/api.test.ts > api client > calls onUnauthorized on a 401, except for the login route itself 1ms
+ ✓ src/lib/api.test.ts > api client > reports an unreachable server as NETWORK_ERROR, and a non-JSON failure by its status 0ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > subscribes to every channel when it opens and delivers parsed messages 9ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > reconnects with backoff, resubscribes and calls onReconnect 2ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > says 'unavailable' when the gateway was never reachable, and keeps retrying quietly 1ms
+ ✓ src/lib/useWebSocket.test.tsx > useWebSocket > stays idle when signed out (url null) and closes on unmount 1ms
+ ✓ src/lib/ai.test.tsx > useDebateStream > connects to the task's stream with the token, then shows what arrives, once 9ms
+ ✓ src/lib/ai.test.tsx > useDebateStream > reconnects after a drop, waits longer while it cannot connect, and shows nothing twice when the server replays 3ms
+ ✓ src/lib/ai.test.tsx > useDebateStream > close code 4401 is final: it says why and does not retry 1ms
+ ✓ src/lib/ai.test.tsx > useDebateStream > close code 4404 is final: it says why and does not retry 1ms
+ ✓ src/lib/ai.test.tsx > useDebateStream > closes the socket and stops retrying when the screen goes away 1ms
+ ✓ src/lib/ai.test.tsx > useDebateStream > does nothing without a task or a token 1ms
+ ✓ src/lib/ai.test.tsx > submitRequest > posts the trimmed question with an idempotency key and returns the task 2ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows what was understood as chips, skipping empty and nested values 28ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows parser warnings so the guest can complete missing requirements 1ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > lists all six agents with a word for their state, not colour alone 5ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows opinions, challenges with their answers, and votes in plain words 3ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > says nothing yet in each round before anything arrived 2ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows the verdict with its reasons, dissent and limits, and keeps the generated explanation apart from measured evidence 5ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > says so when there is nothing to recommend, and what the guest decided 3ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows no raw codes anywhere and has no accessibility violations 46ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > turns whatever a list item is into words 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > is silent for the first screen and for nothing new 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > says one short sentence for each real change 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > turns a long replay into one sentence instead of reading everything aloud 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > names an agent that timed out or failed 0ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > shows candidate scores, the auditor result, evidence separately from explanation, and accessible actions 61ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > records approval with an idempotency key and shows the streamed confirmation 21ms
+ ✓ src/assistant/assistant.test.tsx > request form > asks for a little more text before sending anything 33ms
+ ✓ src/assistant/assistant.test.tsx > request form > sends the question and goes to the live page of the new task 65ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > requires a rejection category and written reason before submitting 92ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > submits edited text and includes an optional edit reason only when provided 66ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > retries an uncertain submission with the exact same body and key 19ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > does not offer decisions for no-match results or tasks outside approval 3ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > explains storage failure and sends no decision when safe retry cannot be saved 10ms
+ ✓ src/assistant/assistant.test.tsx > request form > shows the service's own message when it refuses, and lets the guest try again 61ms
+ ✓ src/assistant/assistant.test.tsx > live task page > starts with the agents waiting and fills in as the stream delivers, saying in words where things stand 39ms
+ ✓ src/assistant/assistant.test.tsx > live task page > announces a change through the page's single status line, and nowhere else 10ms
+ ✓ src/assistant/assistant.test.tsx > live task page > tells the guest when the connection drops, and that nothing will be missed 6ms
+ ✓ src/assistant/assistant.test.tsx > live task page > close code 4404 shows its own page 5ms
+ ✓ src/assistant/assistant.test.tsx > live task page > close code 4401 shows its own page 6ms
+ ✓ src/assistant/assistant.test.tsx > live task page > is for guests: a host gets the guest-only page and no connection is made 2ms
+ Test Files  6 passed (6)
+      Tests  57 passed (57)
+
+$ npx vitest run (whole suite)
+      Tests  312 passed (312)
+   Start at  15:55:23
+   Duration  4.28s (tests 47%, environment 25%, import 20%, setup 4%, transform 3%)
+
+Environment  jsdom was created 25 times · 8.12s total, 25% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+$ npm run build
+build exit code: 0
+dist/assets/inter-latin-ext-600-normal-CIVaiw4L.woff       48.66 kB
+dist/assets/index-BTBgPYld.css                             44.52 kB │ gzip:   8.84 kB
+dist/assets/index-NIw5FGwv.js                             463.16 kB │ gzip: 139.30 kB
+
+✓ built in 119ms

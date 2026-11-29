@@ -1,11 +1,11 @@
-# US-13 availability ledger — double-booking proof against a REAL MySQL (core challenge #1, REQ-PROP-03/04)
-# Run: 2026-11-17T23:41:23Z  MySQL: 8.0.46-0ubuntu0.24.04.5  schema: property_db/V001__init.sql as committed; user property_svc (DML only)
-# Environment: Claude's Linux workspace, native mysqld on 127.0.0.1:3307. Each request runs on its own thread + MySQL connection.
+# US-13 availability ledger — double-booking proof against a REAL MySQL (core challenge #1, REQ-PROP-03/04). Re-run on main 20261128T192245Z; replaces us13-availability-mysql-20261117T234123Z.txt
+# Run: 2026-11-28T19:23:21Z  MySQL: 8.0.46-0ubuntu0.24.04.5  schema: property_db/V001__init.sql as committed; user property_svc (DML only)
+# Environment: Linux test machine, native mysqld on 127.0.0.1:3307. Each request runs on its own thread + MySQL connection.
 # Command: python -m pytest services/property-service/tests/test_availability_mysql.py -v
 
 ============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/claude/venv/bin/python
-rootdir: /home/claude/repo
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /opt/venv/bin/python
+rootdir: /srv/airbnb-prototype
 configfile: pyproject.toml
 plugins: anyio-4.16.0
 collecting ... collected 7 items
@@ -19,27 +19,9 @@ services/property-service/tests/test_availability_mysql.py::test_release_frees_n
 services/property-service/tests/test_availability_mysql.py::test_version_equals_number_of_events PASSED [100%]
 
 =============================== warnings summary ===============================
-../venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+../../opt/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /opt/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-========================= 7 passed, 1 warning in 5.81s =========================
-
-# The same race tests repeated 5 more times:
-7 passed, 1 warning in 5.97s
-7 passed, 1 warning in 6.01s
-7 passed, 1 warning in 6.12s
-7 passed, 1 warning in 6.22s
-7 passed, 1 warning in 5.93s
-
-# Database-wide checks after all runs (independent SQL):
-# 1) A night held by two blocks (must be 0; the primary key makes it impossible):
-0
-# 2) Nights whose block is not ACTIVE (must be 0: RELEASE/UNBLOCK delete their nights):
-0
-# 3) Listings whose availability_version differs from their availability.updated outbox rows (must be 0):
-0
-# Listings / blocks / held nights checked:
-376	383	723
-
-# Full property-service suite on the same database:
-115 passed, 1 warning in 19.26s
+========================= 7 passed, 1 warning in 7.54s =========================

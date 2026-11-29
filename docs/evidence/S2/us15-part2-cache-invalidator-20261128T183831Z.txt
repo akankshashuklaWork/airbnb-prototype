@@ -1,0 +1,31 @@
+# US-15 part 2 — property-cache-invalidator worker: the ADR-006 safety net (property.updated / availability.updated -> INCR namespaces)
+# Run: 2026-11-28T18:38:31Z  MySQL: 8.0.46-0ubuntu0.24.04.5  Redis: redis_version:7.0.15
+# Environment: Linux test machine, native mysqld 127.0.0.1:3307 + redis-server 127.0.0.1:6380 (not docker compose; same ports,
+#   schema and DB user). No Kafka broker here: test_invalidator_with_real_kafka is SKIPPED; CI's integration job runs it.
+# Base: main at f6296d3 (US-15 part 1 merged, with Akanksha's follow-up 5bba7b1).
+
+## python -m pytest tests/integration/test_cache_invalidator.py -v
+tests/integration/test_cache_invalidator.py::test_property_updated_makes_that_citys_old_entries_unreachable_and_keeps_other_cities PASSED [ 14%]
+tests/integration/test_cache_invalidator.py::test_a_listing_moved_to_another_city_invalidates_both PASSED [ 28%]
+tests/integration/test_cache_invalidator.py::test_availability_updated_invalidates_the_city PASSED [ 42%]
+tests/integration/test_cache_invalidator.py::test_a_duplicate_delivery_is_harmless PASSED [ 57%]
+tests/integration/test_cache_invalidator.py::test_redis_down_retries_then_dead_letters_instead_of_dropping_the_event PASSED [ 71%]
+tests/integration/test_cache_invalidator.py::test_safety_net_fixes_a_cache_that_missed_its_invalidation PASSED [ 85%]
+tests/integration/test_cache_invalidator.py::test_invalidator_with_real_kafka SKIPPED [100%]
+SKIPPED [1] tests/integration/test_cache_invalidator.py:179: set RUN_INTEGRATION=1 with the compose stack running
+========================= 6 passed, 1 skipped in 0.86s =========================
+
+## Do the tests catch a broken worker? (one thing broken on purpose per run, then restored)
+- old city ignored on a move:   1 failed, 5 passed, 1 skipped in 0.87s
+- Redis failure swallowed:      1 failed, 5 passed, 1 skipped in 0.97s
+- no INCR at all:               5 failed, 1 passed, 1 skipped in 1.03s
+- restored worker:              6 passed, 1 skipped in 0.81s
+
+## Startup without Kafka (timeout 4 s): the worker stays up and waits for the broker (exit 124 = still running)
+exit=124
+
+## Part 1 still green on the same database
+- services/property-service/tests: 154 passed, 1 warning in 32.07s
+- tests/integration (search cache + invalidator): 9 passed, 1 skipped in 33.94s
+- bash -n scripts/run_services.sh: ok
+- ruff check .: All checks passed!
