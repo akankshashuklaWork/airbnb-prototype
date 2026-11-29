@@ -1,0 +1,13 @@
+# The first real model text for US-29 and why the validator rejected it (copied from the terminal, 2026-11-29; qwen3:8b, temperature 0, the first prompt)
+Output of OllamaExplanationWriter.write(facts) for the facts of task task-12c2736d (12 facts):
+
+The “E2E loft” in San Jose was recommended due to its cost ($120 per night, within your $200 budget) and capacity for up to 4 guests, making it a practical choice for your group. It ranked second among 10 options with a score of 0.35 from the matcher agent, though the value agent didn’t prioritize it. However, the high risk score of 0.8 from the risk agent highlights concerns, and the overall confidence in the recommendation is moderate (0.55). The strict majority of votes (2 out of 2 non-abstaining votes) selected it over the cheaper runner-up, “IT loft,” despite its lower price. Remaining risks include missing requested amenities like a kitchen and wifi, which could affect your stay’s comfort and functionality.
+
+check_grounded problems:
+ - the property name “IT loft,” is not in any evidence fact        (the comma inside the closing quote; the checker now ignores that)
+ - this sentence is not backed by the facts: The “E2E loft” in San Jose was recommended due to its cost ($120 per night, with...
+ - this sentence is not backed by the facts: It ranked second among 10 options with a score of 0.35 from the matcher agent, t...
+ - this sentence is not backed by the facts: However, the high risk score of 0.8 from the risk agent highlights concerns, and...
+ - this sentence is not backed by the facts: Remaining risks include missing requested amenities like a kitchen and wifi, whi...
+
+Every number in that text was correct. What was wrong was interpretation the facts do not contain: "high risk score of 0.8" reads the risk agent's 0.8 (a safety score) as a high risk; "practical choice for your group", "comfort and functionality" are filler; "over the cheaper runner-up ... despite its lower price" misreads the votes. A number check alone would have let all of that through; the sentence check is what stopped it. In the live run the template text was published instead.
