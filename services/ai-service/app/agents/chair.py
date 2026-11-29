@@ -161,6 +161,68 @@ class ChairAgent:
         return set(property_ids)
 
     @staticmethod
+    def _audit_context(pool: dict[str, Any]) -> dict[str, Any]:
+        pool_id = pool.get("pool_id")
+        requirements = pool.get("requirements")
+        properties = pool.get("properties")
+        if (
+            not isinstance(pool_id, str)
+            or not pool_id
+            or not isinstance(requirements, dict)
+            or not isinstance(properties, list)
+        ):
+            raise PermanentError("property pool cannot provide fairness audit context")
+        facts = []
+        for item in properties:
+            if not isinstance(item, dict):
+                raise PermanentError("property pool contains an invalid fairness candidate")
+            property_id = item.get("property_id")
+            city, property_type = item.get("city"), item.get("property_type")
+            price, capacity = item.get("nightly_price"), item.get("capacity")
+            rating, review_count = item.get("rating"), item.get("review_count")
+            amenities = item.get("amenities")
+            if (
+                not isinstance(property_id, str)
+                or not property_id
+                or not isinstance(city, str)
+                or not city.strip()
+                or not isinstance(property_type, str)
+                or not property_type.strip()
+                or not isinstance(price, int | float)
+                or isinstance(price, bool)
+                or not isfinite(float(price))
+                or price <= 0
+                or not isinstance(capacity, int)
+                or isinstance(capacity, bool)
+                or capacity < 1
+                or not isinstance(rating, int | float)
+                or isinstance(rating, bool)
+                or not isfinite(float(rating))
+                or not 0 <= rating <= 5
+                or not isinstance(review_count, int)
+                or isinstance(review_count, bool)
+                or review_count < 0
+                or not isinstance(amenities, list)
+                or any(not isinstance(amenity, str) or not amenity for amenity in amenities)
+            ):
+                raise PermanentError(f"property {property_id!r} has invalid fairness facts")
+            facts.append({
+                "property_id": property_id,
+                "city": city,
+                "property_type": property_type,
+                "nightly_price": float(price),
+                "capacity": capacity,
+                "rating": float(rating),
+                "review_count": review_count,
+                "amenities": sorted(set(amenities)),
+            })
+        return {
+            "pool_id": pool_id,
+            "requirements": requirements,
+            "properties": facts,
+        }
+
+    @staticmethod
     def _validate_agent_message(envelope: dict[str, Any], task: dict[str, Any], pool_ids: set[str]) -> None:
         agent = envelope["payload"].get("agent")
         if agent not in VOTING_AGENTS:
@@ -259,7 +321,11 @@ class ChairAgent:
         refs = {agent: row["message_id"] for agent, row in chair["opinions"].items()}
         ActionGuard(self.name).check("read_debate_messages")
         self.evidence.get_messages(task["task_id"], task["trace_id"], list(refs.values()))
-        challenge_payloads = build_challenges(task["task_id"], opinions, refs, now)
+        pool = self.pools.get(chair["pool_id"])
+        if pool is None:
+            raise TransientError("property pool is not persisted")
+        audit_context = self._audit_context(pool)
+        challenge_payloads = build_challenges(task["task_id"], opinions, refs, now, audit_context)
         if not isinstance(challenge_payloads, list) or any(
             not isinstance(payload, dict) for payload in challenge_payloads
         ):
@@ -291,12 +357,11 @@ class ChairAgent:
                 or set(evidence_refs) != set(refs.values())
                 or not isinstance(payload.get("question"), str)
                 or not payload["question"].strip()
+                or payload.get("to_agent") == "auditor"
+                and not isinstance(payload.get("audit_context"), dict)
             ):
                 raise PermanentError("challenge builder returned an invalid challenge payload")
         outputs = [Output("debate.round.1.challenge", payload) for payload in challenge_payloads]
-        pool = self.pools.get(chair["pool_id"])
-        if pool is None:
-            raise TransientError("property pool is not persisted")
         for output in outputs:
             self._validate_output(task, output, self._pool_ids(pool))
         missing = sorted(ANALYSIS_AGENTS.difference(opinions))

@@ -11,6 +11,8 @@ from typing import Any
 
 from event_contracts import EnvelopeError, get_registry, validate_envelope
 
+from ..agents.grounding import check_facts, check_grounded
+
 
 class InvalidOutput(Exception):
     def __init__(self, violations: list[tuple[str, str]]):
@@ -125,5 +127,15 @@ def check_output(envelope: dict[str, Any], *, task: dict[str, Any], pool_ids: se
                     known(pid, "available property")
             if task.get("pool_id") and inputs.get("pool_id") != task["pool_id"]:
                 bad.append(("POOL_MISMATCH", "decision_inputs.pool_id is not this task's pool"))
+    elif et == "ai.results.explained":
+        method = p["generated_by"].get("method") if isinstance(p["generated_by"], dict) else None
+        if method not in ("llm", "template"):
+            bad.append(("GENERATED_BY", "generated_by.method must be llm or template"))
+        elif method == "llm" and _blank(p["generated_by"].get("model")):
+            bad.append(("GENERATED_BY", "an llm explanation must name its model"))
+        shape = check_facts(p["evidence_facts"])
+        bad.extend(("EVIDENCE_FACTS", problem) for problem in shape)
+        if not shape:
+            bad.extend(("UNGROUNDED", problem) for problem in check_grounded(p["explanation_text"], p["evidence_facts"]))
     if bad:
         raise InvalidOutput(bad)

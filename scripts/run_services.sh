@@ -7,7 +7,7 @@
 #                                     availability.updated: without it nothing live about nights ever reaches Kafka),
 #                                     property-rating-updater, review-reservation-facts,
 #                                     cache-invalidator (search-cache safety net, US-15), user-counter (saved count, US-06),
-#                                     AI parser/matcher/value/risk/auditor/chair workers, recorder and watchdog
+#                                     AI parser/matcher/value/risk/auditor/chair/explainer workers, recorder and watchdog
 #                                     (safe to run twice: running ones are kept)
 #   scripts/run_services.sh status    which are running
 #   scripts/run_services.sh logs [x]  follow every log (or just service x)
@@ -68,6 +68,7 @@ agent-value|services/ai-service|-m app.agents.run_value|-
 agent-risk|services/ai-service|-m app.agents.run_risk|-
 agent-auditor|services/ai-service|-m app.agents.run_auditor|-
 agent-chair|services/ai-service|-m app.agents.run_chair|-
+agent-explainer|services/ai-service|-m app.agents.run_explainer|-
 "
 
 each() { echo "$SERVICES" | grep -v '^$'; }

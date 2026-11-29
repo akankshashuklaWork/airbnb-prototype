@@ -192,6 +192,7 @@ debate.round.1.challenge:
   consolidated_ranking: arr
   evidence_refs: arr
   respond_by: ts
+  audit_context: obj?
 
 debate.round.2.response:
   task_id: str
