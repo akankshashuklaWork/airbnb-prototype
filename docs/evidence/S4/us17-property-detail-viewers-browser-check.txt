@@ -1,0 +1,28 @@
+# Notes: presence.e2e.mjs now has 4 captures (booking and property-detail, desktop and mobile); the reviews script is rerun because #113 put reviews on the same page. Neither script talks to a real gateway: the unit and gateway tests (`services/realtime-gateway/tests`) cover distinct-guest counting, and no real two-tab browser run was repeated by the reviewer.
+# US-17 viewer count on the property-detail page (#114): real Chrome (headless), this branch's Vite server, gateway and API mocked by the script (not a backend integration test); axe-core includes colour contrast
+# date: 2026-11-29T22:55:17Z; merged tree includes #113 (reviews on the same page)
+## BASE_URL=http://127.0.0.1:5277 node e2e/presence.e2e.mjs
+ok booking-viewers-desktop: controlled data; no overflow or accessibility violations
+ok property-viewers-desktop: controlled data; no overflow or accessibility violations
+ok booking-viewers-mobile: controlled data; no overflow or accessibility violations
+ok property-viewers-mobile: controlled data; no overflow or accessibility violations
+## BASE_URL=http://127.0.0.1:5277 node e2e/reviews.e2e.mjs
+ok reviews-rating-validation-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-text-validation-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-failed-input-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-saved-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-public-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-reply-validation-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-host-form-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-host-replied-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-property-detail-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-pagination-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-last-page-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-error-mobile: controlled test data; no overflow or accessibility violations
+ok reviews-empty-mobile: controlled test data; no overflow or accessibility violations
+ok review entry points, persisted create/reply, failure retention, duplicate recovery, paging, keyboard and owner guards; controlled fixtures only
+## #114 frontend suite + tsc + build on the merged tree (incl. #113); 2026-11-29T22:54:48Z
+ Test Files  32 passed (32)
+      Tests  354 passed (354)
+tsc exit=0
+✓ built in 136ms
