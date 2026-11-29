@@ -1,0 +1,7 @@
+# US-39 (#121) rerun by the reviewer after merging main (incl. #111 to #120); date 20261129T234614Z
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+first run, started seconds after the stack was stopped: 1 failed, 492 passed. The failing test was not captured. It is most likely tests/test_requests_real.py, which reads the shared ai.requests topic and is known to fail while agents are running or just stopped (see the US-31 PR); this was not confirmed.
+three further runs with nothing running: 493 passed, 493 passed, 493 passed (each about 15 s, real MongoDB, nothing skipped)
+All checks passed!
+real runs (AI_FAULT_INJECTION=1 scripts/run_services.sh up from the merged tree; every agent a separate process): python -m app.harness.fault_check -> reviewer-fault-check-*.json: baseline CONSENSUS in 0.171 s, invalid:matcher PARTIAL in 15.245 s (missing matcher, harness INVALID_OUTPUT), delay:risk:30 PARTIAL in 15.124 s (missing risk, harness LATE_DROPPED), all 3 scenarios passed
+python -m app.harness.debate_check run --debates 3 --rounds 2 --contamination -> reviewer-us31-regression-*.json: 6 of 6 isolated, 6 of 6 replays equal, forged vote detected
