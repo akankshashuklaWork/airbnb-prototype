@@ -96,10 +96,10 @@ class ListingService:
         mine = self.repo.saved_among(actor.sub, [r["property_id"] for r in rows])
         return [{**r, "saved": r["property_id"] in mine} for r in rows]
 
-    @staticmethod
-    def _meta(cache: str, started: float) -> dict[str, Any]:
+    def _meta(self, cache: str, started: float) -> dict[str, Any]:
+        mysql = getattr(self.repo, "search_strategy", "mysql_indexed")  # mysql_no_index only in the US-16 benchmark mode
         return {"cache": cache, "took_ms": round((time.perf_counter() - started) * 1000, 1),
-                "strategy": "mysql_indexed" if cache == "BYPASS" else "cached"}
+                "strategy": mysql if cache == "BYPASS" else "cached"}
 
     def facets(self, req: FacetsRequest) -> dict[str, Any]:
         """Public. The guest's typed text narrows the lists; the amenity vocabulary is always the whole one."""

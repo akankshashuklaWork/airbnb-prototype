@@ -60,11 +60,13 @@ def validate_response(status: int, payload: dict, header: str, mode: str, expect
     cache, strategy = meta.get("cache"), meta.get("strategy")
     if cache not in {"HIT", "MISS", "BYPASS"} or header != cache:
         raise BenchmarkError("cache metadata missing or X-Cache disagrees")
-    allowed = {"HIT": {"cached"}, "MISS": {"cached", "mysql_indexed"}, "BYPASS": {"mysql_indexed"}}
+    allowed = {"HIT": {"cached"}, "MISS": {"cached", "mysql_indexed"}, "BYPASS": {"mysql_indexed", "mysql_no_index"}}
     if strategy not in allowed[cache]:
         raise BenchmarkError("cache strategy disagrees")
-    if mode == "uncached" and cache != "BYPASS":
-        raise BenchmarkError("uncached endpoint did not prove BYPASS")
+    if mode == "uncached" and (cache, strategy) != ("BYPASS", "mysql_indexed"):
+        raise BenchmarkError("uncached endpoint did not prove BYPASS/mysql_indexed")
+    if mode == "noindex" and (cache, strategy) != ("BYPASS", "mysql_no_index"):
+        raise BenchmarkError("no-index endpoint did not prove BYPASS/mysql_no_index (start it with SEARCH_IGNORE_INDEXES=1)")
     if mode == "cached" and cache == "BYPASS":
         raise BenchmarkError("blocked_on_us15: cached endpoint returned BYPASS")
     # Trace IDs vary per request; retain every result/page field, including order and prices.
@@ -118,6 +120,17 @@ def summarize(rows: list[dict], elapsed: float) -> dict:
             "hit_ratio": counts["HIT"] / eligible if eligible else None}
 
 
+def compare(runs: list[dict]) -> list[dict]:
+    """Every mode against the indexed uncached baseline, per load level: >1 speedup means faster than the baseline."""
+    levels = {run["mode"]: run["levels"] for run in runs}
+    rows = []
+    for mode in ("noindex", "cached"):
+        for base, other in zip(levels["uncached"], levels.get(mode, []), strict=False):
+            rows.append({"mode": mode, "users": base["users"], "p50_speedup": base["p50_ms"] / other["p50_ms"],
+                         "p95_speedup": base["p95_ms"] / other["p95_ms"], "throughput_ratio": other["rps"] / base["rps"]})
+    return rows
+
+
 def assert_comparable(first: dict, second: dict) -> None:
     if first["workload_hash"] != second["workload_hash"] or first["dataset"] != second["dataset"]:
         raise BenchmarkError("dataset or workload differs; comparison refused")
@@ -153,7 +166,7 @@ def run_load(base, mode, users, args, out, bodies, expected):
     timing = out / f"{mode}-{users}-timing.json"
     write_json(config, {"mode": mode, "bodies": bodies, "expected": expected,
                         "raw": str(raw), "timing": str(timing), "timeout": args.timeout})
-    pid = args.cached_pid if mode == "cached" else args.pid
+    pid = {"cached": args.cached_pid, "noindex": args.noindex_pid}.get(mode, args.pid)
     process, resource_error, samples = None, None, []
     if pid:
         import psutil
@@ -278,6 +291,8 @@ def parser():
     ap.add_argument("--timeout", type=float, default=10)
     ap.add_argument("--pid", type=int, help="Uncached service PID on this machine; samples only this process")
     ap.add_argument("--cached-pid", type=int, help="Cached service PID on this machine")
+    ap.add_argument("--noindex-base", help="Optional uncached endpoint started with SEARCH_IGNORE_INDEXES=1 (R-9.5 control)")
+    ap.add_argument("--noindex-pid", type=int, help="No-index service PID on this machine")
     ap.add_argument("--sample-interval", type=float, default=0.5)
     ap.add_argument("--service-config", required=True, help="Non-secret configuration description, DB/cache mode and workers")
     ap.add_argument("--colocation", required=True, choices=["same-machine", "remote-service"])
@@ -307,10 +322,12 @@ def main(argv=None):
                                    "interval_s": args.sample_interval, "scope": "exact supplied PID only, excluding DB/Redis/children",
                                    "window": "Locust subprocess lifetime, including startup and graceful shutdown",
                                    "cpu_unit": "percent of one logical CPU, may exceed 100", "pid": args.pid,
-                                   "cached_pid": args.cached_pid},
+                                   "cached_pid": args.cached_pid, "noindex_pid": args.noindex_pid},
                         invalidation={"status": "unavailable", "reason": "not requested or cache not available", "measurements": None})
         baseline, expected = None, None
-        for mode, base in [("uncached", args.base)] + ([("cached", args.cached_base)] if args.cached_base else []):
+        modes = [("uncached", args.base)] + ([("noindex", args.noindex_base)] if args.noindex_base else []) \
+            + ([("cached", args.cached_base)] if args.cached_base else [])
+        for mode, base in modes:
             with httpx.Client(base_url=base, timeout=args.timeout) as client:
                 run = {"mode": mode, "endpoint": base, "workload_hash": digest(bodies), "preflight": []}
                 # Probe workloads first: an uncached service cannot masquerade as a cached catalog.
@@ -343,11 +360,8 @@ def main(argv=None):
                     token = os.environ.get("PERF_HOST_TOKEN")
                     metadata["invalidation"] = invalidation_result(lambda token=token: measure_invalidation(client, args.check_in, token)) if token else {
                         "status": "unavailable", "reason": "PERF_HOST_TOKEN not supplied", "measurements": None}
-        if args.cached_base:
-            metadata["comparison"] = [{"users": b["users"], "p50_speedup": b["p50_ms"] / c["p50_ms"],
-                                       "throughput_ratio": c["rps"] / b["rps"]}
-                                      for b, c in zip(metadata["runs"][0]["levels"], metadata["runs"][1]["levels"], strict=True)]
-        metadata["status"] = "complete" if args.cached_base else "uncached_baseline_only"
+        metadata["comparison"] = compare(metadata["runs"]) or None
+        metadata["status"] = "complete" if args.cached_base or args.noindex_base else "uncached_baseline_only"
         metadata["cache_dependency"] = None if args.cached_base else "blocked_on_us15: no cached endpoint requested"
     except (BenchmarkError, httpx.HTTPError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         metadata.update(status="blocked" if "blocked_on_us15" in str(exc) else "failed", reason=str(exc), comparison=None)

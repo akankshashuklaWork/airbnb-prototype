@@ -108,3 +108,60 @@ A fresh read-only comparison used the same 185 active listings, five fixed query
 | 5 | 22.01 ms | 6.31 ms | 292.07 | 1168.36 | 99.91% |
 
 These short local measurements validate the runner and comparison; they are not production capacity estimates. CPU/RSS samples cover only the supplied API process. Raw CSV, logs and graphs remain outside Git at the owner's request. The Kafka invalidator's end-to-end cost and a common-workload no-index comparison remain follow-ups; the older index experiment is not combined into these figures.
+
+## Same-workload no-index control and the invalidator's cost (US-16 follow-ups)
+
+**No-index mode (R-9.5 control).** Start a third uncached property-service with `SEARCH_IGNORE_INDEXES=1` and `REDIS_URL=""`:
+search then adds `IGNORE INDEX (idx_prop_search, idx_prop_rating, idx_prop_host)` (the table is not changed) and reports
+`meta.strategy: "mysql_no_index"`. Pass it to the same runner with `--noindex-base URL --noindex-pid PID`. The runner
+refuses a no-index endpoint that does not prove `BYPASS/mysql_no_index`, requires byte-equal results and the same catalog
+fingerprint as the indexed baseline, and adds `noindex` and `cached` rows to `metadata.json` `comparison` (speedup > 1 =
+faster than the indexed baseline). The switch is for benchmarks only; it is off unless set.
+`tests/integration/test_search_noindex.py` proves the switch changes the plan (MySQL `EXPLAIN`) but never the answer.
+
+**Invalidator end to end.** With the full stack (`make up && make topics && make services-up`):
+
+```bash
+PERF_HOST_TOKEN=<a dedicated test host's token> .venv/bin/python tests/performance/invalidator_latency.py \
+  --base http://127.0.0.1:8002 --updates 30 --out "$HOME/code/agent_outputs/airbnb-performance/invalidator"
+```
+
+It creates one listing in a fresh city, then for each price update times the request and the delay until the
+`property-cache-invalidator` worker's bump of `search:ns:{city}` is visible (outbox -> property-relay -> Kafka -> worker).
+That delay is the longest a search could stay stale if property-service's own bump were lost. The fixture is deleted
+afterwards. property-relay polls every 0.2 s when idle, so up to 200 ms of the delay is the poll interval by design.
+
+### Results (2026-11-29, Linux test machine, one uvicorn worker per mode, native MySQL 8.0, Redis 7)
+
+Same 21,128 public listings (20,000 seeded with `seed_properties.py`), same five patterns, 10 s per level, zero errors,
+every response equal across modes (catalog fingerprint `ff2192bc134efe92`). Modes ran one after another on one machine.
+
+| Users | Indexed p95 | No-index p95 | Cached p95 | Indexed req/s | No-index req/s | Cached req/s | Hit ratio |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 279.0 ms | 205.0 ms | 6.0 ms | 9.2 | 10.3 | 217.0 | 100% |
+| 5 | 721.5 ms | 553.2 ms | 25.6 ms | 17.7 | 20.8 | 261.2 | 99.16% |
+| 10 | 1787.6 ms | 1158.2 ms | 44.9 ms | 15.8 | 20.6 | 326.9 | 100% |
+
+Overall the indexes did **not** pay off on this mix, and the reason is per pattern (MySQL `EXPLAIN ANALYZE`, 100 runs
+each, `index_impact.py` on the same table):
+
+| Pattern | With indexes p50 | Without p50 | What MySQL did |
+|---|---:|---:|---|
+| city + price + type | 1.5 ms | 11.0 ms | range scan on `idx_prop_search` over 408 rows: **7x faster** |
+| city | 13.1 ms | 12.2 ms | index lookup returns 6,243 of 21,576 rows, then sorts: no gain |
+| city + dates + guests | 16.7 ms | 13.2 ms | same as city |
+| amenities + rating (no city) | 124.6 ms | 69.7 ms | uses `idx_prop_search` on `status = 'ACTIVE'` alone (21,128 rows): **slower** than a table scan |
+| no filter (page 3) | 36.7 ms | 12.5 ms | same: estimated 10,633 rows, really 21,128: **3x slower** |
+
+Recommendation by pattern: keep the indexes, because selective searches (a city plus another filter) are where they win
+by an order of magnitude. Searches without a city only filter on `status`, which 98% of rows share; the optimizer
+underestimates that and picks the index anyway. A histogram on `status` did not change the plan (tried and removed;
+MySQL does not use histograms for indexed columns). The fix to measure next is ignoring the listing indexes for searches
+without a city. The cache removes the question for repeated searches: 21-46x lower p95 at 1-10 users.
+
+Invalidator through the real chain (2026-11-29, a MacBook with Docker Desktop: MySQL, Kafka and Redis containers;
+`make services-up` plus the cache-invalidator worker): 30 price updates, update request p50 29 ms (p95 34 ms); the
+worker's bump visible p50 191 ms, p95 196 ms, max 198 ms after the update returned. That is outbox -> property-relay ->
+Kafka -> worker, and most of it is the relay's 0.2 s idle poll: if property-service's own bump were ever lost, a search
+could serve the old entry for about 0.2 s instead of up to the 60 s TTL. An earlier run with an in-process stand-in for
+Kafka gave p50 159 ms, so the broker itself adds little.
