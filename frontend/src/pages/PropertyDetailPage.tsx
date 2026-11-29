@@ -2,6 +2,7 @@ import { Heart, MapPin, Share2, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { ViewerCount } from "../presence/ViewerCount";
 import { postWithDeadline } from "../booking/api";
 import { today, validateTrip, type BookingRequest } from "../booking/booking";
 import { ApiError, post } from "../lib/api";
@@ -10,7 +11,6 @@ import { Button, EmptyState, ErrorState, Rating, Skeleton } from "../ui";
 import { useToast } from "../ui/Toast";
 import { BookingCard } from "../property/BookingCard";
 import { PropertyGallery } from "../property/PropertyGallery";
-import { ViewerCount } from "../presence/ViewerCount";
 import {
   invalidDetailResponse,
   isHostDetail,
