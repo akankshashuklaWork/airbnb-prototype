@@ -1,0 +1,17 @@
+# US-08 activity dashboards browser check: real Chrome (headless), this branch's Vite server, API mocked by the script
+# date: 2026-11-29T09:39:58Z
+## BASE_URL=http://127.0.0.1:5277 node e2e/activity.e2e.mjs
+ok guest-activity-desktop: controlled data; no overflow or accessibility violations
+ok host-activity-desktop: controlled data; no overflow or accessibility violations
+ok guest-activity-mobile: controlled data; no overflow or accessibility violations
+ok host-activity-mobile: controlled data; no overflow or accessibility violations
+ok guest-activity-error-mobile: controlled data; no overflow or accessibility violations
+## BASE_URL=http://127.0.0.1:5277 node e2e/dashboard.e2e.mjs
+ok dashboard-desktop: no overflow or accessibility violations
+ok dashboard-tablet: no overflow or accessibility violations
+ok dashboard-mobile: no overflow or accessibility violations
+ok dashboard-empty-mobile: no overflow or accessibility violations
+ok dashboard-partial-error: no overflow or accessibility violations
+ok keyboard section links, independent pagination, retry, host guard and zero runtime errors
+## host.e2e.mjs: not run. It calls a real backend (fetch to the API); no services were started for this check.
+## BASE_URL=http://127.0.0.1:5277 node e2e/reviews.e2e.mjs (combined branch): all 19 captures ok plus the final journey line
