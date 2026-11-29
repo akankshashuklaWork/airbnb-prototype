@@ -74,6 +74,7 @@ class RiskAgent:
         ranking.sort(key=lambda item: (-item["score"], item["property_id"]))
         ranking = ranking[:10]
         top = ranking[0]
+        check = flags_match_signals_check(ranking)
         if top["flags"]:
             top_reason = f"Flagged risk signals for {top['property_id']}: {', '.join(top['flags'])}."
         else:
@@ -93,14 +94,24 @@ class RiskAgent:
             "confidence": top["confidence"],
             "reflection": {
                 "cycles": 0,
-                "checks": [{
-                    "name": "risk_flags_match_signal_status",
-                    "passed": True,
-                    "note": "The ranking includes each triggered signal and its evidence status.",
-                }],
-                "action": "KEEP",
+                "checks": [check],
+                "action": "KEEP" if check["passed"] else "REJECT",
             },
         })]
+
+
+def flags_match_signals_check(ranking: list[dict[str, Any]]) -> dict[str, Any]:
+    """The reflection check for a ranking: each property's `flags` are exactly its signals whose status is FLAGGED."""
+    passed = all(
+        item["flags"] == [signal["name"] for signal in item["signals"] if signal["status"] == "FLAGGED"]
+        for item in ranking
+    )
+    return {
+        "name": "risk_flags_match_signal_status",
+        "passed": passed,
+        "note": ("Every flag in the ranking is a signal whose status is FLAGGED, and no flagged signal is missing."
+                 if passed else "At least one property's flags differ from its flagged signals."),
+    }
 
 
 def _load_pool(envelope: dict[str, Any], ctx: Context, data: RiskDataReader) -> dict[str, Any]:

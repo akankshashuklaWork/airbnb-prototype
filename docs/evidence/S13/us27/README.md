@@ -15,7 +15,8 @@ Each property requires a document with this shape:
   "cleanliness_complaint_rate": 0.02,
   "cleanliness_review_count": 20,
   "response_rate": 95.0,
-  "response_time": 60
+  "response_time": 60,
+  "source": "synthetic-seed"
 }
 ```
 
@@ -49,4 +50,8 @@ Run the agent with the same environment variables used by the parser:
 PYTHONPATH=services/ai-service:shared/event-contracts/src:shared/platform/src .venv/bin/python -m app.agents.run_risk
 ```
 
-The worker consumes `ai.requests` and `debate.round.1` with its own `agent-risk` consumer group. It handles parsed request events and ignores other event types. Before running it against a real task, populate `property_features` for every property in the task pool.
+The worker consumes `ai.requests` and `debate.round.1` with its own `agent-risk` consumer group. It handles parsed request events and ignores other event types. Before running it against a real task, `property_features` must hold a document for every property in the task pool. Nothing computes these from real booking history yet. `python -m app.agents.seed_features POOL_ID` (add `--dry-run` to look first) writes SYNTHETIC documents for the properties of a pool: the numbers come from a hash of the property id (the same property always gets the same ones), every document says `"source": "synthetic-seed"`, and a document with any other source is never touched. Do not present the resulting risk flags as real host data.
+
+The field names and units above are now also the documented schema (`docs/database-design.md`, `property_features`); the earlier sketch there used other names and had no stay or review counts, which the minimum-sample rule needs.
+
+Review run: `unit-tests-rerun-*.txt` (the service suite with MongoDB up, 277 passed, and the seed script run as a real process against a throwaway database).
