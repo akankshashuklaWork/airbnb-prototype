@@ -10,6 +10,10 @@ class DebateEvidenceReader(Protocol):
     def get_messages(self, task_id: str, trace_id: str, message_ids: list[str]) -> list[dict[str, Any]]: ...
 
 
+class DebateHistoryReader(Protocol):
+    def task_messages(self, task_id: str, trace_id: str, event_types: list[str]) -> list[dict[str, Any]]: ...
+
+
 class MongoDebateEvidenceReader:
     def __init__(self, database: Database):
         self.messages = database["debate_messages"]
@@ -26,3 +30,10 @@ class MongoDebateEvidenceReader:
         if missing:
             raise TransientError("debate evidence has not been persisted yet")
         return rows
+
+    def task_messages(self, task_id: str, trace_id: str, event_types: list[str]) -> list[dict[str, Any]]:
+        """Every stored message of one task with one of these event types, oldest first."""
+        return list(self.messages.find(
+            {"task_id": task_id, "trace_id": trace_id, "event_type": {"$in": event_types}},
+            {"_id": 0},
+        ).sort("seq", 1))
