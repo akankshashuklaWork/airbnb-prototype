@@ -180,7 +180,7 @@
 | REQ-CACHE-01 | cache search results (cache-aside, TTL 60 s) | First call `MISS`, identical second call `HIT`; shown in response `meta` and `X-Cache` | integration | R-13.9 | A | M2 |
 | REQ-CACHE-02 | invalidate on price/availability/listing change | After host price update, next identical search returns `MISS` with the **new** price; 100 concurrent update/read races ⇒ 0 stale reads after the update returned | race test | R-13.9 | A | M2 |
 | REQ-CACHE-03 | stay correct when Redis is unavailable | Redis stopped ⇒ searches return 200 (`BYPASS`), 0 errors, latency increase recorded; restart ⇒ caching resumes | outage test | R-13.9 | A | M2 |
-| REQ-CACHE-04 | measure latency improvement, throughput, hit ratio, invalidation cost, error rate | Locust runs (same dataset & workload) for cached vs uncached; raw CSV + graphs | perf test | R-13.9, R-9.1 | A | M2 |
+| REQ-CACHE-04 | measure latency improvement, throughput, hit ratio, invalidation cost, error rate | JMeter runs (same dataset & workload) for cached vs uncached; raw CSV + graphs | perf test | R-13.9, R-9.1 | A | M2 |
 | REQ-CACHE-05 | compare ≥ 2 search strategies on one dataset/workload | MySQL-indexed vs MySQL-no-index vs cached (± FULLTEXT) with latency, throughput, memory/CPU, errors; written recommendation by query pattern | perf test | R-13.8, R-9.5 | C | M2 |
 
 ## 14. Observability · Reliability · Performance · Security
@@ -194,7 +194,7 @@
 | REQ-REL-02 | idempotency keys on booking request, approval actions, consumers | See REQ-BOOK-04, REQ-KAF-05 | tests | R-10.2 | A | M3 |
 | REQ-REL-03 | the five reliability tests exist and run from one command each: service outage, consumer restart, duplicate event, malformed event, unavailable-date conflict | `make test-reliability` produces all five evidence files | scripts | R-10.7 | A | M3 |
 | REQ-REL-04 | health/ready endpoints; compose health checks | `docker compose ps` shows all healthy; stopping MySQL turns `/ready` of dependents to 503 | smoke | R-3.2 | A | all |
-| REQ-PERF-01 | property search: throughput, avg, p50, p95, p99, error rate under increasing concurrency (e.g. 1,5,10,25,50,100 users) | CSV + graph; workload/duration/dataset/machine stated | Locust | R-9.1 | A | M2/M5 |
+| REQ-PERF-01 | property search: throughput, avg, p50, p95, p99, error rate under increasing concurrency (e.g. 1,5,10,25,50,100 users) | CSV + graph; workload/duration/dataset/machine stated | JMeter | R-9.1 | A | M2/M5 |
 | REQ-PERF-02 | booking request end-to-end time API→Kafka→worker→DB | Distribution over ≥ 200 requests (p50/p95/p99) | script | R-9.2 | A | M3 |
 | REQ-PERF-03 | AI debate: time to first agent update, challenge, verdict, WS latency | ≥ 10 debates measured | script | R-9.3 | A | M5 |
 | REQ-PERF-04 | Kafka scaling: 1 vs 3 consumers, and group comparison | Throughput table + lag graph | script | R-9.4 | A | M3 |

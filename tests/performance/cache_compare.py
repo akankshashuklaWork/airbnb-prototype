@@ -1,4 +1,4 @@
-"""Verified Locust search measurements; output must be outside the repository."""
+"""Verified search load measurements (JMeter by default, Locust optional); output must be outside the repository."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +8,7 @@ import json
 import math
 import os
 import platform
+import shutil
 import statistics
 import subprocess
 import sys
@@ -159,13 +160,90 @@ def process_sample(process, elapsed):
     return {"elapsed_s": elapsed, "cpu_percent": process.cpu_percent(interval=None),
             "rss_bytes": process.memory_info().rss, "error": ""}
 
+JMETER_DIR = Path(__file__).resolve().with_name("jmeter")
+JMETER_JAVA_HOMES = ["/opt/homebrew/opt/openjdk@21", "/opt/homebrew/opt/openjdk", "/usr/local/opt/openjdk@21",
+                     "/usr/local/opt/openjdk"]
 
-def run_load(base, mode, users, args, out, bodies, expected):
-    config = out / f"{mode}-{users}-config.json"
+
+def jmeter_command(args) -> str:
+    found = args.jmeter if shutil.which(args.jmeter) else None
+    if not found:
+        raise BenchmarkError(f"JMeter not found ({args.jmeter!r}); install Apache JMeter 5.6+ or pass --jmeter PATH")
+    return found
+
+
+def jmeter_environment() -> dict:
+    """JMeter needs a real JDK; on macOS /usr/bin/java is only a stub, so look at the usual Homebrew locations."""
+    env = dict(os.environ)
+    if not env.get("JAVA_HOME"):
+        home = next((h for h in JMETER_JAVA_HOMES if (Path(h) / "bin" / "java").exists()), None)
+        if home:
+            env["JAVA_HOME"] = home
+            env["PATH"] = f"{home}/bin{os.pathsep}{env.get('PATH', '')}"
+    return env
+
+
+def properties_text(values: dict) -> str:
+    """A JMeter properties file. Values here are single-line JSON or numbers, so no escaping is needed."""
+    for key, value in values.items():
+        if "\n" in str(value) or "\\" in str(value):
+            raise BenchmarkError(f"property {key} cannot be written to a properties file safely")
+    return "".join(f"{key}={value}\n" for key, value in values.items())
+
+
+def jtl_rows(path: Path, reference: dict) -> tuple[list[dict], float]:
+    """Convert a JMeter CSV results file to the rows summarize() expects.
+
+    `reference` maps workload number -> digest of its answer. The first run fills it in; every later response must
+    match, so a result that changed for the same workload is an error here exactly as it is for the Locust runner.
+    """
+    with path.open(newline="") as stream:
+        records = list(csv.DictReader(stream))
+    if not records:
+        return [], 0.0
+    first = min(int(r["timeStamp"]) for r in records)
+    last = max(int(r["timeStamp"]) + int(r["elapsed"]) for r in records)
+    rows = []
+    for record in sorted(records, key=lambda r: int(r["timeStamp"])):
+        workload = int(record["label"].rsplit(" ", 1)[-1])
+        error = "" if record["success"] == "true" else (record["failureMessage"] or record["responseMessage"] or "failed")
+        answer = record.get("digest", "")
+        if not error and answer:
+            if reference.setdefault(workload, answer) != answer:
+                error = "result changed for the same workload/dataset"
+        rows.append({"elapsed_s": (int(record["timeStamp"]) - first) / 1000, "workload": str(workload),
+                     "latency_ms": record["elapsed"], "status": record["responseCode"], "cache": record.get("cache", ""),
+                     "strategy": record.get("strategy", ""), "error": error})
+    return rows, (last - first) / 1000
+
+
+def start_jmeter(base, mode, users, args, out, bodies):
+    from urllib.parse import urlsplit
+    target = urlsplit(base)
+    if target.scheme != "http" or not target.hostname:
+        raise BenchmarkError("the JMeter plan speaks plain http to a host:port base URL")
+    jtl = out / f"{mode}-{users}-results.jtl"
+    properties = out / f"{mode}-{users}-jmeter.properties"
+    values = {"host": target.hostname, "port": target.port or 80, "threads": users, "rampup": 0,
+              "duration": args.seconds, "timeout_ms": int(args.timeout * 1000), "mode": mode,
+              "validator": JMETER_DIR / "validate_search.groovy", "sample_variables": "cache,strategy,digest",
+              **{f"body{i + 1}": json.dumps(body, separators=(",", ":")) for i, body in enumerate(bodies)}}
+    properties.write_text(properties_text(values))
+    command = [jmeter_command(args), "-n", "-t", str(JMETER_DIR / "search_load.jmx"), "-q", str(properties),
+               "-l", str(jtl), "-j", str(out / f"{mode}-{users}-jmeter.log")]
+    return command, jtl, jmeter_environment()
+
+
+def run_load(base, mode, users, args, out, bodies, expected, reference=None):
     raw = out / f"{mode}-{users}-requests.csv"
     timing = out / f"{mode}-{users}-timing.json"
-    write_json(config, {"mode": mode, "bodies": bodies, "expected": expected,
-                        "raw": str(raw), "timing": str(timing), "timeout": args.timeout})
+    jmeter = args.driver == "jmeter"
+    if jmeter:
+        command, jtl, env = start_jmeter(base, mode, users, args, out, bodies)
+    else:
+        config = out / f"{mode}-{users}-config.json"
+        write_json(config, {"mode": mode, "bodies": bodies, "expected": expected,
+                            "raw": str(raw), "timing": str(timing), "timeout": args.timeout})
     pid = {"cached": args.cached_pid, "noindex": args.noindex_pid}.get(mode, args.pid)
     process, resource_error, samples = None, None, []
     if pid:
@@ -175,12 +253,13 @@ def run_load(base, mode, users, args, out, bodies, expected):
             process.cpu_percent(interval=None)  # Prime the delta; the first value is meaningless.
         except psutil.Error as exc:
             resource_error = str(exc)
-    env = {**os.environ, "SEARCH_BENCH_CONFIG": str(config)}
-    command = [sys.executable, "-m", "locust", "-f", str(Path(__file__).with_name("locustfile.py")),
-               "--headless", "--host", base, "--users", str(users), "--spawn-rate", str(users),
-               "--run-time", f"{args.seconds}s", "--stop-timeout", str(args.timeout + 1), "--only-summary"]
+    if not jmeter:
+        env = {**os.environ, "SEARCH_BENCH_CONFIG": str(config)}
+        command = [sys.executable, "-m", "locust", "-f", str(Path(__file__).with_name("locustfile.py")),
+                   "--headless", "--host", base, "--users", str(users), "--spawn-rate", str(users),
+                   "--run-time", f"{args.seconds}s", "--stop-timeout", str(args.timeout + 1), "--only-summary"]
     started = time.monotonic()
-    with (out / f"{mode}-{users}-locust.log").open("w") as log:
+    with (out / f"{mode}-{users}-{args.driver}.log").open("w") as log:
         child = subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
             while child.poll() is None:
@@ -194,24 +273,32 @@ def run_load(base, mode, users, args, out, bodies, expected):
                                         "rss_bytes": None, "error": resource_error})
                         process = None
                 if time.monotonic() - started > args.seconds + args.timeout + 30:
-                    raise BenchmarkError("owned Locust subprocess exceeded time limit")
+                    raise BenchmarkError(f"owned {args.driver} subprocess exceeded time limit")
         finally:
             if child.poll() is None:
                 child.terminate()
                 child.wait(timeout=10)
     write_csv(out / f"{mode}-{users}-resources.csv", samples,
               ["elapsed_s", "cpu_percent", "rss_bytes", "error"])
-    if not raw.exists() or not timing.exists():
-        raise BenchmarkError(f"Locust did not produce measurements; see {mode}-{users}-locust.log")
-    with raw.open() as stream:
-        rows = list(csv.DictReader(stream))
-    elapsed = json.loads(timing.read_text())["elapsed_s"]
+    if jmeter:
+        if not jtl.exists():
+            raise BenchmarkError(f"JMeter did not produce measurements; see {mode}-{users}-jmeter.log")
+        rows, elapsed = jtl_rows(jtl, reference if reference is not None else {})
+        write_csv(raw, rows, ["elapsed_s", "workload", "latency_ms", "status", "cache", "strategy", "error"])
+        write_json(timing, {"elapsed_s": elapsed})
+    else:
+        if not raw.exists() or not timing.exists():
+            raise BenchmarkError(f"Locust did not produce measurements; see {mode}-{users}-locust.log")
+        with raw.open() as stream:
+            rows = list(csv.DictReader(stream))
+        elapsed = json.loads(timing.read_text())["elapsed_s"]
     result = {"mode": mode, "users": users, "elapsed_s": elapsed, **summarize(rows, elapsed)}
     valid_samples = [s for s in samples if not s["error"]]
     result.update(cpu_avg_percent=statistics.fmean(s["cpu_percent"] for s in valid_samples) if valid_samples else None,
                   rss_peak_bytes=max((s["rss_bytes"] for s in valid_samples), default=None),
                   resource_status=resource_error or ("measured" if valid_samples else "unavailable: no --pid"))
-    result["locust_exit_code"] = child.returncode
+    result["driver"] = args.driver
+    result["load_exit_code"] = child.returncode
     result["workload_counts"] = {str(i): sum(r["workload"] == str(i) for r in rows) for i in range(1, 6)}
     return result
 
@@ -282,6 +369,9 @@ def measure_invalidation(client, check_in, token):
 
 def parser():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--driver", choices=["jmeter", "locust"], default="jmeter",
+                    help="load generator: Apache JMeter (default, tests/performance/jmeter) or the earlier Locust runner")
+    ap.add_argument("--jmeter", default="jmeter", help="JMeter executable (needs a real JDK; see JAVA_HOME)")
     ap.add_argument("--base", required=True, help="Actual uncached endpoint (must return BYPASS)")
     ap.add_argument("--cached-base", help="Optional actual cache-enabled endpoint; never inferred from speed")
     ap.add_argument("--check-in", required=True, help="Fixed ISO date reused by every mode")
@@ -312,7 +402,7 @@ def main(argv=None):
         if date.fromisoformat(args.check_in) < date.today():
             raise BenchmarkError("fixed check-in date must not be in the past")
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        metadata.update(workload=bodies, workload_hash=digest(bodies), users=users, seconds=args.seconds,
+        metadata.update(driver=args.driver, workload=bodies, workload_hash=digest(bodies), users=users, seconds=args.seconds,
                         source_revision=revision,
                         source_dirty=bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)),
                         runner_sha256=digest(Path(__file__).read_text()),
@@ -320,11 +410,11 @@ def main(argv=None):
                         machine={"platform": platform.platform(), "python": platform.python_version(), "cpus": os.cpu_count()},
                         resources={"method": "psutil process CPU delta and resident set bytes; first CPU sample discarded",
                                    "interval_s": args.sample_interval, "scope": "exact supplied PID only, excluding DB/Redis/children",
-                                   "window": "Locust subprocess lifetime, including startup and graceful shutdown",
+                                   "window": f"{args.driver} subprocess lifetime, including startup and graceful shutdown",
                                    "cpu_unit": "percent of one logical CPU, may exceed 100", "pid": args.pid,
                                    "cached_pid": args.cached_pid, "noindex_pid": args.noindex_pid},
                         invalidation={"status": "unavailable", "reason": "not requested or cache not available", "measurements": None})
-        baseline, expected = None, None
+        baseline, expected, reference = None, None, {}
         modes = [("uncached", args.base)] + ([("noindex", args.noindex_base)] if args.noindex_base else []) \
             + ([("cached", args.cached_base)] if args.cached_base else [])
         for mode, base in modes:
@@ -347,13 +437,13 @@ def main(argv=None):
                 else:
                     baseline, expected = run, observed
                 metadata["runs"].append(run)
-                run["levels"] = [run_load(base, mode, count, args, out, bodies, expected) for count in users]
+                run["levels"] = [run_load(base, mode, count, args, out, bodies, expected, reference) for count in users]
                 if snapshot(client, mode) != run["dataset"]:
                     raise BenchmarkError("dataset changed during load; comparison refused")
                 for body, result in zip(bodies, expected, strict=True):
                     search(client, body, mode, result)
-                if any(r["errors"] or not r["requests"] or r["locust_exit_code"] for r in run["levels"]):
-                    raise BenchmarkError("load contained failed requests; see raw CSV and Locust logs")
+                if any(r["errors"] or not r["requests"] or r["load_exit_code"] for r in run["levels"]):
+                    raise BenchmarkError(f"load contained failed requests; see raw CSV and the {args.driver} logs")
                 if mode == "cached" and any(r["HIT"] == 0 for r in run["levels"]):
                     raise BenchmarkError("blocked_on_us15: measured load did not observe HIT")
                 if mode == "cached" and args.invalidation:

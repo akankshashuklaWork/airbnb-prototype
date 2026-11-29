@@ -1,0 +1,11 @@
+# JMeter plan checks, 2026-11-29T19:51:13Z
+# JMeter 5.6.3  JDK: openjdk version "21.0.13.0.3" 2026-10-24
+## self-contained plan tests against a local fake server (RUN_INTEGRATION=1 pytest tests/integration/test_jmeter_plan.py -v)
+tests/integration/test_jmeter_plan.py::test_good_answers_are_recorded_with_cache_metadata_and_one_digest_per_workload PASSED [ 20%]
+tests/integration/test_jmeter_plan.py::test_wrong_cache_behaviour_fails_every_sample[hit_on_uncached-uncached endpoint did not prove BYPASS/mysql_indexed] PASSED [ 40%]
+tests/integration/test_jmeter_plan.py::test_wrong_cache_behaviour_fails_every_sample[header_disagrees-cache metadata missing or X-Cache disagrees] PASSED [ 60%]
+tests/integration/test_jmeter_plan.py::test_a_result_that_changes_between_requests_is_flagged PASSED [ 80%]
+tests/integration/test_jmeter_plan.py::test_properties_file_refuses_values_it_cannot_write_safely PASSED [100%]
+============================== 5 passed in 20.60s ==============================
+22 passed in 0.04s
+All checks passed!

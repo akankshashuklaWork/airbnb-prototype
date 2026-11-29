@@ -165,7 +165,7 @@
 | R-8.5 | 8 | Dashboards combine DB records + Kafka events + service logs + AI traces (no static sample charts) | M | 14 | S12 | Charts change when system is exercised | ⬜ |
 | R-8.6 | 8 | Persist trace_id, event_type, service name, timestamp, latency, status, error details for every important workflow step | M | 5, 9 | S0, S12 | Event-log collection/table | ⬜ |
 | R-8.7 | 8 | Dashboard filterable by trace_id to show one full booking/recommendation journey | M | 14 | S12 | Demo | ⬜ |
-| R-9.0 | 9 | JMeter or equivalent; record workload, concurrency, duration, machine config, dataset size; repeatable | M | 13 | — | Test plans + commands | ⬜ |
+| R-9.0 | 9 | JMeter or equivalent; record workload, concurrency, duration, machine config, dataset size; repeatable | M | 13 | — | Test plans + commands | 🟨 JMeter plan `tests/performance/jmeter/search_load.jmx` for search (R-9.1); the other R-9.x measurements are custom scripts |
 | R-9.1 | 9 | Property search: throughput, avg, p50, p95, p99, error rate under increasing concurrency | M | 13 | S3, S4 | Graph + raw CSV | ⬜ |
 | R-9.2 | 9 | Booking request: end-to-end API → Kafka consumer → DB time | M | 13 | S6 | Graph + raw | ⬜ |
 | R-9.3 | 9 | AI debate: time to first agent update, to challenge, to verdict, WebSocket delivery latency | M | 13 | S14, S15 | Graph + raw | ⬜ |
@@ -227,7 +227,7 @@
 | P-1 | **Python 3.12 + FastAPI for all services and workers** (FastAPI is required for the AI service by 7.4; using it everywhere is ours — one language for five beginners; replaces the earlier Node/Express idea) | Keep |
 | P-2 | React + TypeScript + Tailwind (React is "recommended or similar") | Keep |
 | P-3 | Docker + Docker Compose | Keep — it is how we satisfy "deployment instructions" (R-2.B) |
-| P-3b | Locust (Python) as the "JMeter or equivalent" load tool (no Java on the team's machine) | Keep — state as equivalent in the performance report |
+| P-3b | ~~Locust as the "JMeter or equivalent" load tool~~ **Changed 2026-11-29: Apache JMeter** (JDK 21 + JMeter 5.6.3 now installed; Locust runner kept as `--driver locust`) | Use JMeter for the load tests the brief names; say which tool produced each number in the performance report |
 | P-4 | Local single-node Kafka (KRaft) | Keep — default |
 | P-5 | Confluent Cloud on AWS | **Defer / optional** — not required; adds cost + credentials risk |
 | P-6 | GitHub Actions CI (lint, type-check, unit/integration, schema validation, build) | Keep a lean CI — good practice and supports R-13.13 reproducibility |
