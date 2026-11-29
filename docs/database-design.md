@@ -506,9 +506,11 @@ db.property_pools.createIndex({ trace_id: 1 });
 db.createCollection('property_features');     // "feature store lite": per-property risk/quality signals the agents read (written by seed script + analytics-logger)
 db.property_features.createIndex({ property_id: 1 }, { unique: true });
 db.property_features.createIndex({ host_id: 1 });
-// doc: { property_id, host_id, host_response_rate, host_response_time_min, host_cancellation_rate,
-//        cancellation_complaints, cleanliness_complaints, review_count, avg_rating,
-//        price_vs_city_median, last_review_age_days, updated_datetime }
+// doc (what the risk agent reads, US-27): { property_id, host_id, host_cancel_rate (0-1), host_stay_count,
+//        cleanliness_complaint_rate (0-1), cleanliness_review_count, response_rate (percent 0-100, as hosts.response_rate),
+//        response_time (median minutes, as hosts.response_time), source, updated_datetime }
+//        Rates with fewer than 5 observations are INSUFFICIENT_DATA, not clear. Until a real feature pipeline exists the
+//        documents come from `python -m app.agents.seed_features POOL_ID`, marked source "synthetic-seed".
 
 db.createCollection('ai_tasks');
 db.ai_tasks.createIndex({ task_id: 1 }, { unique: true });
