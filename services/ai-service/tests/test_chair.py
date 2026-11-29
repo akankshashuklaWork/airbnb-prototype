@@ -232,6 +232,18 @@ def pool(properties=None, requirements=None, created_at=None):
         {"property_id": "property-2", "nightly_price": 130},
         {"property_id": "property-3", "nightly_price": 90},
     ]
+    properties = [
+        {
+            "city": "San Jose",
+            "property_type": "APARTMENT",
+            "capacity": 2,
+            "rating": 4.5,
+            "review_count": 10,
+            "amenities": [],
+            **item,
+        }
+        for item in properties
+    ]
     return {
         "pool_id": f"pool-{TASK_ID}",
         "task_id": TASK_ID,
