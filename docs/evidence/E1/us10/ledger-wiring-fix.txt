@@ -1,0 +1,7 @@
+# US-10 fix: WaitlistService received ledger=None in the default app (create_booking_app); date: 2026-11-29T10:20:31Z
+## before (main 86cd254): python probe printing app.state.waitlist._ledger
+ledger on waitlist service: None
+## after the fix, booking-service tests/test_waitlist.py:
+10 passed, 3 warnings in 0.28s
+## the new test with the fix removed (mutation check):
+FAILED tests/test_waitlist.py::test_production_wiring_gives_the_waitlist_service_a_ledger  (1 failed)
