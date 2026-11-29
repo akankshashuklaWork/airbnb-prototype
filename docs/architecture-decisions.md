@@ -19,7 +19,7 @@
 | 013 | Observability: `event_log` via Kafka, `step_log` via direct write | R-8.5–8.7 |
 | 014 | In-process bounded retry + DLQ (no retry topics) | R-10.3–10.4 |
 | 015 | Approve/decline/cancel are synchronous; booking request is asynchronous | R-6.10 |
-| 016 | Minor decisions (no API gateway, Kafka UI, Locust, migrations, IDs) | — |
+| 016 | Minor decisions (no API gateway, Kafka UI, JMeter (was Locust), migrations, IDs) | — |
 
 ---
 
@@ -166,7 +166,7 @@ See [database-design.md 1](database-design.md). Key points: availability ledger 
 |---|---|---|
 | API gateway | none; UI calls services directly with CORS | One less moving part; not required |
 | Kafka UI | optional dev container | Screenshots of raw records/offsets for evidence |
-| Load tool | **Locust** | JMeter needs Java (not installed); "JMeter or equivalent" allowed |
+| Load tool | **Apache JMeter** (changed 2026-11-29; was Locust) | The team chose JMeter, which the brief names. JDK 21 and JMeter 5.6.3 are installed with Homebrew. The Locust runner stays as `--driver locust` for comparison. See `tests/performance/README.md` |
 | IDs | `<prefix>-<uuid4>` strings | Matches professor's examples; no cross-service sequence |
 | Migrations | numbered SQL + tiny runner | Fewer concepts than Alembic for beginners |
 | Time | all UTC; DB `DATETIME(3)` | Consistent with envelope |

@@ -5,14 +5,47 @@ Scripts measure the running system. Historical results remain in `docs/evidence/
 `~/code/agent_outputs/airbnb-performance/`, and commit the small summary (`summary.csv`, `metadata.json`, the graphs) under
 `docs/evidence/<slice>/` so results can be checked later. Load tests are not part of `make test` or CI.
 
+## Load tool: Apache JMeter (decided 2026-11-29)
+
+The team uses **Apache JMeter** as the load generator for the search measurements (R-9.0). The test plan is
+`tests/performance/jmeter/search_load.jmx`: a thread group of N users, each looping over the five search bodies with no
+think time for a fixed duration, with an HTTP defaults element, a status-200 assertion and a Groovy post-processor
+(`jmeter/validate_search.groovy`) that fails a sample unless the answer is well formed, `X-Cache` agrees with `meta.cache`,
+and the cache/strategy pair matches the mode under test (uncached, no-index or cached). It records `cache`, `strategy`
+and a digest of the answer in the results file, so the runner can prove every response to one search was identical.
+
+Needs JMeter 5.6+ and a JDK 17 or newer. On macOS: `brew install jmeter openjdk@21`. `/usr/bin/java` on a Mac is
+only a stub; `cache_compare.py` looks for the Homebrew JDK itself, or set `JAVA_HOME`.
+
+`cache_compare.py` below drives JMeter by default (`--driver jmeter`; `--jmeter PATH` if it is not on `PATH`). It writes a
+properties file per run, starts `jmeter -n`, converts the results file (`*-results.jtl`) to the same per-request CSV, and
+keeps everything else the same: the preflight equality checks across modes, the dataset fingerprint, CPU and RSS of the
+service process, the summary, the graphs and the comparison. `--driver locust` runs the earlier Locust runner on the
+same bodies and checks; it is kept for comparison and is no longer the default.
+
+Run the plan directly, or open it in the JMeter GUI to edit it:
+
+```bash
+jmeter -n -t tests/performance/jmeter/search_load.jmx -q run.properties -l results.jtl -j jmeter.log
+jmeter -g results.jtl -o html-report        # JMeter's own HTML dashboard from a results file
+```
+
+Differences from Locust to keep in mind when reading numbers: JMeter reports whole milliseconds (so sub-millisecond
+cached latencies show as 1 or 2 ms), it counts a request from the moment it starts sending, and a JMeter run spends
+a few seconds starting up outside the measured window. On the same
+data (the reviewer's JMeter run is in `docs/evidence/S4/us16-jmeter/`, the earlier Locust run in `docs/evidence/S4/us16/`) the two
+tools agreed on the shape (cached several times faster, no-index close to indexed) but not on exact figures, so do not
+mix them in one table.
+`tests/integration/test_jmeter_plan.py` tests the plan and the validator against a local fake server (no database).
+
 ## Comparable search measurements (REQ-CACHE-04/05, REQ-PERF-01)
 
-`cache_compare.py` runs the five existing HTTP search patterns through Locust. Every user cycles through
+`cache_compare.py` runs the five existing HTTP search patterns through JMeter (or Locust with `--driver locust`). Every user cycles through
 city; city/price/type; city/dates/guests; amenities/rating; and page 3 without a delay between requests.
 The check-in date is mandatory and fixed across modes. Completed request counts per pattern are saved
 because a time-bounded run can end partway through a cycle. Warm-up requests are outside the load sample.
 
-Install `requirements-dev.txt`, identify the service PID, then run a bounded read-only baseline:
+Install JMeter (above) and `requirements-dev.txt` (`psutil` is used for CPU and RSS), identify the service PID, then run a bounded read-only baseline:
 
 ```bash
 python tests/performance/cache_compare.py \
