@@ -16,7 +16,13 @@ from ..harness.guard import ActionGuard
 from ..harness.plan_store import PlanConflict, PlanStore
 from ..harness.runner import CLOSED, Context, Output, output_idempotency_key
 from ..harness.validation import InvalidOutput, check_output
-from .chair_decision import build_challenges, compute_disagreement, consolidated_ranking, make_decision
+from .chair_decision import (
+    build_challenges,
+    compute_disagreement,
+    consolidated_ranking,
+    final_decision,
+    make_decision,
+)
 from .chair_store import ANALYSIS_AGENTS, VOTING_AGENTS, ChairStore
 from .evidence import DebateEvidenceReader
 from .pool_access import PoolReader
@@ -409,17 +415,34 @@ class ChairAgent:
             ):
                 raise PermanentError("property pool contains an invalid candidate price or id")
             candidates[property_id] = float(price)
-        expected_agents = {item["to_agent"] for item in chair.get("challenges", [])}
-        missing = set(ANALYSIS_AGENTS.difference(opinions))
-        missing.update(expected_agents - votes.keys())
-        response_agents = {row.get("agent") for row in chair.get("responses", {}).values()}
-        missing.update(expected_agents - response_agents)
-        missing_agents = sorted(missing)
-        final = make_decision(opinions, votes, candidates, available, missing_agents)
-        if missing_agents and final["outcome"] != "NO_MATCH":
-            final["outcome"] = "PARTIAL"
-        if dates is None:
-            final["limitations"].append("Availability could not be rechecked because valid stay dates are missing.")
+        challenges = chair.get("challenges", [])
+        responses = chair.get("responses", {})
+        expected_agents = {item["to_agent"] for item in challenges}
+        response_agents = {row.get("agent") for row in responses.values()}
+        final = final_decision(
+            opinions, votes, candidates, available, expected_agents, response_agents, availability_verified
+        )
+        missing_agents = final["missing_agents"]
+        final["decision_inputs"] = {
+            "pool_id": pool["pool_id"],
+            "opinion_message_ids": {
+                agent: chair["opinions"][agent]["message_id"] for agent in sorted(opinions)
+            },
+            "challenge_message_ids": sorted(
+                output_idempotency_key(task["task_id"], self.name, Output("debate.round.1.challenge", item))
+                for item in challenges
+            ),
+            "response_message_ids": sorted(
+                output_idempotency_key(task["task_id"], row["agent"], Output("debate.round.2.response", row))
+                for row in responses.values()
+            ),
+            "vote_message_ids": {
+                agent: output_idempotency_key(task["task_id"], agent, Output("debate.round.2.vote", row))
+                for agent, row in sorted(votes.items())
+            },
+            "available_property_ids": sorted(available),
+            "availability_checked": availability_verified,
+        }
         plan = self.plans.get_by_trace(task["trace_id"])
         if plan is None or plan.get("task_id") != task["task_id"]:
             raise TransientError("chair plan is not persisted")
@@ -465,13 +488,22 @@ class ChairAgent:
 
     def _queue_no_match(self, task_id: str, plan: dict[str, Any], now: datetime) -> None:
         final = make_decision({}, {}, {}, set(), [])
+        task = self.store.get(task_id)
+        if task is None:
+            raise TransientError("chair task is not persisted")
+        final["decision_inputs"] = {
+            "pool_id": (task.get("chair") or {}).get("pool_id") or task.get("pool_id"),
+            "opinion_message_ids": {},
+            "challenge_message_ids": [],
+            "response_message_ids": [],
+            "vote_message_ids": {},
+            "available_property_ids": [],
+            "availability_checked": False,
+        }
         final["plan_id"] = plan["plan_id"]
         final["availability_verified_at"] = plan_logic.iso(now)
         final["status"] = "AWAITING_APPROVAL"
         output = Output("ai.results.final", final)
-        task = self.store.get(task_id)
-        if task is None:
-            raise TransientError("chair task is not persisted")
         self._validate_output(task, output, set())
         self._queue(
             task_id,
