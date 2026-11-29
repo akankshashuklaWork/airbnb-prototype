@@ -83,9 +83,18 @@ def check_output(envelope: dict[str, Any], *, task: dict[str, Any], pool_ids: se
             bad.append(("POOL_MISMATCH", "pool_id is not this task's pool"))
         if p["reflection"].get("cycles", 0) > 1:
             bad.append(("REFLECTION_LIMIT", "at most one reflection cycle is allowed"))
+    elif et == "debate.round.2.response":
+        if _blank(p["answer"]):
+            bad.append(("ANSWER_EMPTY", "a response needs non-blank text"))
+        refs = p["evidence_refs"]
+        if not refs or any(_blank(ref) for ref in refs):
+            bad.append(("EVIDENCE_REFS", "a response needs stored message references"))
     elif et == "debate.round.2.vote":
         if _blank(p["reason"]):
             bad.append(("REASON_EMPTY", "a vote needs a reason"))
+        refs = p["evidence_refs"]
+        if not refs or any(_blank(ref) for ref in refs):
+            bad.append(("EVIDENCE_REFS", "a vote needs stored message references"))
         if p["vote"] == "SWITCH" and not p.get("chosen_property_id"):
             bad.append(("SWITCH_WITHOUT_CHOICE", "SWITCH must name chosen_property_id"))
         if p.get("chosen_property_id"):

@@ -44,7 +44,7 @@ lint:
 test-reliability:    ## the five reliability tests (REQ-REL-03): outage, restart, duplicate, malformed, date conflict -> docs/evidence/S9/
 	PY="$(PY)" sh scripts/test_reliability.sh
 
-services-up:         ## start user, property, booking, review APIs, gateway and their workers (needs make up + make topics)
+services-up:         ## start APIs, workers, realtime gateway and the AI debate workers in the background (needs make up + make topics)
 	PY="$(PY)" scripts/run_services.sh up
 
 services-down:       ## stop them gracefully

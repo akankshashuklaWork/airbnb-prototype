@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from app.harness.runner import AgentRunner, Context, Output
+from app.harness.runner import AgentRunner, Context, Output, output_idempotency_key
 from event_contracts import sample_envelope
 from platform_kit import InMemoryIdempotencyStore, MessageProcessor
 from platform_kit.steplog import StepLogger
@@ -93,8 +93,46 @@ def test_a_good_output_is_published_as_the_agents_own_message_on_the_right_topic
     assert topic == "debate.round.0" and env["event_type"] == "debate.round.0.opinion"
     assert (env["trace_id"], env["actor_id"]) == (TASK["trace_id"], "agent-matcher")
     assert env["payload"]["task_id"] == TASK["task_id"]
-    assert env["idempotency_key"] == "debate.round.0.opinion-task-abc-matcher-" and statuses(steps) == ["PUBLISHED"]
+    assert env["idempotency_key"] == "debate.round.0.opinion-task-abc-matcher" and statuses(steps) == ["PUBLISHED"]
     assert {"trace_id", "event_type", "service", "timestamp", "latency_ms", "status", "error"} <= set(steps[0])
+
+
+def test_debate_outputs_use_their_contract_idempotency_keys():
+    assert output_idempotency_key(
+        "task-abc", "chair", Output("debate.round.1.challenge", {"challenge_id": "challenge-1"})
+    ) == "debate.round.1.challenge-task-abc-challenge-1"
+    assert output_idempotency_key(
+        "task-abc", "risk", Output("debate.round.2.response", {"challenge_id": "challenge-1"})
+    ) == "debate.round.2.response-task-abc-challenge-1"
+    assert output_idempotency_key(
+        "task-abc", "risk", Output("debate.round.2.vote", {"challenge_id": "challenge-1"})
+    ) == "debate.round.2.vote-task-abc-risk"
+
+
+def test_scheduled_outputs_acknowledge_only_after_the_runner_publishes_them():
+    class ScheduledMatcher(Matcher):
+        def __init__(self):
+            super().__init__()
+            self.published = []
+
+        def outputs_published(self, task, outputs):
+            self.published.append((task["task_id"], outputs))
+
+    agent = ScheduledMatcher()
+    runner, pub, _ = rig(agent=agent)
+
+    runner.publish_for_task(TASK, [opinion()])
+
+    assert len(pub.sent) == 1
+    assert agent.published == [("task-abc", [opinion()])]
+
+
+def test_scheduled_outputs_are_not_published_for_closed_tasks():
+    runner, pub, _ = rig(task={**TASK, "state": "TIMED_OUT"})
+
+    runner.publish_for_task(TASK, [opinion()])
+
+    assert pub.sent == []
 
 
 def test_the_pool_comes_from_the_message_when_the_task_row_has_not_learned_it_yet():

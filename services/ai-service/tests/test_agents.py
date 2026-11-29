@@ -230,7 +230,7 @@ def test_round_zero_agents_subscribe_to_parsed_requests_with_separate_consumer_g
     value = ValueAgent(FakePoolReader(pool_with()))
     assert MATCHER_TOPICS == VALUE_TOPICS == ("ai.requests", "debate.round.1")
     assert "debate.round.0" not in MATCHER_TOPICS
-    assert matcher.input_events == value.input_events == frozenset({"ai.requests.parsed"})
+    assert matcher.input_events == value.input_events == frozenset({"ai.requests.parsed", "debate.round.1.challenge"})
     assert f"agent-{matcher.name}" != f"agent-{value.name}"
     opinion = sample_envelope("debate.round.0.opinion", trace_id=TRACE_ID)
     lookup = FakeLookup(pool_with())

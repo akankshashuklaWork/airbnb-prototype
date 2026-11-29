@@ -12,12 +12,15 @@ FORBIDDEN = {"confirm_booking", "change_availability", "send_message"}
 
 ALLOWED: dict[str, frozenset[str]] = {
     "parser": frozenset({"read_pool", "write_pool", "publish:ai.requests"}),
-    "matcher": frozenset({"read_pool", "read_features", "publish:debate.round.0", "publish:debate.round.2"}),
-    "risk": frozenset({"read_pool", "read_features", "publish:debate.round.0", "publish:debate.round.2"}),
-    "value": frozenset({"read_pool", "read_features", "publish:debate.round.0", "publish:debate.round.2"}),
-    "auditor": frozenset({"read_pool", "read_features", "publish:debate.round.2"}),
-    "chair": frozenset({"read_pool", "read_features", "read_availability", "write_plan", "publish:debate.round.1",
-                        "publish:ai.results"}),
+    "matcher": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.0",
+                          "publish:debate.round.2"}),
+    "risk": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.0",
+                       "publish:debate.round.2"}),
+    "value": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.0",
+                        "publish:debate.round.2"}),
+    "auditor": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.2"}),
+    "chair": frozenset({"read_pool", "read_features", "read_debate_messages", "read_availability", "write_plan",
+                        "publish:debate.round.1", "publish:ai.results"}),
     "explainer": frozenset({"read_pool", "read_features", "publish:ai.results"}),
 }
 

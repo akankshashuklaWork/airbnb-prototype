@@ -2,6 +2,7 @@ from pymongo import MongoClient
 
 from ..config import load_settings
 from ..harness.run import run_agent
+from .evidence import MongoDebateEvidenceReader
 from .pool_access import MongoPoolReader
 from .value import ValueAgent
 
@@ -13,7 +14,8 @@ def main() -> None:
     client = MongoClient(settings.mongo_url, serverSelectionTimeoutMS=settings.mongo_timeout_ms, tz_aware=True)
     try:
         database = client[settings.mongo_db]
-        run_agent(ValueAgent(MongoPoolReader(database)), list(INPUT_TOPICS), deadline_s=15.0)
+        run_agent(ValueAgent(MongoPoolReader(database), MongoDebateEvidenceReader(database)), list(INPUT_TOPICS),
+                  deadline_s=15.0)
     finally:
         client.close()
 

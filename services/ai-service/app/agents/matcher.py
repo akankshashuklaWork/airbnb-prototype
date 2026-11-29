@@ -2,20 +2,28 @@ from __future__ import annotations
 
 from typing import Any
 
+from platform_kit import PermanentError
+
 from ..harness.runner import Context, Output
+from .evidence import DebateEvidenceReader
 from .pool_access import PoolReader, eligible_candidates, factors_sum_check, load_pool, requested_amenities, validated_number
+from .round2 import respond_and_vote
 
 WEIGHTS = {"price_fit": 0.35, "amenity_fit": 0.40, "rating_fit": 0.25}
 
 
 class MatcherAgent:
     name = "matcher"
-    input_events = frozenset({"ai.requests.parsed"})
+    input_events = frozenset({"ai.requests.parsed", "debate.round.1.challenge"})
 
-    def __init__(self, pools: PoolReader):
-        self.pools = pools
+    def __init__(self, pools: PoolReader, evidence: DebateEvidenceReader | None = None):
+        self.pools, self.evidence = pools, evidence
 
     def handle(self, envelope: dict[str, Any], ctx: Context) -> list[Output]:
+        if envelope["event_type"] == "debate.round.1.challenge":
+            if self.evidence is None:
+                raise PermanentError("debate evidence reader is required for challenge handling")
+            return respond_and_vote(self.name, envelope, ctx, self.evidence)
         pool = load_pool(envelope, ctx, self.pools)
         properties = eligible_candidates(pool)
         if not properties:

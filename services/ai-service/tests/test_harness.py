@@ -15,6 +15,10 @@ TASK = {"task_id": "task-abc", "trace_id": "trace-abcd1234", "pool_id": "pool-1"
 
 def msg(event_type, **payload):
     env = sample_envelope(event_type, trace_id=TASK["trace_id"])
+    if event_type in {"debate.round.2.response", "debate.round.2.vote"}:
+        payload.setdefault("evidence_refs", ["opinion-1"])
+    if event_type == "debate.round.2.response":
+        payload.setdefault("answer", "supported by the stored opinion")
     env["payload"] = {**env["payload"], "task_id": TASK["task_id"], **payload}
     return env
 
@@ -45,6 +49,7 @@ def test_good_messages_of_every_checked_kind_pass():
     check(opinion())
     check(msg("debate.round.2.vote", agent="risk", vote="SWITCH", chosen_property_id="property-1", reason="unsafe"), "risk")
     check(msg("debate.round.2.vote", agent="risk", vote="ABSTAIN", reason="low confidence"), "risk")
+    check(msg("debate.round.2.response", agent="risk", challenge_id="challenge-1"), "risk")
     check(msg("debate.round.1.challenge", subject_property_id="property-1", rival_property_id="property-2", question="why?"))
     check(msg("ai.results.final", recommended_property_id="property-1", runner_up_property_id="property-2", confidence=0.7))
     check(msg("ai.results.final", outcome="NO_MATCH"))
@@ -98,6 +103,9 @@ def test_a_message_that_breaks_the_contract_is_rejected_before_any_meaning_check
     (msg("debate.round.2.vote", agent="matcher", vote="SWITCH", chosen_property_id="property-9", reason="x"),
      "UNKNOWN_PROPERTY"),
     (msg("debate.round.2.vote", agent="matcher", vote="KEEP", reason=" "), "REASON_EMPTY"),
+    (msg("debate.round.2.vote", agent="matcher", vote="KEEP", reason="ok", evidence_refs=[]), "EVIDENCE_REFS"),
+    (msg("debate.round.2.response", agent="matcher", challenge_id="challenge-1", answer=" "), "ANSWER_EMPTY"),
+    (msg("debate.round.2.response", agent="matcher", challenge_id="challenge-1", evidence_refs=[]), "EVIDENCE_REFS"),
     (msg("debate.round.1.challenge", subject_property_id="property-9", question="why?"), "UNKNOWN_PROPERTY"),
     (msg("debate.round.1.challenge", subject_property_id="property-1", rival_property_id="property-9", question="q"),
      "UNKNOWN_PROPERTY"),
@@ -128,6 +136,7 @@ def test_every_agent_is_refused_every_forbidden_action_and_it_is_logged(agent, a
 def test_an_agent_can_do_its_own_things_and_nothing_else():
     ActionGuard("matcher").check("read_pool")
     ActionGuard("matcher").publish("debate.round.0")
+    ActionGuard("matcher").check("read_debate_messages")
     ActionGuard("chair").check("write_plan")
     refused = [("matcher", "write_plan"), ("matcher", "publish:ai.results"), ("auditor", "publish:debate.round.0"),
                ("risk", "read_availability"), ("parser", "publish:debate.round.1")]
