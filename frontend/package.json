@@ -17,6 +17,7 @@
     "e2e:dashboard": "node e2e/dashboard.e2e.mjs",
     "e2e:reviews": "node e2e/reviews.e2e.mjs",
     "e2e:activity": "node e2e/activity.e2e.mjs",
+    "e2e:presence": "node e2e/presence.e2e.mjs",
     "e2e:home": "node e2e/home-search.e2e.mjs"
   },
   "dependencies": {

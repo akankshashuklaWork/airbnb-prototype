@@ -1,6 +1,6 @@
 # Realtime gateway — live messages, booking status and availability
 
-This implements the WebSocket contract on port 8008 (api-specification 9.1): `message.new` (US-04), `booking.status` and `availability.changed` (US-23), and private `waitlist.offer` and `waitlist.expired` notifications (US-10). Presence (US-17) remains separate work.
+This implements the WebSocket contract on port 8008 (api-specification 9.1): `message.new` (US-04), `booking.status` and `availability.changed` (US-23), private `waitlist.offer` and `waitlist.expired` notifications (US-10), and distinct guest viewer counts (US-17).
 
 From the repository root, install `requirements-dev.txt`, start Kafka and create the topics. Run:
 
@@ -41,3 +41,22 @@ Tests: `tests/test_gateway.py` and `tests/test_live_booking.py` cover who receiv
 # From the repository root; run service suites separately because each uses the Python package name app.
 python -m pytest services/realtime-gateway/tests -q
 ```
+
+## Viewer presence
+
+A signed-in guest sends `{"action":"presence_join","property_id":"property-one"}` when opening a listing and repeats it every **15 seconds** as a heartbeat. Join watches the count for that property without changing explicit availability subscriptions. The server returns `{"type":"presence","channel":"property:property-one","data":{"count":2}}`; the count includes the current guest. Multiple tabs belonging to the same guest count once, even across gateway instances. Anonymous visitors and hosts are not counted.
+
+`{"action":"presence_leave","property_id":"property-one"}` removes only that connection’s presence membership and implicit count watch; explicit property subscriptions remain. Leaving one tab keeps the guest counted while another tab remains. Joining another property leaves the old property first; each connection joins at most one property while retaining up to 20 explicit property subscriptions. A guest or host can also watch without joining with `{"action":"subscribe","channel":"property:property-one"}`. The matching `unsubscribe` removes any membership for that connection. Property IDs accept 1–128 letters, digits, underscores, hyphens, dots or colons. Leaving a different property does not remove the current membership. Disconnect and JWT expiry clean up memberships.
+
+Redis stores `presence:<property_id>` sorted sets with a server-generated connection ID and authenticated guest ID per member. An atomic Lua operation uses Redis time, removes expired connections, updates membership, and counts distinct guests. A **40-second lease**, one-second snapshot schedule and a **0.5-second Redis-call deadline** leave margin for disappearance within 45 seconds when disconnect cleanup is lost. Snapshot reads do not refresh a connection's heartbeat. Each gateway polls only properties watched locally; those reads share the same Redis membership state, so all instances converge. These temporary records are not analytics view events.
+
+When Redis fails, subscribed clients receive `{"type":"error","channel":"property:property-one","code":"PRESENCE_UNAVAILABLE","message":"Viewer count is temporarily unavailable"}` and must hide the count. The gateway sends no numeric snapshot while Redis is unavailable, continues message delivery, and resumes snapshots after a successful read. Clients should keep heartbeating, hide stale counts on socket loss or property change, and rejoin their current property after reconnecting. Healthy snapshots arrive every second, including unchanged counts. Slow connections use the existing bounded queue and reconnect behavior.
+
+```bash
+# From the repository root; run service suites separately because each uses the Python package name app.
+python -m pytest services/realtime-gateway/tests -q
+# Real Redis checks use unique test keys and never flush a database. One check waits for the full 40-second lease.
+PRESENCE_REDIS_URL=redis://localhost:6380/0 python -m pytest services/realtime-gateway/tests/test_presence_redis.py -v -s
+```
+
+Set `REDIS_URL` (default `redis://localhost:6380/0`) for shared viewer leases. Redis failure affects presence only; Kafka readiness and booking/message notifications remain independent.

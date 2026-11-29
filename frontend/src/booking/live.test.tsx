@@ -20,10 +20,11 @@ class Sock {
   onmessage: ((event: { data: string }) => void) | null = null;
   onclose: (() => void) | null = null;
   sent: object[] = [];
+  readyState = 0;
   constructor(readonly url: string) { Sock.all.push(this); }
   send(data: string) { this.sent.push(JSON.parse(data)); }
   close() {}
-  open() { act(() => this.onopen?.()); }
+  open() { this.readyState = 1; act(() => this.onopen?.()); }
   push(frame: object) { act(() => this.onmessage?.({ data: JSON.stringify(frame) })); }
 }
 const open = (path: string) => render(<AuthProvider><MemoryRouter initialEntries={[path]}><Routes>
@@ -86,13 +87,27 @@ describe("the booking page warns when the chosen nights are taken meanwhile", ()
     server({ "/properties/get": () => ok(listing) });
     open(entry);
     await screen.findByRole("heading", { name: "Review your trip" });
-    const socket = Sock.all.at(-1)!; socket.open();
-    return socket;
+    // Availability and presence use independent sockets; select by the actual subscription.
+    Sock.all.forEach(socket => socket.open());
+    return Sock.all.find(socket => socket.sent.some(frame =>
+      (frame as { action?: string }).action === "subscribe"))!;
   }
 
   it("watches the listing's property channel", async () => {
     const socket = await ready();
     expect(socket.sent).toContainEqual({ action: "subscribe", channel: "property:property-1" });
+  });
+
+  it("keeps availability warnings working while presence becomes unavailable", async () => {
+    const availability = await ready();
+    const presence = Sock.all.find(socket => socket.sent.some(frame =>
+      (frame as { action?: string }).action === "presence_join"))!;
+    presence.push({ type: "presence", channel: "property:property-1", data: { count: 2 } });
+    expect(screen.getByText("2 guests viewing · including you")).toBeInTheDocument();
+    presence.push({ type: "error", channel: "property:property-1", code: "PRESENCE_UNAVAILABLE" });
+    expect(screen.queryByText("2 guests viewing · including you")).not.toBeInTheDocument();
+    availability.push(changed("RESERVE", "2099-06-02", "2099-06-05"));
+    expect(await screen.findByRole("alert")).toHaveTextContent(warning);
   });
 
   it("shows an alert when somebody reserves or the host blocks nights that overlap the chosen ones", async () => {

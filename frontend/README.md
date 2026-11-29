@@ -81,3 +81,9 @@ Host occupancy uses currently confirmed nights divided by current non-deleted li
 `make services-up` starts analytics, its event logger, messaging and the gateway along with booking/reviews. Vite supports `ANALYTICS_API` and `GATEWAY_API` overrides. The analytics service needs booking/property APIs and its Mongo event log; completed booking history also needs reviews.
 
 With Vite running, `npm run e2e:activity` checks controlled desktop/mobile metrics, null ratings, table and keyboard access, error/retry states. Set `EVIDENCE_DIR` to an external directory for screenshots. The separate real-service check is `RUN_INTEGRATION=1 python -m pytest tests/integration/test_activity_pipeline.py -q -s` from the repository root. Its `--serve --output-dir /absolute/external/path` mode exposes isolated fixture services for manual browser verification and cleans its owned rows/processes on SIGTERM.
+
+## Live listing viewers (US-17)
+
+Booking pages show distinct signed-in guests viewing the property, including the current guest. Multiple tabs count once. The badge hides when Redis, the socket or fresh counts are unavailable; booking and availability updates remain usable. Counts cover the property, independent of dates. Hosts and anonymous visitors do not count; the future listing-detail page remains a follow-up.
+
+Run the gateway on port 8008 with `REDIS_URL` and matching JWT/origin settings. `npm run e2e:presence` checks desktop/mobile badge and outage behavior with controlled data; `EVIDENCE_DIR` optionally saves screenshots outside Git.

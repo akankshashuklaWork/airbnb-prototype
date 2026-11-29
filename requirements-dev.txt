@@ -22,3 +22,4 @@ redis>=5.0
 pymongo>=4.8
 # the WebSocket stream (uvicorn needs a websocket library to serve one)
 websockets>=13
+-r services/realtime-gateway/requirements.txt

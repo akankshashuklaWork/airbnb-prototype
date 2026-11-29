@@ -15,6 +15,7 @@ from app.consumer import TOPICS, processor_for
 from app.main import MAX_PROPERTY_CHANNELS, Settings, create_gateway_app
 from event_contracts import make_envelope, validate_envelope
 from fastapi.testclient import TestClient
+from test_presence import PresenceStore
 
 SECRET = "test-gateway-secret-at-least-32-bytes"
 CHECK = {"check_in": "2030-05-10", "check_out": "2030-05-13"}
@@ -26,7 +27,7 @@ def token(sub, role):
 
 @pytest.fixture
 def client():
-    app = create_gateway_app(settings=Settings(jwt_secret=SECRET), start_consumer=False)
+    app = create_gateway_app(settings=Settings(jwt_secret=SECRET), start_consumer=False, presence_store=PresenceStore())
     # ExitStack is entered after the client, so it exits FIRST: every socket is closed before the client shuts down
     with TestClient(app) as client, ExitStack() as sockets:
         client.sockets = sockets
@@ -41,7 +42,8 @@ def join(client, user, role, *channels):
     socket.send_json({"action": "ping"})
     replies = []
     while (reply := socket.receive_json())["type"] != "pong":
-        replies.append(reply)
+        if reply["type"] != "presence":
+            replies.append(reply)
     socket.replies = replies
     return socket
 
@@ -49,7 +51,7 @@ def join(client, user, role, *channels):
 def quiet(socket):
     """Nothing was pushed to this socket: the next thing it hears is its own pong."""
     socket.send_json({"action": "ping"})
-    return socket.receive_json()["type"] == "pong"
+    return next_live_frame(socket)["type"] == "pong"
 
 
 def booking(topic, **over):
@@ -133,10 +135,17 @@ def availability(property_id="prop-1", **over):
     return envelope
 
 
+def next_live_frame(socket):
+    # Presence snapshots share property channels; these assertions concern US-23 pushes.
+    while (frame := socket.receive_json())["type"] == "presence":
+        pass
+    return frame
+
+
 def heard(socket):
     """The next push. A missing push fails the test after 3 s instead of hanging it (and CI) forever."""
     box = []
-    waiting = threading.Thread(target=lambda: box.append(socket.receive_json()), daemon=True)
+    waiting = threading.Thread(target=lambda: box.append(next_live_frame(socket)), daemon=True)
     waiting.start()
     waiting.join(3)
     assert box, "expected a push, but nothing arrived within 3 seconds"
