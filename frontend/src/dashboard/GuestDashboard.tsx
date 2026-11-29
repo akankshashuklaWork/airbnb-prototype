@@ -1,0 +1,126 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
+import { ProtectedRoute, RoleGuard } from "../auth/guards";
+import { formatDate, type Reservation } from "../booking/booking";
+import { postWithDeadline } from "../booking/api";
+import { type ApiError, type ApiResult } from "../lib/api";
+import { dateLabel, problem, useThreadLabels, type Thread } from "../messages/data";
+import { Button, ErrorState, Skeleton, StatusPill } from "../ui";
+import { formatUsd } from "../ui/RatingPrice";
+
+const LINK = "inline-flex min-h-11 items-center rounded-md text-accent underline underline-offset-4 hover:text-accent-hover";
+const SECTIONS = ["Upcoming", "History", "Saved", "Messages", "Reviews", "Recommendation activity", "Analytics"];
+const sectionId = (name: string) => name.toLowerCase().replaceAll(" ", "-");
+const PAGE_SIZE = 3;
+interface SavedPlace { property_id: string; title: string; city: string; state: string; nightly_price: number; status: string }
+
+export function GuestDashboard() {
+  const { session } = useAuth();
+  return <ProtectedRoute><RoleGuard role="guest">
+    {session?.user.role === "guest" && <Dashboard key={session.user.id} guestId={session.user.id} />}
+  </RoleGuard></ProtectedRoute>;
+}
+
+function Dashboard({ guestId }: { guestId: string }) {
+  return <div className="mx-auto max-w-5xl space-y-8">
+    <header>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-h1 font-semibold">Guest dashboard</h1>
+        <Link to="/" className={LINK}>Explore stays</Link>
+      </div>
+      <p className="mt-2 text-ink-2">Your trips, saved places and conversations, together.</p>
+      <nav aria-label="Dashboard sections" className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-b border-line pb-3">
+        {SECTIONS.map(name => <a key={name} className={LINK} href={`#${sectionId(name)}`}>{name}</a>)}
+      </nav>
+    </header>
+    <PagedSection<Reservation> title="Upcoming" description="Stays and requests with a future check-out date, including stays in progress. Newest requests first."
+      path="/bookings/byGuest" body={{ guest_id: guestId, upcoming: true }} empty="No upcoming stays or requests"
+      row={stay => <StayRow key={stay.reservation_id} stay={stay} />} />
+    <PagedSection<Reservation> title="History" description="Reservations whose check-out date has passed, including today. Newest requests first."
+      path="/bookings/byGuest" body={{ guest_id: guestId, upcoming: false }} empty="No past reservations yet"
+      row={stay => <StayRow key={stay.reservation_id} stay={stay} />} />
+    <PagedSection<SavedPlace> title="Saved" description="Places you’ve saved for another trip."
+      path="/properties/saved" body={{}} empty="No saved places yet"
+      row={place => <li key={place.property_id} className="flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
+        <div className="min-w-0 flex-1 break-words">
+          {place.status === "ACTIVE" ? <Link className={`${LINK} font-semibold`} to={`/book/${encodeURIComponent(place.property_id)}`}>{place.title}<span className="sr-only"> — plan a stay</span></Link> : <h3 className="font-semibold">{place.title}</h3>}
+          <p className="text-small text-ink-2">{place.city}, {place.state}{place.status !== "ACTIVE" && " · Not accepting bookings"}</p>
+        </div>
+        <p className="text-small text-ink-2"><span className="font-semibold tabular-nums text-ink">{formatUsd(place.nightly_price)}</span> / night</p>
+      </li>} />
+    <PagedSection<Thread> title="Messages" description="Your latest conversations. Open a conversation to read and reply."
+      path="/threads/byUser" body={{ user_id: guestId }} empty="No conversations yet"
+      row={thread => <ThreadRow key={thread.thread_id} thread={thread} guestId={guestId} />}
+      action={<Link className={LINK} to="/messages">Open inbox</Link>} />
+    <Panel title="Reviews"><p className="text-ink-2">Review history is not available yet.</p><p className="mt-2 text-small text-ink-2">Reviews and host replies will appear here when this feature is ready.</p></Panel>
+    <Panel title="Recommendation activity"><p className="text-ink-2">Your recommendation history is not available yet.</p><Link className={`${LINK} mt-3`} to="/assistant">Find a stay with the assistant</Link></Panel>
+    <Panel title="Analytics"><p className="text-ink-2">Your activity charts are not available yet.</p><p className="mt-2 text-small text-ink-2">Booking trends, reservation statuses, saved activity, match scores and recommendation decisions will appear here when activity reporting is ready.</p></Panel>
+  </div>;
+}
+
+function Panel({ title, description, children, action }: { title: string; description?: string; children: ReactNode; action?: ReactNode }) {
+  const id = sectionId(title);
+  return <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 rounded-lg border border-line p-5 sm:p-6">
+    <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+      <div><h2 id={`${id}-heading`} tabIndex={-1} className="text-h2 font-semibold">{title}</h2>{description && <p className="mt-2 max-w-prose text-small text-ink-2">{description}</p>}</div>
+      {action}
+    </div>
+    {children}
+  </section>;
+}
+
+function PagedSection<T>({ title, description, path, body, empty, row, action }: {
+  title: string; description: string; path: string; body: { guest_id?: string; upcoming?: boolean; user_id?: string }; empty: string; row: (item: T) => ReactNode; action?: ReactNode;
+}) {
+  const [page, setPage] = useState(1);
+  const [retry, setRetry] = useState(0);
+  const [result, setResult] = useState<ApiResult<T[]> | null>(null);
+  const [error, setError] = useState<ApiError | null>(null);
+  const { guest_id, upcoming, user_id } = body;
+  useEffect(() => {
+    const controller = new AbortController();
+    setResult(null); setError(null);
+    postWithDeadline<T[]>(path, { guest_id, upcoming, user_id, page, page_size: PAGE_SIZE }, { signal: controller.signal }).then(value => {
+      if (!controller.signal.aborted) setResult(value);
+    }).catch(error => { if (!controller.signal.aborted) setError(problem(error)); });
+    return () => controller.abort();
+  }, [path, guest_id, upcoming, user_id, page, retry]);
+  const total = result?.page?.total ?? result?.data.length ?? 0;
+  return <Panel title={title} description={description} action={action}>
+    {error ? <ErrorState title={`Couldn’t load ${title.toLowerCase()}`} message={error.message} traceId={error.traceId} onRetry={() => setRetry(n => n + 1)} className="border-0 py-5 [&_button]:min-h-11 [&_code]:text-ink-2" /> : !result ?
+      <div role="status" aria-label={`Loading ${title.toLowerCase()}`} className="space-y-3 py-3"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-1/2" /><span className="sr-only">Loading</span></div> : <>
+        {result.data.length ? <ul className="divide-y divide-line">{result.data.map(row)}</ul> : <p className="py-4 text-ink-2">{page > 1 ? "No more results on this page." : empty}</p>}
+      </>}
+    {(page > 1 || total > PAGE_SIZE) && <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+      <p role="status" className="text-small tabular-nums text-ink-2">Page {page}{result && ` · ${total} total`}</p>
+      <div className="flex gap-2"><Button variant="secondary" size="sm" className="min-h-11" disabled={page === 1 || !result} onClick={() => setPage(n => n - 1)}>Previous</Button><Button variant="secondary" size="sm" className="min-h-11" disabled={!result || page * PAGE_SIZE >= total} onClick={() => setPage(n => n + 1)}>Next</Button></div>
+    </div>}
+  </Panel>;
+}
+
+function StayRow({ stay }: { stay: Reservation }) {
+  const [label, setLabel] = useState("Stay details");
+  useEffect(() => {
+    const controller = new AbortController();
+    postWithDeadline<{ title: string; city: string }>("/properties/get", { property_id: stay.property_id }, { signal: controller.signal })
+      .then(({ data }) => { if (!controller.signal.aborted) setLabel([data.title, data.city].filter(Boolean).join(" · ")); }).catch(() => {});
+    return () => controller.abort();
+  }, [stay.property_id]);
+  return <li className="flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
+    <div className="min-w-0 flex-1 break-words"><Link className={`${LINK} font-semibold`} to={`/trips/${encodeURIComponent(stay.reservation_id)}`}>{label}</Link>
+      <p className="text-small text-ink-2">{formatDate(stay.check_in)} – {formatDate(stay.check_out)} · {stay.guest_count} {stay.guest_count === 1 ? "guest" : "guests"}</p>
+      <p className="mt-1 break-all text-caption text-ink-3">Reference: {stay.reservation_id}</p>
+    </div><StatusPill kind="reservation" status={stay.status} />
+  </li>;
+}
+
+function ThreadRow({ thread, guestId }: { thread: Thread; guestId: string }) {
+  const { name, place } = useThreadLabels(thread, guestId);
+  return <li className="py-4"><Link className="block min-w-0 rounded-md hover:bg-surface-muted" to={`/messages/${encodeURIComponent(thread.thread_id)}`}>
+    <div className="flex flex-wrap items-center justify-between gap-2"><span className="break-words font-semibold text-accent underline underline-offset-4">{name}</span>{thread.unread_count > 0 && <span className="text-small font-semibold">{thread.unread_count} unread</span>}</div>
+    <p className="mt-1 break-words text-small text-ink-2">{place}</p>
+    <p className="mt-2 line-clamp-2 break-words text-small">{thread.last_message?.message_text || "No messages yet"}</p>
+    {thread.last_message && <p className="mt-1 text-caption text-ink-3">{dateLabel(thread.last_message.timestamp)}</p>}
+  </Link></li>;
+}

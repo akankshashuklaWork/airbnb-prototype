@@ -11,6 +11,7 @@ import { BookingPage } from "./booking/BookingPage";
 import { BookingStatusPage } from "./booking/BookingStatusPage";
 import { MessagesPage } from "./messages/MessagesPage";
 import { NewConversation } from "./messages/NewConversation";
+import { GuestDashboard } from "./dashboard/GuestDashboard";
 import { ComingSoon } from "./pages/ComingSoon";
 import { TripsPage } from "./pages/TripsPage";
 import { DesignShowcase } from "./pages/DesignShowcase";
@@ -49,7 +50,7 @@ export default function App() {
                     <Route path="/messages" element={<MessagesPage />} />
                     <Route path="/messages/new" element={<NewConversation />} />
                     <Route path="/messages/:threadId" element={<MessagesPage />} />
-                    <Route path="/dashboard" element={<ComingSoon title="Dashboard" story="story US-08" />} />
+                    <Route path="/dashboard" element={<GuestDashboard />} />
                     <Route element={<RoleGuard role="guest" />}>
                       <Route path="/book/:propertyId" element={<BookingPage />} />
                       <Route path="/trips/:reservationId" element={<BookingStatusPage />} />
