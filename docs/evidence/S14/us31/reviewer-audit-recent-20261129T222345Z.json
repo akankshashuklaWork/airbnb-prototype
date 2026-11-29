@@ -1,0 +1,174 @@
+{
+  "summary": {
+    "tasks_checked": 9,
+    "isolated": 2,
+    "replayed": 9,
+    "replay_matches": 3
+  },
+  "reports": [
+    {
+      "task_id": "task-6d063a86-25e1-4fa3-84cf-dad2e11c9503",
+      "trace_id": "trace-1e1163eb-5702-41c4-bc6d-140b78a7f616",
+      "state": "AWAITING_APPROVAL",
+      "messages": 19,
+      "violations": [],
+      "isolated": true,
+      "replay": {
+        "matches": true,
+        "error": null,
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-b0e77f40-9236-4467-a788-a710c618906a",
+      "trace_id": "trace-6cbb0dea-864a-4828-9b21-4def6c674f52",
+      "state": "AWAITING_APPROVAL",
+      "messages": 20,
+      "violations": [
+        {
+          "code": "PROPERTY_FOREIGN",
+          "message_id": "debate.round.2.vote-task-b0e77f40-9236-4467-a788-a710c618906a-contamination-77cbf1ba",
+          "detail": "chosen_property_id 'property-40686dd1-bc1d-41f2-ba60-23f0b2c109c9' is not in this task's pool"
+        },
+        {
+          "code": "DUPLICATE_VOTE",
+          "message_id": null,
+          "detail": "matcher has 2 stored votes"
+        }
+      ],
+      "isolated": false,
+      "replay": {
+        "matches": true,
+        "error": null,
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-4fe4b672-427c-459e-89a8-50134e77d58e",
+      "trace_id": "trace-899f0186-8c43-48b0-9e3b-065941886804",
+      "state": "AWAITING_APPROVAL",
+      "messages": 19,
+      "violations": [],
+      "isolated": true,
+      "replay": {
+        "matches": true,
+        "error": null,
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+      "trace_id": "trace-69b4f3bd-362c-4061-afed-5b124d5e25f7",
+      "state": "AWAITING_APPROVAL",
+      "messages": 19,
+      "violations": [
+        {
+          "code": "NOT_REPLAYABLE",
+          "message_id": "ai.results.final-task-4b1bdcb5-6fb2-42a4-afae-aca38ac3b89a",
+          "detail": "final result has no decision_inputs"
+        }
+      ],
+      "isolated": false,
+      "replay": {
+        "matches": false,
+        "error": "final result has no decision_inputs",
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-8ddbe13e-a687-483f-8078-89cbfad41afb",
+      "trace_id": "trace-d8e643e2-7c80-451c-9757-422c76f95623",
+      "state": "AWAITING_APPROVAL",
+      "messages": 19,
+      "violations": [
+        {
+          "code": "NOT_REPLAYABLE",
+          "message_id": "ai.results.final-task-8ddbe13e-a687-483f-8078-89cbfad41afb",
+          "detail": "final result has no decision_inputs"
+        }
+      ],
+      "isolated": false,
+      "replay": {
+        "matches": false,
+        "error": "final result has no decision_inputs",
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-12c2736d-b2af-4a95-9a35-2d4d2a7f4915",
+      "trace_id": "trace-a1e886cc-e9e6-47c9-888a-02e88f74e760",
+      "state": "AWAITING_APPROVAL",
+      "messages": 19,
+      "violations": [
+        {
+          "code": "NOT_REPLAYABLE",
+          "message_id": "ai.results.final-task-12c2736d-b2af-4a95-9a35-2d4d2a7f4915",
+          "detail": "final result has no decision_inputs"
+        }
+      ],
+      "isolated": false,
+      "replay": {
+        "matches": false,
+        "error": "final result has no decision_inputs",
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-ca299b18-a991-489f-9776-9360f8e78aac",
+      "trace_id": "trace-00b69432-acbd-46dc-8607-173f4803eaca",
+      "state": "AWAITING_APPROVAL",
+      "messages": 19,
+      "violations": [
+        {
+          "code": "NOT_REPLAYABLE",
+          "message_id": "ai.results.final-task-ca299b18-a991-489f-9776-9360f8e78aac",
+          "detail": "final result has no decision_inputs"
+        }
+      ],
+      "isolated": false,
+      "replay": {
+        "matches": false,
+        "error": "final result has no decision_inputs",
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-650c76ab-48e0-4995-b5df-519a1d0bdc8d",
+      "trace_id": "trace-9ab2139e-6a26-4da2-b853-caf948b0b88e",
+      "state": "AWAITING_APPROVAL",
+      "messages": 19,
+      "violations": [
+        {
+          "code": "NOT_REPLAYABLE",
+          "message_id": "ai.results.final-task-650c76ab-48e0-4995-b5df-519a1d0bdc8d",
+          "detail": "final result has no decision_inputs"
+        }
+      ],
+      "isolated": false,
+      "replay": {
+        "matches": false,
+        "error": "final result has no decision_inputs",
+        "differences": {}
+      }
+    },
+    {
+      "task_id": "task-14f590c0-8e60-49d9-986d-a8193ad2d4ab",
+      "trace_id": "trace-755a77d8-c2d3-44ed-aa83-ce7e539bdffd",
+      "state": "AWAITING_APPROVAL",
+      "messages": 15,
+      "violations": [
+        {
+          "code": "NOT_REPLAYABLE",
+          "message_id": "ai.results.final-task-14f590c0-8e60-49d9-986d-a8193ad2d4ab",
+          "detail": "final result has no decision_inputs"
+        }
+      ],
+      "isolated": false,
+      "replay": {
+        "matches": false,
+        "error": "final result has no decision_inputs",
+        "differences": {}
+      }
+    }
+  ]
+}
