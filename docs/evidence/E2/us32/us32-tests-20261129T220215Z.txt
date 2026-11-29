@@ -1,0 +1,19 @@
+# US-32 (E2 Why not this property?) verification, 20261129T220215Z
+## services/ai-service tests, MONGO_URL=mongodb://127.0.0.1:27017 (real MongoDB and Kafka), application services stopped
+406 passed, 1 warning in 12.94s
+## the US-32 tests alone (test_why_not.py, test_why_not_api.py, test_why_not_check.py, test_property_lookup.py)
+52 passed, 1 warning in 0.54s
+## repo unit tests
+137 passed, 1 warning in 0.27s
+## ruff
+All checks passed!
+## real-stack runs (make up, make topics, scripts/run_services.sh up from this branch; Kafka, MongoDB, MySQL in Docker; every agent as a separate process; no Ollama, so the parser used its rules only; risk features from the synthetic seed; new listings have no reviews, so every rating is 0)
+HTTP run -> why-not-http-run-20261129T220215Z.json
+  a guest asked for a stay without a budget; the debate reached AWAITING_APPROVAL (CONSENSUS)
+  GET /ai/tasks/{task_id}/why-not/{property_id} for every pool property: 200 with RECOMMENDED, OUTSCORED (rank 2, 3, 4) and the flipping change, for example "lower the nightly price from $130.00 to $125.00"
+  a listing that sleeps 1 (left out by the search): 200 EXCLUDED_BY_SEARCH, "was not considered because it sleeps 1 and you asked for 2 guests"
+  another guest 403, no token 401, a property id that does not exist 404
+cd services/ai-service && python -m app.harness.why_not_check --limit 10 -> why-not-check-10-runner-ups-20261129T220215Z.json
+  runner_ups_checked 10, deltas_match 10, recomputed_matches_stored 10, flips_found 8, flips_confirmed 8 (each price flip also checked one step smaller: it does not flip), problems 0
+python -m app.harness.why_not_check --limit 1000 -> why-not-check-all-decided-tasks-20261129T220215Z.json
+  runner_ups_checked 60, deltas_match 60, recomputed_matches_stored 60, flips_found 41, flips_confirmed 41, problems 0

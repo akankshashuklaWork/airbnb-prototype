@@ -1,0 +1,16 @@
+# US-32 (#120) rerun by the reviewer after merging main (incl. #111 to #119); date 20261129T232954Z
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+469 passed, 1 warning in 14.49s
+All checks passed!
+## flip-confirmation check on all stored decided tasks of the dev database (python -m app.harness.why_not_check --limit 1000)
+{
+  "runner_ups_checked": 10,
+  "tasks_skipped_without_runner_up": 1,
+  "deltas_match": 10,
+  "recomputed_matches_stored": 10,
+  "runner_ups_with_a_flip": 8,
+  "flips_found": 22,
+  "flips_confirmed": 22,
+  "problems": 0
+}
+## real run: reviewer-why-not-all-candidates-*.json (before the title fix) and reviewer-why-not-titles-after-fix-*.json (after): one real task, 40 candidates: 24 OUTSCORED, 15 NOT_AVAILABLE, 1 RECOMMENDED; statuses and ranks identical before and after; no id left in any text and no text names two listings identically; no token gives 401, an unknown property id gives 404
