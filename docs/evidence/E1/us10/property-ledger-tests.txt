@@ -1,0 +1,10 @@
+......................sssssss                                            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_availability_mysql.py:93: MySQL not reachable: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 61] Connection refused)")
+SKIPPED [1] tests/test_availability_mysql.py:110: MySQL not reachable: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 61] Connection refused)")
+SKIPPED [1] tests/test_availability_mysql.py:128: MySQL not reachable: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 61] Connection refused)")
+SKIPPED [1] tests/test_availability_mysql.py:136: MySQL not reachable: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 61] Connection refused)")
+SKIPPED [1] tests/test_availability_mysql.py:144: MySQL not reachable: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 61] Connection refused)")
+SKIPPED [1] tests/test_availability_mysql.py:153: MySQL not reachable: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 61] Connection refused)")
+SKIPPED [1] tests/test_availability_mysql.py:170: MySQL not reachable: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 61] Connection refused)")
+22 passed, 7 skipped in 3.34s

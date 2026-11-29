@@ -20,6 +20,7 @@ from platform_kit import ValidatingProducer
 from .api import actions as actions_api
 from .api import bookings
 from .api import reservations as reservations_api
+from .api import waitlist as waitlist_api
 from .clients.property_client import HttpPropertyDirectory
 from .clients.review_client import HttpReviewReader, ReviewReader
 from .clients.service_token import make_service_token
@@ -28,12 +29,14 @@ from .domain.actions import BookingActions
 from .domain.bookings import BookingService, Publisher
 from .domain.ledger import AvailabilityLedger
 from .domain.queries import ReservationQueries
+from .domain.waitlist import WaitlistService
 from .domain.worker import PropertyDirectory
 from .repository.base import IdempotencyRepository, RepositoryUnavailable
 from .repository.mysql import MySQLIdempotencyRepository
 from .repository.reads import ReservationReader
 from .repository.reservations import TransactionalReservations
 from .repository.reservations_mysql import MySQLReservationRepository
+from .repository.waitlist import MySQLWaitlistRepository, WaitlistRepository
 
 
 def create_booking_app(
@@ -45,6 +48,7 @@ def create_booking_app(
     ledger: AvailabilityLedger | None = None,
     clock: Callable[[], datetime] | None = None,
     reviews: ReviewReader | None = None,
+    waitlist_repo: WaitlistRepository | None = None,
 ) -> FastAPI:
     settings = settings or load_settings()
     repo = repo or MySQLIdempotencyRepository(settings)  # connects per request, so importing this module needs no database
@@ -78,6 +82,9 @@ def create_booking_app(
     app.include_router(bookings.router)
     app.include_router(reservations_api.router)
     app.include_router(actions_api.router)
+    waitlist_repo = waitlist_repo or MySQLWaitlistRepository(settings)
+    app.state.waitlist = WaitlistService(waitlist_repo, directory, ledger, now=clock)
+    app.include_router(waitlist_api.router)
     return app
 
 
