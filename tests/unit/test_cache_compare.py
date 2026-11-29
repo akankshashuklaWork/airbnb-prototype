@@ -163,3 +163,31 @@ def test_cache_miss_accepts_the_merged_us15_cache_path_strategy():
     assert bench.validate_response(200, reply("MISS", "mysql_indexed"), "MISS", "cached", expected) == expected
     with pytest.raises(bench.BenchmarkError, match="strategy"):
         bench.validate_response(200, reply("MISS", "unknown"), "MISS", "cached", expected)
+
+
+@pytest.mark.parametrize("cache,strategy,mode,ok", [
+    ("BYPASS", "mysql_no_index", "noindex", True),
+    ("BYPASS", "mysql_indexed", "noindex", False),   # forgot SEARCH_IGNORE_INDEXES=1: must not count as a no-index run
+    ("HIT", "cached", "noindex", False),
+    ("BYPASS", "mysql_no_index", "uncached", False),  # the indexed baseline must really be indexed
+    ("BYPASS", "mysql_indexed", "uncached", True),
+])
+def test_no_index_mode_is_proven_by_the_response_not_by_the_flag(cache, strategy, mode, ok):
+    if ok:
+        bench.validate_response(200, reply(cache, strategy), cache, mode)
+    else:
+        with pytest.raises(bench.BenchmarkError):
+            bench.validate_response(200, reply(cache, strategy), cache, mode)
+
+
+def test_every_mode_is_compared_with_the_indexed_baseline_per_load_level():
+    def level(users, p50, p95, rps):
+        return {"users": users, "p50_ms": p50, "p95_ms": p95, "rps": rps}
+
+    runs = [{"mode": "uncached", "levels": [level(1, 10, 20, 100), level(5, 20, 40, 250)]},
+            {"mode": "noindex", "levels": [level(1, 40, 80, 25), level(5, 80, 160, 60)]},
+            {"mode": "cached", "levels": [level(1, 2, 4, 500), level(5, 4, 8, 1200)]}]
+    rows = {(r["mode"], r["users"]): r for r in bench.compare(runs)}
+    assert rows[("noindex", 1)]["p50_speedup"] == 0.25 and rows[("noindex", 5)]["throughput_ratio"] == 0.24
+    assert rows[("cached", 1)]["p95_speedup"] == 5 and rows[("cached", 5)]["throughput_ratio"] == 4.8
+    assert bench.compare(runs[:1]) == []

@@ -1,0 +1,87 @@
+# US-16 follow-ups: same-workload no-index control + invalidator end-to-end timing (built on feature/s4-us16-benchmarks a5bfbc3)
+# Machine: Linux test machine, 2 CPUs, Python 3.12, native MySQL 8.0.46-0ubuntu0.24.04.5, Redis 7.0.15
+# Raw CSV/logs/graphs stay outside Git (as in tests/performance/README.md); this file is the summary.
+
+## 1. Three-way HTTP benchmark (cache_compare.py, 3 property-service processes on one database)
+Command: python tests/performance/cache_compare.py --base :8102 (REDIS_URL='') --noindex-base :8103 (REDIS_URL='' SEARCH_IGNORE_INDEXES=1) --cached-base :8104 (Redis) --check-in 2026-12-12 --users 1,5,10 --seconds 10 --pid/--noindex-pid/--cached-pid --colocation same-machine
+status: complete | catalog rows: 21128 | fingerprint: ff2192bc134efe92 (same in all 3 modes: True )
+mode      users  requests errors  rps     p50_ms  p95_ms  p99_ms  HIT   MISS  BYPASS  hit_ratio  cpu%  rss_MB
+uncached      1        94      0     9.2    90.0   279.0   322.1     0     0     94  n/a          25   59.8
+uncached      5       181      0    17.7   207.6   721.5   890.3     0     0    181  n/a          55   64.3
+uncached     10       163      0    15.8   466.6  1787.6  2320.9     0     0    163  n/a          53   69.8
+noindex       1       103      0    10.3    75.9   205.0   254.5     0     0    103  n/a          29   59.7
+noindex       5       212      0    20.8   177.9   553.2   669.3     0     0    212  n/a          59   64.2
+noindex      10       210      0    20.6   337.3  1158.2  1250.8     0     0    210  n/a          63   69.9
+cached        1      2175      0   217.0     4.1     6.0     6.9  2175     0      0  1.0000       67   66.9
+cached        5      2620      0   261.2    15.0    25.6    60.3  2598    22      0  0.9916       77   71.3
+cached       10      3280      0   326.9    28.6    44.9    63.7  3280     0      0  1.0000       83   71.9
+comparison vs indexed baseline:
+  noindex  users= 1  p50 x1.19  p95 x1.36  throughput x1.12
+  noindex  users= 5  p50 x1.17  p95 x1.30  throughput x1.18
+  noindex  users=10  p50 x1.38  p95 x1.54  throughput x1.30
+  cached   users= 1  p50 x21.80  p95 x46.28  throughput x23.61
+  cached   users= 5  p50 x13.84  p95 x28.17  throughput x14.78
+  cached   users=10  p50 x16.30  p95 x39.85  throughput x20.66
+
+## 2. SQL-level plans on the same table (index_impact.py --repeats 100)
+query,case,rows_in_table,p50_ms,p95_ms
+1 city,with indexes,21576,13.08,24.23
+1 city,without indexes,21576,12.2,18.06
+2 city+price+type,with indexes,21576,1.53,2.19
+2 city+price+type,without indexes,21576,10.98,16.31
+3 city+dates+guests,with indexes,21576,16.68,21.51
+3 city+dates+guests,without indexes,21576,13.17,19.7
+4 amenities+rating,with indexes,21576,124.63,183.11
+4 amenities+rating,without indexes,21576,69.7,86.03
+5 no filter,with indexes,21576,36.65,59.91
+5 no filter,without indexes,21576,12.52,13.42
+
+=== 1 city / with indexes
+        -> Index lookup on p using idx_prop_search (status='ACTIVE', city='San Jose'), with index condition: (p.`status` = 'ACTIVE')  (actual time=0.113..10.4 rows=6243 loops=1)
+=== 1 city / without indexes
+            -> Table scan on p  (actual time=0.0504..8.68 rows=21576 loops=1)
+=== 2 city+price+type / with indexes
+        -> Index range scan on p using idx_prop_search over (status = 'ACTIVE' AND city = 'San Francisco' AND property_type = 'APARTMENT' AND 80.00 <= nightly_price <= 250.00), with index condition: ((p.property_type = 'APARTMENT') and (p.city = 'San Francisco') and (p.`status` = 'ACTIVE') and (p.nightly_price between 80 and 250))  (actual time=0.155..1.1 rows=408 loops=1)
+=== 2 city+price+type / without indexes
+            -> Table scan on p  (actual time=0.0471..11.6 rows=21576 loops=1)
+=== 3 city+dates+guests / with indexes
+                -> Index lookup on p using idx_prop_search (status='ACTIVE', city='San Jose'), with index condition: (p.`status` = 'ACTIVE')  (actual time=0.119..11 rows=6243 loops=1)
+=== 3 city+dates+guests / without indexes
+                -> Table scan on p  (actual time=0.0387..9.09 rows=21576 loops=1)
+=== 4 amenities+rating / with indexes
+            -> Index lookup on p using idx_prop_search (status='ACTIVE'), with index condition: (p.`status` = 'ACTIVE')  (actual time=0.148..39.6 rows=21128 loops=1)
+=== 4 amenities+rating / without indexes
+            -> Table scan on p  (actual time=0.0375..8.16 rows=21576 loops=1)
+=== 5 no filter / with indexes
+        -> Index lookup on p using idx_prop_search (status='ACTIVE'), with index condition: (p.`status` = 'ACTIVE')  (actual time=0.133..33.9 rows=21128 loops=1)
+=== 5 no filter / without indexes
+            -> Table scan on p  (actual time=0.0312..8.12 rows=21576 loops=1)
+
+Tried: ANALYZE TABLE properties UPDATE HISTOGRAM ON status -> with-index p50 for patterns 4/5 unchanged (104.7 / 41.7 ms); histogram dropped again.
+
+## 3. Invalidator end to end (invalidator_latency.py --updates 30)
+Kafka replaced in this workspace: the real OutboxRelay read property_db's outbox and handed each envelope to the real cache_invalidator processor in-process. NOT a real-broker measurement.
+status: measured
+{
+ "updates": 30,
+ "update_http_ms": {
+  "p50": 68.28627999993842,
+  "p95": 82.29386400000749,
+  "max": 82.64685099993585,
+  "mean": 69.17367843333295
+ },
+ "worker_lag_ms": {
+  "p50": 159.3622589999768,
+  "p95": 182.12403900008667,
+  "max": 183.34361099994112,
+  "mean": 163.71794770000557
+ }
+}
+
+## 4. Tests
+- tests/unit/test_cache_compare.py: 22 passed in 0.06s
+- tests/unit/test_invalidator_latency.py: 5 passed in 0.01s
+- tests/integration/test_search_noindex.py (real MySQL): 7 passed in 1.42s
+  broken on purpose (switch set, hint dropped): 1 failed, 6 passed (the EXPLAIN check catches it)
+- property-service suite: 154 passed, 1 warning in 28.08s
+- ruff check .: All checks passed!
