@@ -110,7 +110,7 @@ jobs:
           python scripts/create_topics.py --check
       - name: Real-broker test (produce, duplicate, retry, dead-letter) and the JMeter plan tests
         run: |
-          jmeter --version | grep -i "apache jmeter"
+          jmeter --version 2>&1 | grep -F "5.6.3"
           RUN_INTEGRATION=1 python -m pytest tests -q -rs -p no:cacheprovider 2>&1 | tee integration-tests.log
           test "${PIPESTATUS[0]}" -eq 0
           if grep -q "JMeter and a JDK are not installed" integration-tests.log; then
