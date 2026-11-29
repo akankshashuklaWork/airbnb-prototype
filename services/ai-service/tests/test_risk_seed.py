@@ -96,12 +96,21 @@ def test_dry_run_writes_nothing_and_real_data_is_never_overwritten():
     assert db["property_features"].documents["property-2"]["source"] == SOURCE
 
 
-def test_a_missing_pool_or_a_property_without_a_host_is_refused():
+def test_a_missing_pool_or_a_property_without_an_id_is_refused():
     with pytest.raises(SystemExit, match="not found"):
         seed_from_pool(database(pool_with([property_item()])), "pool-other")
-    no_host = pool_with([{"property_id": "property-1", "nightly_price": 100, "amenities": []}])
-    with pytest.raises(SystemExit, match="host_id"):
-        seed_from_pool(database(no_host), POOL_ID)
+    no_id = pool_with([{"nightly_price": 100, "amenities": []}])
+    with pytest.raises(SystemExit, match="property_id"):
+        seed_from_pool(database(no_id), POOL_ID)
+
+
+def test_a_pool_whose_properties_carry_no_host_gets_a_synthetic_host_per_property():
+    """Real pools come from search results, which do not include the host: the seed must still work on them."""
+    pool = pool_with([{"property_id": "property-1", "nightly_price": 100, "amenities": []}])
+    db = database(pool)
+    [written] = seed_from_pool(db, POOL_ID)
+    assert written["host_id"] == "host-synthetic-property-1" and written["source"] == SOURCE
+    assert db["property_features"].documents["property-1"]["host_id"] == "host-synthetic-property-1"
 
 
 def test_seed_then_the_real_mongo_reader_then_the_agent_gives_an_opinion_the_harness_accepts():

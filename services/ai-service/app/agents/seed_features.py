@@ -59,8 +59,12 @@ def seed_from_pool(database, pool_id: str, *, dry_run: bool = False) -> list[dic
     written = []
     for item in pool["properties"]:
         property_id, host_id = item.get("property_id"), item.get("host_id")
-        if not isinstance(property_id, str) or not isinstance(host_id, str) or not host_id:
-            raise SystemExit(f"pool {pool_id} has a property without a property_id or host_id")
+        if not isinstance(property_id, str) or not property_id:
+            raise SystemExit(f"pool {pool_id} has a property without a property_id")
+        if not isinstance(host_id, str) or not host_id:
+            # Search results in a real pool do not carry the host (found when the debate was first run on the dev stack).
+            # The risk agent only needs the stored document to name a host, so a synthetic one per property is used.
+            host_id = f"host-synthetic-{property_id}"
         existing = features.find_one({"property_id": property_id}, {"source": 1})
         if existing is not None and existing.get("source") != SOURCE:
             continue  # real data: never touch it
