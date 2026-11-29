@@ -2,6 +2,17 @@
 
 _Last updated: 2026-11-28 (US-04 messaging and US-15 part 1 merged) · Nothing below is marked complete without linked evidence._
 
+## Assigned-story integration check — 2026-11-29
+
+This check supersedes older “not started” and dependency notes below for these stories; the dated results remain as historical evidence.
+
+- **Already merged:** US-45 booking (#71, #83), US-47 host console (#74), US-04 messaging and US-48 inbox (#87), US-46 dashboard foundation (#102), US-05 reviews and replies (#103), US-08 real dashboards (#104), and US-17 presence (#105). US-21 booking safety is implemented and owned by Akanksha in the current team assignment sheet.
+- **US-16 measurements complete:** #106, #108, #109 and #110 include the comparable JMeter runs, same-workload no-index control and measured Kafka invalidator latency. Current commands and evidence references are in [the performance guide](../tests/performance/README.md). Earlier Locust results describe their original runs.
+- **Integration follow-ups awaiting merge:** persisted reviews and host replies on the property-detail page (US-05); signed-in guest viewer counts on that page (US-17); independently paginated past-stay review cards and property-detail links from Saved (US-46). These use the existing review, booking and presence contracts. Cancelled reservations retain already-published reviews. The Reviews total counts past stays, not a separate guest-wide review index.
+- **Local verification:** 359 frontend tests, type checking and the production build passed. Controlled Chrome checks cover dashboard, reviews and presence at desktop/mobile widths, including full-page axe and overflow scans. Real fixture services verified persisted reviews/replies on detail and dashboard pages, distinct-guest counting across tabs, and removal after the final tab closed. Raw logs, screenshots and page briefs stay outside Git at the owner's request; no private workflow paths are published here.
+
+Individual recommendation-task history and anonymous viewer counting require additional contracts and are not part of the current story acceptance criteria.
+
 ## Stage status
 
 | Stage | Name | Status | Approved by team? |
