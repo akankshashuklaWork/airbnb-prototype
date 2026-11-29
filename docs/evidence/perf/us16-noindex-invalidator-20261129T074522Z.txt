@@ -85,3 +85,30 @@ status: measured
   broken on purpose (switch set, hint dropped): 1 failed, 6 passed (the EXPLAIN check catches it)
 - property-service suite: 154 passed, 1 warning in 28.08s
 - ruff check .: All checks passed!
+
+## 5. Invalidator end to end through REAL Kafka (run by Srusti, 2026-11-29 ~07:58 UTC)
+Machine: Srusti's MacBook (macOS), Docker Desktop containers rental-mysql, rental-kafka, rental-redis, rental-mongo
+(`make up && make topics`); `make services-up` (property-service :8002 with Redis, property-relay, ...) plus
+workers/property-worker/cache_invalidator.py from main (US-15 part 2, #91). Branch feature/us16-invalidation-index at b4a9f55.
+Command: PERF_HOST_TOKEN=<dedicated test host> .venv/bin/python tests/performance/invalidator_latency.py \
+           --base http://127.0.0.1:8002 --updates 30 --out ~/airbnb-perf/invalidator
+Output (stdout, unedited):
+{
+  "status": "measured",
+  "reason": null,
+  "summary": {
+    "updates": 30,
+    "update_http_ms": {
+      "p50": 29.008124954998493,
+      "p95": 33.52641698438674,
+      "max": 35.38420796394348,
+      "mean": 29.17825275993285
+    },
+    "worker_lag_ms": {
+      "p50": 191.04945799335837,
+      "p95": 195.83333400078118,
+      "max": 198.0420420295559,
+      "mean": 191.19254993856885
+    }
+  }
+}

@@ -158,7 +158,9 @@ underestimates that and picks the index anyway. A histogram on `status` did not 
 MySQL does not use histograms for indexed columns). The fix to measure next is ignoring the listing indexes for searches
 without a city. The cache removes the question for repeated searches: 21-46x lower p95 at 1-10 users.
 
-Invalidator, with the workspace's stand-in for Kafka (the real OutboxRelay handed each envelope to the real worker
-in-process): 30 updates, update request p50 68 ms; worker bump visible p50 159 ms, p95 182 ms, max 183 ms after the
-update returned, mostly the relay's 0.2 s idle poll. **Not yet measured through a real Kafka broker**: run the command
-above on the full stack.
+Invalidator through the real chain (2026-11-29, a MacBook with Docker Desktop: MySQL, Kafka and Redis containers;
+`make services-up` plus the cache-invalidator worker): 30 price updates, update request p50 29 ms (p95 34 ms); the
+worker's bump visible p50 191 ms, p95 196 ms, max 198 ms after the update returned. That is outbox -> property-relay ->
+Kafka -> worker, and most of it is the relay's 0.2 s idle poll: if property-service's own bump were ever lost, a search
+could serve the old entry for about 0.2 s instead of up to the 60 s TTL. An earlier run with an in-process stand-in for
+Kafka gave p50 159 ms, so the broker itself adds little.
