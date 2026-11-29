@@ -34,6 +34,7 @@ user-service|services/user-service|-m uvicorn app.main:app --port 8001 --log-lev
 property-service|services/property-service|-m uvicorn app.main:app --port 8002 --log-level warning|http://127.0.0.1:8002/health
 booking-service|services/booking-service|-m uvicorn app.main:app --port 8003 --log-level warning|http://127.0.0.1:8003/health
 booking-worker|services/booking-service|-m app.worker.run|-
+waitlist-worker|services/booking-service|-m app.worker.waitlist_run|-
 booking-relay|services/booking-service|-m app.worker.relay|-
 property-relay|workers/property-worker|outbox_relay.py|-
 cache-invalidator|workers/property-worker|cache_invalidator.py|-
