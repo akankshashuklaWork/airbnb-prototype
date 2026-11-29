@@ -6,7 +6,7 @@ import { AuthProvider, useAuth } from "../auth/AuthContext";
 import { fail, log, ok, server } from "../test/helpers";
 import { GuestDashboard } from "./GuestDashboard";
 
-const reservation = { reservation_id: "stay-1", property_id: "place-1", check_in: "2099-06-01", check_out: "2099-06-04", guest_count: 2, status: "CONFIRMED" };
+const reservation = { guest_id: "guest-1", reservation_id: "stay-1", property_id: "place-1", check_in: "2099-06-01", check_out: "2099-06-04", guest_count: 2, status: "CONFIRMED" };
 const paged = (data: unknown[], page = 1, total = data.length) => ({ body: { data, page: { page, page_size: 3, total } } });
 function signIn(role = "guest") {
   sessionStorage.setItem("airbnb-prototype.session", JSON.stringify({ token: "tok", expiresAt: Date.now() + 60000, user: { id: `${role}-1`, role } }));
@@ -33,7 +33,7 @@ it("loads the guest's own sections with separate date filters and working links"
   expect(await screen.findByText("Dev Patel")).toBeInTheDocument();
   expect(region("Upcoming").getByRole("link", { name: /Garden apartment/ })).toHaveAttribute("href", "/trips/upcoming-1");
   expect(region("History").getByRole("link", { name: /Garden apartment/ })).toHaveAttribute("href", "/trips/history-1");
-  expect(region("Saved").getByRole("link", { name: /Ocean cottage/ })).toHaveAttribute("href", "/book/saved-1");
+  expect(region("Saved").getByRole("link", { name: /Ocean cottage/ })).toHaveAttribute("href", "/property/saved-1");
   expect(region("Saved").getByText("$120.50")).toBeInTheDocument();
   expect(region("Messages").getByText("2 unread")).toBeInTheDocument();
   expect(region("Messages").getByRole("link", { name: /Dev Patel/ })).toHaveAttribute("href", "/messages/thread-1");
@@ -54,7 +54,7 @@ it("keeps successful sections visible and retries only the failed section", asyn
   broken = false;
   await userEvent.click(region("Saved").getByRole("button", { name: "Try again" }));
   expect(await screen.findByText("No saved places yet")).toBeInTheDocument();
-  expect(log.calls.filter(call => call.path === "/bookings/byGuest")).toHaveLength(2);
+  expect(log.calls.filter(call => call.path === "/bookings/byGuest")).toHaveLength(3);
 });
 
 it("pages each section independently while analytics reports its own service error", async () => {
@@ -66,7 +66,7 @@ it("pages each section independently while analytics reports its own service err
   expect(await screen.findByText("Saved page 2")).toBeInTheDocument();
   expect(screen.queryByText("Saved page 1")).not.toBeInTheDocument();
   expect(region("Saved").getByRole("button", { name: "Next" })).toBeDisabled();
-  expect(region("Reviews").getByRole("link", { name: "Find a trip in History" })).toHaveAttribute("href", "#history");
+  expect(region("Reviews").getByText("No past stays to review yet")).toBeInTheDocument();
   expect(region("Recommendation activity").getByText(/Individual recommendation history is not available yet/)).toBeInTheDocument();
   expect(await region("Analytics").findByText("Activity is unavailable")).toBeInTheDocument();
   expect(log.calls.every(call => !/reviews/.test(call.path))).toBe(true);
@@ -104,4 +104,94 @@ it("links an eligible unreviewed trip to its review panel using the server promp
   mount();
   expect(await screen.findByRole("link", { name: "Review your stay" })).toHaveAttribute("href", "/trips/stay-1#review");
   expect(region("Upcoming").queryByRole("link", { name: "Review your stay" })).not.toBeInTheDocument();
+});
+
+const pastStay = { ...reservation, check_in: "2025-06-01", check_out: "2025-06-04" };
+const review = { review_id: "review-1", reservation_id: "stay-1", property_id: "place-1", guest_id: "guest-1", host_id: "host-1", rating: 5, review_text: "A lovely quiet stay", created_datetime: "2025-06-05T12:00:00Z", response_text: "Thank you for visiting", response_datetime: "2025-06-06T12:00:00Z" };
+const baseRoutes = { "/properties/get": () => ok({ title: "Garden apartment", city: "San Jose" }), "/properties/saved": () => paged([]), "/threads/byUser": () => paged([]) };
+
+it("shows each past stay's persisted review and host reply, including cancelled stays", async () => {
+  server({ ...baseRoutes,
+    "/bookings/byGuest": body => paged(body.upcoming ? [] : [pastStay, { ...pastStay, reservation_id: "cancelled-stay", status: "CANCELLED" }]),
+    "/reviews/byProperty": () => paged([{ ...review, reservation_id: "other-stay", review_text: "Another guest's private dashboard entry" }, review, { ...review, review_id: "cancelled-review", reservation_id: "cancelled-stay", review_text: "My review still exists after cancellation", response_text: null }]),
+  });
+  mount();
+  expect(await region("Reviews").findByText("A lovely quiet stay")).toBeInTheDocument();
+  expect(region("Reviews").getByText("Thank you for visiting")).toBeInTheDocument();
+  expect(await region("Reviews").findByText("My review still exists after cancellation")).toBeInTheDocument();
+  expect(region("Reviews").queryByText("Another guest's private dashboard entry")).not.toBeInTheDocument();
+  expect(region("Reviews").getAllByRole("link", { name: /Open trip and review/ }).map(link => link.getAttribute("href"))).toEqual(["/trips/stay-1#review", "/trips/cancelled-stay#review"]);
+});
+
+it("pages past stays in Reviews independently and distinguishes missing reviews from eligibility", async () => {
+  server({ ...baseRoutes,
+    "/bookings/byGuest": body => body.upcoming ? paged([]) : paged([{ ...pastStay, reservation_id: `past-${body.page}`, status: body.page === 1 ? "CONFIRMED" : "CANCELLED" }], body.page, 4),
+    "/reviews/byProperty": () => paged([]),
+  });
+  mount();
+  expect(await region("Reviews").findByRole("link", { name: "Review this stay" })).toHaveAttribute("href", "/trips/past-1#review");
+  expect(region("Reviews").getByText("Page 1 · 4 past stays")).toBeInTheDocument();
+  await userEvent.click(region("Reviews").getByRole("button", { name: "Next" }));
+  expect(await region("Reviews").findByText("No review was published for this stay.")).toBeInTheDocument();
+  expect(region("Reviews").queryByRole("link", { name: "Review this stay" })).not.toBeInTheDocument();
+  expect(region("Reviews").getByText("Page 2 · 4 past stays")).toBeInTheDocument();
+  expect(region("History").getByText("Page 1 · 4 total")).toBeInTheDocument();
+  expect(region("Reviews").getByRole("button", { name: "Next" })).toBeDisabled();
+});
+
+it("retries a failed review lookup without refetching bookings or hiding other sections", async () => {
+  let broken = true;
+  server({ ...baseRoutes,
+    "/bookings/byGuest": body => paged(body.upcoming ? [] : [pastStay]),
+    "/reviews/byProperty": () => broken ? fail(503, "UNAVAILABLE", "Review service unavailable") : paged([review]),
+  });
+  mount();
+  expect(await region("Reviews").findByText("Review service unavailable")).toBeInTheDocument();
+  expect(region("Saved").getByText("No saved places yet")).toBeInTheDocument();
+  broken = false;
+  await userEvent.click(region("Reviews").getByRole("button", { name: "Try again" }));
+  expect(await region("Reviews").findByText("A lovely quiet stay")).toBeInTheDocument();
+  expect(log.calls.filter(call => call.path === "/bookings/byGuest")).toHaveLength(3);
+});
+
+it("retries the past-stay list in Reviews independently when its bookings request fails", async () => {
+  let broken = true;
+  server({ ...baseRoutes,
+    "/bookings/byGuest": body => body.upcoming ? paged([]) : broken ? fail(503, "UNAVAILABLE", "Past stays unavailable") : paged([pastStay]),
+    "/reviews/byProperty": () => paged([review]),
+  });
+  mount();
+  expect(region("Reviews").getByRole("status", { name: "Loading reviews" })).toBeInTheDocument();
+  expect(await region("Reviews").findByText("Past stays unavailable")).toBeInTheDocument();
+  expect(region("Upcoming").getByText("No upcoming stays or requests")).toBeInTheDocument();
+  broken = false;
+  await userEvent.click(region("Reviews").getByRole("button", { name: "Try again" }));
+  expect(await region("Reviews").findByText("A lovely quiet stay")).toBeInTheDocument();
+  expect(region("History").getByText("Past stays unavailable")).toBeInTheDocument();
+  expect(log.calls.filter(call => call.path === "/bookings/byGuest")).toHaveLength(4);
+});
+
+it("aborts review lookups and discards the old guest's late review after account switch", async () => {
+  let resolveReview!: (response: Response) => void;
+  let reviewSignal: AbortSignal | undefined;
+  vi.stubGlobal("fetch", vi.fn(async (path: string, options: RequestInit) => {
+    const body = options.body ? JSON.parse(String(options.body)) : {};
+    if (path.startsWith("/analytics/")) return new Response(JSON.stringify({ error: { message: "Activity unavailable" } }), { status: 503 });
+    if (path === "/auth/login") return new Response(JSON.stringify({ data: { token: "new", expires_in: 3600, user: { id: "guest-2", role: "guest" } } }));
+    if (path === "/bookings/byGuest") return new Response(JSON.stringify({ data: body.guest_id === "guest-1" && !body.upcoming ? [pastStay] : [] }));
+    if (path === "/reviews/byProperty") {
+      reviewSignal = options.signal as AbortSignal;
+      return new Promise<Response>(resolve => { resolveReview = resolve; });
+    }
+    if (path === "/properties/get") return new Response(JSON.stringify(ok({ title: "Garden apartment" }).body));
+    return new Response(JSON.stringify({ data: [] }));
+  }));
+  function Switch() { const { login } = useAuth(); return <button onClick={() => login("next@example.test", "test", "guest")}>Switch guest</button>; }
+  mount(<Switch />);
+  await waitFor(() => expect(resolveReview).toBeDefined());
+  await userEvent.click(screen.getByRole("button", { name: "Switch guest" }));
+  expect(await region("Reviews").findByText("No past stays to review yet")).toBeInTheDocument();
+  expect(reviewSignal?.aborted).toBe(true);
+  await act(async () => resolveReview(new Response(JSON.stringify({ data: [review] }))));
+  expect(screen.queryByText("A lovely quiet stay")).not.toBeInTheDocument();
 });

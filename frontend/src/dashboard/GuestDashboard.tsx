@@ -9,6 +9,7 @@ import { dateLabel, problem, useThreadLabels, type Thread } from "../messages/da
 import { Button, ErrorState, Skeleton, StatusPill } from "../ui";
 import { formatUsd } from "../ui/RatingPrice";
 import { GuestActivity } from "./ActivityAnalytics";
+import { PastStayReview } from "./PastStayReview";
 
 const LINK = "inline-flex min-h-11 items-center rounded-md text-accent underline underline-offset-4 hover:text-accent-hover";
 const SECTIONS = ["Upcoming", "History", "Saved", "Messages", "Reviews", "Recommendation activity", "Analytics"];
@@ -45,7 +46,7 @@ function Dashboard({ guestId }: { guestId: string }) {
       path="/properties/saved" body={{}} empty="No saved places yet"
       row={place => <li key={place.property_id} className="flex flex-col items-start justify-between gap-3 py-4 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1 break-words">
-          {place.status === "ACTIVE" ? <Link className={`${LINK} font-semibold`} to={`/book/${encodeURIComponent(place.property_id)}`}>{place.title}<span className="sr-only"> — plan a stay</span></Link> : <h3 className="font-semibold">{place.title}</h3>}
+          {place.status === "ACTIVE" ? <Link className={`${LINK} font-semibold`} to={`/property/${encodeURIComponent(place.property_id)}`}>{place.title}<span className="sr-only"> — view stay details</span></Link> : <h3 className="font-semibold">{place.title}</h3>}
           <p className="text-small text-ink-2">{place.city}, {place.state}{place.status !== "ACTIVE" && " · Not accepting bookings"}</p>
         </div>
         <p className="text-small text-ink-2"><span className="font-semibold tabular-nums text-ink">{formatUsd(place.nightly_price)}</span> / night</p>
@@ -54,7 +55,9 @@ function Dashboard({ guestId }: { guestId: string }) {
       path="/threads/byUser" body={{ user_id: guestId }} empty="No conversations yet"
       row={thread => <ThreadRow key={thread.thread_id} thread={thread} guestId={guestId} />}
       action={<Link className={LINK} to="/messages">Open inbox</Link>} />
-    <Panel title="Reviews"><p className="text-ink-2">Your reviews and host replies live with your completed trips.</p><a href="#history" className={`${LINK} mt-3`}>Find a trip in History</a></Panel>
+    <PagedSection<Reservation> title="Reviews" description="Your reviews and host replies for past stays. Newest requests first."
+      path="/bookings/byGuest" body={{ guest_id: guestId, upcoming: false }} empty="No past stays to review yet" totalLabel="past stays"
+      row={stay => <PastStayReview key={stay.reservation_id} reservation={stay} />} />
     <GuestActivity guestId={guestId} />
   </div>;
 }
@@ -70,8 +73,8 @@ function Panel({ title, description, children, action }: { title: string; descri
   </section>;
 }
 
-function PagedSection<T>({ title, description, path, body, empty, row, action }: {
-  title: string; description: string; path: string; body: { guest_id?: string; upcoming?: boolean; user_id?: string }; empty: string; row: (item: T) => ReactNode; action?: ReactNode;
+function PagedSection<T>({ title, description, path, body, empty, row, action, totalLabel = "total" }: {
+  title: string; description: string; path: string; body: { guest_id?: string; upcoming?: boolean; user_id?: string }; empty: string; row: (item: T) => ReactNode; action?: ReactNode; totalLabel?: string;
 }) {
   const [page, setPage] = useState(1);
   const [retry, setRetry] = useState(0);
@@ -93,7 +96,7 @@ function PagedSection<T>({ title, description, path, body, empty, row, action }:
         {result.data.length ? <ul className="divide-y divide-line">{result.data.map(row)}</ul> : <p className="py-4 text-ink-2">{page > 1 ? "No more results on this page." : empty}</p>}
       </>}
     {(page > 1 || total > PAGE_SIZE) && <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-      <p role="status" className="text-small tabular-nums text-ink-2">Page {page}{result && ` · ${total} total`}</p>
+      <p role="status" className="text-small tabular-nums text-ink-2">Page {page}{result && ` · ${total} ${totalLabel}`}</p>
       <div className="flex gap-2"><Button variant="secondary" size="sm" className="min-h-11" disabled={page === 1 || !result} onClick={() => setPage(n => n - 1)}>Previous</Button><Button variant="secondary" size="sm" className="min-h-11" disabled={!result || page * PAGE_SIZE >= total} onClick={() => setPage(n => n + 1)}>Next</Button></div>
     </div>}
   </Panel>;
