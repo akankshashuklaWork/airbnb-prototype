@@ -14,7 +14,7 @@ from datetime import UTC, date, datetime, timedelta
 
 import pymysql
 import pytest
-from app.config import BOOKING_DB_NAME, load_settings
+from app.config import load_settings
 from app.repository.waitlist import (
     MySQLWaitlistRepository,
     WaitlistAlreadyExists,
@@ -40,7 +40,9 @@ def repo():
             cursor.execute("SELECT offer_reservation_id FROM waitlist_entries LIMIT 1")  # needs migration V002
         connection.close()
     except pymysql.MySQLError as exc:
-        pytest.skip(f"MySQL with the V002 waitlist migration not reachable on {SETTINGS.mysql_host}:{SETTINGS.mysql_port}: {exc}")
+        pytest.skip(
+            f"MySQL with the V002 waitlist migration not reachable on {SETTINGS.mysql_host}:{SETTINGS.mysql_port}: {exc}"
+        )
     return r
 
 
@@ -180,7 +182,8 @@ def test_expired_offer_moves_to_releasing_then_expired_with_one_event(repo, prop
     assert repo.get(entry["waitlist_id"])["status"] == "RELEASING"
     done = repo.finish_release(entry["waitlist_id"], offer_id, envelope("waitlist.expired", prop))
     assert done["status"] == "EXPIRED"
-    assert repo.finish_release(entry["waitlist_id"], offer_id, envelope("waitlist.expired", prop)) is None  # second call is a no-op
+    again = repo.finish_release(entry["waitlist_id"], offer_id, envelope("waitlist.expired", prop))
+    assert again is None  # a second call is a no-op
     assert len(outbox(repo, prop, "waitlist.expired")) == 1
 
 
