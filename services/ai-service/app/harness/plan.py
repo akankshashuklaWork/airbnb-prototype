@@ -101,6 +101,19 @@ def fail(plan: dict[str, Any], step_id: int, error: str, at: datetime) -> str:
     return "STOP"
 
 
+def skip(plan: dict[str, Any], step_id: int, reason: str, at: datetime) -> None:
+    s = step(plan, step_id)
+    if s["status"] not in (PENDING, RUNNING):
+        raise ValueError(f"step {step_id} is {s['status']}, not skippable")
+    waiting = waiting_on(plan, step_id)
+    if waiting:
+        raise StepNotReady(step_id, waiting)
+    s["status"], s["finished_at"] = SKIPPED, iso(at)
+    _change(plan, at, step_id, "SKIPPED", reason)
+    if all(x["status"] in SATISFIED for x in plan["steps"]):
+        plan["status"] = "COMPLETED"
+
+
 def summary(plan: dict[str, Any]) -> dict[str, Any]:
     """The `plan` object GET /ai/tasks/{id} returns."""
     keys = ("step_id", "name", "agent", "input_ref", "expected_output", "status")

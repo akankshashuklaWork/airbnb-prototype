@@ -108,6 +108,17 @@ def test_a_step_that_must_not_be_skipped_stops_the_plan_with_no_retries_left():
     assert P.fail(plan, 6, "availability service down", at(8)) == "STOP" and plan["status"] == "STOPPED"
 
 
+def test_steps_after_an_empty_candidate_pool_are_skipped_in_dependency_order():
+    plan = P.new_plan("task-1", "trace-aaaa1111")
+    run_to(plan, 2)
+
+    for step_id in range(3, 8):
+        P.skip(plan, step_id, "no candidates", at(step_id))
+
+    assert plan["status"] == "COMPLETED"
+    assert [s["status"] for s in plan["steps"]] == ["DONE", "DONE"] + ["SKIPPED"] * 5
+
+
 def test_the_summary_is_what_the_task_api_shows():
     plan = P.new_plan("task-1", "trace-aaaa1111")
     s = P.summary(plan)

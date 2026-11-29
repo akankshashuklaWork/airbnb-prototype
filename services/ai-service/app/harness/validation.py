@@ -6,6 +6,7 @@ missing. All violations are reported at once so a bad agent can be debugged from
 """
 from __future__ import annotations
 
+from math import isclose
 from typing import Any
 
 from event_contracts import EnvelopeError, get_registry, validate_envelope
@@ -22,7 +23,7 @@ class InvalidOutput(Exception):
 
 
 def _in_unit(x: Any) -> bool:
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 1
+    return isinstance(x, int | float) and not isinstance(x, bool) and 0 <= x <= 1
 
 
 def _blank(x: Any) -> bool:
@@ -54,8 +55,19 @@ def check_output(envelope: dict[str, Any], *, task: dict[str, Any], pool_ids: se
         if not ranking or len(scores) != len(ranking):
             bad.append(("RANKING_EMPTY", "ranking must be a non-empty list of {property_id, score}"))
         else:
+            if len(ranking) > 10:
+                bad.append(("RANKING_TOO_LARGE", "ranking must contain at most 10 properties"))
             for r in ranking:
                 known(r.get("property_id"), "ranked property")
+                factors = r.get("factors")
+                if not isinstance(factors, dict) or not factors:
+                    bad.append(("FACTORS_EMPTY", "every ranked property must include named score factors"))
+                elif not all(_in_unit(value) for value in factors.values()):
+                    bad.append(("FACTOR_RANGE", "every score factor must be between 0 and 1"))
+                elif _in_unit(r.get("score")) and not isclose(
+                    sum(factors.values()), r["score"], rel_tol=0, abs_tol=0.000001
+                ):
+                    bad.append(("FACTOR_SUM", "score factors must sum to the ranking score"))
             if not all(_in_unit(s) for s in scores):
                 bad.append(("SCORE_RANGE", "every score must be between 0 and 1"))
             elif scores != sorted(scores, reverse=True):
@@ -71,9 +83,18 @@ def check_output(envelope: dict[str, Any], *, task: dict[str, Any], pool_ids: se
             bad.append(("POOL_MISMATCH", "pool_id is not this task's pool"))
         if p["reflection"].get("cycles", 0) > 1:
             bad.append(("REFLECTION_LIMIT", "at most one reflection cycle is allowed"))
+    elif et == "debate.round.2.response":
+        if _blank(p["answer"]):
+            bad.append(("ANSWER_EMPTY", "a response needs non-blank text"))
+        refs = p["evidence_refs"]
+        if not refs or any(_blank(ref) for ref in refs):
+            bad.append(("EVIDENCE_REFS", "a response needs stored message references"))
     elif et == "debate.round.2.vote":
         if _blank(p["reason"]):
             bad.append(("REASON_EMPTY", "a vote needs a reason"))
+        refs = p["evidence_refs"]
+        if not refs or any(_blank(ref) for ref in refs):
+            bad.append(("EVIDENCE_REFS", "a vote needs stored message references"))
         if p["vote"] == "SWITCH" and not p.get("chosen_property_id"):
             bad.append(("SWITCH_WITHOUT_CHOICE", "SWITCH must name chosen_property_id"))
         if p.get("chosen_property_id"):

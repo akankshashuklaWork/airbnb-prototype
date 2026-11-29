@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Start / stop the application processes on this machine, one command (the databases and Kafka come from `make up`).
 #
-#   scripts/run_services.sh up        user-service :8001, property-service :8002, booking-service :8003,
+#   scripts/run_services.sh up        user-service :8001, property-service :8002, booking-service :8003, ai-service :8007,
 #                                     booking-worker, booking-relay, property-relay (publishes property.updated and
 #                                     availability.updated: without it nothing live about nights ever reaches Kafka),
 #                                     cache-invalidator (search-cache safety net, US-15), user-counter (saved count, US-06),
-#                                     realtime-gateway :8008      (safe to run twice: running ones are kept)
+#                                     realtime-gateway :8008, AI parser/matcher/value/risk/auditor/chair workers, recorder
+#                                     and watchdog (safe to run twice: running ones are kept)
 #   scripts/run_services.sh status    which are running
 #   scripts/run_services.sh logs [x]  follow every log (or just service x)
 #   scripts/run_services.sh down      stop them all gracefully (SIGTERM: the worker finishes its message and commits first)
@@ -26,6 +27,13 @@ export KAFKA_BOOTSTRAP="${KAFKA_BOOTSTRAP:-localhost:9092}"
 export MYSQL_HOST="${MYSQL_HOST:-127.0.0.1}"
 export MYSQL_PORT="${MYSQL_PORT:-3307}"
 export PROPERTY_SERVICE_URL="${PROPERTY_SERVICE_URL:-http://127.0.0.1:8002}"
+if [ -z "${MONGO_URL:-}" ]; then
+  if [ -n "${MONGO_URI:-}" ]; then
+    export MONGO_URL="$MONGO_URI"
+  else
+    export MONGO_URL="mongodb://127.0.0.1:${MONGO_PORT:-27017}"
+  fi
+fi
 export PYTHONPATH="$ROOT/shared/event-contracts/src:$ROOT/shared/platform/src:$ROOT/shared/api-contract/src"
 
 # name | folder | command (after the interpreter) | health URL ('-' = no HTTP port)
@@ -39,6 +47,15 @@ property-relay|workers/property-worker|outbox_relay.py|-
 cache-invalidator|workers/property-worker|cache_invalidator.py|-
 user-counter|workers/user-worker|user_counter.py|-
 realtime-gateway|services/realtime-gateway|-m uvicorn app.main:create_gateway_app --factory --port 8008 --log-level warning|http://127.0.0.1:8008/health
+ai-service|services/ai-service|-m uvicorn app.main:create_ai_app --factory --port 8007 --log-level warning|http://127.0.0.1:8007/health
+ai-recorder|services/ai-service|-m app.recorder.run|-
+ai-watchdog|services/ai-service|-m app.harness.watchdog|-
+agent-parser|services/ai-service|-m app.agents.run_parser|-
+agent-matcher|services/ai-service|-m app.agents.run_matcher|-
+agent-value|services/ai-service|-m app.agents.run_value|-
+agent-risk|services/ai-service|-m app.agents.run_risk|-
+agent-auditor|services/ai-service|-m app.agents.run_auditor|-
+agent-chair|services/ai-service|-m app.agents.run_chair|-
 "
 
 each() { echo "$SERVICES" | grep -v '^$'; }
@@ -54,6 +71,7 @@ preflight() {
   [ -x "$PY" ] || { echo "No $PY: run 'make venv' first." >&2; return 1; }
   "$PY" - <<'EOF' || return 1
 import os, socket, sys
+from urllib.parse import urlparse
 def reachable(host, port):
     try:
         socket.create_connection((host, int(port)), timeout=2).close()
@@ -67,6 +85,9 @@ if not reachable(*mysql):
     problems.append(f"MySQL is not reachable on {mysql[0]}:{mysql[1]}")
 if not reachable(kafka[0], kafka[1]):
     problems.append(f"Kafka is not reachable on {kafka[0]}:{kafka[1]}")
+mongo = urlparse(os.environ["MONGO_URL"])
+if not mongo.hostname or not reachable(mongo.hostname, mongo.port or 27017):
+    problems.append("MongoDB is not reachable at MONGO_URL")
 if problems:
     print("; ".join(problems) + ". Run 'make up && make topics' first.", file=sys.stderr)
     sys.exit(1)
