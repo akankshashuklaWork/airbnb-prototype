@@ -441,3 +441,44 @@ def test_outside_pool_explanations_use_only_computed_numbers():
         allowed = allowed_numbers(result)
         for number in re.findall(r"\d[\d,]*\.?\d*", re.sub(r"\d{4}-\d{2}-\d{2}", "", text)):
             assert number.rstrip(".") in allowed, (number, text)
+
+
+def titled_world():
+    pool, features = world()
+    titles = ["Garden loft", "Harbour flat", "Plain room", "Risky house", "Tiny nook", "Fresno cabin"]
+    for item, title in zip(pool["properties"], titles, strict=True):
+        item["title"] = title
+    return pool, features
+
+
+def test_the_explanation_names_listings_by_title_not_by_id():
+    pool, features = titled_world()
+    for property_id in ("p-best", "p-close", "p-noamen", "p-small", "p-far"):
+        text = ask(property_id, pool, features)["explanation_text"]
+        assert not re.search(r"\bp-[a-z]+\b", text), text
+        assert "“" in text
+    close = ask("p-close", pool, features)["explanation_text"]
+    assert close.startswith("“Harbour flat” ranked 2 of") and "“Garden loft” scored" in close
+
+
+def test_without_a_title_the_explanation_keeps_the_id():
+    assert ask("p-close")["explanation_text"].startswith("p-close ranked 2 of")
+
+
+def test_a_listing_outside_the_pool_is_named_by_its_own_title():
+    pool, features = titled_world()
+    rows = stored_rows(pool, features)
+    listing = {**prop("p-new", 90, 4.5, 10, ["wifi"]), "title": "New lakeside cabin", "status": "ACTIVE"}
+    text = why_not_outside_pool(TASK, pool, rows, listing, True)["explanation_text"]
+    assert "p-new" not in text and "“New lakeside cabin”" in text
+
+
+def test_two_listings_with_the_same_title_are_told_apart_by_price_then_by_id():
+    pool, features = titled_world()
+    pool["properties"][0]["title"] = pool["properties"][1]["title"] = "E2E loft"   # p-best 100, p-close 115
+    text = ask("p-close", pool, features)["explanation_text"]
+    assert "“E2E loft ($115.00 a night)” ranked 2 of" in text and "“E2E loft ($100.00 a night)” scored" in text
+    pool["properties"][1]["nightly_price"] = 100                                     # same title and same price
+    text = ask("p-close", pool, features)["explanation_text"]
+    assert "“E2E loft ($100.00 a night, ...lose)”" in text and "“E2E loft ($100.00 a night, ...best)”" in text
+    assert not re.search(r"\bp-[a-z]+\b", text.replace("...lose", "").replace("...best", ""))

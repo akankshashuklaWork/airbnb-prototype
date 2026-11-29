@@ -345,6 +345,39 @@ def risk_changes(
     return changes
 
 
+def readable(text: str, pool: dict[str, Any], listing: dict[str, Any] | None = None) -> str:
+    """Show the listing's title instead of its id in a sentence a guest will read (the id stays when there is no title).
+
+    Titles are not unique (the dev data has several "E2E loft"), so a shared title gets its nightly price, and its last
+    four id characters if the price is shared too; otherwise a sentence could name two listings the same way.
+    """
+    items = [item for item in pool.get("properties") or [] if isinstance(item, dict)
+             and isinstance(item.get("property_id"), str)]
+    if isinstance(listing, dict) and isinstance(listing.get("property_id"), str) and not any(
+            item["property_id"] == listing["property_id"] for item in items):
+        items.append(listing)
+    titled = {item["property_id"]: item["title"].strip() for item in items
+              if isinstance(item.get("title"), str) and item["title"].strip()}
+    shared = {title for title in titled.values() if list(titled.values()).count(title) > 1}
+    labels = {}
+    for item in items:
+        title = titled.get(item["property_id"])
+        if title is None:
+            continue
+        label = title
+        if title in shared and isinstance(item.get("nightly_price"), int | float):
+            label = f"{title} ({_money(item['nightly_price'])} a night)"
+        labels[item["property_id"]] = label
+    seen = list(labels.values())
+    for property_id, label in list(labels.items()):
+        if seen.count(label) > 1:
+            tail = f"...{property_id[-4:]}"
+            labels[property_id] = f"{label[:-1]}, {tail})" if label.endswith(")") else f"{label} ({tail})"
+    for property_id in sorted(labels, key=len, reverse=True):
+        text = text.replace(property_id, f"“{labels[property_id]}”")
+    return text
+
+
 def explain(result: dict[str, Any]) -> str:
     property_id, status = result["property_id"], result["status"]
     if status == "RECOMMENDED":
@@ -521,7 +554,7 @@ def why_not_outside_pool(
         ),
     }
     result["measured_evidence"] = measured_evidence(result)
-    result["explanation_text"] = explain(result)
+    result["explanation_text"] = readable(explain(result), pool, listing)
     return result
 
 
@@ -616,5 +649,5 @@ def why_not(
                 result["flipping_changes"] = [item for item in tested if item["flips"]]
                 result["flipping_change"] = result["flipping_changes"][0] if result["flipping_changes"] else None
     result["measured_evidence"] = measured_evidence(result)
-    result["explanation_text"] = explain(result)
+    result["explanation_text"] = readable(explain(result), pool)
     return result
