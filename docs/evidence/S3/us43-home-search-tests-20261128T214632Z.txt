@@ -1,0 +1,184 @@
+# US-43 home search polish: type-check and frontend tests on main (3895350, PR #92 merged)
+# Run: 20261128T214632Z  node v26.3.0  machine: Darwin arm64 (the project owner's Mac)
+# Commands: npx tsc --noEmit -p . ; npx vitest run src/search src/pages src/ui ; npx vitest run
+
+$ npx tsc --noEmit -p .
+tsc exit code: 0
+
+$ npx vitest run src/search src/pages src/ui --reporter=verbose
+
+ RUN  v5.1.0 /Users/akanksha/Documents/agentic ai project final/frontend
+
+ ✓ src/search/filterParams.test.ts > search filter parameters > reads valid filters and rejects malformed, out-of-range, and inverted values 1ms
+ ✓ src/search/filterParams.test.ts > search filter parameters > builds the property-service request with only selected filters and server-compatible names 0ms
+ ✓ src/search/filterParams.test.ts > search filter parameters > writes a shareable query, keeps repeated amenities, and resets invalid pages 0ms
+ ✓ src/search/filterParams.test.ts > search filter parameters > keeps active filters when the header changes the destination 0ms
+ ✓ src/search/filterParams.test.ts > search filter parameters > rejects impossible dates and values not present in the service facets 0ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > shows the guest's own profile fetched with their token 20ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > shows a host profile, and an error with retry when the API fails 40ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > shows login/sign-up when signed out, and role-aware links with log out when signed in 36ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > keeps guests out of the host console 4ms
+ ✓ src/pages/shell-pages.test.tsx > Account, header and live updates > turns only important pushes into friendly toasts, never raw status values 0ms
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > shows the month of the first chosen date, as a grid with weekday headings and full date names 40ms
+ ✓ src/ui/shell.test.tsx > Toast > announces politely, shows one toast at a time, can be dismissed and auto-hides 99ms
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > draws one 2px line per series and line-shaped legend keys 37ms
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > reads every point with the arrow keys, starting at the latest 45ms
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > labels only the end value of a single series 2ms
+ ✓ src/ui/charts/charts-part2.test.tsx > LineChartCard > has the same values in the table view 16ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/ui/ui.test.tsx > Button > is disabled and busy while loading 29ms
+ ✓ src/ui/ui.test.tsx > Button > calls onClick when enabled 16ms
+ ✓ src/ui/ui.test.tsx > IconButton > exposes its required label as the accessible name 2ms
+ ✓ src/ui/ui.test.tsx > TextField > links label, hint and error for assistive technology 4ms
+ ✓ src/ui/ui.test.tsx > TextField > is not marked invalid without an error 1ms
+ ✓ src/ui/ui.test.tsx > FilterChip > reports and toggles its pressed state 11ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation PROCESSING renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation PENDING renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation CONFIRMED renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation DECLINED renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation REJECTED renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation CANCELLED renders a friendly label 0ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > reservation EXPIRED renders a friendly label 0ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent WAITING renders a friendly label 1ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent PROCESSING renders a friendly label 0ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent COMPLETED renders a friendly label 0ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent TIMED_OUT renders a friendly label 0ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > agent FAILED renders a friendly label 0ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > covers the five required booking labels and five agent labels 0ms
+ ✓ src/ui/ui.test.tsx > StatusPill (REQ-UI-05: never show raw database values) > turns rejection reason codes into plain language 0ms
+ ✓ src/ui/ui.test.tsx > Rating and price > gives a text alternative for the star rating 1ms
+ ✓ src/ui/ui.test.tsx > Rating and price > shows New when there are no reviews 1ms
+ ✓ src/ui/ui.test.tsx > Rating and price > formats whole and fractional prices 0ms
+ ✓ src/ui/ui.test.tsx > PropertyCard > shows location, price and a link to the listing 4ms
+ ✓ src/ui/ui.test.tsx > PropertyCard > toggles saved state with an accessible, pressed-aware heart 9ms
+ ✓ src/ui/ui.test.tsx > PropertyCard > offers removal when already saved 2ms
+ ✓ src/ui/ui.test.tsx > PropertyCard > uses a generated fallback when a listing image cannot load 2ms
+ ✓ src/ui/ui.test.tsx > ErrorState > offers retry and shows the trace id 10ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > draws one column per value, names each group, and labels the caps for a single series 36ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > toggles to a real table with every value and back 37ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > shows a legend for two or more series, with the colour that follows each series 4ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > shows the same details on keyboard focus as on hover 18ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > renders the loading state without a chart or toggle 1ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > renders the error state without a chart or toggle 2ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > falls back to the empty state when there is no data 1ms
+ ✓ src/pages/home.test.tsx > Home search > loads real search rows, date availability, image data, and search parameters 56ms
+ ✓ src/ui/shell.test.tsx > Toast > has no accessibility violations while showing an error toast 32ms
+ ✓ src/ui/shell.test.tsx > ErrorBoundary > replaces a crashing page with a friendly retry instead of a blank screen 17ms
+ ✓ src/ui/shell.test.tsx > ConnectionBadge > is hidden while connected or connecting and explains the other states in words 3ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/search/search.test.tsx > search params > round-trips through the address and drops anything half-filled or out of range 2ms
+ ✓ src/search/search.test.tsx > search params > refuses what the property search would refuse, in words 0ms
+ ✓ src/search/search.test.tsx > search params > summarises for the pill 0ms
+ ✓ src/search/search.test.tsx > desktop SearchBar > shows the five parts and the chosen values 34ms
+ ✓ src/search/search.test.tsx > desktop SearchBar > is operable by keyboard alone: Tab between parts, Enter moves on, Esc closes and returns focus 58ms
+ ✓ src/ui/charts/charts.test.tsx > BarChartCard > has no axe violations in chart view or table view 55ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > picks clean 1/2/5 ticks from zero that cover the data 0ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > writes ticks in full under 10,000 and compact above 0ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > rounds the data-end and keeps the baseline square 0ms
+ ✓ src/ui/charts/charts.test.tsx > scales and palette > never cycles colours past the validated slots 0ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > the first pick is the check-in, a later one the check-out, and an earlier one starts again 60ms
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > names the check-in, the check-out and the nights in between, and marks the ends as pressed 8ms
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > will not take days before the first allowed date, or more nights than the limit, and says why 19ms
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > is a grid for the keyboard: one tab stop, arrows move by a day or a week, Home and End to the week's ends 42ms
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > Enter and Space pick the focused day 27ms
+ ✓ src/ui/charts/charts-part2.test.tsx > FunnelCard > shows each step's count and share of the first step, in the stage ramp 4ms
+ ✓ src/ui/charts/charts-part2.test.tsx > FunnelCard > gives step-to-step conversion on hover and in the table 15ms
+ ✓ src/ui/charts/charts-part2.test.tsx > FunnelCard > is empty when the first step is zero 1ms
+ ✓ src/ui/charts/charts-part2.test.tsx > SegmentedBarCard > splits the whole by share, skips zero parts, and keeps every part in the legend and table 13ms
+ ✓ src/ui/charts/charts-part2.test.tsx > SegmentedBarCard > prints labels in white or near-black, whichever contrasts more with the fill 0ms
+ ✓ src/ui/charts/charts-part2.test.tsx > part 2 charts have no axe violations 43ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/ui/ui.test.tsx > Accessibility scan sanity check > really detects problems: an unlabeled icon-only button and an unlabeled input are flagged 21ms
+ ✓ src/pages/home.test.tsx > Home search > uses category chips to filter results and keeps the selected category in the address 46ms
+ ✓ src/pages/home.test.tsx > Home search > loads the next result page and returns to the previous page 77ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/ui/ui.test.tsx > Design showcase page > has exactly one h1 and no automated accessibility violations 118ms
+ ✓ src/pages/auth-forms.test.tsx > Login > signs a guest in and lands on the guest home; a host lands on the host console 140ms
+ ✓ src/pages/auth-forms.test.tsx > Login > sends role=host when Host is chosen and lands on /host 91ms
+ ✓ src/search/search.test.tsx > desktop SearchBar > opens one panel at a time and closes it on a click elsewhere 32ms
+ ✓ src/search/search.test.tsx > desktop SearchBar > picking a check-in moves to check-out, and picking the check-out moves on to guests 26ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > Page Up and Page Down change the month, with Shift the year, never going before the first allowed date, and a short month keeps the day inside it 31ms
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > has previous and next month buttons that announce the month 24ms
+ ✓ src/ui/date-range-picker.test.tsx > DateRangePicker > has no accessibility violations empty, with a range, and in a leap-year February 69ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/auth-forms.test.tsx > Login > checks the form before calling the server, then shows the server's message with its reference 79ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/search/search.test.tsx > desktop SearchBar > keeps guests between 1 and 16 with the stepper 120ms
+ ✓ src/search/search.test.tsx > desktop SearchBar > searches with what was chosen, with the dates from the calendar 48ms
+ ✓ src/pages/auth-forms.test.tsx > Login > returns to the page the visitor first asked for 69ms
+ ✓ src/pages/auth-forms.test.tsx > Register > registers a guest, then signs them in 96ms
+ ✓ src/search/search.test.tsx > desktop SearchBar > has no accessibility violations closed or with a panel open 45ms
+ ✓ src/search/search.test.tsx > compact search > is one pill; tapping it opens a full-screen sheet with the fields stacked and focus inside 12ms
+ ✓ src/search/search.test.tsx > compact search > renders the sheet on the page itself, not inside the header (whose blur would shrink a fixed sheet to the header) 8ms
+ ✓ src/search/search.test.tsx > compact search > keeps Tab inside the sheet and Esc closes it and returns focus to the pill 31ms
+ ✓ src/search/search.test.tsx > compact search > searches, closes the sheet and shows the search in the pill; a bad range shows the problem and stays open 47ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/search/search.test.tsx > compact search > shows the current search in the pill and has no accessibility violations open 16ms
+ ✓ src/search/search.test.tsx > HeaderSearch > starts from the address and writes the new search to it 32ms
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > offers the cities with most listings on focus, and narrows them as the guest types 437ms
+ ✓ src/pages/auth-forms.test.tsx > Register > registers a host with the single name field 87ms
+ ✓ src/pages/home.test.tsx > Home search > previews and applies price, guest, amenity, rating, sort, and property-type filters 359ms
+ ✓ src/pages/home.test.tsx > Home search > limits the guest stepper and restores focus when the drawer closes 28ms
+ ✓ src/pages/home.test.tsx > Home search > shows skeleton cards while the result request is pending, then shows the empty state 7ms
+ ✓ src/pages/home.test.tsx > Home search > shows a traceable search error and retries the same search 15ms
+ ✓ src/pages/home.test.tsx > Home search > retries loading category and amenity options after a facet request fails 14ms
+ ✓ src/pages/home.test.tsx > Home search > clears filter and date constraints but keeps the destination when there are no results 16ms
+ ✓ src/pages/home.test.tsx > Home search > persists a guest save through the property-service API 15ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > is a combobox with a labelled list, and says how many suggestions there are 206ms
+ ✓ src/pages/auth-forms.test.tsx > Register > validates before sending: required names, email format and password length, focusing the first problem 36ms
+ ✓ src/pages/auth-forms.test.tsx > Register > shows a duplicate email on the email field, and maps server validation errors onto fields 83ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/home.test.tsx > Home search > explains why an unsigned visitor cannot save 15ms
+ ✓ src/pages/home.test.tsx > Home search > checks page and drawer accessibility while keeping dialog focus contained 83ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/pages/auth-forms.test.tsx > Register > explains a network failure instead of failing silently 76ms
+ ✓ src/pages/auth-forms.test.tsx > accessibility > login form has no axe violations, including with errors showing 43ms
+ ✓ src/pages/auth-forms.test.tsx > accessibility > guest registration form has no axe violations, including with errors showing 25ms
+ ✓ src/pages/auth-forms.test.tsx > accessibility > host registration form has no axe violations, including with errors showing 24ms
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > moves through the list with the arrow keys (wrapping), picks with Enter and tells the field it is done 227ms
+ ✓ src/pages/home.test.tsx > Home search > updates the date range from the calendar and previews the selected dates 301ms
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > Enter on the guest's own text keeps it and moves on; a click on a suggestion picks it 233ms
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > does not ask again for the name it has just put in the field 572ms
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > the first Esc closes the list and only then does Esc reach whatever holds the field 223ms
+stderr | src/search/city-combobox.test.tsx > CityCombobox > is just a text field when the suggestions cannot be fetched
+An update to CityCombobox inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > is just a text field when the suggestions cannot be fetched 371ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+ ✓ src/search/city-combobox.test.tsx > CityCombobox > has no accessibility violations with the list open 258ms
+ ✓ src/search/city-combobox.test.tsx > in the search bars > desktop: picking a suggestion fills Where and opens the dates, and Esc after the list closes the panel 475ms
+ ✓ src/search/city-combobox.test.tsx > in the search bars > phone sheet: the Where field suggests cities too and a pick fills it 230ms
+
+ Test Files  11 passed (11)
+      Tests  126 passed (126)
+   Start at  13:46:32
+   Duration  4.11s (tests 46%, environment 25%, import 20%, setup 5%, transform 4%)
+
+
+$ npx vitest run (whole suite)
+ Test Files  23 passed (23)
+      Tests  276 passed (276)
+   Start at  13:46:37
+   Duration  4.23s (tests 48%, environment 25%, import 20%, setup 5%, transform 3%)
+
+    Isolate  23 workers spawned · ~427ms startup each (spawn + environment, per file)
+             at least ~328ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -6,7 +6,6 @@ import { useAnnouncement } from "./announce";
 import { AgentRows, Requirements, Rounds, Verdict } from "./DebateView";
 import { STATE_TEXT } from "./labels";
 
-/** One request, live: who has answered, what each said, the challenges, the votes and the verdict. */
 export function TaskPage() {
   const { taskId } = useParams();
   const { session } = useAuth();
@@ -27,7 +26,6 @@ export function TaskPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1">
         <h1 className="text-h1 font-semibold">Your request</h1>
-        {/* the one live region on the page: the state in words, plus a screen-reader-only sentence for the latest change */}
         <p role="status" aria-atomic="false" className="text-body text-ink-2">{text}<span className="sr-only">{announcement && ` ${announcement}`}</span></p>
         {state === "reconnecting" && <p className="text-small text-ink-3">Connection lost. Reconnecting, nothing will be missed…</p>}
       </header>
@@ -36,7 +34,7 @@ export function TaskPage() {
           <Requirements requirements={debate.requirements} warnings={debate.warnings} />
           <AgentRows agents={debate.agents} />
           <Rounds debate={debate} />
-          <Verdict debate={debate} />
+          <Verdict debate={debate} taskId={taskId} />
         </>
       )}
       <p><Link className="text-small text-accent underline" to="/assistant">Ask something else</Link></p>
