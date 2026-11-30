@@ -60,8 +60,11 @@ describe("Login", () => {
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
     expect(screen.getByText("Enter a valid email address")).toBeInTheDocument();
     expect(screen.getByText("Enter your password")).toBeInTheDocument();
+    expect(screen.getByLabelText(/Email/)).toHaveFocus();
     expect(log.calls).toHaveLength(0);
     await type("Email", "asha@example.test");
+    await userEvent.click(screen.getByRole("button", { name: "Log in" }));
+    expect(screen.getByLabelText(/Password/)).toHaveFocus();
     await type("Password", "wrong");
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
     expect(await screen.findByText("Email or password is incorrect")).toBeInTheDocument();

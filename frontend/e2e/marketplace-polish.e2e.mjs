@@ -138,3 +138,4 @@ for (const width of [375, 768, 1280]) {
 }
 await browser.close();
 console.log(`\n${findings.length} finding(s)`);
+process.exitCode = findings.length ? 1 : 0;

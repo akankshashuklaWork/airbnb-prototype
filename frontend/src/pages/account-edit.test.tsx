@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, expect, it } from "vitest";
@@ -27,6 +27,25 @@ const retype = async (label: string, value: string) => {
 };
 
 beforeEach(() => sessionStorage.clear());
+
+it("preserves focus outside the editor when a delayed save completes", async () => {
+  signIn("guest");
+  let finish!: () => void;
+  const pending = new Promise<void>(resolve => { finish = resolve; });
+  server({ "/guests/get": () => ok(guest), "/guests/update": async body => {
+    await pending;
+    return ok({ ...guest, ...body });
+  } });
+  mount();
+  await userEvent.click(await screen.findByRole("button", { name: "Edit profile" }));
+  await retype("First name *", "Asha K");
+  await userEvent.click(screen.getByRole("button", { name: "Save profile" }));
+  for (let i = 0; i < 30 && document.activeElement !== screen.getByRole("button", { name: "Log out" }); i++) await userEvent.tab();
+  expect(screen.getByRole("button", { name: "Log out" })).toHaveFocus();
+  await act(async () => finish());
+  await screen.findByText("Your profile was saved.");
+  expect(screen.getByRole("button", { name: "Log out" })).toHaveFocus();
+});
 
 it("shows the guest attributes from the profile", async () => {
   signIn("guest");
@@ -89,6 +108,7 @@ it("saves nothing when nothing changed and validates before sending", async () =
   expect(screen.getByText("This field is required.")).toBeInTheDocument();
   expect(screen.getByText("Use 7 to 20 digits, spaces or + - ( ).")).toBeInTheDocument();
   expect(calls("/guests/update")).toHaveLength(0);
+  expect(screen.getByLabelText("First name *")).toHaveFocus();
 });
 
 it("keeps the form and shows the server message when saving fails", async () => {
@@ -122,7 +142,9 @@ it("deletes a guest account only after confirmation, then signs out and goes hom
   server({ "/guests/get": () => ok(guest), "/guests/delete": () => ok({ deleted: true }) });
   mount();
   await userEvent.click(await screen.findByRole("button", { name: "Delete account" }));
+  expect(screen.getByRole("button", { name: "Keep my account" })).toHaveFocus();
   await userEvent.click(screen.getByRole("button", { name: "Keep my account" }));
+  expect(screen.getByRole("button", { name: "Delete account" })).toHaveFocus();
   expect(calls("/guests/delete")).toHaveLength(0);
   await userEvent.click(screen.getByRole("button", { name: "Delete account" }));
   await userEvent.click(screen.getByRole("button", { name: "Yes, delete my account" }));

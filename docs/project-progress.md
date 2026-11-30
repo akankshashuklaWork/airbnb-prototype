@@ -32,6 +32,14 @@ This check supersedes older “not started” and dependency notes below for the
 
 Individual recommendation-task history and anonymous viewer counting require additional contracts and are not part of the current story acceptance criteria.
 
+## US-52 accessibility and responsive checks — 2026-11-29
+
+The available UI checks are implemented on `feature/us52-accessibility-audit`, based on main `cd4b9ef` including saved stays, profile editing, listing forms, cancellation and operations pages. Requirements: UI-09, UI-10 and UI-12. Fixes preserve keyboard focus through validation and form transitions, keep focused controls clear of fixed navigation, correct heading order, and restore local waitlist API routing. Repeatable audit commands are in [the frontend README](../frontend/README.md#accessibility-audit-us-52).
+
+Verified: 424 frontend tests, TypeScript, production build and Ruff; the 72-case real-API page matrix and 24 form/operations journeys at 375/768/1280 px, with zero detected axe violations or page overflow. Saved stays were checked after #130 merged: 15 keyboard/persistence checks and 15 whole-page scans, including a controlled service-error response and real retry. Native keyboard checks cover skip links and period selectors. Raw logs and screenshots are retained outside Git at the owner's request.
+
+Follow-up: after #143 (agent versions), #144 (semantic cache) and #145 (reflection) merge, repeat the affected AI flows with the debate/recorder/event-logger workers running. Real waiting/empty states and controlled completed decisions are covered; a completed real AI pipeline and populated real trace history are still unverified. This is an automated and keyboard audit, not a screen-reader certification. Review and merge of this branch remain pending.
+
 ## Stage status
 
 | Stage | Name | Status | Approved by team? |

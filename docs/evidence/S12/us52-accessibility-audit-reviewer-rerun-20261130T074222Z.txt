@@ -1,0 +1,92 @@
+US-52 accessibility and responsive audit, reviewer re-run on current main plus PR #147 plus two responsive fixes, 20261130T074222Z
+Real local APIs (all services running), Chrome headless, Vite from a git worktree, accounts and data from scripts/seed_audit_data.py (adds one run of local dev data). Raw logs and screenshots stay outside Git, as the PR's README says; this file is the summary of the printed results.
+
+## First run on main + #147 (before the fixes): 69 passed, 3 failed
+account-guest-375: 8px horizontal overflow; account-host-375: 8px horizontal overflow; task-waiting-375: 6px horizontal overflow
+Causes found: (1) the profile list on /account used a fixed 10rem first column, so a long e-mail address could not wrap (present on main since #132); (2) the Measured evidence and Generated explanation sections on the task page did not allow long property ids to wrap.
+Fix: the list uses an 8rem column below 640px with a shrinkable value column and wrapping text; the two sections get min-w-0 and wrapping text.
+
+## accessibility.e2e.mjs, all 72 cases (24 pages x 375, 768, 1280), after the fixes
+PASS: 72  FAIL: 0
+PASS: home-375
+PASS: login-375
+PASS: register-guest-375
+PASS: register-host-375
+PASS: property-375
+PASS: reviews-375
+PASS: dashboard-375
+PASS: account-guest-375
+PASS: account-host-375
+PASS: trips-375
+PASS: saved-375
+PASS: booking-375
+PASS: reservation-375
+PASS: host-375
+PASS: assistant-375
+PASS: task-waiting-375
+PASS: inbox-guest-375
+PASS: new-message-guest-375
+PASS: conversation-guest-375
+PASS: ai-dashboard-guest-375
+PASS: inbox-host-375
+PASS: new-message-host-375
+PASS: conversation-host-375
+PASS: ai-dashboard-host-375
+PASS: home-768
+PASS: login-768
+PASS: register-guest-768
+PASS: register-host-768
+PASS: property-768
+PASS: reviews-768
+PASS: dashboard-768
+PASS: account-guest-768
+PASS: account-host-768
+PASS: trips-768
+PASS: saved-768
+PASS: booking-768
+PASS: reservation-768
+PASS: host-768
+PASS: assistant-768
+PASS: task-waiting-768
+PASS: inbox-guest-768
+PASS: new-message-guest-768
+PASS: conversation-guest-768
+PASS: ai-dashboard-guest-768
+PASS: inbox-host-768
+PASS: new-message-host-768
+PASS: conversation-host-768
+PASS: ai-dashboard-host-768
+PASS: home-1280
+PASS: login-1280
+PASS: register-guest-1280
+PASS: register-host-1280
+PASS: property-1280
+PASS: reviews-1280
+PASS: dashboard-1280
+PASS: account-guest-1280
+PASS: account-host-1280
+PASS: trips-1280
+PASS: saved-1280
+PASS: booking-1280
+PASS: reservation-1280
+PASS: host-1280
+PASS: assistant-1280
+PASS: task-waiting-1280
+PASS: inbox-guest-1280
+PASS: new-message-guest-1280
+PASS: conversation-guest-1280
+PASS: ai-dashboard-guest-1280
+PASS: inbox-host-1280
+PASS: new-message-host-1280
+PASS: conversation-host-1280
+PASS: ai-dashboard-host-1280
+
+## accessibility-forms.e2e.mjs, 24 journeys
+PASS: 24  FAIL: 0
+
+## saved.e2e.mjs
+{"result":"passed","checks":15,"scans":15}
+
+## frontend: type-check clean; vitest 38 files, 424 tests passed; production build ok
+
+NOT verified: a screen reader; the AI period menu with the macOS native select in a headed browser; a completed real AI pipeline (the audit has a real WAITING task and controlled completed decisions).

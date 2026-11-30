@@ -166,6 +166,7 @@ describe("request form", () => {
     await userEvent.type(screen.getByLabelText("Your request"), "short");
     await userEvent.click(screen.getByRole("button", { name: "Ask the agents" }));
     expect(screen.getByRole("alert")).toHaveTextContent("at least 10 characters");
+    expect(screen.getByLabelText("Your request")).toHaveFocus();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 

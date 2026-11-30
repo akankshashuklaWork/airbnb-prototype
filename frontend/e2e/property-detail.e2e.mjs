@@ -77,7 +77,7 @@ for (const [label, width, height] of [["mobile", 375, 812], ["tablet", 768, 1024
   await page.goto(url);
   await page.getByRole("heading", { level: 1, name: real.title }).waitFor();
   ok(`${label} REAL: title row shows the listing`, real.title);
-  for (const heading of ["About this stay", "What this place offers", "Meet your host", "Reviews"]) await page.getByRole("heading", { name: heading }).waitFor();
+  for (const heading of ["About this stay", "What this place offers", "Meet your host", "Reviews"]) await page.getByRole("heading", { name: heading, exact: true }).waitFor();
   ok(`${label} REAL: overview, description, amenities, host and reviews sections are present`);
   assert.ok((await overflow()) <= 0, "horizontal overflow");
   ok(`${label} REAL: no horizontal page scroll`);
