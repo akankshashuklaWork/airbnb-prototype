@@ -1,14 +1,3 @@
-"""Kafka consumer scaling (REQ-PERF-04): the same backlog drained by 1 consumer, 3 consumers in one group, and 2 groups of 1.
-
-    docker compose up -d --wait kafka mongo        (MONGO_PORT=27018 if 27017 is taken)
-    MONGO_URL=mongodb://127.0.0.1:27018 .venv/bin/python tests/performance/consumer_scaling.py --out docs/evidence/perf/kafka
-
-Every run makes its own 3-partition topic, produces `--messages` envelopes into it, then starts the consumers (separate
-processes running the event logger's real writer, `EventLogWriter`, from analytics-service: one MongoDB insert per message
-and a synchronous offset commit after each) and times how long until every message is stored. The database is `perf_bench`,
-dropped at the end; the topics are deleted. Writes scaling.csv (per run), scaling_summary.csv, scaling.json and a graph of
-the first run of each case (messages stored over time).
-"""
 from __future__ import annotations
 
 import argparse
@@ -102,7 +91,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     runs = []
-    for _ in range(args.repeats):  # the cases take turns, so warm-up and drift do not favour whichever runs last
+    for _ in range(args.repeats):
         for case in CASES:
             run = one_run(case, args.messages)
             runs.append(run)
