@@ -162,7 +162,7 @@ export function TraceExplorer() {
       : data.count === 0 ? <EmptyState headingLevel={2} title="Nothing recorded for this trace" description="Check the ID, or wait a moment if the work just started." />
       : <section aria-labelledby="timeline-heading" className="space-y-3">
         <h2 id="timeline-heading" className="text-h2 font-semibold">{data.count} recorded {data.count === 1 ? "step" : "steps"}</h2>
-        <div className="overflow-x-auto"><table className="w-full text-left text-small">
+        <div className="overflow-x-auto" role="region" aria-label="Trace timeline table" tabIndex={0}><table className="w-full text-left text-small">
           <caption className="sr-only">Timeline for trace {data.trace_id}</caption>
           <thead><tr className="border-b border-line">
             <th scope="col" className="py-2 pr-4">Time (UTC)</th><th scope="col" className="py-2 pr-4">Source</th><th scope="col" className="py-2 pr-4">Event</th>

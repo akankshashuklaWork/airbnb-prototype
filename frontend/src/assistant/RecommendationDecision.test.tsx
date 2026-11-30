@@ -94,6 +94,7 @@ describe("recommendation decision card", () => {
     const view = render(<Verdict debate={debate()} taskId="task-1" />);
     await user.click(screen.getByRole("button", { name: "Approve recommendation" }));
     expect(await screen.findByText("Your decision was submitted and is waiting to be recorded.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The recommendation" })).toHaveFocus();
     const [path, init] = fetchMock.mock.calls[0];
     expect(path).toBe("/ai/tasks/task-1/approve");
     expect(init?.body).toBe("{}");
@@ -103,6 +104,7 @@ describe("recommendation decision card", () => {
 
     view.rerender(<Verdict debate={debate("COMPLETED", false, true)} taskId="task-1" />);
     expect(screen.getByText("You approved it.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The recommendation" })).toHaveFocus();
     await waitFor(() => expect(sessionStorage.getItem("airbnb-prototype.ai-decision.task-1")).toBeNull());
   });
 
@@ -113,11 +115,13 @@ describe("recommendation decision card", () => {
     await user.click(screen.getByRole("button", { name: "Reject recommendation" }));
     await user.click(screen.getByRole("button", { name: "Submit rejection" }));
     expect(screen.getByText("Choose a reason category.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Reason category")).toHaveFocus();
     expect(fetchMock).not.toHaveBeenCalled();
 
     await user.selectOptions(screen.getByLabelText("Reason category"), "MISSED_CONSTRAINT");
     await user.click(screen.getByRole("button", { name: "Submit rejection" }));
     expect(screen.getByText("Enter a reason for rejecting this recommendation.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Tell us why you are rejecting this recommendation")).toHaveFocus();
     expect(fetchMock).not.toHaveBeenCalled();
     await user.type(screen.getByLabelText("Tell us why you are rejecting this recommendation"), "There is no parking");
     await user.click(screen.getByRole("button", { name: "Submit rejection" }));
@@ -139,6 +143,29 @@ describe("recommendation decision card", () => {
     expect(await screen.findByText("Your decision was submitted and is waiting to be recorded.")).toBeInTheDocument();
     expect(fetchMock.mock.calls[0][0]).toBe("/ai/tasks/task-3/approve");
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({ edited_text: "Choose a ground-floor unit" });
+  });
+
+  it.each([
+    ["Edit recommendation", "Your edited recommendation"],
+    ["Reject recommendation", "Reason category"],
+  ])("keeps keyboard focus through opening and canceling %s", async (action, field) => {
+    const user = userEvent.setup();
+    render(<Verdict debate={debate()} taskId="task-focus" />);
+    screen.getByRole("button", { name: action }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByLabelText(field)).toHaveFocus();
+    screen.getByRole("button", { name: "Cancel" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("button", { name: action })).toHaveFocus();
+  });
+
+  it("focuses the missing edit when validation fails", async () => {
+    const user = userEvent.setup();
+    render(<Verdict debate={debate()} taskId="task-edit-focus" />);
+    await user.click(screen.getByRole("button", { name: "Edit recommendation" }));
+    await user.click(screen.getByRole("button", { name: "Submit edited recommendation" }));
+    expect(screen.getByLabelText("Your edited recommendation")).toHaveFocus();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("retries an uncertain submission with the exact same body and key", async () => {

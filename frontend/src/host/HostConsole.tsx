@@ -1,6 +1,6 @@
 import { ChevronLeft } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { Button, EmptyState, TextField } from "../ui";
 import { cn } from "../lib/cn";
@@ -26,6 +26,14 @@ function HostListings({ hostId }: { hostId: string }) {
   const page = Math.min(10000, Math.max(1, Math.floor(Number(params.get("page"))) || 1));
   const [selected, setSelected] = useState<Listing | null>(null);
   const [creating, setCreating] = useState(false);
+  const listingsHeading = useRef<HTMLHeadingElement>(null);
+  const returningToListings = useRef(false);
+  useEffect(() => {
+    if (!selected && returningToListings.current) {
+      listingsHeading.current?.focus();
+      returningToListings.current = false;
+    }
+  }, [selected]);
   const city = params.get("city") ?? "";
   const kind = params.get("type") ?? "";
   const [cityDraft, setCityDraft] = useState(city);
@@ -35,7 +43,7 @@ function HostListings({ hostId }: { hostId: string }) {
     const merged: Record<string, string> = { ...(city ? { city } : {}), ...(kind ? { type: kind } : {}), page: "1", ...next };
     setParams(Object.fromEntries(Object.entries(merged).filter(([, value]) => value !== "")));
   };
-  const back = () => { setSelected(null); query.reload(); };
+  const back = () => { returningToListings.current = true; setSelected(null); query.reload(); };
   if (creating) return <section className="space-y-6">
     <Button variant="ghost" onClick={() => setCreating(false)}><span className="inline-flex items-center gap-2"><ChevronLeft aria-hidden="true" className="size-4" />All listings</span></Button>
     <ListingEditor onCancel={() => setCreating(false)} onSaved={() => { setCreating(false); query.reload(); }} />
@@ -43,7 +51,7 @@ function HostListings({ hostId }: { hostId: string }) {
   if (selected) return <PropertyWorkspace key={selected.property_id} listing={selected} onBack={back} />;
   return <section className="space-y-8">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><h1 className="text-h1 font-semibold">Your listings</h1><p className="mt-2 text-ink-2">Manage reservations and available nights for each place.</p></div>
+      <div><h1 ref={listingsHeading} tabIndex={-1} className="text-h1 font-semibold">Your listings</h1><p className="mt-2 text-ink-2">Manage reservations and available nights for each place.</p></div>
       <Button onClick={() => setCreating(true)}>Add a listing</Button>
     </div>
     <form role="search" aria-label="Filter your listings" className="flex flex-wrap items-end gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm" onSubmit={event => { event.preventDefault(); update({ city: cityDraft.trim() }); }}>
@@ -87,6 +95,8 @@ function ListingCard({ listing, onManage }: { listing: Listing; onManage: () => 
 }
 
 function PropertyWorkspace({ listing: initial, onBack }: { listing: Listing; onBack: () => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { heading.current?.focus(); }, []);
   const [view, setView] = useState<"reservations" | "calendar" | "reviews" | "details">("reservations");
   const [listing, setListing] = useState<Listing>(initial);
   useLiveProperty(listing.property_id);
@@ -97,7 +107,7 @@ function PropertyWorkspace({ listing: initial, onBack }: { listing: Listing; onB
       <img src={generatedPhoto(listing.property_id, 0, listing.property_type)} alt="" width={96} height={72}
         onError={event => { if (!event.currentTarget.src.startsWith("data:")) event.currentTarget.src = illustrationPhoto(listing.property_id); }}
         className="hidden aspect-[4/3] w-24 flex-none rounded-xl object-cover sm:block" />
-      <div className="min-w-0"><h1 className="text-h1 font-semibold break-words">{listing.title}</h1><p className="mt-1 text-ink-2">{listing.city}, {listing.state}</p></div>
+      <div className="min-w-0"><h1 ref={heading} tabIndex={-1} className="text-h1 font-semibold break-words">{listing.title}</h1><p className="mt-1 text-ink-2">{listing.city}, {listing.state}</p></div>
     </div>
     <nav aria-label="Listing management" className="-mx-1 flex gap-6 overflow-x-auto border-b border-line px-1">
       {(["reservations", "calendar", "reviews", "details"] as const).map(tab => <button key={tab} type="button" aria-current={view === tab ? "page" : undefined} onClick={() => setView(tab)}
