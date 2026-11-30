@@ -26,7 +26,8 @@ const COLORS: Tile["colors"][] = [
   ["#99f6e4", "#fef9c3", "#0ea5e9", "#fbbf24"],
 ];
 
-export function generatedPhoto(seed: string, variant = 0): string {
+/** The always-available drawing (no network, no file). Also the fallback when a real photo fails to load. */
+export function illustrationPhoto(seed: string, variant = 0): string {
   const h = hash(`${seed}:${variant}`);
   return sceneArt({
     scene: SCENES[h % SCENES.length],
@@ -36,4 +37,24 @@ export function generatedPhoto(seed: string, variant = 0): string {
     house: true,
     colors: COLORS[(h >>> 4) % COLORS.length],
   });
+}
+
+/** Real and AI-made demo photos in public/stays (credits: public/stays/CREDITS.md), by property type. */
+const STAY_PHOTOS: Record<string, { folder: string; count: number }> = {
+  apartment: { folder: "apartment", count: 5 },
+  condo: { folder: "apartment", count: 5 },
+  house: { folder: "house", count: 4 },
+  cabin: { folder: "cabin", count: 3 },
+  loft: { folder: "loft", count: 2 },
+};
+
+/**
+ * The picture for a stay that has none of its own. With a known property type it is one of the demo photos (the same
+ * stay always gets the same one); otherwise, or for a type with no photos yet (e.g. villa), the illustration.
+ */
+export function generatedPhoto(seed: string, variant = 0, propertyType?: string): string {
+  const pool = propertyType ? STAY_PHOTOS[propertyType.toLowerCase()] : undefined;
+  if (!pool) return illustrationPhoto(seed, variant);
+  const n = (hash(`${seed}:${variant}`) % pool.count) + 1;
+  return `/stays/${pool.folder}-${n}.jpg`;
 }

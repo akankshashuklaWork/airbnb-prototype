@@ -229,6 +229,7 @@ export function Home() {
                     city={property.city}
                     state={property.state}
                     category={`${titleCase(property.property_type)}, ${property.capacity} guests`}
+                    propertyType={property.property_type}
                     nightlyPrice={property.nightly_price}
                     rating={property.rating}
                     reviewCount={property.review_count}
