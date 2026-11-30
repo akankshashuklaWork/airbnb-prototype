@@ -8,16 +8,19 @@ from ..harness.runner import Context, Output
 from .evidence import DebateEvidenceReader
 from .pool_access import PoolReader, eligible_candidates, factors_sum_check, load_pool, requested_amenities, validated_number
 from .round2 import respond_and_vote
+from .versions import VersionReader, active_weights
 
 WEIGHTS = {"price_fit": 0.35, "amenity_fit": 0.40, "rating_fit": 0.25}
+DEFAULT_VERSION = "matcher-v1"
 
 
 class MatcherAgent:
     name = "matcher"
     input_events = frozenset({"ai.requests.parsed", "debate.round.1.challenge"})
 
-    def __init__(self, pools: PoolReader, evidence: DebateEvidenceReader | None = None):
-        self.pools, self.evidence = pools, evidence
+    def __init__(self, pools: PoolReader, evidence: DebateEvidenceReader | None = None,
+                 versions: VersionReader | None = None):
+        self.pools, self.evidence, self.versions = pools, evidence, versions
 
     def handle(self, envelope: dict[str, Any], ctx: Context) -> list[Output]:
         if envelope["event_type"] == "debate.round.1.challenge":
@@ -28,6 +31,7 @@ class MatcherAgent:
         properties = eligible_candidates(pool)
         if not properties:
             return []
+        version_id, weights = active_weights(self.versions, ctx, self.name, DEFAULT_VERSION, WEIGHTS)
         requirements = pool["requirements"]
         budget = requirements.get("max_price_per_night")
         if budget is not None:
@@ -40,9 +44,9 @@ class MatcherAgent:
             amenity_fit = len(required & item.amenities) / len(required) if required else 1.0
             rating_fit = item.rating / 5
             factors = {
-                "price_fit": round(WEIGHTS["price_fit"] * price_fit, 6),
-                "amenity_fit": round(WEIGHTS["amenity_fit"] * amenity_fit, 6),
-                "rating_fit": round(WEIGHTS["rating_fit"] * rating_fit, 6),
+                "price_fit": round(weights["price_fit"] * price_fit, 6),
+                "amenity_fit": round(weights["amenity_fit"] * amenity_fit, 6),
+                "rating_fit": round(weights["rating_fit"] * rating_fit, 6),
             }
             score = round(sum(factors.values()), 6)
             ranking.append({"property_id": item.property_id, "score": score, "factors": factors})
@@ -53,7 +57,7 @@ class MatcherAgent:
         return [Output("debate.round.0.opinion", {
             "round": 0,
             "agent": self.name,
-            "agent_version": "matcher-v1",
+            "agent_version": version_id,
             "pool_id": pool["pool_id"],
             "ranking": ranking,
             "top1": top["property_id"],
