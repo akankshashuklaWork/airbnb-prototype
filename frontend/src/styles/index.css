@@ -12,10 +12,10 @@
   --color-ink-2: #4b5563;        /* 7.6:1 */
   --color-ink-3: #6b7280;        /* 4.8:1 (AA for normal text) */
 
-  /* accent (deep teal - our own, not a marketplace's signature colour) */
-  --color-accent: #0f766e;       /* 5.5:1 on white; white on it 5.5:1 */
-  --color-accent-hover: #115e59; /* white on it 7.6:1 */
-  --color-accent-soft: #ccfbf1;  /* accent text on it 4.9:1 */
+  /* accent (crimson red - our own shade, deliberately not any marketplace's signature colour) */
+  --color-accent: #c8102e;       /* 5.9:1 on white; white on it 5.9:1 */
+  --color-accent-hover: #a50e25; /* white on it 7.8:1 */
+  --color-accent-soft: #ffe4e6;  /* accent text on it 4.9:1 */
 
   /* surfaces and lines */
   --color-line: #e5e7eb;         /* decorative dividers and card borders only */

@@ -23,8 +23,8 @@ const SWATCHES: ReadonlyArray<{ name: string; token: string; hex: string; note: 
   { name: "Ink", token: "ink", hex: "#111827", note: "text 17.7:1" },
   { name: "Ink 2", token: "ink-2", hex: "#4B5563", note: "text 7.6:1" },
   { name: "Ink 3", token: "ink-3", hex: "#6B7280", note: "muted text 4.8:1" },
-  { name: "Accent", token: "accent", hex: "#0F766E", note: "5.5:1, white on it 5.5:1" },
-  { name: "Accent hover", token: "accent-hover", hex: "#115E59", note: "white on it 7.6:1" },
+  { name: "Accent", token: "accent", hex: "#C8102E", note: "5.9:1, white on it 5.9:1" },
+  { name: "Accent hover", token: "accent-hover", hex: "#A50E25", note: "white on it 7.8:1" },
   { name: "Input border", token: "line-input", hex: "#6B7280", note: "UI 4.8:1 (min 3:1)" },
   { name: "Focus ring", token: "focus", hex: "#1D4ED8", note: "6.7:1" },
 ];
