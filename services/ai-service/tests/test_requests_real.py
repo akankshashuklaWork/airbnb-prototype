@@ -1,7 +1,3 @@
-"""US-33 part 1 against REAL Kafka and REAL MongoDB. Skipped when either is not reachable.
-
-    docker compose up -d --wait kafka   and   MONGO_PORT=27018 docker compose up -d --wait mongo   (and `make topics` once)
-"""
 from __future__ import annotations
 
 import json
@@ -78,7 +74,7 @@ def test_ten_parallel_requests_with_one_key_make_exactly_one_task_and_the_event_
             break
     probe.close()
     assert mine and {e["payload"]["task_id"] for e in mine} == {task_id}
-    assert {e["idempotency_key"] for e in mine} == {f"ai.requests.created-{task_id}"}  # any duplicate share one key
+    assert {e["idempotency_key"] for e in mine} == {f"ai.requests.created-{task_id}"}
     row = store.get(task_id)
     assert row["state"] == "WAITING" and row["published"] is True and "_id" not in row
 

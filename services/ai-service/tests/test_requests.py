@@ -1,7 +1,3 @@
-"""US-33 part 1 tests: POST /ai/requests and GET /ai/tasks/{id} (REQ-AI-01). Fakes for Kafka and Mongo.
-
-Real Kafka and MongoDB: test_requests_real.py. From the repo root:  .venv/bin/python -m pytest services/ai-service/tests -q
-"""
 from __future__ import annotations
 
 import time
@@ -40,7 +36,6 @@ def post(client, body=None, key="key-00000001", headers=None, **over):
     return client.post("/ai/requests", json={"request_text": TEXT, **(body or {}), **over}, headers=h)
 
 
-# ------------------------------------------------------------------ POST /ai/requests
 def test_a_request_creates_a_waiting_task_and_publishes_one_event():
     client, kafka, store, _ = make()
     r = post(client, max_results=5)
@@ -138,7 +133,6 @@ def test_every_step_carries_the_seven_step_log_fields():
     assert steps[0]["service"] == "ai-service" and steps[0]["status"] == "PUBLISHED"
 
 
-# ------------------------------------------------------------------ GET /ai/tasks/{id}
 def test_the_owner_can_read_the_task_with_every_spec_field():
     client, _, _, _ = make()
     task_id = post(client).json()["data"]["task_id"]

@@ -1,8 +1,3 @@
-"""ai-recorder: the only writer of debate_messages, and the one that moves ai_tasks forward (REQ-AI-13).
-
-Every message is stored, then the task is updated from it. Both steps are safe to repeat, so a redelivered message
-changes nothing: counts are recounted from stored messages (not incremented) and the state can only move forward.
-"""
 from __future__ import annotations
 
 from datetime import UTC, datetime
@@ -36,7 +31,6 @@ class Recorder:
         self.store = store
 
     def handle(self, envelope: dict[str, Any], msg: Any) -> None:
-        """MessageProcessor handler: msg is the Kafka message (topic, partition, offset)."""
         payload, event_type = envelope["payload"], envelope["event_type"]
         task_id, at = payload.get("task_id"), parse_time(envelope["timestamp"])
         if not isinstance(task_id, str):
