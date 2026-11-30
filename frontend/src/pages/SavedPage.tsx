@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { ApiError, post } from "../lib/api";
@@ -26,7 +26,7 @@ export function SavedPage() {
   if (session?.user.role !== "guest") {
     return <section className="mx-auto max-w-3xl">
       <h1 className="text-h1 font-semibold">Saved</h1>
-      <EmptyState className="mt-6" title="Saved stays are for guest accounts" description="Sign in with a guest account to keep a list of places you like." />
+      <EmptyState headingLevel={2} className="mt-6" title="Saved stays are for guest accounts" description="Sign in with a guest account to keep a list of places you like." />
     </section>;
   }
   return <SavedList key={session.user.id} />;
@@ -40,6 +40,16 @@ function SavedList() {
   const [error, setError] = useState<ApiError | null>(null);
   const [pending, setPending] = useState<Record<string, boolean>>({});
   const [revision, setRevision] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const removedFocus = useRef<Element | null>(null);
+
+  useEffect(() => {
+    if ((items || error) && removedFocus.current) {
+      const source = removedFocus.current;
+      removedFocus.current = null;
+      if (!source.isConnected && document.activeElement === document.body) heading.current?.focus();
+    }
+  }, [items, error]);
 
   const reload = useCallback(() => setRevision(value => value + 1), []);
 
@@ -63,11 +73,14 @@ function SavedList() {
   }, [page, revision]);
 
   async function unsave(propertyId: string) {
+    const focused = document.activeElement;
+    const source = focused instanceof HTMLButtonElement && focused.closest("[data-saved-property]")?.getAttribute("data-saved-property") === propertyId ? focused : null;
     setPending(previous => ({ ...previous, [propertyId]: true }));
     try {
       const { data } = await post<{ saved: boolean }>("/properties/save", { property_id: propertyId, action: "unsave" });
       if (data?.saved !== false) throw new ApiError(502, "INVALID_RESPONSE", "The server did not confirm the change.");
       show({ title: "Removed from saved", tone: "success" });
+      if (source && (document.activeElement === source || document.activeElement === document.body)) removedFocus.current = source;
       reload();
     } catch (failure) {
       const problem = failure instanceof ApiError ? failure : new ApiError(0, "UNKNOWN", "Something went wrong.");
@@ -81,7 +94,7 @@ function SavedList() {
   return <section className="mx-auto max-w-6xl">
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-h1 font-semibold">Saved</h1>
+        <h1 ref={heading} tabIndex={-1} className="text-h1 font-semibold">Saved</h1>
         <p className="mt-2 text-ink-2" role="status">{items ? `${total} saved ${total === 1 ? "stay" : "stays"}` : "Loading your saved stays"}</p>
       </div>
     </div>
@@ -92,7 +105,7 @@ function SavedList() {
         action={<Link className="inline-flex min-h-11 items-center rounded-md bg-accent px-5 text-white" to="/">Explore stays</Link>} />
       : <>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map(item => <div key={item.property_id}>
+          {items.map(item => <div key={item.property_id} data-saved-property={item.property_id}>
             <PropertyCard id={item.property_id} title={item.title} city={item.city} state={item.state} category={category(item.property_type)}
               nightlyPrice={item.nightly_price} rating={item.rating} reviewCount={item.review_count} saved
               savePending={pending[item.property_id]} onToggleSave={id => void unsave(id)} href={`/property/${encodeURIComponent(item.property_id)}`}

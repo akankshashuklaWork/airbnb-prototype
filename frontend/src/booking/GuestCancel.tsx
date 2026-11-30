@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ApiError } from "../lib/api";
 import { Button } from "../ui";
 import { postWithDeadline } from "./api";
@@ -45,6 +45,12 @@ export function GuestCancel({ reservation, guestId, now = () => new Date(), onCa
   const id = useId();
   const [pending, setPending] = useState<Pending | null>(() => readCancel(guestId, reservation.reservation_id));
   const [open, setOpen] = useState(false);
+  const cancelButton = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) cancelButton.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -94,7 +100,7 @@ export function GuestCancel({ reservation, guestId, now = () => new Date(), onCa
         <p className="text-small text-ink-2">{confirmed ? `You can cancel until ${deadlineText(deadline)}. The nights are released for other guests.` : "The host will no longer see this request."}</p>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-reason`} className="text-small font-medium text-ink">Reason (optional)</label>
-          <textarea id={`${id}-reason`} rows={3} maxLength={500} value={reason} disabled={busy} onChange={event => setReason(event.target.value)}
+          <textarea autoFocus id={`${id}-reason`} rows={3} maxLength={500} value={reason} disabled={busy} onChange={event => setReason(event.target.value)}
             className="rounded-md border border-line-input bg-surface px-3 py-2 text-body text-ink" />
         </div>
         <div className="flex flex-wrap gap-3">
@@ -104,7 +110,7 @@ export function GuestCancel({ reservation, guestId, now = () => new Date(), onCa
       </form>
       : <>
         <p className="mt-2 text-small text-ink-2">{confirmed ? `Free cancellation until ${deadlineText(deadline)}.` : "You can withdraw this request while the host has not answered."}</p>
-        <Button className="mt-3" variant="danger" onClick={() => { setOpen(true); setError(null); }}>{confirmed ? "Cancel stay" : "Cancel request"}</Button>
+        <Button ref={cancelButton} className="mt-3" variant="danger" onClick={() => { setOpen(true); setError(null); }}>{confirmed ? "Cancel stay" : "Cancel request"}</Button>
       </>}
   </section>;
 }

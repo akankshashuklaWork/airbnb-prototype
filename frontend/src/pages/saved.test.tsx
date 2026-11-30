@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, expect, it } from "vitest";
@@ -44,6 +44,7 @@ it("removes a stay with an unsave request and refreshes the list", async () => {
   await waitFor(() => expect(screen.queryByText("Stay 1")).not.toBeInTheDocument());
   expect(calls("/properties/save")[0].body).toEqual({ property_id: "prop-1", action: "unsave" });
   expect(screen.getByText("1 saved stay")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1, name: "Saved" })).toHaveFocus();
   expect(await screen.findByText("Removed from saved")).toBeInTheDocument();
 });
 
@@ -96,7 +97,7 @@ it("tells hosts that saving is for guest accounts and calls nothing", async () =
   signIn("host");
   server({});
   mount();
-  expect(await screen.findByText("Saved stays are for guest accounts")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { level: 2, name: "Saved stays are for guest accounts" })).toBeInTheDocument();
   expect(log.calls).toEqual([]);
 });
 
@@ -106,4 +107,34 @@ it("has no accessibility violations", async () => {
   const { container } = mount();
   await screen.findByText("Stay 1");
   expect((await axe(container)).violations).toEqual([]);
+});
+
+it("restores focus when the last saved stay is removed", async () => {
+  signIn("guest");
+  let saved = [card(1)];
+  server({
+    "/properties/saved": () => page(saved, saved.length),
+    "/properties/save": () => { saved = []; return ok({ saved: false }); },
+  });
+  mount();
+  await userEvent.click(await screen.findByRole("button", { name: "Remove Stay 1 from saved" }));
+  await screen.findByText("No saved stays yet");
+  expect(screen.getByRole("heading", { level: 1, name: "Saved" })).toHaveFocus();
+});
+
+it("does not steal focus moved outside the list while removal is pending", async () => {
+  signIn("guest");
+  let finish!: (value: ReturnType<typeof ok>) => void;
+  let saved = [card(1)];
+  server({
+    "/properties/saved": () => page(saved, saved.length),
+    "/properties/save": () => new Promise(resolve => { finish = resolve; }),
+  });
+  render(<><button>Other control</button><AuthProvider><ToastProvider><MemoryRouter><SavedPage /></MemoryRouter></ToastProvider></AuthProvider></>);
+  await userEvent.click(await screen.findByRole("button", { name: "Remove Stay 1 from saved" }));
+  await userEvent.click(screen.getByRole("button", { name: "Other control" }));
+  saved = [];
+  await act(async () => finish(ok({ saved: false })));
+  await screen.findByText("No saved stays yet");
+  expect(screen.getByRole("button", { name: "Other control" })).toHaveFocus();
 });

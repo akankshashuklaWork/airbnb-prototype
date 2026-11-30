@@ -70,6 +70,12 @@ html {
   color: var(--color-ink);
   background: var(--color-surface);
   -webkit-font-smoothing: antialiased;
+  /* Keep keyboard focus and anchor targets clear of the sticky header and mobile tabs. */
+  scroll-padding-block: 8.5rem calc(5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 64rem) {
+  html { scroll-padding-block: 6rem 1rem; }
 }
 
 /* Visible focus ring on every interactive element (REQ-UI-10) */
