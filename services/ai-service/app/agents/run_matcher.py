@@ -6,6 +6,7 @@ from ..store.learning import MongoLearningStore
 from .evidence import MongoDebateEvidenceReader
 from .matcher import DEFAULT_VERSION, WEIGHTS, MatcherAgent
 from .pool_access import MongoPoolReader
+from .reflection import reflection_enabled
 from .versions import MongoVersionReader, ensure_default_version
 
 INPUT_TOPICS = ("ai.requests", "debate.round.1")
@@ -18,7 +19,8 @@ def main() -> None:
         database = client[settings.mongo_db]
         MongoLearningStore(database).ensure_indexes()
         ensure_default_version(database, MatcherAgent.name, DEFAULT_VERSION, WEIGHTS)
-        agent = MatcherAgent(MongoPoolReader(database), MongoDebateEvidenceReader(database), MongoVersionReader(database))
+        agent = MatcherAgent(MongoPoolReader(database), MongoDebateEvidenceReader(database), MongoVersionReader(database),
+                             reflection_enabled())
         run_agent(agent, list(INPUT_TOPICS), deadline_s=15.0)
     finally:
         client.close()

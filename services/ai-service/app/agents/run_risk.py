@@ -3,6 +3,7 @@ from pymongo import MongoClient
 from ..config import load_settings
 from ..harness.run import run_agent
 from .evidence import MongoDebateEvidenceReader
+from .reflection import reflection_enabled
 from .risk import RiskAgent
 from .risk_access import MongoRiskDataReader
 
@@ -14,8 +15,8 @@ def main() -> None:
     client = MongoClient(settings.mongo_url, serverSelectionTimeoutMS=settings.mongo_timeout_ms, tz_aware=True)
     try:
         database = client[settings.mongo_db]
-        run_agent(RiskAgent(MongoRiskDataReader(database), MongoDebateEvidenceReader(database)), list(INPUT_TOPICS),
-                  deadline_s=15.0)
+        agent = RiskAgent(MongoRiskDataReader(database), MongoDebateEvidenceReader(database), reflection_enabled())
+        run_agent(agent, list(INPUT_TOPICS), deadline_s=15.0)
     finally:
         client.close()
 

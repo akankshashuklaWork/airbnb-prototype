@@ -7,6 +7,15 @@ from platform_kit import PermanentError
 from ..harness.runner import Context, Output
 from .evidence import DebateEvidenceReader
 from .pool_access import PoolReader, eligible_candidates, factors_sum_check, load_pool, requested_amenities, validated_number
+from .reflection import (
+    SCORE_TOLERANCE,
+    Finding,
+    action_finding,
+    conflict_finding,
+    constraint_finding,
+    finding,
+    reflect,
+)
 from .round2 import respond_and_vote
 from .versions import VersionReader, active_weights
 
@@ -19,8 +28,8 @@ class MatcherAgent:
     input_events = frozenset({"ai.requests.parsed", "debate.round.1.challenge"})
 
     def __init__(self, pools: PoolReader, evidence: DebateEvidenceReader | None = None,
-                 versions: VersionReader | None = None):
-        self.pools, self.evidence, self.versions = pools, evidence, versions
+                 versions: VersionReader | None = None, reflection: bool = True):
+        self.pools, self.evidence, self.versions, self.reflection = pools, evidence, versions, reflection
 
     def handle(self, envelope: dict[str, Any], ctx: Context) -> list[Output]:
         if envelope["event_type"] == "debate.round.1.challenge":
@@ -51,9 +60,16 @@ class MatcherAgent:
             score = round(sum(factors.values()), 6)
             ranking.append({"property_id": item.property_id, "score": score, "factors": factors})
         ranking.sort(key=lambda item: (-item["score"], item["property_id"]))
-        ranking = ranking[:10]
+        if self.reflection:
+            prices = {item.property_id: item.nightly_price for item in properties}
+            ranking, reflection = reflect(ranking, lambda entries: matcher_checks(entries, pool, ctx.pool_ids, weights,
+                                                                                 budget, prices))
+            ranking = ranking[:10]
+        else:
+            ranking = ranking[:10]
+            check = factors_sum_check(ranking)
+            reflection = {"cycles": 0, "checks": [check], "action": "KEEP" if check["passed"] else "REJECT"}
         top = ranking[0]
-        check = factors_sum_check(ranking)
         return [Output("debate.round.0.opinion", {
             "round": 0,
             "agent": self.name,
@@ -66,9 +82,31 @@ class MatcherAgent:
                 "City, date availability, and guest capacity are applied when the parser builds the candidate pool.",
             ],
             "confidence": top["score"],
-            "reflection": {
-                "cycles": 0,
-                "checks": [check],
-                "action": "KEEP" if check["passed"] else "REJECT",
-            },
+            "reflection": reflection,
         })]
+
+
+def matcher_checks(ranking: list[dict[str, Any]], pool: dict[str, Any], pool_ids: set[str], weights: dict[str, float],
+                   budget: float | None, prices: dict[str, float]) -> list[Finding]:
+    unsupported = [
+        entry["property_id"] for entry in ranking
+        if set(entry["factors"]) != set(weights)
+        or any(not 0 <= entry["factors"][name] <= weights[name] + SCORE_TOLERANCE for name in weights)
+        or abs(sum(entry["factors"].values()) - entry["score"]) > SCORE_TOLERANCE
+    ]
+    over_budget = []
+    if budget is not None:
+        within = [index for index, entry in enumerate(ranking) if prices.get(entry["property_id"], budget + 1) <= budget]
+        if within and within[0] > 0:
+            over_budget = [entry["property_id"] for entry in ranking[:within[0]]]
+    return [
+        constraint_finding(ranking, pool),
+        finding("evidence", unsupported, "Every score is the sum of its weighted price, amenity and rating factors.",
+                "These scores are not backed by their weighted factors"),
+        finding("risk", over_budget,
+                "The top choice is within the budget, or no ranked property is." if budget is not None
+                else "No budget was given, so no property is over budget.",
+                "These properties are over the budget and rank above every property within it"),
+        conflict_finding(ranking),
+        action_finding(ranking, pool_ids),
+    ]
