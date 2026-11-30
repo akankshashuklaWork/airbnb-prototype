@@ -1,0 +1,12 @@
+# test_fault_injection_debates.py was flaky (#121's tests); fixed in #122; 20261130T004754Z
+## symptom: failed in #122's CI (Integration job) with 'assert [5.0, 5.0, 5.0, 5.0, 5.0] == [5.0, 5.0, 5.0]' and 'missing_agents == [auditor]' (all four agents listed)
+## reproduced locally, the file run on its own, repeatedly, before the fix: 6 of 12 runs failed, then 12 of 30 failed. Each failing test passed 15 of 15 times when run alone, so it needed the earlier tests in the same process.
+## causes found (all in the test harness, none in the product code):
+1. the harness jumped its fake clock past the round-zero deadline whenever the chair was still in the opinions phase, even when all three opinions had arrived; now only when an opinion agent really is missing
+2. it waited for round-two votes with a check that returns True while the chair is not yet collecting votes; now waits for that phase first
+3. two assertions asked for exactly 3 sleeps and exactly 3 statuses from the risk agent; a challenge the chair re-sends under load makes it answer twice (at-least-once delivery, deduplicated downstream by idempotency key), so they now check that the fault applied to every message and that exactly the three expected outcomes appear
+## after the fix: 40 runs 39 passed (before cause 3 was fixed), then 60 runs 60 passed, then 120 runs with four processes in parallel (CPU contention) 120 passed
+## full ai-service suite (real MongoDB, nothing running):
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+493 passed, 1 warning in 15.60s
+All checks passed!
