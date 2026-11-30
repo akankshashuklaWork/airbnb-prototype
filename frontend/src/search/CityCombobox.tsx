@@ -9,19 +9,16 @@ interface Props {
   label: string;
   value: string;
   onChange: (city: string) => void;
-  /** The guest settled on a city (picked a suggestion, or pressed Enter on their own text). */
   onDone?: () => void;
   className?: string;
 }
 
-/** City field with suggestions, as an ARIA combobox: Down/Up move through the list, Enter picks, Esc closes the list
- *  (a second Esc is left to whatever holds the field). If the suggestions cannot be fetched it is just a text field. */
 export function CityCombobox({ label, value, onChange, onDone, className }: Props) {
   const id = useId();
   const [options, setOptions] = useState<CitySuggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [typed, setTyped] = useState(false); // suggestions follow what the guest types, not a value that was only restored
+  const [typed, setTyped] = useState(false);
   const skip = useRef(false);
 
   useEffect(() => {
@@ -34,7 +31,7 @@ export function CityCombobox({ label, value, onChange, onDone, className }: Prop
   }, [value, typed]);
 
   const pick = (o: CitySuggestion) => {
-    skip.current = true; // choosing is not typing: do not fetch again for the chosen name
+    skip.current = true;
     onChange(o.city);
     setOpen(false);
     setActive(-1);
@@ -52,7 +49,7 @@ export function CityCombobox({ label, value, onChange, onDone, className }: Prop
       if (visible && active >= 0) pick(options[active]);
       else (setOpen(false), onDone?.());
     } else if (e.key === "Escape" && visible) {
-      e.stopPropagation(); // the first Esc closes the list only
+      e.stopPropagation();
       setOpen(false);
     }
   };

@@ -7,7 +7,7 @@ import { postWithDeadline } from "../booking/api";
 import { today, validateTrip, type BookingRequest } from "../booking/booking";
 import { ApiError, post } from "../lib/api";
 import { generatedPhoto } from "../lib/photo";
-import { Button, EmptyState, ErrorState, Rating, Skeleton } from "../ui";
+import { AmenityIcon, Button, EmptyState, ErrorState, Rating, Skeleton } from "../ui";
 import { useToast } from "../ui/Toast";
 import { BookingCard } from "../property/BookingCard";
 import { PropertyGallery } from "../property/PropertyGallery";
@@ -334,7 +334,7 @@ export function PropertyDetailPage() {
             <h2 id="property-amenities" className="text-h2 font-semibold">What this place offers</h2>
             {amenities.length ? (
               <ul className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="Amenities">
-                {amenities.map((amenity) => <li key={amenity} className="flex min-h-11 items-center border-b border-line text-body">{amenity}</li>)}
+                {amenities.map((amenity) => <li key={amenity} className="flex min-h-11 items-center gap-4 border-b border-line text-body"><AmenityIcon name={amenity} />{amenity}</li>)}
               </ul>
             ) : (
               <p className="mt-3 text-body text-ink-2">No amenities have been listed.</p>

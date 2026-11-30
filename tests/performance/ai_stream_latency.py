@@ -1,22 +1,3 @@
-"""How fast the AI pipeline moves a message to the browser (REQ-PERF-03 pipeline part, REQ-PERF-07 for the AI stream).
-
-    # Kafka, MongoDB, ai-service (:8007) and the recorder running (see the end of this docstring)
-    .venv/bin/python tests/performance/ai_stream_latency.py --out docs/evidence/perf/ai
-
-Two measurements, both with STAND-IN agents (a script publishes the events at once, so agent "thinking time" is zero: what
-you see is the cost of the plumbing, a floor that real agents add their own time to):
-  A. `--debates` (default 10) full debates, a stand-in agent answering every 0.3 s: how long after POST /ai/requests the
-     first agent opinion, the first challenge and the final result reach a WebSocket client (this includes the 0.3 s steps),
-     and, separately, how long each took from being published to reaching the client (the plumbing alone).
-  B. `--events` (default 100) single messages published 100 ms apart for one task: from just before the producer sends to
-     the moment the WebSocket client receives it (Kafka -> recorder -> MongoDB -> the stream's 0.5 s poll -> socket).
-Writes debate_stages.csv, event_latency.csv, ai_latency.json and ai_latency.svg. Clock: one machine, one monotonic clock.
-
-Start the services:  MONGO_URL=... MONGO_DB=perf_ai uvicorn app.main:create_ai_app --factory --port 8007  (from services/ai-service,
-with PYTHONPATH=shared/event-contracts/src:shared/platform/src:shared/api-contract/src) and, in another shell,
-MONGO_URL=... MONGO_DB=perf_ai python -m app.recorder.run.   Env: JWT_SECRET (default change-me-dev-only).
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -107,7 +88,7 @@ async def debate(api: str, tok: str, producer: ValidatingProducer, n: int) -> di
             None, lambda et=et, pl=pl, i=i: publish(producer, et, task_id, trace_id, f"p-{task_id}-{i}", **pl)
         )
         published.setdefault(et, sent)
-        await asyncio.sleep(STEP_PAUSE)  # a stand-in agent "answers" every STEP_PAUSE seconds
+        await asyncio.sleep(STEP_PAUSE)
     await asyncio.wait_for(watcher, 30)
 
     def ms(a: float, b: float) -> int:

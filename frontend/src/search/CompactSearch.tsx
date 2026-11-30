@@ -5,8 +5,6 @@ import { Button, IconButton, TextField } from "../ui";
 import { CityCombobox } from "./CityCombobox";
 import { MAX_GUESTS, summary, today, validate, type Search } from "./params";
 
-/** Small screens: one rounded pill ("Where to? · Dates · Guests") that opens a full-screen sheet with the same fields
- *  stacked and a Search button that stays in view (ui-spec 9). Focus stays inside the sheet; Esc closes it. */
 export function CompactSearch({ value, onSearch }: { value: Search; onSearch: (s: Search) => void }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(value);

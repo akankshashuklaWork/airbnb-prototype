@@ -1,10 +1,3 @@
-"""analytics-service (port 8006, owner M1: ingest and trace view). Run from this folder:
-
-    PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
-      ../../.venv/bin/uvicorn app.main:create_analytics_app --factory --port 8006 --reload
-
-A factory (not a module-level `app`) so that importing this module never opens a Kafka connection.
-"""
 from __future__ import annotations
 
 from collections.abc import Callable

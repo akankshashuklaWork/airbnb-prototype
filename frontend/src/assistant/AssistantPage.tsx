@@ -24,7 +24,6 @@ function examples(now = new Date()): string[] {
   ];
 }
 
-/** Ask in your own words; the answer is a debate you can watch (the task page). */
 export function AssistantPage() {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);

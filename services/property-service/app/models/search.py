@@ -1,4 +1,3 @@
-"""Search request model (docs/api-specification.md 3, REQ-GW-02, REQ-PROP-02). Unknown fields are rejected."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -16,7 +15,7 @@ MAX_NIGHTS = 30
 
 
 class FacetsRequest(StrictModel):
-    city: str | None = Field(default=None, min_length=1, max_length=80)  # what the guest has typed so far (a prefix)
+    city: str | None = Field(default=None, min_length=1, max_length=80)
 
 
 class SearchRequest(StrictModel):
@@ -51,8 +50,6 @@ class SearchRequest(StrictModel):
 
 @dataclass(frozen=True)
 class SearchCriteria:
-    """What the repository filters on. Built by the domain, so `statuses` is never taken from the client."""
-
     city: str | None = None
     check_in: date | None = None
     check_out: date | None = None

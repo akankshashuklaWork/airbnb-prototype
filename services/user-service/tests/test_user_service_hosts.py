@@ -1,7 +1,3 @@
-"""US-02 unit/contract tests: host register, login, get, update (REQ-USR-01, REQ-SEC-01).
-
-Runs against the in-memory repository (no Docker). Real-MySQL checks are in test_mysql_integration.py.
-"""
 from __future__ import annotations
 
 import pytest
@@ -59,7 +55,7 @@ def test_create_returns_201_with_defaults_and_no_password(client):
     assert (data["verification_status"], data["access_level"], data["response_rate"], data["response_time"]) == (
         "UNVERIFIED", "BASIC", 0.0, 0,
     )
-    assert len(data["host_since"]) == 10  # YYYY-MM-DD
+    assert len(data["host_since"]) == 10
     assert "password" not in r.text and "hash" not in r.text.lower()
 
 
@@ -122,7 +118,7 @@ def test_update_changes_only_the_sent_fields_and_null_clears(client):
     data = r.json()["data"]
     assert data["name"] == "Dev P." and data["phone"] is None and data["email"] == "dev@example.test"
     again = client.post("/hosts/get", json={"host_id": host_id}, headers=bearer(token)).json()["data"]
-    assert again["name"] == "Dev P."  # persisted
+    assert again["name"] == "Dev P."
 
 
 @pytest.mark.parametrize(
