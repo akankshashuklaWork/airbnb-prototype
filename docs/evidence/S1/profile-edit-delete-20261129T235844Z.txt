@@ -1,0 +1,27 @@
+# Guest and host profile editing, guest account deletion, 20261129T235844Z
+## frontend: npx vitest run (all tests)
+ Test Files  33 passed (33)
+      Tests  369 passed (369)
+## frontend: the new profile tests alone (src/pages/account-edit.test.tsx)
+      Tests  10 passed (10)
+## frontend: npm run build (type check and production build)
+built in 229ms
+## real browser against the real stack (scripts/run_services.sh up, vite dev server, Chrome), three runs: BASE_URL=http://localhost:5173 node e2e/profile.e2e.mjs
+  PASS guest profile view: no accessibility violations or overflow
+  PASS guest profile form: no accessibility violations or overflow
+  PASS guest edit is stored
+  PASS deleted guest is signed out, sent home and can no longer log in
+  PASS host edit is stored and no delete is offered
+  {"result":"passed","checks":5}
+  PASS guest profile view: no accessibility violations or overflow
+  PASS guest profile form: no accessibility violations or overflow
+  PASS guest edit is stored
+  PASS deleted guest is signed out, sent home and can no longer log in
+  PASS host edit is stored and no delete is offered
+  {"result":"passed","checks":5}
+  PASS guest profile view: no accessibility violations or overflow
+  PASS guest profile form: no accessibility violations or overflow
+  PASS guest edit is stored
+  PASS deleted guest is signed out, sent home and can no longer log in
+  PASS host edit is stored and no delete is offered
+  {"result":"passed","checks":5}
