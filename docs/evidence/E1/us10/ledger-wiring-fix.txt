@@ -1,0 +1,18 @@
+# US-10 fix: WaitlistService received ledger=None in the default app (create_booking_app)
+# date: 2026-11-29T10:29:45Z; all output below is captured from these runs
+
+## 1. before the fix: probe against main without the fix (git show origin/main version of app/main.py)
+ledger on waitlist service: None
+
+## 2. new test against the unfixed main.py
+        passed the raw `ledger` argument (None by default), so leaving an active offer or accepting an expired one crashed."""
+E       assert (None is not None)
+FAILED tests/test_waitlist.py::test_production_wiring_gives_the_waitlist_service_a_ledger
+1 failed, 9 deselected, 1 warning in 0.25s
+
+## 3. with the fix: probe and all waitlist unit tests
+ledger on waitlist service: <app.clients.property_client.HttpPropertyDirectory object at 0x107c070e0>
+10 passed, 3 warnings in 0.28s
+
+## 4. ruff
+All checks passed!
