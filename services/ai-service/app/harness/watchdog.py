@@ -1,12 +1,3 @@
-"""Closes tasks that cannot finish: TIMED_OUT after the task deadline, FAILED when the plan stopped (REQ-AI-16/18).
-
-Run it as its own process:  python -m app.harness.watchdog   (env TASK_TIMEOUT_S, MONGO_URL, MONGO_DB, KAFKA not needed)
-
-Only a task that is still WAITING, PLANNING or IN_DEBATE can be closed. A task waiting for the guest (AWAITING_APPROVAL)
-is not late, it is waiting for a human. TIMED_OUT and FAILED are final: the recorder's forward-only rule cannot move a task
-out of them, and the agent runner drops later messages for it. The close is a conditional update, so a task that moved
-on between the check and the write is left alone.
-"""
 from __future__ import annotations
 
 import signal
@@ -55,9 +46,8 @@ class Watchdog:
         self.store, self.timeout_s, self.clock = store, timeout_s, clock
 
     def sweep(self) -> list[tuple[str, str]]:
-        """One pass. Returns (task_id, new_state) for every task closed now. Safe to repeat."""
         now, closed = self.clock(), []
-        for task, plan in self.store.stopped():  # a stopped plan is the more specific reason, so it goes first
+        for task, plan in self.store.stopped():
             stop = next((c for c in reversed(plan["changes"]) if c["change"] == "SAFE_STOP"), None)
             why = f"plan stopped at step {stop['step_id']}: {stop['reason']}" if stop else "plan stopped"
             if self.store.close(task["task_id"], "FAILED", now, why, {}):

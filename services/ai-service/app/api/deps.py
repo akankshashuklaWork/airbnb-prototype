@@ -1,4 +1,3 @@
-"""Route dependencies: the signed-in guest, the Idempotency-Key header and the services on app.state."""
 from __future__ import annotations
 
 import re
@@ -43,7 +42,6 @@ def get_tasks(request: Request) -> TaskStore:
 
 
 def owned_task(tasks: TaskStore, task_id: str, guest_sub: str) -> dict:
-    """The task if it exists and belongs to this guest, else the 503 / 404 / 403 the spec names."""
     try:
         task = tasks.get(task_id)
     except Exception as exc:

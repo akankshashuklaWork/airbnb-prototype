@@ -1,7 +1,3 @@
-"""US-24 part 1 tests: the event logger stores every message once, dead letters and broken messages included.
-
-No Kafka or Mongo needed here (fakes). The real-broker and real-Mongo checks are in test_event_log_real.py.
-"""
 from __future__ import annotations
 
 import json
@@ -41,8 +37,6 @@ def raw_dlq():
 
 
 class FakeLog:
-    """insert_one with the same unique (idempotency_key, topic) rule as the real index."""
-
     def __init__(self):
         self.rows, self.fail = [], False
 

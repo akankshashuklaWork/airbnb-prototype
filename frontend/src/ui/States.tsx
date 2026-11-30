@@ -70,7 +70,7 @@ export function ErrorState({
           </Button>
         )}
       </div>
-      {traceId && <code className="text-caption text-ink-3">{traceId}</code>}
+      {traceId && <code className="text-caption text-ink-2">{traceId}</code>}
     </section>
   );
 }

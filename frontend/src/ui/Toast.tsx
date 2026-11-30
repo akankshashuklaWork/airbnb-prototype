@@ -12,7 +12,6 @@ export interface ToastMessage {
 const ToastContext = createContext<{ show: (message: ToastMessage) => void } | null>(null);
 const ICONS = { success: CircleCheck, info: Info, error: CircleAlert } as const;
 
-/** One visible toast at a time, announced politely and never taking focus (ui-spec 14). Rare, important events only. */
 export function ToastProvider({ children, durationMs = 6000 }: { children: ReactNode; durationMs?: number }) {
   const [current, setCurrent] = useState<(ToastMessage & { id: number }) | null>(null);
   const show = useCallback((message: ToastMessage) => setCurrent({ ...message, id: Date.now() + Math.random() }), []);

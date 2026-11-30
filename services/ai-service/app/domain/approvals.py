@@ -1,4 +1,3 @@
-"""Approve, edit or reject the chair's recommendation (REQ-AI-15). One decision per task; the first one wins."""
 from __future__ import annotations
 
 import hashlib
@@ -36,7 +35,7 @@ class ApprovalService:
         if approval["fingerprint"] != fp:
             message = "This Idempotency-Key was used with a different decision"
             raise ApiError.conflict(ErrorCode.IDEMPOTENCY_KEY_REUSED, message)
-        if not approval["published"]:  # first try, or an earlier try hit a bus outage: the envelope key is fixed per task
+        if not approval["published"]:
             self._publish(task, approval)
         return {"approval_id": approval["approval_id"], "decision": approval["decision"]}
 

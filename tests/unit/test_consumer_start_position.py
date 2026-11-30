@@ -1,8 +1,3 @@
-"""A new consumer group on 'latest' starts at the end as decided when partitions are assigned, not later on its first fetch.
-
-Without this, messages produced right after wait_for_assignment() could be skipped (seen as a flaky CI run of the S0
-smoke test, reproduced locally with a real broker). Here a fake consumer checks the decision itself, with no broker.
-"""
 from __future__ import annotations
 
 import pytest
@@ -44,7 +39,7 @@ def test_a_new_group_on_latest_is_pinned_to_the_end_of_every_partition_at_assign
 
 def test_a_group_that_already_committed_keeps_its_place_and_only_new_partitions_are_pinned():
     _, fake = assign("latest", {0: 4}, {0: 10, 1: 5})
-    assert fake.assigned == {0: OFFSET_INVALID, 1: 5}  # "invalid" = carry on from the group's committed offset
+    assert fake.assigned == {0: OFFSET_INVALID, 1: 5}
 
 
 def test_earliest_is_left_alone():

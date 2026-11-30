@@ -1,4 +1,3 @@
-"""Password hashing (bcrypt) and signed tokens (HS256 JWT) — ADR-011. Pure functions, no web or database code."""
 from __future__ import annotations
 
 import time
@@ -15,8 +14,8 @@ ALGORITHM = "HS256"
 
 @dataclass(frozen=True)
 class Claims:
-    sub: str  # e.g. "guest-<uuid>"
-    role: str  # "guest" | "host" | "service"
+    sub: str
+    role: str
 
 
 def hash_password(password: str, rounds: int) -> str:
@@ -26,7 +25,7 @@ def hash_password(password: str, rounds: int) -> str:
 def verify_password(password: str, password_hash: str) -> bool:
     try:
         return bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("ascii"))
-    except ValueError:  # malformed stored hash
+    except ValueError:
         return False
 
 

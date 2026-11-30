@@ -1,16 +1,3 @@
-"""AI dashboard numbers (REQ-ANL-07) from the stored debate. Pure functions, no database.
-
-Definitions (also in docs/project-progress.md):
-- agent_timeline: for each (agent, kind of message), how many were sent and how many seconds after the request
-  (`ai.requests.created`) the median and the slowest arrived. Messages of a task whose request is not stored are left out.
-- disagreement_size: over the DISAGREEMENT challenges, the average number of different first choices among the agents and
-  the average disagreement score.
-- challenge_count / votes: counts of challenge messages and of KEEP / SWITCH / ABSTAIN votes.
-- dissent_rate: share of final results that list at least one dissent.
-- approval_categories: guest decisions, and the reason category of the rejections.
-- precision_at_10 / recall_at_10: read from the latest evaluation run, null when none exists.
-"""
-
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -24,7 +11,6 @@ DECISIONS = ("APPROVED_AS_IS", "EDITED", "REJECTED")
 
 
 def _agent(m: dict[str, Any]) -> str:
-    """Who sent it, as a label that is safe to show to any signed-in user: never a guest's id (approvals carry one)."""
     producer = str(m.get("producer", ""))
     if (m.get("payload") or {}).get("agent"):
         return m["payload"]["agent"]

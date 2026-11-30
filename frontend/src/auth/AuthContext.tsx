@@ -4,13 +4,12 @@ import { configureApi, post } from "../lib/api";
 export type Role = "guest" | "host";
 export interface Session {
   token: string;
-  expiresAt: number; // epoch ms
+  expiresAt: number;
   user: { id: string; role: Role };
 }
 
 interface AuthValue {
   session: Session | null;
-  /** True until the stored session has been read, so guards do not flash the login page. */
   loading: boolean;
   login: (email: string, password: string, role: Role) => Promise<Session>;
   logout: () => void;
@@ -26,7 +25,7 @@ function readStored(): Session | null {
     const stored = JSON.parse(raw) as Session;
     return stored.expiresAt > Date.now() ? stored : null;
   } catch {
-    return null; // storage can be unavailable (private mode); the app then simply asks for a login
+    return null;
   }
 }
 
@@ -58,7 +57,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(false);
   }, [logout]);
 
-  // Sign out by itself when the token expires, so the user is never stuck on a page that only returns 401.
   useEffect(() => {
     if (!session) return;
     const timer = setTimeout(logout, Math.max(session.expiresAt - Date.now(), 0));
@@ -87,7 +85,6 @@ export function useAuth(): AuthValue {
   return value;
 }
 
-/** Where each role lands after signing in. */
 export function homeFor(role: Role): string {
   return role === "host" ? "/host" : "/";
 }

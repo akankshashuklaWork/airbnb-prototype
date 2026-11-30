@@ -1,4 +1,3 @@
-"""A tiny line-chart writer (plain SVG, no plotting library), so every graph can be rebuilt from its CSV with nothing installed."""
 from __future__ import annotations
 
 from html import escape
@@ -11,7 +10,7 @@ def line_chart(path: str, title: str, xlabel: str, ylabel: str, series: dict[str
     xs = sorted({x for pts in series.values() for x, _ in pts})
     ymax = max((y for pts in series.values() for _, y in pts), default=1) * 1.1 or 1
 
-    def px(x: float) -> float:  # evenly spaced categories: the user counts are 1, 5, 10, 25, ... so a log scale would add nothing
+    def px(x: float) -> float:
         return left + (xs.index(x) / max(len(xs) - 1, 1)) * (w - left - right)
 
     def py(y: float) -> float:
@@ -20,7 +19,7 @@ def line_chart(path: str, title: str, xlabel: str, ylabel: str, series: dict[str
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="sans-serif" font-size="12">',
            f'<rect width="{w}" height="{h}" fill="white"/>',
            f'<text x="{w / 2}" y="26" text-anchor="middle" font-size="16" font-weight="bold">{escape(title)}</text>']
-    for i in range(6):  # horizontal grid and y labels
+    for i in range(6):
         y = ymax * i / 5
         out.append(f'<line x1="{left}" y1="{py(y):.1f}" x2="{w - right}" y2="{py(y):.1f}" stroke="#e5e7eb"/>')
         out.append(f'<text x="{left - 8}" y="{py(y) + 4:.1f}" text-anchor="end">{y:,.0f}</text>')
