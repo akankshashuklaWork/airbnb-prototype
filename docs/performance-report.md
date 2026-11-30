@@ -1,21 +1,22 @@
 # Performance report (US-38, REQ-PERF-01 to 08)
 
-Written 2026-11-25. Every number below was measured by a script in `tests/performance/` and the raw files are in
+First written 2026-11-25; refreshed 2026-11-29 with the cache, no-index, booking and semantic cache runs (marked JMeter or
+semantic cache below). Every number below was measured by a script in `tests/performance/` and the raw files are in
 `docs/evidence/perf/` (those arrive with the benchmark pull requests; see "How to reproduce"). Where something could not be
 measured honestly, it says so instead of showing a number.
 
 ## Setup, and what the numbers are worth
 
 One laptop (macOS 15, 16 logical CPUs, Docker Desktop) ran **everything at once**: the load generator, the service, MySQL 8,
-MongoDB, Kafka, and a browser-less client. The search service was one uvicorn worker with no cache (US-15 is not built). Run-to-run noise
+MongoDB, Kafka, and a browser-less client. The first search section was measured before the US-15 cache existed (one uvicorn worker, no cache); the refreshed sections run the cache. Run-to-run noise
 on this machine is large (see the Kafka section: the same case varied by 4 times between rounds). Read the numbers as *shapes and
 comparisons*, not as capacity claims. Rerun on a quiet machine before quoting any of them.
 
 | Requirement | Status | Where |
 |---|---|---|
-| PERF-01 search under concurrency | **Measured** | Search, below |
-| PERF-02 booking end to end | **Not measurable**: there is no booking-service (US-19) | none |
-| PERF-03 AI debate timing | **Partly**: the plumbing only. There are no real agents (US-25 to 28), so agent thinking time is not measured | AI stream, below |
+| PERF-01 search under concurrency | **Measured**, again with JMeter on 20,000 listings, with and without the cache and indexes | Search, below |
+| PERF-02 booking end to end | **Measured in part**: requests accepted per second and the worker's catch-up time. No synchronous baseline exists to compare with | Booking, below |
+| PERF-03 AI debate timing | **Partly**: the plumbing only (measured before the agents existed). Agent thinking time is not measured here | AI stream, below |
 | PERF-04 Kafka scaling | **Measured** (1 vs 3 consumers, and 2 groups) | Kafka, below |
 | PERF-05 index impact | **Measured** | Indexes, below |
 | PERF-06 failure recovery | **Not re-measured here**: existing evidence is summarised | Recovery, below |
@@ -43,6 +44,60 @@ Graphs: `docs/evidence/perf/search/throughput.svg`, `latency.svg`. I ran the who
 (latency grows about linearly with users, as it must when the system is saturated). A single request takes about 50 ms, and almost
 all of that is the database query: per search alone, the client waited 43 to 64 ms and the service reported 37 to 58 ms for the query
 (`search_workloads.csv`).
+
+## Search with the cache and without the indexes, JMeter (REQ-CACHE-04/05, PERF-01 refresh)
+
+Run on 2026-11-29 through `tests/performance/cache_compare.py` with Apache JMeter 5.6.3 in command-line mode. 20,000 synthetic
+listings (20,1xx public), the same five search bodies as above, 30 s per level, a 60 s request timeout, three property-service
+processes on one database (one uvicorn worker each): **uncached** (Redis off), **no-index** (`SEARCH_IGNORE_INDEXES=1`) and
+**cached** (Redis, its own database). The runner checks that every mode returns identical results over an identical catalog;
+pass 2 passed those checks. The laptop also ran Docker, MySQL, Kafka and other containers, so read the numbers as comparisons.
+
+Pass 2 (requests per second, p95 in ms):
+
+| Users | Uncached | No-index | Cached | Cached p95 | Uncached p95 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 7.5 | 8.3 | 172 | 6 | 322 |
+| 5 | 19.6 | 26.7 | 268 | 22 | 544 |
+| 25 | 22.3 | 30.6 | 291 | 111 | 2,704 |
+| 50 | 19.2 | 29.4 | 255 | 234 | 5,930 |
+| 100 | 22.9 | 28.0 | 278 | 425 | 8,276 |
+
+- **The cache** gave 12 to 23 times the throughput and a p95 19 to 54 times lower (`metadata.json`, `comparison`). Hit ratio was
+  at or near 100%.
+- **Uncached search stops growing at about 20 requests per second** from 5 users on; more users only add waiting (p50 3 s at 100).
+- **The indexes did not help this mix.** No-index was 1.1 to 1.5 times *faster* in pass 2 (and slower at 5 and 25 users in pass 1).
+  This agrees with the Indexes section: they help one selective query and not the rest.
+- **Pass 1 differs.** Uncached ran at 4 to 17 requests per second (1 user: 4.1 here against 7.5 in pass 2), so single numbers move by
+  almost 2 times between passes. Pass 1 also had the cached mode fall back to MySQL (BYPASS) for 17 requests at 1 user and 176 at
+  100 users: the Redis call limit is 50 ms (ADR-006), a loaded laptop exceeded it, and the service skipped Redis for 5 s and still
+  answered correctly. The runner counts BYPASS as a failure, so pass 1 exited with an error and carries no speedup claim. Pass 2
+  used `REDIS_TIMEOUT_SECONDS=0.25` for the cached service and had no fallbacks.
+
+Evidence: `docs/evidence/perf/jmeter-20261129/search-pass1` and `search-pass2` (`summary.csv`, `metadata.json`, graphs). The
+per-request files and the JMeter HTML dashboards (`jmeter -g results.jtl -o dashboard`, 3 MB each) stay on the machine that ran them.
+
+## Booking requests through Kafka (PERF-02 in part)
+
+`POST /bookings/request` with a unique `Idempotency-Key` and random dates, JMeter plan `jmeter/booking_request_load.jmx` driven by
+`tests/performance/booking_load.py`: 30 s per level against the 20,000 seeded listings, then it waits for the booking worker to create
+every reservation and counts them.
+
+| Users | Accepted (202) per second | p95 ms | Reservations created | Worker catch-up after the load ended |
+|---:|---:|---:|---:|---:|
+| 1 | 13.9 | 89 | 400 of 400 | 41 s |
+| 5 | 39.7 | 161 | 1,162 of 1,162 | 161 s |
+| 25 | 55.1 | 577 | 1,630 of 1,630 | 258 s |
+
+- The API only validates and publishes `booking.requested`, so it answers at up to 55 per second while the worker, which writes
+  each reservation, creates only about 5 to 10 per second. The difference waits in Kafka and nothing is lost: every accepted request
+  became a reservation row.
+- **Rejected messages: none from these runs.** `booking.requested.dlq` holds 129 messages, all created before the runs (18 on
+  24 November, 111 on 29 November at 18:50). About 9% of the reservations were `REJECTED` (301 of 3,249): the booking rules refusing
+  nights that are not available, which is a business outcome, not a failed message.
+- Not measured: a version of the booking path without Kafka. None exists, so "with against without Kafka" cannot be stated.
+
+Evidence: `docs/evidence/perf/jmeter-20261129/booking/booking_summary.csv`.
 
 ## Indexes (PERF-05)
 
@@ -101,6 +156,59 @@ The latencies spread evenly between 0 and 0.5 s: the stream looks for new messag
 average. That poll is the floor of the delay. A real debate adds the agents' own thinking time on top; that is not measured. The
 "time to first update" requirement cannot be answered until agents exist.
 
+## Semantic cache for the parser's model call (US-38 follow-up)
+
+`tests/performance/semantic_cache_bench.py`, 2026-11-29, on the real local models: `qwen3:8b` parses, `nomic-embed-text` embeds,
+entries live in a real MongoDB (`semantic_cache`). A request reuses a stored model answer only if its embedding is at least 0.85
+similar AND the facts the rules read from the text (city, dates, guests, budget, rating, amenities, types, preferences) are identical.
+Four phases against an empty cache, 40 requests in all:
+
+| Phase | Requests | Hits | Mean ms per hit | Mean ms per model call |
+|---|---:|---:|---:|---:|
+| cold (first sight of 8 requests) | 8 | 0 | n/a | 22,355 |
+| repeated (the same 8 again) | 8 | 8 | 157 | n/a |
+| reworded (16, facts kept) | 16 | 14 (87.5%) | 135 | 13,976 |
+| changed city (same wording, 8) | 8 | **0** | n/a | 16,141 |
+
+- **Model calls: 40 without the cache, 18 with it (22 avoided, 55%).** The cache saved about 482 s of model time on this machine; a hit
+  costs about 0.15 s (one embedding call and one Mongo read) against 14 to 22 s for a model call. No cache errors; the Mongo store
+  worked against a real database.
+- **The facts check is what keeps it correct.** Changing only the city kept the embedding similarity at **0.86 to 0.92**, above the 0.85
+  threshold, so similarity alone would have returned another city's answer for all 8. The facts check turned all 8 into misses.
+  Rewordings scored 0.94 to 0.99. The threshold does not separate these cases; the facts check does.
+- **Two rewordings missed** ("a peaceful cabin", "Seattle cabin, quiet"): the rules read the preference `quiet` from one wording and
+  not the other, so the facts differed. The cache errs toward calling the model.
+- **Limits.** Rewordings were written by us to keep dates in the form the rules read (`from X to Y`), prices as `under $N`, and the
+  same property-type word; "check in X, check out Y" or "flat" would change the facts and miss. Cold and changed-city timings vary
+  with the model's load time (the first call also loads the model). Only the parser's call is cached. The run used 8 base requests,
+  so the hit rates are illustrative, not a traffic estimate. The threshold is not tuned.
+
+Evidence: `docs/evidence/perf/semantic-cache-20261129/` (`summary.json`, `requests.csv`).
+
+## Throughput by stage: B, B+S, B+S+K, B+S+K+Other
+
+![Throughput by stage](evidence/perf/four-bar-20261129.svg)
+
+Built by `tests/performance/four_bar_chart.py` from the files above. **The four bars are four different measured workloads, not one
+flow with parts added**: B is the AI parse with no cache (0.045 per second, one request at a time); B+S the same parse answered from
+the semantic cache on repeated requests (6.4 per second); B+S+K booking requests accepted through Kafka at 25 users (55 per second);
+B+S+K+Other cached search at 25 users (291 per second). A single mixed flow would need AI requests, search and booking in one
+run, and none was built or measured. The axis is logarithmic so all four are readable.
+
+## Model routing and cost: an estimate, not a measurement
+
+Routing was not built. This is arithmetic on the measurements above plus **one assumption we have not checked: a small model costs
+one tenth of the large one per call.**
+
+| Case (the 40 requests of the benchmark) | Large-model calls | Estimated cost, large call = 1 |
+|---|---:|---:|
+| no cache | 40 | 40 |
+| semantic cache | 18 | 18 (55% less) |
+| semantic cache, and the 18 misses sent to a small model | 0 | 1.8 (96% less) |
+
+The last row also assumes the small model parses these requests as well as the large one, which was not tested. A local model has no
+per-call price here, so these are relative units, not dollars.
+
 ## Recovery (PERF-06): existing evidence, not re-measured
 
 - Retries and dead letters: `docs/evidence/S0/smoke-20261112T234502Z.json` (a transient failure is retried twice, with 0.5 s and 1 s
@@ -113,9 +221,9 @@ average. That poll is the floor of the delay. A real debate adds the agents' own
 
 ## Where the time goes, and what to try (hypotheses, not tested)
 
-1. **Search** is capped at about 60 to 77 requests per second by the database query (about 50 ms each). Candidates: the cache of
-   US-15 for repeated searches; an index that matches the sort order; rewriting the amenity subquery as a join. Each needs its own
-   measurement.
+1. **Search** is capped at about 60 to 77 requests per second by the database query (about 50 ms each) on the 2,000-listing set and
+   at about 20 on 20,000 listings. The US-15 cache lifted it to about 250 to 290 (see the JMeter section). Still untested: an index
+   that matches the sort order, and rewriting the amenity subquery as a join.
 2. **The AI stream's delay** is the 0.5 s poll (`ws_poll_seconds`); a smaller value or a push from the recorder would cut the median
    from about 270 ms to nearly the Kafka-plus-database floor. Untested.
 3. **A consumer** is bound by one insert and one synchronous commit per message; batching would help throughput. Untested, and it
@@ -127,6 +235,10 @@ mean waiting, not errors. Run three event-logger consumers if lag matters. Keep 
 ## How to reproduce
 
 ```
+.venv/bin/python tests/performance/cache_compare.py --driver jmeter --base http://127.0.0.1:8012 --cached-base http://127.0.0.1:8013 --noindex-base http://127.0.0.1:8014 --check-in 2026-12-11 --users 1,5,25,50,100 --seconds 30 --timeout 60 ...   # see tests/performance/README.md
+.venv/bin/python tests/performance/booking_load.py --users 1,5,25 --seconds 30 --out <folder>   # then --clean
+.venv/bin/python tests/performance/semantic_cache_bench.py --out <folder> --mongo
+.venv/bin/python tests/performance/four_bar_chart.py --semantic <summary.json> --booking <booking_summary.csv> --search <summary.csv> --out <chart.svg>
 .venv/bin/python tests/performance/seed_properties.py --count 2000        # then start property-service on :8002
 .venv/bin/python tests/performance/search_load.py --out docs/evidence/perf/search
 .venv/bin/python tests/performance/seed_properties.py --count 20000

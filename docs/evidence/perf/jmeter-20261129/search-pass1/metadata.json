@@ -1,0 +1,669 @@
+{
+  "status": "failed",
+  "when": "2026-11-30T03:45:15.436541+00:00",
+  "runs": [
+    {
+      "mode": "uncached",
+      "endpoint": "http://127.0.0.1:8012",
+      "workload_hash": "f4df71f368e31ccf3a8d4d2225cc5aac3231486c3767a2f2b06bdb3df5199ba1",
+      "preflight": [
+        {
+          "workload": 1,
+          "cache": "BYPASS",
+          "latency_ms": 90.83881100013969
+        },
+        {
+          "workload": 2,
+          "cache": "BYPASS",
+          "latency_ms": 55.589834999409504
+        },
+        {
+          "workload": 3,
+          "cache": "BYPASS",
+          "latency_ms": 167.5680749976891
+        },
+        {
+          "workload": 4,
+          "cache": "BYPASS",
+          "latency_ms": 435.0343200021598
+        },
+        {
+          "workload": 5,
+          "cache": "BYPASS",
+          "latency_ms": 162.36650299833855
+        }
+      ],
+      "dataset": {
+        "count": 20127,
+        "sha256": "af1b19cb4c7681983ec77a40c7cff1bf4cfb1a8c5ec022a393bdc0f7e607bb35",
+        "scope": "all public ACTIVE search rows; availability checked by fixed dated workload"
+      },
+      "result_hashes": [
+        "9d49b19de5cf8e09955c65c4ace60a8a2e26fb5c5c231aebe012f3f343fca599",
+        "b0c9ee8ac551cfba34e932c3f29ed7d13be103693a88de996154e0ce5ed3b6ef",
+        "9ba198f5853e3d65ec1919ae6adc84405a4ba676ecd2f3b32cebf27f425099f8",
+        "9466f5458780987f01e5514cad45e961a28a55aaa829b7e3bd51e603ca87ab16",
+        "e08a35c145cfd09de7d4680d725fe3636db409369adf9aaae55dde1b2ba676cb"
+      ],
+      "cold_miss_ms": null,
+      "levels": [
+        {
+          "mode": "uncached",
+          "users": 1,
+          "elapsed_s": 29.896,
+          "requests": 122,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 4.080813486754081,
+          "avg_ms": 228.36885245901638,
+          "p50_ms": 159.0,
+          "p95_ms": 669.0,
+          "p99_ms": 979.0,
+          "max_ms": 1049.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 122,
+          "hit_ratio": null,
+          "cpu_avg_percent": 14.929999999999998,
+          "rss_peak_bytes": 78864384,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 25,
+            "2": 25,
+            "3": 24,
+            "4": 24,
+            "5": 24
+          }
+        },
+        {
+          "mode": "uncached",
+          "users": 5,
+          "elapsed_s": 30.056,
+          "requests": 527,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 17.53393665158371,
+          "avg_ms": 262.9316888045541,
+          "p50_ms": 199.0,
+          "p95_ms": 679.0,
+          "p99_ms": 916.0,
+          "max_ms": 1789.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 527,
+          "hit_ratio": null,
+          "cpu_avg_percent": 64.61830985915492,
+          "rss_peak_bytes": 70746112,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 106,
+            "2": 106,
+            "3": 106,
+            "4": 105,
+            "5": 104
+          }
+        },
+        {
+          "mode": "uncached",
+          "users": 25,
+          "elapsed_s": 31.107,
+          "requests": 536,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 17.230848362104993,
+          "avg_ms": 1333.3171641791046,
+          "p50_ms": 865.0,
+          "p95_ms": 4542.0,
+          "p99_ms": 5955.0,
+          "max_ms": 6597.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 536,
+          "hit_ratio": null,
+          "cpu_avg_percent": 99.40281690140846,
+          "rss_peak_bytes": 98463744,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 115,
+            "2": 113,
+            "3": 109,
+            "4": 104,
+            "5": 95
+          }
+        },
+        {
+          "mode": "uncached",
+          "users": 50,
+          "elapsed_s": 35.084,
+          "requests": 225,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 6.413179797058487,
+          "avg_ms": 6613.742222222222,
+          "p50_ms": 5091.0,
+          "p95_ms": 16417.0,
+          "p99_ms": 17902.0,
+          "max_ms": 19111.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 225,
+          "hit_ratio": null,
+          "cpu_avg_percent": 56.326829268292684,
+          "rss_peak_bytes": 115953664,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 51,
+            "2": 50,
+            "3": 50,
+            "4": 50,
+            "5": 24
+          }
+        },
+        {
+          "mode": "uncached",
+          "users": 100,
+          "elapsed_s": 33.432,
+          "requests": 500,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 14.955731036133045,
+          "avg_ms": 6001.914,
+          "p50_ms": 5210.0,
+          "p95_ms": 13012.0,
+          "p99_ms": 14940.0,
+          "max_ms": 16249.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 500,
+          "hit_ratio": null,
+          "cpu_avg_percent": 99.87564102564103,
+          "rss_peak_bytes": 119644160,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 112,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 88
+          }
+        }
+      ]
+    },
+    {
+      "mode": "noindex",
+      "endpoint": "http://127.0.0.1:8014",
+      "workload_hash": "f4df71f368e31ccf3a8d4d2225cc5aac3231486c3767a2f2b06bdb3df5199ba1",
+      "preflight": [
+        {
+          "workload": 1,
+          "cache": "BYPASS",
+          "latency_ms": 238.17990599854966
+        },
+        {
+          "workload": 2,
+          "cache": "BYPASS",
+          "latency_ms": 105.73318399838172
+        },
+        {
+          "workload": 3,
+          "cache": "BYPASS",
+          "latency_ms": 174.24892300186912
+        },
+        {
+          "workload": 4,
+          "cache": "BYPASS",
+          "latency_ms": 441.64194699988
+        },
+        {
+          "workload": 5,
+          "cache": "BYPASS",
+          "latency_ms": 107.52245200274047
+        }
+      ],
+      "dataset": {
+        "count": 20127,
+        "sha256": "af1b19cb4c7681983ec77a40c7cff1bf4cfb1a8c5ec022a393bdc0f7e607bb35",
+        "scope": "all public ACTIVE search rows; availability checked by fixed dated workload"
+      },
+      "result_hashes": [
+        "9d49b19de5cf8e09955c65c4ace60a8a2e26fb5c5c231aebe012f3f343fca599",
+        "b0c9ee8ac551cfba34e932c3f29ed7d13be103693a88de996154e0ce5ed3b6ef",
+        "9ba198f5853e3d65ec1919ae6adc84405a4ba676ecd2f3b32cebf27f425099f8",
+        "9466f5458780987f01e5514cad45e961a28a55aaa829b7e3bd51e603ca87ab16",
+        "e08a35c145cfd09de7d4680d725fe3636db409369adf9aaae55dde1b2ba676cb"
+      ],
+      "cold_miss_ms": null,
+      "levels": [
+        {
+          "mode": "noindex",
+          "users": 1,
+          "elapsed_s": 30.021,
+          "requests": 139,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 4.630092268745211,
+          "avg_ms": 191.15827338129498,
+          "p50_ms": 122.0,
+          "p95_ms": 456.0,
+          "p99_ms": 539.0,
+          "max_ms": 557.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 139,
+          "hit_ratio": null,
+          "cpu_avg_percent": 15.399999999999999,
+          "rss_peak_bytes": 34086912,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 28,
+            "2": 28,
+            "3": 28,
+            "4": 28,
+            "5": 27
+          }
+        },
+        {
+          "mode": "noindex",
+          "users": 5,
+          "elapsed_s": 30.945,
+          "requests": 357,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 11.536597188560348,
+          "avg_ms": 390.7226890756302,
+          "p50_ms": 264.0,
+          "p95_ms": 1063.0,
+          "p99_ms": 1496.0,
+          "max_ms": 1696.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 357,
+          "hit_ratio": null,
+          "cpu_avg_percent": 64.12777777777778,
+          "rss_peak_bytes": 40157184,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 74,
+            "2": 72,
+            "3": 71,
+            "4": 70,
+            "5": 70
+          }
+        },
+        {
+          "mode": "noindex",
+          "users": 25,
+          "elapsed_s": 35.982,
+          "requests": 338,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 9.393585681729753,
+          "avg_ms": 2179.2100591715975,
+          "p50_ms": 1491.0,
+          "p95_ms": 5983.0,
+          "p99_ms": 8096.0,
+          "max_ms": 9283.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 338,
+          "hit_ratio": null,
+          "cpu_avg_percent": 78.125,
+          "rss_peak_bytes": 94027776,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 76,
+            "2": 75,
+            "3": 70,
+            "4": 64,
+            "5": 53
+          }
+        },
+        {
+          "mode": "noindex",
+          "users": 50,
+          "elapsed_s": 35.597,
+          "requests": 381,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 10.70314914178161,
+          "avg_ms": 3989.5800524934384,
+          "p50_ms": 3278.0,
+          "p95_ms": 7701.0,
+          "p99_ms": 9707.0,
+          "max_ms": 13937.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 381,
+          "hit_ratio": null,
+          "cpu_avg_percent": 79.99418604651163,
+          "rss_peak_bytes": 116518912,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 98,
+            "2": 94,
+            "3": 84,
+            "4": 55,
+            "5": 50
+          }
+        },
+        {
+          "mode": "noindex",
+          "users": 100,
+          "elapsed_s": 41.013,
+          "requests": 425,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 10.362567966254602,
+          "avg_ms": 8357.990588235294,
+          "p50_ms": 4302.0,
+          "p95_ms": 25258.0,
+          "p99_ms": 26168.0,
+          "max_ms": 26559.0,
+          "HIT": 0,
+          "MISS": 0,
+          "BYPASS": 425,
+          "hit_ratio": null,
+          "cpu_avg_percent": 81.66881720430108,
+          "rss_peak_bytes": 116379648,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 100,
+            "2": 100,
+            "3": 100,
+            "4": 100,
+            "5": 25
+          }
+        }
+      ]
+    },
+    {
+      "mode": "cached",
+      "endpoint": "http://127.0.0.1:8013",
+      "workload_hash": "f4df71f368e31ccf3a8d4d2225cc5aac3231486c3767a2f2b06bdb3df5199ba1",
+      "preflight": [
+        {
+          "workload": 1,
+          "cache": "MISS",
+          "latency_ms": 153.67456300009508
+        },
+        {
+          "workload": 2,
+          "cache": "MISS",
+          "latency_ms": 62.93016500058002
+        },
+        {
+          "workload": 3,
+          "cache": "MISS",
+          "latency_ms": 187.6866480015451
+        },
+        {
+          "workload": 4,
+          "cache": "MISS",
+          "latency_ms": 481.7647809977643
+        },
+        {
+          "workload": 5,
+          "cache": "MISS",
+          "latency_ms": 153.50370400119573
+        }
+      ],
+      "dataset": {
+        "count": 20127,
+        "sha256": "af1b19cb4c7681983ec77a40c7cff1bf4cfb1a8c5ec022a393bdc0f7e607bb35",
+        "scope": "all public ACTIVE search rows; availability checked by fixed dated workload"
+      },
+      "result_hashes": [
+        "9d49b19de5cf8e09955c65c4ace60a8a2e26fb5c5c231aebe012f3f343fca599",
+        "b0c9ee8ac551cfba34e932c3f29ed7d13be103693a88de996154e0ce5ed3b6ef",
+        "9ba198f5853e3d65ec1919ae6adc84405a4ba676ecd2f3b32cebf27f425099f8",
+        "9466f5458780987f01e5514cad45e961a28a55aaa829b7e3bd51e603ca87ab16",
+        "e08a35c145cfd09de7d4680d725fe3636db409369adf9aaae55dde1b2ba676cb"
+      ],
+      "cold_miss_ms": [
+        153.67456300009508,
+        62.93016500058002,
+        187.6866480015451,
+        481.7647809977643,
+        153.50370400119573
+      ],
+      "levels": [
+        {
+          "mode": "cached",
+          "users": 1,
+          "elapsed_s": 29.852,
+          "requests": 2062,
+          "errors": 17,
+          "error_rate": 0.008244422890397672,
+          "rps": 69.07409888784672,
+          "avg_ms": 11.277400581959263,
+          "p50_ms": 8.0,
+          "p95_ms": 13.0,
+          "p99_ms": 97.0,
+          "max_ms": 816.0,
+          "HIT": 2039,
+          "MISS": 6,
+          "BYPASS": 0,
+          "hit_ratio": 0.9970660146699266,
+          "cpu_avg_percent": 38.68260869565217,
+          "rss_peak_bytes": 36446208,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 413,
+            "2": 413,
+            "3": 412,
+            "4": 412,
+            "5": 412
+          }
+        },
+        {
+          "mode": "cached",
+          "users": 5,
+          "elapsed_s": 29.799,
+          "requests": 4003,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 134.33336689150642,
+          "avg_ms": 32.33424931301524,
+          "p50_ms": 28.0,
+          "p95_ms": 47.0,
+          "p99_ms": 80.0,
+          "max_ms": 834.0,
+          "HIT": 3978,
+          "MISS": 25,
+          "BYPASS": 0,
+          "hit_ratio": 0.9937546839870097,
+          "cpu_avg_percent": 81.24927536231884,
+          "rss_peak_bytes": 66379776,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 803,
+            "2": 803,
+            "3": 801,
+            "4": 798,
+            "5": 798
+          }
+        },
+        {
+          "mode": "cached",
+          "users": 25,
+          "elapsed_s": 29.885,
+          "requests": 7027,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 235.13468295131335,
+          "avg_ms": 98.55799060765618,
+          "p50_ms": 96.0,
+          "p95_ms": 134.0,
+          "p99_ms": 171.0,
+          "max_ms": 226.0,
+          "HIT": 7027,
+          "MISS": 0,
+          "BYPASS": 0,
+          "hit_ratio": 1.0,
+          "cpu_avg_percent": 88.28382352941176,
+          "rss_peak_bytes": 68730880,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 1425,
+            "2": 1402,
+            "3": 1400,
+            "4": 1400,
+            "5": 1400
+          }
+        },
+        {
+          "mode": "cached",
+          "users": 50,
+          "elapsed_s": 30.027,
+          "requests": 6291,
+          "errors": 0,
+          "error_rate": 0.0,
+          "rps": 209.51143970426617,
+          "avg_ms": 226.47051343188681,
+          "p50_ms": 194.0,
+          "p95_ms": 304.0,
+          "p99_ms": 1196.0,
+          "max_ms": 3597.0,
+          "HIT": 6205,
+          "MISS": 86,
+          "BYPASS": 0,
+          "hit_ratio": 0.9863296773168018,
+          "cpu_avg_percent": 94.77462686567164,
+          "rss_peak_bytes": 110862336,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 1286,
+            "2": 1262,
+            "3": 1256,
+            "4": 1248,
+            "5": 1239
+          }
+        },
+        {
+          "mode": "cached",
+          "users": 100,
+          "elapsed_s": 30.161,
+          "requests": 4606,
+          "errors": 176,
+          "error_rate": 0.03821102909248806,
+          "rps": 152.71376943735285,
+          "avg_ms": 610.5820668693009,
+          "p50_ms": 453.0,
+          "p95_ms": 1363.0,
+          "p99_ms": 2948.0,
+          "max_ms": 5238.0,
+          "HIT": 4423,
+          "MISS": 7,
+          "BYPASS": 0,
+          "hit_ratio": 0.9984198645598195,
+          "cpu_avg_percent": 99.17246376811593,
+          "rss_peak_bytes": 117571584,
+          "resource_status": "measured",
+          "driver": "jmeter",
+          "load_exit_code": 0,
+          "workload_counts": {
+            "1": 969,
+            "2": 957,
+            "3": 908,
+            "4": 898,
+            "5": 874
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": null,
+  "driver": "jmeter",
+  "workload": [
+    {
+      "city": "San Jose"
+    },
+    {
+      "city": "San Francisco",
+      "min_price": 80,
+      "max_price": 250,
+      "property_type": "APARTMENT"
+    },
+    {
+      "city": "San Jose",
+      "check_in": "2026-12-11",
+      "check_out": "2026-12-14",
+      "guests": 2
+    },
+    {
+      "amenities": [
+        "wifi",
+        "kitchen"
+      ],
+      "min_rating": 4,
+      "sort": "price_asc"
+    },
+    {
+      "page": 3,
+      "page_size": 20
+    }
+  ],
+  "workload_hash": "f4df71f368e31ccf3a8d4d2225cc5aac3231486c3767a2f2b06bdb3df5199ba1",
+  "users": [
+    1,
+    5,
+    25,
+    50,
+    100
+  ],
+  "seconds": 30,
+  "source_revision": "4eec07bb3021d184ed1fb77a57a851b3c8ebb51f",
+  "source_dirty": true,
+  "runner_sha256": "ac3f5d7a2ac625996b7e8389656aa1d9c2ba2992738aafc5d80bf2e56d540cb8",
+  "service_config": "one uvicorn worker per mode; MySQL in Docker; 20,000 seeded listings (20,1xx public); cached uses Redis db5; one 16GB laptop, Docker 8GB, other containers running; pass 1",
+  "colocation": "same-machine",
+  "machine": {
+    "platform": "macOS-15.8.1-x86_64-i386-64bit",
+    "python": "3.12.13",
+    "cpus": 16
+  },
+  "resources": {
+    "method": "psutil process CPU delta and resident set bytes; first CPU sample discarded",
+    "interval_s": 0.5,
+    "scope": "exact supplied PID only, excluding DB/Redis/children",
+    "window": "jmeter subprocess lifetime, including startup and graceful shutdown",
+    "cpu_unit": "percent of one logical CPU, may exceed 100",
+    "pid": 36156,
+    "cached_pid": 36158,
+    "noindex_pid": 36160
+  },
+  "invalidation": {
+    "status": "unavailable",
+    "reason": "not requested or cache not available",
+    "measurements": null
+  },
+  "reason": "load contained failed requests; see raw CSV and the jmeter logs"
+}

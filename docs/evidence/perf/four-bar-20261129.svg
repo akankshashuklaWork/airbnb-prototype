@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="sans-serif" font-size="13">
+<rect width="900" height="330" fill="white"/>
+<text x="450.0" y="26" text-anchor="middle" font-size="17" font-weight="bold">Throughput by stage (requests per second, log scale)</text>
+<text x="450.0" y="46" text-anchor="middle" fill="#555">Each bar is a different measured workload, so the bars are not additive</text>
+<line x1="130.0" y1="70" x2="130.0" y2="290" stroke="#e5e7eb"/>
+<text x="130.0" y="308" text-anchor="middle">0.01</text>
+<line x1="276.0" y1="70" x2="276.0" y2="290" stroke="#e5e7eb"/>
+<text x="276.0" y="308" text-anchor="middle">0.1</text>
+<line x1="422.0" y1="70" x2="422.0" y2="290" stroke="#e5e7eb"/>
+<text x="422.0" y="308" text-anchor="middle">1</text>
+<line x1="568.0" y1="70" x2="568.0" y2="290" stroke="#e5e7eb"/>
+<text x="568.0" y="308" text-anchor="middle">10</text>
+<line x1="714.0" y1="70" x2="714.0" y2="290" stroke="#e5e7eb"/>
+<text x="714.0" y="308" text-anchor="middle">100</text>
+<line x1="860.0" y1="70" x2="860.0" y2="290" stroke="#e5e7eb"/>
+<text x="860.0" y="308" text-anchor="middle">1000</text>
+<text x="120" y="100" text-anchor="end" font-weight="bold">B</text>
+<rect x="130" y="80" width="95.0" height="28" fill="#0f766e"/>
+<text x="231.0" y="99">0.04</text>
+<text x="130" y="124" fill="#555" font-size="12">AI parse, no cache (qwen3:8b, 1 at a time)</text>
+<text x="120" y="156" text-anchor="end" font-weight="bold">B+S</text>
+<rect x="130" y="136" width="409.4" height="28" fill="#1d4ed8"/>
+<text x="545.4" y="155">6.37</text>
+<text x="130" y="180" fill="#555" font-size="12">AI parse, semantic cache, repeated requests</text>
+<text x="120" y="212" text-anchor="end" font-weight="bold">B+S+K</text>
+<rect x="130" y="192" width="546.2" height="28" fill="#92400e"/>
+<text x="682.2" y="211">55.10</text>
+<text x="130" y="236" fill="#555" font-size="12">Booking requests accepted via Kafka (25 users)</text>
+<text x="120" y="268" text-anchor="end" font-weight="bold">B+S+K+Other</text>
+<rect x="130" y="248" width="651.7" height="28" fill="#6d28d9"/>
+<text x="787.7" y="267">291.06</text>
+<text x="130" y="292" fill="#555" font-size="12">Search with Redis cache (25 users)</text>
+</svg>
