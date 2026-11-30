@@ -1,0 +1,26 @@
+# AI dashboard: 'Debates with a disagreement' counts distinct debates, 20261130T095905Z (UTC), branch fix/ai-disagreement-count
+
+# $ pytest tests/test_ai_dashboard.py -k several_disagreement   (fix reverted: the old code)
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'challenged_debates': 3} != {'challenged_debates': 2}
+E         Use -v to get more diff
+
+tests/test_ai_dashboard.py:91: AssertionError
+../../../../../Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+
+=========================== short test summary info ============================
+FAILED tests/test_ai_dashboard.py::test_a_debate_with_several_disagreement_challenges_counts_once
+1 failed, 8 deselected, 1 warning in 0.18s
+
+# $ pytest tests   (with the fix, from services/analytics-service)
+102 passed, 10 skipped, 1 warning in 23.57s
+
+# $ pytest tests/test_ai_dashboard.py -q
+8 passed, 1 skipped, 1 warning in 1.78s
+
+# $ ruff check .
+All checks passed!
+
+# Not run: the MongoDB-backed test in tests/test_ai_dashboard.py (MongoDB not running here); CI Integration runs it.
