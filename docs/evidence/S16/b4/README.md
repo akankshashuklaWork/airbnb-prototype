@@ -46,4 +46,4 @@ Tests: `tests/test_version_evaluation.py`, 7 tests. Each of these deliberate bre
 
 ## Precision, recall and rank
 
-Scored against a provisional, rule-based adjudication in `docs/evidence/S16/benchmark-provisional/`: value-v2 leaves precision (0.288) and recall (0.657) unchanged and improves the mean rank of the top choice from 12.40 to 12.32; both stay below the filter-count baseline (0.306, 0.707, 11.90). value-v2 is not promoted; the reasons are there.
+Re-run after D1's adjudication: `docs/evidence/S16/benchmark-final/` (`value-v2-comparison-50.json`). value-v2 leaves precision (0.476) and recall (0.797) unchanged; the rank of the top choice improves by one place in three requests and worsens by one in three, no net change; both versions stay below the filter-count baseline (0.492, 0.815, 31.32). value-v2 is not promoted; the reasons are there.
