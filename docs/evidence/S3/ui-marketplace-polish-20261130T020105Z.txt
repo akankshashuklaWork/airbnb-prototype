@@ -1,0 +1,37 @@
+# #123 marketplace-style polish (Home, property detail, header): review rerun, 20261130T020105Z
+# Real Chrome (headless) against the REAL property-service on this branch's dev server (port 5174); axe-core WCAG A/AA + best practice on the whole page, colour contrast included.
+
+## BEFORE the review fixes (same script, the PR as opened plus main):
+- Home @375: the white heart icon over its 35% black circle measured 2.9 to 3.14:1 on 12 real cards, 4 of 12 under the 3:1 minimum for non-text contrast (WCAG 1.4.11)
+- Home @1280: axe label-content-name-mismatch (serious) x4 on the header search buttons (accessible name 'Where: Anywhere', visible text 'Where Anywhere'). Also present on main, previously logged as a US-42 finding
+- /design @375/768/1280: axe color-contrast (serious) x1, the trace id in ErrorState, #6B7280 on #FFF3F3 = 4.45:1 against 4.5:1
+
+## AFTER (this branch): node e2e/marketplace-polish.e2e.mjs
+ok: home @375: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+heart icon (white) contrast over its circle on 12 real cards: min 5.5, values 5.71, 5.54, 5.72, 5.87, 5.86, 5.5, 5.72, 5.72, 5.54, 5.79, 5.86, 5.55
+ok: home @768: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: home @1280: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: keyboard: Enter on the second category tab selects it (aria-pressed, address now ?property_type=LOFT); focus style: solid 2px / box-shadow rgb(255, 255, 255) 0px 0px 0px 2px
+ok: home-category-selected @1280: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: design @375: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: keyboard carousel: Enter on Next announces "Photo 2 of 3" then "Photo 3 of 3"
+ok: design @768: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: design @1280: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: property-detail @375: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: property-detail @768: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+ok: property-detail @1280: overflow 0px, axe 0 violation(s) (0 serious/critical), 0 problem(s)
+
+0 finding(s)
+
+## frontend suite, type-check and build
+ Test Files  32 passed (32)
+      Tests  367 passed (367)
+tsc exit=0
+✓ built in 164ms
+
+## existing real-service scripts on this branch
+# property-detail.e2e.mjs:
+
+53 checks passed; 0 finding(s) in the shared header (US-42) reported above
+# home-search.e2e.mjs: every functional check passes at mobile (results, no horizontal scroll, category writes the address, drawer focus and Escape, filters, reload keeps them, empty state, invalid link). The script's final 'browser errors' assertion fails only on HTTP 403 for the Inter font files: a dev server started from a git worktree whose node_modules is a symlink cannot serve them. Not an app failure; not rerun on a second server.
+# header-search.e2e.mjs: fails after 5 passing checks waiting for a second selectable day in the calendar. It fails the same way on unmodified main (checked on port 5173) because today, 30 November, is the last day of a month; it will pass again on 1 December. Not caused by this PR, not fixed here.

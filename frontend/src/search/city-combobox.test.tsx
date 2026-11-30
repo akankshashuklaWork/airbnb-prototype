@@ -134,7 +134,7 @@ describe("in the search bars", () => {
     await waitFor(() => expect(options()).toHaveLength(3));
     await user.keyboard("{ArrowDown}{Enter}");
     expect(screen.getByRole("dialog", { name: "Dates" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Where: San Jose" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Where San Jose" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Where/ }));
     await waitFor(() => expect(options().length).toBeGreaterThan(0));
     await user.keyboard("{Escape}"); // closes the list, the panel stays

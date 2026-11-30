@@ -57,3 +57,14 @@ One `h1`. The count line and the drawer footer are polite live regions; the inva
 * REQ-UI-03 also asks for card hover and focus states. The browser run did not check them (the component tests cover the card's accessible names only).
 * There is no `favicon.ico`, so the browser logs a 404 for it on every page.
 * (Closed by US-44.) The cards were plain text until the listing page existed; they now link to it.
+
+## 9 Marketplace-style polish (UI only, 2026-11-29)
+Presentation changes only: no change to routes, API calls, search parameters or save logic.
+* **Category strip:** the pill chips became icon-above-label tabs with an underline on the selected one (`ui/CategoryTab.tsx`, Lucide icons by property type, a house for unknown types). Still toggle buttons with `aria-pressed` and the same accessible names ("All stays", "Cabin"). The icon is decorative.
+* **Card photo carousel:** a card with two or more photos gets previous/next buttons (44 px targets; always visible on touch, fade in on hover or focus elsewhere), position dots and a polite "Photo n of N" status for screen readers. One photo: nothing changes. Home passes the listing's existing `images` array.
+* **Card look:** larger corner radius (rounded-xl) and a translucent dark heart button (white outline, filled red on white when saved).
+* **Filters button:** a sliders icon next to the label.
+* **Checked:** `tsc --noEmit` clean; the full frontend suite passes (362 tests, none edited); the `/design` page checked in a browser (category strip, carousel next button and dots). Not checked: the real Home page with data (the backend was not running, so the API proxy returned 502), the new elements at 375/768/1280, axe in a browser, screen reader. No new screenshots are saved under `docs/evidence/` yet.
+
+**Review notes (2026-11-30, #123):** checked in real Chrome against the real property-service at 375, 768 and 1280 px (`frontend/e2e/marketplace-polish.e2e.mjs`, output in `docs/evidence/S3/ui-marketplace-polish-*.txt`): no overflow, axe-core clean including colour contrast, category tabs selectable by keyboard (Enter writes `?property_type=` and `aria-pressed` follows), carousel Next/Previous reachable by keyboard and announcing "Photo n of N" (checked on the `/design` demo card, because every real listing has one photo). Two things were fixed in review: the white heart icon measured 2.9 to 3.1:1 over real photos, so the unsaved heart's circle is now 55% black (5.5 to 5.9:1 on the same photos), and the header search buttons were named "Where: Anywhere" while their visible text reads "Where Anywhere", which axe reports as a serious label-in-name violation; the colon is gone and the names are now e.g. "Where Anywhere".
+
