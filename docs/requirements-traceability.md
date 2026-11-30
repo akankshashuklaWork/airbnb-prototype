@@ -43,7 +43,7 @@
 | R-2.1 | 2 | Team of up to 5; every member owns one vertical slice end to end and can explain an integration area | M | 3 | all | Contributions page | ✅ `docs/contributions.md` (owner and pull requests per slice); owners still to confirm their own rows |
 | R-2.A | 2 | Deliverable A — API design doc: interfaces, requests, responses, errors, event contracts | M | 7 | — | `docs/api-specification.md` + OpenAPI | ✅ `docs/api-specification.md`: all 40 endpoints and the WebSocket (script-checked), `docs/evidence/api-contract/` |
 | R-2.B | 2 | Deliverable B — working client, services, Kafka deployment, DBs, tests, deployment instructions | M | 8–12 | all | Repo + README + reproducible start | ✅ README quick start (`make up`, `make topics`, `make services-up`). Only the databases, Redis and Kafka run in Docker; the services are processes |
-| R-2.C | 2 | Deliverable C — analytics dashboard from DB records and event logs | M | 14 | S12 | Dashboards on real data | 🟨 Guest, platform and AI dashboards on real data (`docs/evidence/S12/`). Host dashboard: endpoint only, no page found in `frontend/src` |
+| R-2.C | 2 | Deliverable C — analytics dashboard from DB records and event logs | M | 14 | S12 | Dashboards on real data | ✅ Guest, host, platform and AI dashboards (`docs/evidence/S12/`). The host and guest activity pages were browser-checked with a mocked API, not against real services; AI precision and recall are empty until an evaluation run exists |
 | R-2.D | 2 | Deliverable D — performance & scalability report with graphs and configuration comparisons | M | 13 | — | `docs/performance-report.md` | ✅ `docs/performance-report.md` with graphs and configuration comparisons; limits are stated in the report |
 | R-2.E | 2 | Deliverable E — final presentation + demo (architecture, schema, analytics, AI workflow, performance) | M | 14 | — | Slides + demo checklist | 🟨 Deck drafted (6 slides); demo rehearsal D8 not done |
 
@@ -84,7 +84,7 @@
 | R-5.2.3 | 5.2 | Host: manage availability; view reservation requests | M | 9 | S5,S6 | UI | ✅ `docs/evidence/S5/us47/`, `docs/evidence/S6/us45/` |
 | R-5.2.4 | 5.2 | Host: approve / decline / cancel reservations per project rules (rules are ours to define) | M | 2, 9 | S7 | State-machine doc + tests | ✅ `docs/evidence/S7/us20-*` |
 | R-5.2.5 | 5.2 | Host: send/receive messages with guests | M | 9 | S10 | UI e2e | ✅ `docs/evidence/S10/messaging-e2e-run1-*` |
-| R-5.2.6 | 5.2 | Host dashboard: occupancy, revenue, booking funnel, cancellations, ratings, response metrics | M | 9, 14 | S12 | Dashboard on real data | 🟨 `GET /analytics/host/dashboard` is on main (US-08, #104); no host dashboard page found in `frontend/src` |
+| R-5.2.6 | 5.2 | Host dashboard: occupancy, revenue, booking funnel, cancellations, ratings, response metrics | M | 9, 14 | S12 | Dashboard on real data | ✅ "Portfolio activity" on `/host` (`frontend/src/dashboard/ActivityAnalytics.tsx`, US-08, #104): occupancy, average price, cancellations, response time, funnel, revenue and rating trends. Backend: `docs/evidence/S12/us08-backend-tests.txt`; browser check at two widths, axe clean, API mocked: `docs/evidence/S12/us08-activity-browser-check.txt` |
 
 ## 6 Services, Kafka, envelope
 
@@ -159,7 +159,7 @@
 | ID | Sec | Requirement | Class | Stage | Slice | Evidence needed | St |
 |---|---|---|---|---|---|---|---|
 | R-8.1 | 8 | Guest dashboard: bookings/30d, status summary, saved-property activity, avg match score, recommendation approvals | M | 14 | S12 | Real-data charts | ✅ `docs/evidence/S12/us46-*`; average match score checked against the matcher (US-08) |
-| R-8.2 | 8 | Host dashboard: views→booking funnel, occupancy, avg nightly price, revenue trend, cancellations, rating trend, response time | M | 14 | S12 | Real-data charts | 🟨 Endpoint on main; no host dashboard page found in `frontend/src` |
+| R-8.2 | 8 | Host dashboard: views→booking funnel, occupancy, avg nightly price, revenue trend, cancellations, rating trend, response time | M | 14 | S12 | Real-data charts | ✅ All seven host measures are on `/host` (see R-5.2.6); same evidence, the browser check used a mocked API |
 | R-8.3 | 8 | Platform dashboard: events by topic, consumer lag, throughput, error/retry counts, DLT messages, avg workflow latency, rejected-envelope count | M | 14 | S12 | Real-data charts | ✅ `docs/evidence/S12/ops-dashboards-20261130T015559Z.txt`, `docs/evidence/S12/us24-part2-platform-real-*` |
 | R-8.4 | 8 | AI dashboard: agent publication timeline, disagreement size, challenge count, votes, dissent rate, precision@10, recall@10, human approval categories | M | 14 | S12, S15 | Real-data charts | 🟨 `/ops/ai` on real data (`docs/evidence/S12/ai-dashboard-browser-*`); precision@10 and recall@10 show no value until an evaluation run is stored |
 | R-8.5 | 8 | Dashboards combine DB records + Kafka events + service logs + AI traces (no static sample charts) | M | 14 | S12 | Charts change when system is exercised | ✅ `docs/evidence/S12/us46-us48-real-stack-audit-*` (real services, not mocks) |
