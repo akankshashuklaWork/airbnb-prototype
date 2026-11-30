@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import json
 import logging
+import os
 from datetime import UTC, datetime
 from math import isfinite
+from pathlib import Path
 from typing import Any, Protocol
 
 from pymongo.database import Database
@@ -23,6 +26,44 @@ class MongoVersionReader:
 
     def active(self, agent: str) -> dict[str, Any] | None:
         return self.versions.find_one({"agent": agent, "status": "ACTIVE"}, {"_id": 0})
+
+
+class EvaluatedVersionReader:
+    def __init__(self, inner: VersionReader | None, version: dict[str, Any]):
+        self.inner, self.version = inner, version
+
+    def active(self, agent: str) -> dict[str, Any] | None:
+        if agent == self.version["agent"]:
+            return dict(self.version)
+        return self.inner.active(agent) if self.inner else None
+
+
+def load_evaluated_version(path: str, agent: str, defaults: dict[str, float]) -> dict[str, Any] | None:
+    try:
+        version = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise SystemExit(f"AI_EVALUATE_VERSION {path} cannot be read: {exc}") from exc
+    if not isinstance(version, dict) or not isinstance(version.get("agent"), str):
+        raise SystemExit(f"AI_EVALUATE_VERSION {path} must name its agent")
+    if version["agent"] != agent:
+        return None
+    version_id = version.get("version_id")
+    problem = weights_problem(version.get("weights"), defaults)
+    if not isinstance(version_id, str) or not version_id:
+        problem = problem or "version_id is missing"
+    if problem:
+        raise SystemExit(f"AI_EVALUATE_VERSION {path} is not usable: {problem}")
+    return {"agent": agent, "version_id": version_id, "weights": dict(version["weights"])}
+
+
+def version_reader(database: Database, agent: str, defaults: dict[str, float]) -> VersionReader:
+    reader = MongoVersionReader(database)
+    path = os.getenv("AI_EVALUATE_VERSION")
+    version = load_evaluated_version(path, agent, defaults) if path else None
+    if version is None:
+        return reader
+    log.warning("%s uses %s from %s instead of its ACTIVE version, for evaluation", agent, version["version_id"], path)
+    return EvaluatedVersionReader(reader, version)
 
 
 def weights_problem(weights: Any, defaults: dict[str, float]) -> str | None:

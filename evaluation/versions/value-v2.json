@@ -1,0 +1,8 @@
+{
+  "agent": "value",
+  "version_id": "value-v2",
+  "previous_version_id": "value-v1",
+  "weights": {"rating_price_ratio": 0.6, "amenity_extras": 0.2, "review_confidence": 0.2},
+  "change": "amenity_extras 0.30 to 0.20; the 0.10 moves to rating_price_ratio (0.50 to 0.60), because weights add up to 1",
+  "feedback": "docs/evidence/S15/d9-approval-study/approvals.csv rows 17 to 35"
+}
