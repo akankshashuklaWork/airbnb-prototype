@@ -54,6 +54,7 @@ property-rating-updater|workers/property-worker|property_rating.py|-
 review-reservation-facts|workers/review-worker|reservation_facts.py|-
 booking-worker|services/booking-service|-m app.worker.run|-
 waitlist-worker|services/booking-service|-m app.worker.waitlist_run|-
+booking-ai-approvals|services/booking-service|-m app.worker.ai_approvals_run|-
 booking-relay|services/booking-service|-m app.worker.relay|-
 property-relay|workers/property-worker|outbox_relay.py|-
 cache-invalidator|workers/property-worker|cache_invalidator.py|-

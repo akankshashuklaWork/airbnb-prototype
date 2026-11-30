@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from typing import Any, Protocol
 
 
@@ -41,6 +41,9 @@ class ReservationRepository(Protocol):
         self, guest_id: str, property_id: str, check_in: date, check_out: date, idempotency_key: str
     ) -> bool:
         """A PENDING/CONFIRMED reservation by this guest on this property that overlaps, under a DIFFERENT key."""
+
+    def save_ai_approval(self, task_id: str, approval_id: str, decision: str, property_id: str, decided_by: str,
+                         decided_at: datetime) -> None: ...
 
     def has_ai_approval(self, task_id: str, property_id: str) -> bool: ...
 

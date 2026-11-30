@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime
 from typing import Any
 
 import pymysql
@@ -206,6 +206,21 @@ class MySQLReservationRepository:
                 (task_id, property_id),
             )
             return cur.fetchone() is not None
+
+    def save_ai_approval(self, task_id: str, approval_id: str, decision: str, property_id: str, decided_by: str,
+                         decided_at: datetime) -> None:
+        with self._transaction() as cur:
+            cur.execute(
+                "INSERT INTO ai_approvals (task_id, approval_id, decision, recommended_property_id, decided_by, decided_at)"
+                " VALUES (%s,%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE"
+                " approval_id=IF(VALUES(decided_at)>=decided_at, VALUES(approval_id), approval_id),"
+                " decision=IF(VALUES(decided_at)>=decided_at, VALUES(decision), decision),"
+                " recommended_property_id=IF(VALUES(decided_at)>=decided_at, VALUES(recommended_property_id),"
+                " recommended_property_id),"
+                " decided_by=IF(VALUES(decided_at)>=decided_at, VALUES(decided_by), decided_by),"
+                " decided_at=GREATEST(decided_at, VALUES(decided_at))",
+                (task_id, approval_id, decision, property_id, decided_by, decided_at.replace(tzinfo=None)),
+            )
 
     def ping(self) -> None:
         with self._transaction() as cur:
