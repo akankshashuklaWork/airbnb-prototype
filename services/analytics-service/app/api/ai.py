@@ -1,4 +1,3 @@
-"""GET /analytics/ai: the AI dashboard numbers (REQ-ANL-07)."""
 from __future__ import annotations
 
 from typing import Annotated

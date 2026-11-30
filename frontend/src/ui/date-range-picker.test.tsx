@@ -6,7 +6,7 @@ import { configureAxe } from "vitest-axe";
 import { DateRangePicker } from "./DateRangePicker";
 
 const axe = configureAxe({ rules: { region: { enabled: false } } });
-const MIN = "2099-01-10"; // a Saturday
+const MIN = "2099-01-10";
 
 function Harness({ start = "", end = "", min = MIN, maxNights = 30 }: { start?: string; end?: string; min?: string; maxNights?: number }) {
   const [range, setRange] = useState({ start, end });
@@ -35,12 +35,12 @@ describe("DateRangePicker", () => {
     await user.click(day(/January 14, 2099/));
     expect(range()).toBe("2099-01-14|");
     expect(screen.getByText("Check-in Jan 14. Now choose check-out.")).toBeInTheDocument();
-    await user.click(day(/January 12, 2099/)); // before the check-in: a new start
+    await user.click(day(/January 12, 2099/));
     expect(range()).toBe("2099-01-12|");
     await user.click(day(/January 15, 2099/));
     expect(range()).toBe("2099-01-12|2099-01-15");
     expect(screen.getByText("Jan 12 to Jan 15, 3 nights")).toBeInTheDocument();
-    await user.click(day(/January 20, 2099/)); // both are set: this starts a new stay
+    await user.click(day(/January 20, 2099/));
     expect(range()).toBe("2099-01-20|");
   });
 
@@ -99,7 +99,7 @@ describe("DateRangePicker", () => {
     expect(screen.getByRole("grid", { name: "February 2099" })).toBeInTheDocument();
     expect(document.activeElement).toHaveAccessibleName(/February 28, 2099/);
     await user.keyboard("{PageUp}{PageUp}");
-    expect(screen.getByRole("grid", { name: "January 2099" })).toBeInTheDocument(); // stopped at the first allowed month
+    expect(screen.getByRole("grid", { name: "January 2099" })).toBeInTheDocument();
     await user.keyboard("{Shift>}{PageDown}{/Shift}");
     expect(screen.getByRole("grid", { name: "January 2100" })).toBeInTheDocument();
   });

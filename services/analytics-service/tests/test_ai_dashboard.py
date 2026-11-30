@@ -1,5 +1,3 @@
-"""US-38 part 1 tests: GET /analytics/ai (REQ-ANL-07). Fakes here; the independent-aggregation check is on real MongoDB."""
-
 from __future__ import annotations
 
 import os
@@ -30,7 +28,6 @@ def msg(task, event_type, seconds, agent=None, **payload):
 
 
 def debate(task, base=0):
-    """One small debate: three opinions, two challenges (one disagreement), three votes, a final with dissent."""
     return [
         msg(task, "ai.requests.created", base),
         msg(task, "ai.requests.parsed", base + 1, "parser"),
@@ -88,7 +85,7 @@ def test_a_guests_id_never_appears_as_a_label_on_the_dashboard():
 def test_the_median_and_slowest_are_taken_over_several_debates():
     out = summarize_ai(debate("a") + debate("b", 100) + [msg("c", "debate.round.0.opinion", 5, "matcher")], [], None, 7)
     matcher = next(t for t in out["agent_timeline"] if t["agent"] == "matcher" and t["event_type"].endswith("opinion"))
-    assert matcher["n"] == 2  # the task "c" has no stored request, so its message is left out
+    assert matcher["n"] == 2
     assert out["challenge_count"] == 4 and out["votes"]["KEEP"] == 2
 
 
@@ -141,7 +138,6 @@ def test_creating_the_app_with_defaults_still_opens_no_connection():
     create_analytics_app()
 
 
-# ------------------------------------------------------------------ real MongoDB: equals an independent aggregation
 @pytest.fixture
 def mongo():
     from pymongo import MongoClient
@@ -175,7 +171,7 @@ def test_the_numbers_equal_what_mongos_own_aggregation_says(mongo):
                     "trace_id": f"trace-{task}",
                 }
             )
-    rows[8]["payload"]["vote"] = "SWITCH"  # make the five debates differ
+    rows[8]["payload"]["vote"] = "SWITCH"
     rows.append(
         {**debate("old")[0], "timestamp": now - timedelta(days=30), "idempotency_key": "old-1", "trace_id": "trace-old"}
     )
@@ -212,8 +208,8 @@ def test_the_numbers_equal_what_mongos_own_aggregation_says(mongo):
         k: decisions.get(k, 0) for k in ("APPROVED_AS_IS", "EDITED", "REJECTED")
     }
     assert out["approval_categories"]["rejection_reasons"] == {"OTHER": 1, "WRONG_PROPERTY": 1}
-    assert (out["precision_at_10"], out["recall_at_10"]) == (0.8, 0.7)  # the newest run, not the first
+    assert (out["precision_at_10"], out["recall_at_10"]) == (0.8, 0.7)
     assert out["dissent_rate"] == 1.0 and out["disagreement_size"]["challenged_debates"] == 5
     key = ("matcher", "debate.round.0.opinion")
     matcher = next(t for t in out["agent_timeline"] if (t["agent"], t["event_type"]) == key)
-    assert matcher["n"] == 5 and matcher["median_seconds"] == 3.0  # five debates; the 30-day-old row is outside the window
+    assert matcher["n"] == 5 and matcher["median_seconds"] == 3.0

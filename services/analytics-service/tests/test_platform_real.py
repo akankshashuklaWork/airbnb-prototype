@@ -1,7 +1,3 @@
-"""US-24 part 2 against REAL Kafka and REAL MongoDB. Skipped when either is not reachable.
-
-Lag is checked against a number we know exactly: we publish N messages, a group commits K of them, so lag must be N-K.
-"""
 from __future__ import annotations
 
 import os
@@ -66,7 +62,7 @@ def test_lag_equals_published_minus_committed_and_dlq_count_grows_by_what_we_dea
     producer.publish(f"{TOPIC}.dlq", {**dlq, "idempotency_key": f"{group}-dlq"})
     producer.flush()
     got = 0
-    while got < 4 and time.monotonic() < deadline + 20:  # read and commit exactly 4 of the 6
+    while got < 4 and time.monotonic() < deadline + 20:
         m = consumer.poll(1)
         if m is not None and not m.error():
             got += 1
@@ -94,7 +90,7 @@ def test_the_window_query_reads_real_event_and_step_rows(stack):
         assert sum(1 for e in events if e["timestamp"] > now - timedelta(minutes=60)) >= 1
         mine = [s for s in steps if s["status"] == "REJECTED"]
         assert mine and all(set(s) == {"status", "latency_ms", "timestamp"} for s in steps)
-        assert not any(e["timestamp"] < now - timedelta(minutes=60) for e in events)  # old row filtered out in Mongo
+        assert not any(e["timestamp"] < now - timedelta(minutes=60) for e in events)
     finally:
         store.event_log.delete_many({"trace_id": run})
         store.step_log.delete_many({"trace_id": run})

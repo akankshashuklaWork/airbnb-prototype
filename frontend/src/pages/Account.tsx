@@ -9,7 +9,6 @@ interface Profile {
   since: string;
 }
 
-/** The signed-in person's own profile: proof that the token reaches the API and ownership checks pass. */
 export function Account() {
   const { session, logout } = useAuth();
   const [profile, setProfile] = useState<Profile | null>(null);

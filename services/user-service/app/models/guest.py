@@ -1,4 +1,3 @@
-"""Request/response models for guests and login (docs/api-specification.md 2). Unknown fields are rejected (REQ-SEC-03)."""
 from __future__ import annotations
 
 import re
@@ -11,13 +10,11 @@ from pydantic import BaseModel, Field, StringConstraints, field_validator, model
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 PHONE_RE = re.compile(r"^[0-9+\-() ]{7,20}$")
 
-# Passwords are NOT trimmed: leading/trailing spaces are part of the secret.
-Password = Annotated[str, StringConstraints(strip_whitespace=False, min_length=8, max_length=72)]  # bcrypt reads 72 bytes
+Password = Annotated[str, StringConstraints(strip_whitespace=False, min_length=8, max_length=72)]
 LoginPassword = Annotated[str, StringConstraints(strip_whitespace=False, min_length=1, max_length=72)]
 
 
 def normalise_email(value: str) -> str:
-    """Emails are stored lower-case so 'A@x.com' and 'a@x.com' cannot both register."""
     value = value.strip().lower()
     if len(value) > 255 or not EMAIL_RE.match(value):
         raise ValueError("must be a valid email address (at most 255 characters)")
@@ -49,8 +46,6 @@ class GuestRef(StrictModel):
 
 
 class GuestUpdate(StrictModel):
-    """Only these fields may change. Email, counters and ids are not updatable (extra fields are rejected)."""
-
     guest_id: str = Field(min_length=3, max_length=64)
     first_name: str | None = Field(default=None, min_length=1, max_length=80)
     last_name: str | None = Field(default=None, min_length=1, max_length=80)
@@ -72,12 +67,11 @@ class GuestUpdate(StrictModel):
         return self
 
     def changes(self) -> dict[str, Any]:
-        """Fields the client actually sent; an explicit null clears an optional field."""
         return {k: getattr(self, k) for k in self.model_fields_set if k != "guest_id"}
 
 
 class GuestSearch(StrictModel):
-    q: str | None = Field(default=None, min_length=1, max_length=80)  # name or email prefix
+    q: str | None = Field(default=None, min_length=1, max_length=80)
     location: str | None = Field(default=None, min_length=1, max_length=120)
     page: int = Field(default=1, ge=1)
     page_size: int = Field(default=20, ge=1, le=50)
@@ -92,8 +86,6 @@ class LoginRequest(StrictModel):
 
 
 class Guest(BaseModel):
-    """A guest as stored and returned. The password hash lives only in `credentials`, never here."""
-
     guest_id: str
     first_name: str
     last_name: str
@@ -102,8 +94,8 @@ class Guest(BaseModel):
     location: str | None = None
     profile_photo_url: str | None = None
     preferences: dict[str, Any] | None = None
-    saved_properties_count: int = 0  # system-maintained by the user-worker (REQ-USR-03)
-    booking_count: int = 0  # system-maintained by the user-worker (REQ-USR-03)
+    saved_properties_count: int = 0
+    booking_count: int = 0
     profile_created_datetime: datetime
 
     def to_response(self) -> dict[str, Any]:
@@ -112,7 +104,6 @@ class Guest(BaseModel):
         return data
 
     def to_public(self) -> dict[str, Any]:
-        """What a host may see about a guest."""
         return {
             "guest_id": self.guest_id,
             "first_name": self.first_name,

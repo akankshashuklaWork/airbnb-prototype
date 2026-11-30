@@ -1,11 +1,3 @@
-"""The agent runner (ADR-010): the layer around every agent. An agent only implements `handle(message) -> outputs`.
-
-For each incoming message the runner (1) ignores event types the agent does not consume, (2) drops messages whose trace is
-unknown or already closed, (3) runs the agent, (4) for each output checks it is allowed (ActionGuard), well formed and
-about this task only (check_output), and that it was not late, then (5) publishes it. A rejected output is logged and
-never sent; the chair then sees the agent as missing. Used as the handler of platform_kit.MessageProcessor, which adds
-dedupe, bounded retry and the dead-letter topic.
-"""
 from __future__ import annotations
 
 import time
@@ -33,7 +25,7 @@ class Output:
 class Context:
     task: dict[str, Any]
     pool_ids: set[str]
-    guard: ActionGuard  # an agent that uses a tool should call guard.check(...) first
+    guard: ActionGuard
 
 
 class Agent(Protocol):
@@ -69,7 +61,6 @@ def pool_id_for_task(task: dict[str, Any]) -> str | None:
 
 
 def injected_fault(task: dict[str, Any], agent: str) -> tuple[str, float] | None:
-    """`invalid:<agent>` or `delay:<agent>:<seconds>` from the request's inject_fault, if it targets this agent."""
     parts = str(task.get("options", {}).get("inject_fault", "")).split(":")
     if len(parts) >= 2 and parts[0] in ("invalid", "delay") and parts[1] == agent:
         return parts[0], float(parts[2]) if parts[0] == "delay" and len(parts) == 3 else 0.0
@@ -91,8 +82,6 @@ class AgentRunner:
         if task is None or task["state"] in CLOSED:
             why = "unknown trace" if task is None else f"task is {task['state']}"
             return self._log(trace, envelope["event_type"], "DROPPED", why)
-        # The message that announces the pool carries its id; the task row only learns it a moment later (the recorder
-        # writes it), so an agent that acts at once must not depend on the row.
         pool_id = envelope["payload"].get("pool_id") or pool_id_for_task(task)
         task = {**task, "pool_id": pool_id}
         pool_ids = self.lookup.pool_ids(pool_id) if pool_id else set()
@@ -134,12 +123,12 @@ class AgentRunner:
 
     def _emit(self, task: dict[str, Any], pool_ids: set[str], out: Output, started: float) -> bool:
         trace, name = task["trace_id"], self.agent.name
-        payload = {"task_id": task["task_id"], **out.payload}  # an agent need not repeat it; a wrong one is still caught
+        payload = {"task_id": task["task_id"], **out.payload}
         fault = injected_fault(task, name) if self.fault_injection else None
         if fault and fault[0] == "delay":
             self.sleep(fault[1])
         if fault and fault[0] == "invalid":
-            payload["task_id"] = "task-injected-wrong"  # breaks the "belongs to this task" rule, whatever the event type
+            payload["task_id"] = "task-injected-wrong"
         if self.clock() - started > self.deadline_s:
             self._log(trace, out.event_type, "LATE_DROPPED", f"took longer than {self.deadline_s:g}s")
             return False

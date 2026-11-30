@@ -1,4 +1,3 @@
-"""In-memory stand-in for the Mongo store, so the unit tests need no database."""
 from __future__ import annotations
 
 from typing import Any

@@ -1,7 +1,3 @@
-"""MySQL repository for user_db.
-
-Verified against MySQL 8.0 by tests/test_mysql_integration.py (evidence: docs/evidence/S1/us01-mysql-*.txt).
-"""
 from __future__ import annotations
 
 import json
@@ -20,7 +16,6 @@ _DUPLICATE_ENTRY = 1062
 
 
 def _prefix(text: str) -> str:
-    """LIKE pattern for 'starts with', with the wildcard characters in the user's text escaped."""
     return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
 
 
@@ -56,7 +51,7 @@ class MySQLUserRepository:
                     "INSERT INTO credentials (role, user_id, email, password_hash) VALUES ('guest', %s, %s, %s)",
                     (guest.guest_id, guest.email, password_hash),
                 )
-            conn.commit()  # guest and credential commit together or not at all
+            conn.commit()
         except pymysql.err.IntegrityError as exc:
             conn.rollback()
             if exc.args and exc.args[0] == _DUPLICATE_ENTRY:
@@ -86,7 +81,7 @@ class MySQLUserRepository:
 
     def update_guest(self, guest_id: str, changes: dict[str, Any]) -> Guest | None:
         columns = {"first_name", "last_name", "phone", "location", "profile_photo_url", "preferences"}
-        assert changes and set(changes) <= columns  # the model only lets these through; never build SQL from client keys
+        assert changes and set(changes) <= columns
         values = [json.dumps(v) if k == "preferences" and v is not None else v for k, v in changes.items()]
         sql = "UPDATE guests SET " + ", ".join(f"{k} = %s" for k in changes) + " WHERE guest_id = %s AND deleted_at IS NULL"
         self._execute(sql, (*values, guest_id))
@@ -104,7 +99,7 @@ class MySQLUserRepository:
                     conn.rollback()
                     return False
                 cur.execute("DELETE FROM credentials WHERE role = 'guest' AND user_id = %s", (guest_id,))
-            conn.commit()  # profile marked deleted and login removed together
+            conn.commit()
             return True
         except pymysql.err.OperationalError as exc:
             conn.rollback()
@@ -155,7 +150,7 @@ class MySQLUserRepository:
                     "INSERT INTO credentials (role, user_id, email, password_hash) VALUES ('host', %s, %s, %s)",
                     (host.host_id, host.email, password_hash),
                 )
-            conn.commit()  # host and credential commit together or not at all
+            conn.commit()
         except pymysql.err.IntegrityError as exc:
             conn.rollback()
             if exc.args and exc.args[0] == _DUPLICATE_ENTRY:
@@ -183,7 +178,7 @@ class MySQLUserRepository:
 
     def update_host(self, host_id: str, changes: dict[str, Any]) -> Host | None:
         columns = {"name", "phone", "profile_photo_url"}
-        assert changes and set(changes) <= columns  # the model only lets these through; never build SQL from client keys
+        assert changes and set(changes) <= columns
         sql = "UPDATE hosts SET " + ", ".join(f"{k} = %s" for k in changes) + " WHERE host_id = %s AND deleted_at IS NULL"
         self._execute(sql, (*changes.values(), host_id))
         return self.get_host(host_id)

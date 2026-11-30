@@ -1,7 +1,6 @@
 import { WifiOff } from "lucide-react";
 import type { ConnectionState } from "../lib/useWebSocket";
 
-/** Hidden while live updates work; says plainly when they do not. Text, not colour alone (REQ-UI-10). */
 export function ConnectionBadge({ state }: { state: ConnectionState }) {
   if (state === "open" || state === "connecting") return null;
   const text = state === "reconnecting" ? "Reconnecting…" : "Live updates unavailable";

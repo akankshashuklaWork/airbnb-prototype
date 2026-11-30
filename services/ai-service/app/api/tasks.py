@@ -1,4 +1,3 @@
-"""POST /ai/requests and GET /ai/tasks/{task_id} (docs/api-specification.md 8)."""
 from __future__ import annotations
 
 from typing import Annotated

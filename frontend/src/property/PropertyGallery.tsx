@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type TouchEvent } from "react";
 import { generatedPhoto } from "../lib/photo";
@@ -140,8 +140,9 @@ export function PropertyGallery({ propertyId, title, images }: Props) {
         <button
           type="button"
           onClick={(event) => show(active, event)}
-          className="absolute bottom-3 right-3 min-h-11 rounded-md border border-line bg-surface px-3 text-small font-medium shadow"
+          className="absolute bottom-3 right-3 inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface px-3 text-small font-medium shadow"
         >
+          <LayoutGrid className="size-4" aria-hidden="true" />
           Show all photos
         </button>
         {pictures.length > 1 && (
@@ -168,6 +169,7 @@ export function PropertyGallery({ propertyId, title, images }: Props) {
           onClick={(event) => show(0, event)}
           className="absolute bottom-4 right-4 inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface px-4 text-small font-medium shadow"
         >
+          <LayoutGrid className="size-4" aria-hidden="true" />
           Show all photos
         </button>
       </div>

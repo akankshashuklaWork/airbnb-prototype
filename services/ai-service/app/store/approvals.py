@@ -1,4 +1,3 @@
-"""Human decisions (Mongo `approvals`). One per task: the unique index on task_id is what stops a double decision."""
 from __future__ import annotations
 
 from typing import Any, Protocol
@@ -6,7 +5,7 @@ from typing import Any, Protocol
 
 class ApprovalStore(Protocol):
     def claim(self, approval: dict[str, Any]) -> dict[str, Any]:
-        """Store the decision if the task has none yet and return it; otherwise return the existing one."""
+        pass
 
     def get(self, task_id: str) -> dict[str, Any] | None: ...
     def mark_published(self, approval_id: str) -> None: ...
