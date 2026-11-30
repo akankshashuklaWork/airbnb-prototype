@@ -61,12 +61,12 @@ export function Reservations({ propertyId }: { propertyId: string }) {
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div><h2 id="reservations-title" className="text-h2 font-semibold">Reservations</h2><p className="mt-1 text-small text-ink-2">Review requests and manage approved stays.</p></div>
       <label className="flex flex-col gap-1 text-small font-medium">Status
-        <select className="min-h-11 rounded-md border border-line-input bg-surface px-3 text-body" value={status} disabled={!!decision} onChange={e => { setStatus(e.target.value); setPage(1); }}>
+        <select className="min-h-11 rounded-full border border-line-input bg-surface px-4 text-body" value={status} disabled={!!decision} onChange={e => { setStatus(e.target.value); setPage(1); }}>
           <option value="">All statuses</option>{statuses.map(s => <option key={s} value={s}>{RESERVATION_SPECS[s].label}</option>)}
         </select>
       </label>
     </div>
-          {decision && <form className="max-w-xl space-y-4 rounded-md bg-surface-muted p-4" onSubmit={e => { e.preventDefault(); void submit(); }}>
+          {decision && <form className="max-w-xl space-y-4 rounded-xl border border-line bg-surface p-6 shadow-md" onSubmit={e => { e.preventDefault(); void submit(); }}>
             <h3 className="font-semibold">{notApplied && !busy ? "Approval not completed" : decision.attempted && !busy ? `${recoveryLabels[decision.action]} confirmation pending` : labels[decision.action]}</h3>
             <p className="text-small">{shortDate(decision.reservation.check_in)} – {shortDate(decision.reservation.check_out)}</p>
             <p className="text-small text-ink-2">{notApplied && !busy ? "The property service is unavailable, so nothing was changed. Try again in a moment." : decision.attempted && !busy ? `We didn’t receive the result of your ${recoveryLabels[decision.action].toLowerCase()} request. It may already be complete. Check the result to continue.` : decision.action === "approve" ? "Approval reserves these nights for this guest and declines overlapping requests." : decision.action === "cancel" ? "Cancelling releases these nights. Tell the guest why you need to cancel." : "This guest’s request will be declined."}</p>
@@ -77,7 +77,7 @@ export function Reservations({ propertyId }: { propertyId: string }) {
           </form>}
     {query.error ? <QueryError error={query.error} retry={query.reload} /> : !query.result ? <p role="status">Loading reservations…</p> : <>
       {query.result.data.length === 0 ? <EmptyState title="No reservations to show" description="New requests and stays will appear here. You can also try a different status." /> :
-        <ul className="divide-y divide-line border-y border-line">{query.result.data.map(r => <li key={r.reservation_id} className="space-y-4 py-6">
+        <ul className="grid gap-4">{query.result.data.map(r => <li key={r.reservation_id} className="space-y-4 rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3"><div>
             <h3 className="font-semibold">{shortDate(r.check_in)} – {shortDate(r.check_out)}</h3>
             <p className="mt-1 text-small text-ink-2">{r.guest_count} {r.guest_count === 1 ? "guest" : "guests"}{typeof r.price_breakdown?.total === "number" && ` · ${money(r.price_breakdown.total)} total`}</p>
