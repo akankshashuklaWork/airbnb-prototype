@@ -215,6 +215,63 @@ def test_offset_not_committed_when_handling_crashes_before_the_dlq_is_written():
     assert consumer.commits == []          # Kafka will redeliver offset 7 after restart
 
 
+class FailingCommitConsumer(FakeConsumer):
+    def __init__(self, messages, failures):
+        super().__init__(messages)
+        self.failures = list(failures)
+
+    def commit(self, message, asynchronous):
+        if self.failures:
+            raise self.failures.pop(0)
+        super().commit(message, asynchronous)
+
+
+def kafka_error(code, fatal=False):
+    from confluent_kafka import KafkaError, KafkaException
+
+    return KafkaException(KafkaError(code, "commit failed", fatal=fatal))
+
+
+def test_a_non_fatal_commit_failure_does_not_stop_the_loop():
+    from confluent_kafka import KafkaError
+
+    first = sample_envelope("booking.requested", idempotency_key="commit-check-first")
+    second = sample_envelope("booking.requested", idempotency_key="commit-check-second")
+    consumer = FailingCommitConsumer([msg_of(first, offset=5), msg_of(second, offset=6)],
+                                     [kafka_error(KafkaError.NOT_COORDINATOR)])
+    seen = []
+    proc, _, _, _ = build(lambda e, m: seen.append(e["idempotency_key"]))
+    runner = ConsumerRunner("x", "booking-worker", [TOPIC], proc, consumer=consumer)
+    assert runner.run(lambda: False, max_messages=2) == 2
+    assert seen == [first["idempotency_key"], second["idempotency_key"]]
+    assert consumer.commits == [6] and runner.commit_failures == 1
+
+
+def test_a_message_redelivered_after_a_failed_commit_is_skipped_as_a_duplicate():
+    from confluent_kafka import KafkaError
+
+    envelope = sample_envelope("booking.requested")
+    consumer = FailingCommitConsumer([msg_of(envelope, offset=5), msg_of(envelope, offset=5)],
+                                     [kafka_error(KafkaError.REBALANCE_IN_PROGRESS)])
+    seen = []
+    proc, _, _, _ = build(lambda e, m: seen.append(e["idempotency_key"]))
+    runner = ConsumerRunner("x", "booking-worker", [TOPIC], proc, consumer=consumer)
+    assert runner.run(lambda: False, max_messages=2) == 2
+    assert seen == [envelope["idempotency_key"]] and consumer.commits == [5]
+
+
+def test_a_fatal_commit_failure_still_stops_the_loop():
+    from confluent_kafka import KafkaError, KafkaException
+
+    consumer = FailingCommitConsumer([msg_of(sample_envelope("booking.requested"), offset=5)],
+                                     [kafka_error(KafkaError._FENCED, fatal=True)])
+    proc, _, _, _ = build(lambda e, m: None)
+    runner = ConsumerRunner("x", "booking-worker", [TOPIC], proc, consumer=consumer)
+    with pytest.raises(KafkaException):
+        runner.run(lambda: False, max_messages=1)
+    assert consumer.commits == [] and runner.commit_failures == 0
+
+
 # ------------------------------------------------------------------- backoff
 def test_backoff_schedule_and_jitter_bounds():
     assert compute_backoff(1, rng=lambda: 0.5) == 0.5
