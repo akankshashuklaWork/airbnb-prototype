@@ -11,6 +11,7 @@ import { EMPTY, readSearch, type Search } from "../search/params";
 import type { PropertySearchRow, SearchFacets } from "../search/searchData";
 import { usePropertyFacets, usePropertySearch } from "../search/useSearchRequest";
 import { propertyDetailHref } from "../property/detailData";
+import { DestinationsRow } from "./DestinationsRow";
 
 function titleCase(value: string): string {
   return value.toLowerCase().replace(/(^|[_\s])\w/g, (letter) => letter.toUpperCase()).replaceAll("_", " ");
@@ -174,6 +175,8 @@ export function Home() {
           </span>
         </Button>
       </div>
+
+      {!search.city && <DestinationsRow destinations={facetData?.cities ?? []} />}
 
       <div className="-mx-1 flex gap-4 overflow-x-auto border-b border-line px-1 sm:gap-6" role="group" aria-label="Property categories">
         <CategoryTab category="all" pressed={!filters.propertyType} onPressedChange={() => changePropertyType("")}>All stays</CategoryTab>
