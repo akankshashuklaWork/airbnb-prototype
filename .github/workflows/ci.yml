@@ -35,6 +35,7 @@ jobs:
           fetch-depth: 2   # on a pull request HEAD is the merge of the branch into the base; HEAD^1 is the base
       - id: decide
         run: |
+          echo "THROWAWAY: failing the change check on purpose"; exit 1
           if [ "${{ github.event_name }}" != "pull_request" ]; then
             echo "backend=true" | tee -a "$GITHUB_OUTPUT"   # a push to main is always checked in full
           else
