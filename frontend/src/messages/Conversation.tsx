@@ -84,8 +84,9 @@ function Chat({ thread, ownId, revision, onInboxChange, onRefresh }: { thread: T
     finally { inFlight.current = false; setSending(false); }
   };
   return <section aria-label={`Conversation with ${name}`} className="flex h-[calc(100dvh-17rem)] min-h-[26rem] flex-col md:h-[38rem]">
-    <header className="flex shrink-0 items-start gap-3 border-b border-line p-4 md:px-6">
+    <header className="flex shrink-0 items-center gap-3 border-b border-line p-4 md:px-6">
       <Link to="/messages" aria-label="Back to messages" className="flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-surface-muted md:hidden"><ArrowLeft className="size-5" aria-hidden="true" /></Link>
+      <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-h3 font-semibold text-accent">{name.slice(0, 1)}</span>
       <div className="min-w-0"><h2 className="break-words text-h3 font-semibold">{name}</h2><p className="break-words text-small text-ink-2">{place}</p></div>
     </header>
     <div ref={history} tabIndex={0} role="log" aria-label="Conversation history" aria-live="polite" aria-relevant="additions" onScroll={() => { const el = history.current; if (el) nearBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 70; }} className="flex-1 overflow-y-auto overscroll-contain p-4 md:p-6">
@@ -97,7 +98,7 @@ function Chat({ thread, ownId, revision, onInboxChange, onRefresh }: { thread: T
         {rows.map(row => {
           const own = row.sender_id === ownId;
           return <li key={row.message_id} className={`flex flex-col ${own ? "items-end" : "items-start"}`}>
-            <p className={`max-w-[88%] whitespace-pre-wrap break-words rounded-lg px-4 py-3 text-body [overflow-wrap:anywhere] ${own ? "bg-accent-soft text-ink" : "bg-surface-muted text-ink"}`}>{row.message_text}</p>
+            <p className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-body [overflow-wrap:anywhere] ${own ? "rounded-br-md bg-accent text-white" : "rounded-bl-md bg-surface-muted text-ink"}`}>{row.message_text}</p>
             <p className="mt-1 flex flex-wrap gap-2 text-caption text-ink-2"><span className="sr-only">{own ? "You" : name}, </span><time dateTime={row.timestamp}>{dateLabel(row.timestamp)}</time>{own && <span>{({ SENT: "Sent", DELIVERED: "Delivered", READ: "Read" })[row.delivery_status]}</span>}</p>
           </li>;
         })}
@@ -105,9 +106,9 @@ function Chat({ thread, ownId, revision, onInboxChange, onRefresh }: { thread: T
     </div>
     <form onSubmit={send} className="shrink-0 border-t border-line p-4 md:px-6">
       <label htmlFor="message-draft" className="mb-1.5 block text-small font-medium">Your message</label>
-      <textarea id="message-draft" rows={2} maxLength={4000} disabled={sending} value={draft} onChange={event => { setDraft(event.target.value); setSendError(null); }} aria-describedby={sendError ? "message-send-error message-limit" : "message-limit"} className="block w-full resize-y rounded-md border border-line-input bg-surface px-3 py-2 text-body caret-accent disabled:opacity-60" />
+      <textarea id="message-draft" rows={2} maxLength={4000} disabled={sending} value={draft} onChange={event => { setDraft(event.target.value); setSendError(null); }} aria-describedby={sendError ? "message-send-error message-limit" : "message-limit"} className="block w-full resize-y rounded-2xl border border-line-input bg-surface px-4 py-3 text-body caret-accent disabled:opacity-60" />
       {sendError && <p id="message-send-error" role="alert" className="mt-2 text-small text-danger">{sendError}</p>}
-      <div className="mt-3 flex items-center justify-between gap-3"><p id="message-limit" className="text-caption tabular-nums text-ink-2">{draft.length.toLocaleString()} / 4,000</p><Button type="submit" loading={sending} disabled={!draft.trim() || !loaded} aria-label={sendError ? "Retry message" : "Send message"}><Send className="mr-2 inline size-4" aria-hidden="true" />{sendError ? "Retry message" : "Send message"}</Button></div>
+      <div className="mt-3 flex items-center justify-between gap-3"><p id="message-limit" className="text-caption tabular-nums text-ink-2">{draft.length.toLocaleString()} / 4,000</p><Button type="submit" className="rounded-full" loading={sending} disabled={!draft.trim() || !loaded} aria-label={sendError ? "Retry message" : "Send message"}><Send className="mr-2 inline size-4" aria-hidden="true" />{sendError ? "Retry message" : "Send message"}</Button></div>
     </form>
   </section>;
 }

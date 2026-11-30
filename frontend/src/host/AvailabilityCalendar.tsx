@@ -66,7 +66,7 @@ export function AvailabilityCalendar({ propertyId }: { propertyId: string }) {
   return <section aria-labelledby="calendar-title" className="space-y-5">
     <div><h2 id="calendar-title" className="text-h2 font-semibold">Availability calendar</h2><p className="mt-1 max-w-prose text-small text-ink-2">Drag across nights or choose a first and last night. Then select Block nights to save. Reserved nights are managed under Reservations.</p></div>
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-      <div className="min-w-0 rounded-xl border border-line bg-surface p-4 shadow-sm sm:p-6">
+      <div className="min-w-0 rounded-xl border border-line bg-surface p-2 shadow-sm sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-2"><Button variant="ghost" className="rounded-full !px-0 size-11" aria-label="Previous month" disabled={busy} onClick={() => changeMonth(-1)}><ChevronLeft className="size-5" aria-hidden="true" /></Button>
           <h3 className="text-h3 font-semibold" aria-live="polite">{date(month).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</h3>
           <Button variant="ghost" className="rounded-full !px-0 size-11" aria-label="Next month" disabled={busy} onClick={() => changeMonth(1)}><ChevronRight className="size-5" aria-hidden="true" /></Button></div>
@@ -77,7 +77,7 @@ export function AvailabilityCalendar({ propertyId }: { propertyId: string }) {
               const status = stateFor(d);
               const selected = !!start && d >= start && d <= last;
               const disabled = busy || d < today || status !== "Available";
-              return <td key={d} className="p-0.5 sm:p-1"><button type="button" disabled={disabled} aria-pressed={selected} aria-label={`${LONG.format(date(d))}, ${d < today ? "Past, " : ""}${status}${selected ? ", selected" : ""}`}
+              return <td key={d} className="p-0 sm:p-1"><button type="button" disabled={disabled} aria-pressed={selected} aria-label={`${LONG.format(date(d))}, ${d < today ? "Past, " : ""}${status}${selected ? ", selected" : ""}`}
                 className={cn("mx-auto flex aspect-square w-full max-w-16 select-none flex-col items-center justify-center gap-0.5 rounded-full text-body font-medium transition-colors duration-150", status === "Reserved" ? "bg-info-bg text-info" : status === "Blocked" ? "bg-surface-muted text-ink-2" : selected ? "bg-accent text-white" : "text-ink hover:bg-accent-soft", d < today && "font-normal text-ink-3 line-through", status === "Blocked" && "line-through", disabled && "cursor-not-allowed")}
                 onPointerDown={e => { dragged.current = false; if (e.pointerType === "mouse" && e.button === 0) { drag.current = d; dragged.current = false; } }}
                 onPointerEnter={e => { if (drag.current && e.buttons === 1 && drag.current !== d) { dragged.current = true; anchor.current = null; selectRange(drag.current, d); } }}

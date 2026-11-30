@@ -44,12 +44,12 @@ export function ReviewEditor({ reply = false, save, onSaved }: {
   }
   return <form onSubmit={submit} noValidate className="mt-5 space-y-4">
     {!reply && <div><label htmlFor={`${id}-rating`} className="text-small font-medium">Rating</label>
-      <select id={`${id}-rating`} required disabled={sending} aria-invalid={validation?.field === "rating" || undefined} aria-describedby={validation?.field === "rating" ? `${id}-error` : undefined} className="mt-2 block min-h-11 w-full rounded-md border border-line-input bg-surface px-3 sm:w-64" value={rating} onChange={e => { setRating(e.target.value); if (validation?.field === "rating") setValidation(null); }}>
+      <select id={`${id}-rating`} required disabled={sending} aria-invalid={validation?.field === "rating" || undefined} aria-describedby={validation?.field === "rating" ? `${id}-error` : undefined} className="mt-2 block min-h-11 w-full rounded-xl border border-line-input bg-surface px-3 sm:w-64" value={rating} onChange={e => { setRating(e.target.value); if (validation?.field === "rating") setValidation(null); }}>
         <option value="">Choose a rating</option>{[1, 2, 3, 4, 5].map(value => <option key={value} value={value}>{value} {value === 1 ? "star" : "stars"} out of 5</option>)}
       </select>
     </div>}
     <div><label htmlFor={`${id}-text`} className="text-small font-medium">{reply ? "Your reply" : "Your review"}</label>
-      <textarea id={`${id}-text`} required disabled={sending} maxLength={limit} aria-invalid={validation?.field === "text" || undefined} aria-describedby={`${id}-hint ${id}-limit${validation?.field === "text" ? ` ${id}-error` : ""}`} className="mt-2 min-h-36 w-full resize-y rounded-md border border-line-input bg-surface p-3 text-body" value={text} onChange={e => { setText(e.target.value); if (validation?.field === "text") setValidation(null); }} />
+      <textarea id={`${id}-text`} required disabled={sending} maxLength={limit} aria-invalid={validation?.field === "text" || undefined} aria-describedby={`${id}-hint ${id}-limit${validation?.field === "text" ? ` ${id}-error` : ""}`} className="mt-2 min-h-36 w-full resize-y rounded-xl border border-line-input bg-surface p-3 text-body" value={text} onChange={e => { setText(e.target.value); if (validation?.field === "text") setValidation(null); }} />
       <p id={`${id}-limit`} className="mt-1 text-small tabular-nums text-ink-2">{text.length.toLocaleString("en-US")} / {limit.toLocaleString("en-US")} characters</p>
       <p id={`${id}-hint`} className="mt-2 text-small text-ink-2">Your {reply ? "reply" : "review"} will be public and cannot be edited here.</p>
     </div>

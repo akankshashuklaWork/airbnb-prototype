@@ -32,7 +32,7 @@ export function PlanPanel({ taskId }: { taskId: string }) {
   if (!task) return null;
   return <section aria-labelledby="plan-heading" className="rounded-lg border border-line p-5">
     <h2 id="plan-heading" className="text-h3 font-semibold">How the assistant planned this</h2>
-    <p className="mt-1 break-all text-small text-ink-2">Trace ID: <Link className="text-accent underline" to={`/ops/trace/${encodeURIComponent(task.trace_id)}`}>{task.trace_id}</Link></p>
+    <p className="mt-1 break-all text-small text-ink-2">Trace ID: <Link className="inline-flex min-h-11 max-w-full items-center text-accent underline" to={`/ops/trace/${encodeURIComponent(task.trace_id)}`}>{task.trace_id}</Link></p>
     {!task.plan ? <p className="mt-3 text-small text-ink-2">The plan appears once the request has been read.</p> : <>
       <p className="mt-1 break-all text-small text-ink-2">Plan ID: {task.plan.plan_id}</p>
       <ol className="mt-3 space-y-2">{task.plan.steps.map(step => <li key={step.step_id} className="flex flex-wrap justify-between gap-2 text-small">
