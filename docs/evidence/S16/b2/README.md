@@ -63,3 +63,7 @@ Reflection did not change any result on this benchmark. Since #165 the parser as
 Precision, recall and rank with reflection on and off need the adjudicated labels, which do not exist yet: once they are committed, both runs are made again (a run has to start after the adjudication) and scored with `python -m evaluation.runner --runs-dir FOLDER --output-dir RESULTS`.
 
 Tests: `tests/test_reflection_compare.py`, 5 tests. Each of these deliberate breaks made one fail: budget checked with `<`, a changed recommendation not reported, a run with mixed cycles accepted as on.
+
+## Precision with reflection on and off
+
+Scored against a provisional, rule-based adjudication in `docs/evidence/S16/benchmark-provisional/`: precision, recall and the rank of the top choice are identical with reflection on and off, for every configuration.

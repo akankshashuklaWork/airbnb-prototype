@@ -1,0 +1,4667 @@
+{
+  "dataset_id": "us37-v1-274f1fca8c60f3d4",
+  "run_started_at": "2026-11-30T11:08:27Z",
+  "label": "reflection-off",
+  "stay_added": "The stay is from 2027-03-10 to 2027-03-13.",
+  "requests": 50,
+  "errors": 0,
+  "entries": [
+    {
+      "request_id": "R-001",
+      "request_text": "I'm visiting San Jose for museums and restaurants with 1 guests. Keep it under $110 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-c9758f31-e686-40c8-83d0-1ccfafc9dc31",
+      "trace_id": "trace-0a83da5b-4327-43d1-8a81-c8eecdd4feb1",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 2725.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0176",
+          "P-0056",
+          "P-0036",
+          "P-0001",
+          "P-0101"
+        ],
+        "single_agent_matching": [
+          "P-0176",
+          "P-0056",
+          "P-0036",
+          "P-0001",
+          "P-0101"
+        ],
+        "full_debate_without_auditor": [
+          "P-0056",
+          "P-0101",
+          "P-0036",
+          "P-0001",
+          "P-0176"
+        ],
+        "full_debate_with_auditor": [
+          "P-0056",
+          "P-0101",
+          "P-0036",
+          "P-0001",
+          "P-0176"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0056",
+        "runner_up_property_id": "P-0101",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0056.",
+        "confidence": 0.670704
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-002",
+      "request_text": "We're taking a family trip to Seattle with 3 guests. We need a kitchen and a place under $145 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-17cfb2ec-ffaa-4a35-be9a-803c3b5f3cae",
+      "trace_id": "trace-39e532d8-e79c-4f01-81dc-ac1f8d8f5197",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 1004.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 6,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0169",
+          "P-0019",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0169",
+          "P-0019",
+          "P-0004"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0019"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0019"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.915488
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-003",
+      "request_text": "I need a quiet work stay in San Francisco for 3 guest(s), with Wi-Fi and a workspace. My limit is $180 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-634a3898-99e0-4f32-86d7-ac49038da2ba",
+      "trace_id": "trace-db4d0fc9-5dff-4205-86ea-402d3d7d336f",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 317.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 3,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0017",
+          "P-0067",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0017",
+          "P-0067",
+          "P-0102"
+        ],
+        "full_debate_without_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0067"
+        ],
+        "full_debate_with_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0067"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0017",
+        "runner_up_property_id": "P-0102",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0017.",
+        "confidence": 0.924137
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-004",
+      "request_text": "I'm planning an outdoor weekend near Denver for 4 guests. Please find trail access and parking for less than $215 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-8af37ca7-61e6-426f-a8b6-fb8b79060d85",
+      "trace_id": "trace-cf2eea4c-4d24-45b9-84e8-50e359c6051b",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 488.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 8,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0200",
+          "P-0045",
+          "P-0100",
+          "P-0015",
+          "P-0075",
+          "P-0090",
+          "P-0175",
+          "P-0060"
+        ],
+        "single_agent_matching": [
+          "P-0200",
+          "P-0045",
+          "P-0100",
+          "P-0015",
+          "P-0075",
+          "P-0090",
+          "P-0175",
+          "P-0060"
+        ],
+        "full_debate_without_auditor": [
+          "P-0090",
+          "P-0045",
+          "P-0075",
+          "P-0015",
+          "P-0200",
+          "P-0060",
+          "P-0100",
+          "P-0175"
+        ],
+        "full_debate_with_auditor": [
+          "P-0090",
+          "P-0045",
+          "P-0075",
+          "P-0015",
+          "P-0200",
+          "P-0060",
+          "P-0100",
+          "P-0175"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0090",
+        "runner_up_property_id": "P-0045",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0090.",
+        "confidence": 0.724746
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-005",
+      "request_text": "I'm on a tight budget in Austin for 1 guest(s). Find the best-rated stay you can under $250 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-f259f1db-4ac6-4a0f-800e-2189828449db",
+      "trace_id": "trace-db4f0542-b4b4-4b37-9381-69462471fa2c",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 675.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 21,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0008",
+          "P-0068",
+          "P-0163",
+          "P-0083",
+          "P-0108",
+          "P-0123",
+          "P-0063",
+          "P-0053",
+          "P-0118",
+          "P-0023",
+          "P-0158",
+          "P-0033",
+          "P-0073",
+          "P-0138",
+          "P-0133",
+          "P-0058",
+          "P-0088",
+          "P-0078",
+          "P-0148",
+          "P-0103",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0008",
+          "P-0068",
+          "P-0163",
+          "P-0083",
+          "P-0108",
+          "P-0123",
+          "P-0063",
+          "P-0023",
+          "P-0053",
+          "P-0118"
+        ],
+        "full_debate_without_auditor": [
+          "P-0118",
+          "P-0083",
+          "P-0108",
+          "P-0063",
+          "P-0053",
+          "P-0023",
+          "P-0068",
+          "P-0088",
+          "P-0133",
+          "P-0003",
+          "P-0033",
+          "P-0138",
+          "P-0008",
+          "P-0163",
+          "P-0123",
+          "P-0158",
+          "P-0103"
+        ],
+        "full_debate_with_auditor": [
+          "P-0118",
+          "P-0083",
+          "P-0108",
+          "P-0063",
+          "P-0053",
+          "P-0023",
+          "P-0068",
+          "P-0088",
+          "P-0133",
+          "P-0003",
+          "P-0033",
+          "P-0138",
+          "P-0008",
+          "P-0163",
+          "P-0123",
+          "P-0158",
+          "P-0103"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0118",
+        "runner_up_property_id": "P-0083",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0118.",
+        "confidence": 0.679425
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-006",
+      "request_text": "I'm visiting San Francisco for museums and restaurants with 2 guests. Keep it under $285 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-f77ffe7b-4534-4b9a-932c-9b0099ff3ea7",
+      "trace_id": "trace-ab91763b-44b0-47c0-9518-6880c2583bde",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 535.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 19,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0152",
+          "P-0017",
+          "P-0007",
+          "P-0127",
+          "P-0107",
+          "P-0037",
+          "P-0077",
+          "P-0192",
+          "P-0092",
+          "P-0167",
+          "P-0197",
+          "P-0067",
+          "P-0187",
+          "P-0072",
+          "P-0182",
+          "P-0012",
+          "P-0142",
+          "P-0002",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0152",
+          "P-0007",
+          "P-0017",
+          "P-0107",
+          "P-0127",
+          "P-0037",
+          "P-0077",
+          "P-0092",
+          "P-0192",
+          "P-0167"
+        ],
+        "full_debate_without_auditor": [
+          "P-0017",
+          "P-0167",
+          "P-0152",
+          "P-0107",
+          "P-0007",
+          "P-0037",
+          "P-0127",
+          "P-0102",
+          "P-0197",
+          "P-0142",
+          "P-0077",
+          "P-0092",
+          "P-0192",
+          "P-0072",
+          "P-0182",
+          "P-0067",
+          "P-0187",
+          "P-0002"
+        ],
+        "full_debate_with_auditor": [
+          "P-0017",
+          "P-0167",
+          "P-0152",
+          "P-0107",
+          "P-0007",
+          "P-0037",
+          "P-0127",
+          "P-0102",
+          "P-0197",
+          "P-0142",
+          "P-0077",
+          "P-0092",
+          "P-0192",
+          "P-0072",
+          "P-0182",
+          "P-0067",
+          "P-0187",
+          "P-0002"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0017",
+        "runner_up_property_id": "P-0167",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0017.",
+        "confidence": 0.925803
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-007",
+      "request_text": "We're taking a family trip to Denver with 4 guests. We need a kitchen and a place under $320 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-b8a0f5c8-f281-4fc6-b606-91ef72b7baea",
+      "trace_id": "trace-6733a549-ff62-468b-becb-5fc57d95474d",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 301.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 16,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0015",
+          "P-0075",
+          "P-0095",
+          "P-0090",
+          "P-0140",
+          "P-0175",
+          "P-0060",
+          "P-0055"
+        ],
+        "single_agent_matching": [
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0015",
+          "P-0075"
+        ],
+        "full_debate_without_auditor": [
+          "P-0045",
+          "P-0075",
+          "P-0080",
+          "P-0015",
+          "P-0200",
+          "P-0145",
+          "P-0195",
+          "P-0090",
+          "P-0140",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0055",
+          "P-0060",
+          "P-0095",
+          "P-0175"
+        ],
+        "full_debate_with_auditor": [
+          "P-0045",
+          "P-0075",
+          "P-0080",
+          "P-0015",
+          "P-0200",
+          "P-0145",
+          "P-0195",
+          "P-0090",
+          "P-0140",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0055",
+          "P-0060",
+          "P-0095",
+          "P-0175"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0045",
+        "runner_up_property_id": "P-0075",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0045.",
+        "confidence": 0.724746
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-008",
+      "request_text": "I need a quiet work stay in Austin for 4 guest(s), with Wi-Fi and a workspace. My limit is $355 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-0f946e5e-f77a-40d4-b32d-92870f9de0bf",
+      "trace_id": "trace-d4be6e04-c05e-4015-b5fc-e6e0e520fe13",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 218.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 9,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0168",
+          "P-0198",
+          "P-0093",
+          "P-0118",
+          "P-0023",
+          "P-0143",
+          "P-0128",
+          "P-0193",
+          "P-0058"
+        ],
+        "single_agent_matching": [
+          "P-0168",
+          "P-0198",
+          "P-0093",
+          "P-0023",
+          "P-0118",
+          "P-0143",
+          "P-0128",
+          "P-0193",
+          "P-0058"
+        ],
+        "full_debate_without_auditor": [
+          "P-0168",
+          "P-0118",
+          "P-0093",
+          "P-0143",
+          "P-0198",
+          "P-0128",
+          "P-0058",
+          "P-0023",
+          "P-0193"
+        ],
+        "full_debate_with_auditor": [
+          "P-0168",
+          "P-0118",
+          "P-0093",
+          "P-0143",
+          "P-0198",
+          "P-0128",
+          "P-0058",
+          "P-0023",
+          "P-0193"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0168",
+        "runner_up_property_id": "P-0118",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0168.",
+        "confidence": 0.710747
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-009",
+      "request_text": "I'm planning an outdoor weekend near San Jose for 1 guests. Please find trail access and parking for less than $110 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-8d0b9bad-7923-4f6c-80ac-29b98e26de0e",
+      "trace_id": "trace-c8a439e5-44ec-4c92-a40a-ed515012a987",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 119.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 1,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0101"
+        ],
+        "single_agent_matching": [
+          "P-0101"
+        ],
+        "full_debate_without_auditor": [
+          "P-0101"
+        ],
+        "full_debate_with_auditor": [
+          "P-0101"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0101",
+        "runner_up_property_id": null,
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0101.",
+        "confidence": 0.815758
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-010",
+      "request_text": "I'm on a tight budget in Seattle for 2 guest(s). Find the best-rated stay you can under $145 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-7efd7ce9-91c4-434b-a923-8feb6814b1d4",
+      "trace_id": "trace-a0902203-a318-4df5-bd77-cf56e8c5bf96",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 179.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 7,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0169",
+          "P-0019",
+          "P-0004",
+          "P-0104"
+        ],
+        "single_agent_matching": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0169",
+          "P-0019",
+          "P-0004",
+          "P-0104"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0104",
+          "P-0019"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0104",
+          "P-0019"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.686616
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-011",
+      "request_text": "I'm visiting Austin for museums and restaurants with 3 guests. Keep it under $180 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-f6af6ea6-06c1-4a11-836c-a7f661b6bd33",
+      "trace_id": "trace-1f05be06-db1c-41fb-b364-8e4d39c6364a",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 175.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0053",
+          "P-0073",
+          "P-0058",
+          "P-0103",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0053",
+          "P-0073",
+          "P-0058",
+          "P-0103",
+          "P-0003"
+        ],
+        "full_debate_without_auditor": [
+          "P-0053",
+          "P-0003",
+          "P-0103",
+          "P-0058",
+          "P-0073"
+        ],
+        "full_debate_with_auditor": [
+          "P-0053",
+          "P-0003",
+          "P-0103",
+          "P-0058",
+          "P-0073"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0053",
+        "runner_up_property_id": "P-0003",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0053.",
+        "confidence": 0.68255
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-012",
+      "request_text": "We're taking a family trip to San Jose with 5 guests. We need a kitchen and a place under $215 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-aca70550-17ea-4794-9e75-1c1b21d10bc0",
+      "trace_id": "trace-f574ab7a-d94d-457c-9cd6-6365d41854d6",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 191.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 1,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0051"
+        ],
+        "single_agent_matching": [
+          "P-0051"
+        ],
+        "full_debate_without_auditor": [
+          "P-0051"
+        ],
+        "full_debate_with_auditor": [
+          "P-0051"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0051",
+        "runner_up_property_id": null,
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0051.",
+        "confidence": 0.908502
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-013",
+      "request_text": "I need a quiet work stay in Seattle for 1 guest(s), with Wi-Fi and a workspace. My limit is $250 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-23e5ce86-33e6-4e94-a292-2009770e7090",
+      "trace_id": "trace-97f52687-92ed-4d53-b903-a0f58cc81e02",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 491.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 10,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0009",
+          "P-0199",
+          "P-0059",
+          "P-0149",
+          "P-0064",
+          "P-0019",
+          "P-0034",
+          "P-0029",
+          "P-0079",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0009",
+          "P-0199",
+          "P-0059",
+          "P-0149",
+          "P-0064",
+          "P-0019",
+          "P-0034",
+          "P-0029",
+          "P-0079",
+          "P-0004"
+        ],
+        "full_debate_without_auditor": [
+          "P-0064",
+          "P-0149",
+          "P-0004",
+          "P-0029",
+          "P-0034",
+          "P-0079",
+          "P-0009",
+          "P-0019",
+          "P-0059",
+          "P-0199"
+        ],
+        "full_debate_with_auditor": [
+          "P-0064",
+          "P-0149",
+          "P-0004",
+          "P-0029",
+          "P-0034",
+          "P-0079",
+          "P-0009",
+          "P-0019",
+          "P-0059",
+          "P-0199"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0064",
+        "runner_up_property_id": "P-0149",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0064.",
+        "confidence": 0.62489
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-014",
+      "request_text": "I'm planning an outdoor weekend near San Francisco for 2 guests. Please find trail access and parking for less than $285 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-1f428c59-f366-48db-ae47-399c076ff871",
+      "trace_id": "trace-7bee910f-1200-4e25-8c05-ab51051b5030",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 253.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0107",
+          "P-0092",
+          "P-0167",
+          "P-0067",
+          "P-0142"
+        ],
+        "single_agent_matching": [
+          "P-0107",
+          "P-0092",
+          "P-0167",
+          "P-0067",
+          "P-0142"
+        ],
+        "full_debate_without_auditor": [
+          "P-0107",
+          "P-0167",
+          "P-0142",
+          "P-0067",
+          "P-0092"
+        ],
+        "full_debate_with_auditor": [
+          "P-0107",
+          "P-0167",
+          "P-0142",
+          "P-0067",
+          "P-0092"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0107",
+        "runner_up_property_id": "P-0167",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0107.",
+        "confidence": 0.708908
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-015",
+      "request_text": "I'm on a tight budget in Denver for 3 guest(s). Find the best-rated stay you can under $320 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-d2d0ce9d-5e8e-42bb-988f-faa58572ddad",
+      "trace_id": "trace-4e4b321c-d81e-4230-adfc-3715f009f6ba",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 691.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 17,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0015",
+          "P-0075",
+          "P-0095",
+          "P-0115",
+          "P-0090",
+          "P-0140",
+          "P-0175",
+          "P-0060",
+          "P-0055"
+        ],
+        "single_agent_matching": [
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0015",
+          "P-0075"
+        ],
+        "full_debate_without_auditor": [
+          "P-0075",
+          "P-0045",
+          "P-0195",
+          "P-0080",
+          "P-0015",
+          "P-0145",
+          "P-0090",
+          "P-0200",
+          "P-0115",
+          "P-0140",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0055",
+          "P-0060",
+          "P-0095"
+        ],
+        "full_debate_with_auditor": [
+          "P-0075",
+          "P-0045",
+          "P-0195",
+          "P-0080",
+          "P-0015",
+          "P-0145",
+          "P-0090",
+          "P-0200",
+          "P-0115",
+          "P-0140",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0055",
+          "P-0060",
+          "P-0095"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0075",
+        "runner_up_property_id": "P-0045",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0075.",
+        "confidence": 0.968114
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-016",
+      "request_text": "I'm visiting Seattle for museums and restaurants with 4 guests. Keep it under $355 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-aa5dfb09-18e6-4da3-8555-4169202fecb6",
+      "trace_id": "trace-f42b6cbf-bf33-4060-a0f5-adf210055f1c",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 550.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 19,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0109",
+          "P-0069",
+          "P-0189",
+          "P-0049",
+          "P-0094",
+          "P-0024",
+          "P-0174",
+          "P-0169",
+          "P-0179",
+          "P-0099",
+          "P-0064",
+          "P-0154",
+          "P-0019",
+          "P-0144",
+          "P-0034",
+          "P-0029",
+          "P-0164",
+          "P-0074",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0109",
+          "P-0069",
+          "P-0189",
+          "P-0024",
+          "P-0049",
+          "P-0094",
+          "P-0174",
+          "P-0169",
+          "P-0179",
+          "P-0064"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0109",
+          "P-0064",
+          "P-0024",
+          "P-0179",
+          "P-0169",
+          "P-0154",
+          "P-0094",
+          "P-0004",
+          "P-0074",
+          "P-0164",
+          "P-0189",
+          "P-0174",
+          "P-0019",
+          "P-0029"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0109",
+          "P-0064",
+          "P-0024",
+          "P-0179",
+          "P-0169",
+          "P-0154",
+          "P-0094",
+          "P-0004",
+          "P-0074",
+          "P-0164",
+          "P-0189",
+          "P-0174",
+          "P-0019",
+          "P-0029"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.686616
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-017",
+      "request_text": "We're taking a family trip to San Francisco with 2 guests. We need a kitchen and a place under $110 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-f5e18f0f-e8cf-4038-975e-668ec19e60b3",
+      "trace_id": "trace-513ba1bc-6a1a-4fdd-bc9f-3df2a864c4f3",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 131.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 2,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0007",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0007",
+          "P-0102"
+        ],
+        "full_debate_without_auditor": [
+          "P-0102",
+          "P-0007"
+        ],
+        "full_debate_with_auditor": [
+          "P-0102",
+          "P-0007"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0102",
+        "runner_up_property_id": "P-0007",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0102.",
+        "confidence": 0.90873
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-018",
+      "request_text": "I need a quiet work stay in Denver for 2 guest(s), with Wi-Fi and a workspace. My limit is $145 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-cb8a8da6-6f01-4708-9720-9e3e60eef45f",
+      "trace_id": "trace-6f11dd96-5606-42f6-8c9b-c8a34b92c4dc",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 157.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0010",
+          "P-0075",
+          "P-0095",
+          "P-0060",
+          "P-0005"
+        ],
+        "single_agent_matching": [
+          "P-0010",
+          "P-0075",
+          "P-0095",
+          "P-0060",
+          "P-0005"
+        ],
+        "full_debate_without_auditor": [
+          "P-0005",
+          "P-0075",
+          "P-0010",
+          "P-0060",
+          "P-0095"
+        ],
+        "full_debate_with_auditor": [
+          "P-0005",
+          "P-0075",
+          "P-0010",
+          "P-0060",
+          "P-0095"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0005",
+        "runner_up_property_id": "P-0075",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0005.",
+        "confidence": 0.881863
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-019",
+      "request_text": "I'm planning an outdoor weekend near Austin for 3 guests. Please find trail access and parking for less than $180 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-340634cc-6b53-4865-b2fa-a9d9cf1b7689",
+      "trace_id": "trace-f955ea17-1560-4dfe-b2b9-8e04a6cc0a2e",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 146.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 4,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0053",
+          "P-0073",
+          "P-0058",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0053",
+          "P-0073",
+          "P-0058",
+          "P-0003"
+        ],
+        "full_debate_without_auditor": [
+          "P-0053",
+          "P-0003",
+          "P-0058",
+          "P-0073"
+        ],
+        "full_debate_with_auditor": [
+          "P-0053",
+          "P-0003",
+          "P-0058",
+          "P-0073"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0053",
+        "runner_up_property_id": "P-0003",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0053.",
+        "confidence": 0.959739
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-020",
+      "request_text": "I'm on a tight budget in San Jose for 4 guest(s). Find the best-rated stay you can under $215 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-bfc0d06f-999f-4bbd-94fc-f1a71804298e",
+      "trace_id": "trace-1d8de390-0d1e-46ca-b47d-72198e3037a1",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 142.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 4,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0081",
+          "P-0051",
+          "P-0116",
+          "P-0056"
+        ],
+        "single_agent_matching": [
+          "P-0081",
+          "P-0051",
+          "P-0116",
+          "P-0056"
+        ],
+        "full_debate_without_auditor": [
+          "P-0056",
+          "P-0081",
+          "P-0051",
+          "P-0116"
+        ],
+        "full_debate_with_auditor": [
+          "P-0056",
+          "P-0081",
+          "P-0051",
+          "P-0116"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0056",
+        "runner_up_property_id": "P-0081",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0056.",
+        "confidence": 0.922456
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-021",
+      "request_text": "I'm visiting Denver for museums and restaurants with 1 guests. Keep it under $250 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-8ee4db21-e5ca-4cc9-afb9-be2cb90a45ce",
+      "trace_id": "trace-f0310ad0-f3c9-4697-a68c-e0db9cb8c1e0",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 376.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 27,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0010",
+          "P-0200",
+          "P-0030",
+          "P-0160",
+          "P-0110",
+          "P-0080",
+          "P-0045",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0050",
+          "P-0145",
+          "P-0150",
+          "P-0170",
+          "P-0015",
+          "P-0155",
+          "P-0075",
+          "P-0095",
+          "P-0125",
+          "P-0085",
+          "P-0090",
+          "P-0105",
+          "P-0140",
+          "P-0175",
+          "P-0060",
+          "P-0055",
+          "P-0005"
+        ],
+        "single_agent_matching": [
+          "P-0010",
+          "P-0030",
+          "P-0200",
+          "P-0110",
+          "P-0160",
+          "P-0080",
+          "P-0045",
+          "P-0040",
+          "P-0100",
+          "P-0195"
+        ],
+        "full_debate_without_auditor": [
+          "P-0030",
+          "P-0195",
+          "P-0010",
+          "P-0045",
+          "P-0090",
+          "P-0160",
+          "P-0075",
+          "P-0080",
+          "P-0200",
+          "P-0005",
+          "P-0015",
+          "P-0085",
+          "P-0125",
+          "P-0140",
+          "P-0110",
+          "P-0040",
+          "P-0100",
+          "P-0105",
+          "P-0060",
+          "P-0095"
+        ],
+        "full_debate_with_auditor": [
+          "P-0030",
+          "P-0195",
+          "P-0010",
+          "P-0045",
+          "P-0090",
+          "P-0160",
+          "P-0075",
+          "P-0080",
+          "P-0200",
+          "P-0005",
+          "P-0015",
+          "P-0085",
+          "P-0125",
+          "P-0140",
+          "P-0110",
+          "P-0040",
+          "P-0100",
+          "P-0105",
+          "P-0060",
+          "P-0095"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0030",
+        "runner_up_property_id": "P-0195",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0030.",
+        "confidence": 0.68858
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-022",
+      "request_text": "We're taking a family trip to Austin with 3 guests. We need a kitchen and a place under $285 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-021bfc8c-17d8-42c5-bad6-14a0b20c0f89",
+      "trace_id": "trace-57c941c3-96a5-4023-8a5a-ff43fbde1249",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 270.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 13,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0168",
+          "P-0008",
+          "P-0123",
+          "P-0063",
+          "P-0053",
+          "P-0023",
+          "P-0128",
+          "P-0058",
+          "P-0088",
+          "P-0078",
+          "P-0148",
+          "P-0173",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0168",
+          "P-0008",
+          "P-0123",
+          "P-0063",
+          "P-0023",
+          "P-0053",
+          "P-0128",
+          "P-0058",
+          "P-0078",
+          "P-0088"
+        ],
+        "full_debate_without_auditor": [
+          "P-0168",
+          "P-0088",
+          "P-0063",
+          "P-0008",
+          "P-0058",
+          "P-0023",
+          "P-0128",
+          "P-0053",
+          "P-0123",
+          "P-0173",
+          "P-0003",
+          "P-0078",
+          "P-0148"
+        ],
+        "full_debate_with_auditor": [
+          "P-0168",
+          "P-0088",
+          "P-0063",
+          "P-0008",
+          "P-0058",
+          "P-0023",
+          "P-0128",
+          "P-0053",
+          "P-0123",
+          "P-0173",
+          "P-0003",
+          "P-0078",
+          "P-0148"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0168",
+        "runner_up_property_id": "P-0088",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0168.",
+        "confidence": 0.955453
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-023",
+      "request_text": "I need a quiet work stay in San Jose for 3 guest(s), with Wi-Fi and a workspace. My limit is $320 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-17efe8b7-c17c-4956-aaa8-2fdf0f4951d7",
+      "trace_id": "trace-04959d6e-33a3-4e40-bd06-b0f1818dee4a",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 171.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 6,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0081",
+          "P-0161",
+          "P-0051",
+          "P-0041",
+          "P-0056",
+          "P-0196"
+        ],
+        "single_agent_matching": [
+          "P-0081",
+          "P-0161",
+          "P-0051",
+          "P-0041",
+          "P-0056",
+          "P-0196"
+        ],
+        "full_debate_without_auditor": [
+          "P-0161",
+          "P-0081",
+          "P-0056",
+          "P-0041",
+          "P-0196",
+          "P-0051"
+        ],
+        "full_debate_with_auditor": [
+          "P-0161",
+          "P-0081",
+          "P-0056",
+          "P-0041",
+          "P-0196",
+          "P-0051"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0161",
+        "runner_up_property_id": "P-0081",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0161.",
+        "confidence": 0.914123
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-024",
+      "request_text": "I'm planning an outdoor weekend near Seattle for 4 guests. Please find trail access and parking for less than $355 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-ee2b09d3-6faa-494e-a57a-9bd15ab6a13d",
+      "trace_id": "trace-2c848421-1726-4d54-80a2-877002361a3a",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 291.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 13,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0094",
+          "P-0174",
+          "P-0064",
+          "P-0154",
+          "P-0019",
+          "P-0144",
+          "P-0034",
+          "P-0029",
+          "P-0164",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0094",
+          "P-0174",
+          "P-0064",
+          "P-0154",
+          "P-0019",
+          "P-0034",
+          "P-0144"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0109",
+          "P-0064",
+          "P-0154",
+          "P-0019",
+          "P-0034",
+          "P-0094",
+          "P-0004",
+          "P-0029",
+          "P-0164",
+          "P-0174",
+          "P-0144"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0109",
+          "P-0064",
+          "P-0154",
+          "P-0019",
+          "P-0034",
+          "P-0094",
+          "P-0004",
+          "P-0029",
+          "P-0164",
+          "P-0174",
+          "P-0144"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.915488
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-025",
+      "request_text": "I'm on a tight budget in San Francisco for 1 guest(s). Find the best-rated stay you can under $110 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-80ec364d-1ea1-4b8a-bae6-a54032315262",
+      "trace_id": "trace-e68bf870-377b-422e-9532-fd4e94242b15",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 158.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 4,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0017",
+          "P-0007",
+          "P-0002",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0007",
+          "P-0017",
+          "P-0002",
+          "P-0102"
+        ],
+        "full_debate_without_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0007",
+          "P-0002"
+        ],
+        "full_debate_with_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0007",
+          "P-0002"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0017",
+        "runner_up_property_id": "P-0102",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0017.",
+        "confidence": 0.693102
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-026",
+      "request_text": "I'm visiting San Jose for museums and restaurants with 2 guests. Keep it under $145 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-10338ad8-b4ba-4326-8e0e-2effb6098ca0",
+      "trace_id": "trace-c02fb739-91bc-4922-ac59-a89143553583",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 187.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0176",
+          "P-0081",
+          "P-0116",
+          "P-0056",
+          "P-0101"
+        ],
+        "single_agent_matching": [
+          "P-0081",
+          "P-0176",
+          "P-0116",
+          "P-0056",
+          "P-0101"
+        ],
+        "full_debate_without_auditor": [
+          "P-0056",
+          "P-0101",
+          "P-0081",
+          "P-0176",
+          "P-0116"
+        ],
+        "full_debate_with_auditor": [
+          "P-0056",
+          "P-0101",
+          "P-0081",
+          "P-0176",
+          "P-0116"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0056",
+        "runner_up_property_id": "P-0101",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0056.",
+        "confidence": 0.671438
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-027",
+      "request_text": "We're taking a family trip to Seattle with 4 guests. We need a kitchen and a place under $180 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-1939b634-828a-4358-ae1c-42f5067ef35e",
+      "trace_id": "trace-6db56042-ca77-4f24-a7be-efc6b2692c02",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 321.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 9,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0094",
+          "P-0169",
+          "P-0019",
+          "P-0144",
+          "P-0029",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0094",
+          "P-0169",
+          "P-0019",
+          "P-0144",
+          "P-0029",
+          "P-0004"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0019",
+          "P-0094",
+          "P-0029",
+          "P-0144"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0019",
+          "P-0094",
+          "P-0029",
+          "P-0144"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.915488
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-028",
+      "request_text": "I need a quiet work stay in San Francisco for 4 guest(s), with Wi-Fi and a workspace. My limit is $215 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-a66c82d6-d960-4582-b4ae-524903e65eb1",
+      "trace_id": "trace-1903bb1a-1a98-45c2-b050-68281db92077",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 229.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 4,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0017",
+          "P-0192",
+          "P-0067",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0017",
+          "P-0192",
+          "P-0067",
+          "P-0102"
+        ],
+        "full_debate_without_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0067",
+          "P-0192"
+        ],
+        "full_debate_with_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0067",
+          "P-0192"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0017",
+        "runner_up_property_id": "P-0102",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0017.",
+        "confidence": 0.924137
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-029",
+      "request_text": "I'm planning an outdoor weekend near Denver for 1 guests. Please find trail access and parking for less than $250 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-4e6eece6-e8b1-471a-b354-04a842b4a4f4",
+      "trace_id": "trace-8e05f83d-0f96-4c72-9e55-8150b84e7000",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 666.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 14,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0010",
+          "P-0200",
+          "P-0160",
+          "P-0110",
+          "P-0045",
+          "P-0100",
+          "P-0050",
+          "P-0150",
+          "P-0015",
+          "P-0075",
+          "P-0090",
+          "P-0105",
+          "P-0175",
+          "P-0060"
+        ],
+        "single_agent_matching": [
+          "P-0010",
+          "P-0200",
+          "P-0110",
+          "P-0160",
+          "P-0045",
+          "P-0100",
+          "P-0050",
+          "P-0150",
+          "P-0015",
+          "P-0075"
+        ],
+        "full_debate_without_auditor": [
+          "P-0075",
+          "P-0045",
+          "P-0015",
+          "P-0160",
+          "P-0010",
+          "P-0200",
+          "P-0050",
+          "P-0105",
+          "P-0110",
+          "P-0090",
+          "P-0100",
+          "P-0150",
+          "P-0060"
+        ],
+        "full_debate_with_auditor": [
+          "P-0075",
+          "P-0045",
+          "P-0015",
+          "P-0160",
+          "P-0010",
+          "P-0200",
+          "P-0050",
+          "P-0105",
+          "P-0110",
+          "P-0090",
+          "P-0100",
+          "P-0150",
+          "P-0060"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0075",
+        "runner_up_property_id": "P-0045",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0075.",
+        "confidence": 0.935797
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-030",
+      "request_text": "I'm on a tight budget in Austin for 2 guest(s). Find the best-rated stay you can under $285 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-d0b402f4-fcd1-48f8-9efe-f84dff197881",
+      "trace_id": "trace-0b0ab32a-5016-4064-abc6-8f13c55e43c4",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 711.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 21,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0168",
+          "P-0008",
+          "P-0108",
+          "P-0123",
+          "P-0063",
+          "P-0053",
+          "P-0118",
+          "P-0023",
+          "P-0158",
+          "P-0033",
+          "P-0073",
+          "P-0138",
+          "P-0133",
+          "P-0128",
+          "P-0058",
+          "P-0088",
+          "P-0078",
+          "P-0148",
+          "P-0173",
+          "P-0103",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0168",
+          "P-0008",
+          "P-0108",
+          "P-0123",
+          "P-0063",
+          "P-0023",
+          "P-0053",
+          "P-0118",
+          "P-0033",
+          "P-0158"
+        ],
+        "full_debate_without_auditor": [
+          "P-0168",
+          "P-0118",
+          "P-0033",
+          "P-0108",
+          "P-0063",
+          "P-0053",
+          "P-0023",
+          "P-0138",
+          "P-0088",
+          "P-0003",
+          "P-0128",
+          "P-0173",
+          "P-0008",
+          "P-0123",
+          "P-0158",
+          "P-0103",
+          "P-0133"
+        ],
+        "full_debate_with_auditor": [
+          "P-0168",
+          "P-0118",
+          "P-0033",
+          "P-0108",
+          "P-0063",
+          "P-0053",
+          "P-0023",
+          "P-0138",
+          "P-0088",
+          "P-0003",
+          "P-0128",
+          "P-0173",
+          "P-0008",
+          "P-0123",
+          "P-0158",
+          "P-0103",
+          "P-0133"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0168",
+        "runner_up_property_id": "P-0118",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0168.",
+        "confidence": 0.680675
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-031",
+      "request_text": "I'm visiting San Francisco for museums and restaurants with 3 guests. Keep it under $320 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-3c9d012c-09e7-4278-b51b-9a734a6872c9",
+      "trace_id": "trace-f5e86164-4473-402b-a937-2d696aadc072",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 719.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 14,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0017",
+          "P-0007",
+          "P-0127",
+          "P-0107",
+          "P-0027",
+          "P-0192",
+          "P-0167",
+          "P-0197",
+          "P-0067",
+          "P-0072",
+          "P-0182",
+          "P-0172",
+          "P-0012",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0007",
+          "P-0017",
+          "P-0107",
+          "P-0127",
+          "P-0027",
+          "P-0192",
+          "P-0167",
+          "P-0197",
+          "P-0067",
+          "P-0072"
+        ],
+        "full_debate_without_auditor": [
+          "P-0017",
+          "P-0167",
+          "P-0197",
+          "P-0107",
+          "P-0027",
+          "P-0007",
+          "P-0072",
+          "P-0127",
+          "P-0067",
+          "P-0102",
+          "P-0192",
+          "P-0182",
+          "P-0012",
+          "P-0172"
+        ],
+        "full_debate_with_auditor": [
+          "P-0017",
+          "P-0167",
+          "P-0197",
+          "P-0107",
+          "P-0027",
+          "P-0007",
+          "P-0072",
+          "P-0127",
+          "P-0067",
+          "P-0102",
+          "P-0192",
+          "P-0182",
+          "P-0012",
+          "P-0172"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0017",
+        "runner_up_property_id": "P-0167",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0017.",
+        "confidence": 0.924137
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-032",
+      "request_text": "We're taking a family trip to Denver with 5 guests. We need a kitchen and a place under $355 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-a97da887-13a0-4afd-8a18-63ee4629501b",
+      "trace_id": "trace-51baf25a-cc0b-4ecb-a965-b943a341cc30",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 518.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 8,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0080",
+          "P-0040",
+          "P-0195",
+          "P-0135",
+          "P-0015",
+          "P-0095",
+          "P-0140",
+          "P-0055"
+        ],
+        "single_agent_matching": [
+          "P-0080",
+          "P-0040",
+          "P-0195",
+          "P-0135",
+          "P-0015",
+          "P-0095",
+          "P-0140",
+          "P-0055"
+        ],
+        "full_debate_without_auditor": [
+          "P-0080",
+          "P-0195",
+          "P-0015",
+          "P-0140",
+          "P-0095",
+          "P-0055",
+          "P-0040",
+          "P-0135"
+        ],
+        "full_debate_with_auditor": [
+          "P-0080",
+          "P-0195",
+          "P-0015",
+          "P-0140",
+          "P-0095",
+          "P-0055",
+          "P-0040",
+          "P-0135"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0080",
+        "runner_up_property_id": "P-0195",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0080.",
+        "confidence": 0.700186
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-033",
+      "request_text": "I need a quiet work stay in Austin for 1 guest(s), with Wi-Fi and a workspace. My limit is $110 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-eb34c96b-739a-451c-92ac-434698eaaca7",
+      "trace_id": "trace-0aea3fdb-b412-48d4-83c3-dee7cc666148",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 548.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 2,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0138",
+          "P-0103"
+        ],
+        "single_agent_matching": [
+          "P-0138",
+          "P-0103"
+        ],
+        "full_debate_without_auditor": [
+          "P-0138",
+          "P-0103"
+        ],
+        "full_debate_with_auditor": [
+          "P-0138",
+          "P-0103"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0138",
+        "runner_up_property_id": "P-0103",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0138.",
+        "confidence": 0.907407
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-034",
+      "request_text": "I'm planning an outdoor weekend near San Jose for 2 guests. Please find trail access and parking for less than $145 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-78626bd2-c143-4e3b-a49c-a74f456e2933",
+      "trace_id": "trace-ca4b85e2-da7c-45d9-8df0-4cefe7240a78",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 293.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 1,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0101"
+        ],
+        "single_agent_matching": [
+          "P-0101"
+        ],
+        "full_debate_without_auditor": [
+          "P-0101"
+        ],
+        "full_debate_with_auditor": [
+          "P-0101"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0101",
+        "runner_up_property_id": null,
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0101.",
+        "confidence": 0.815758
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-035",
+      "request_text": "I'm on a tight budget in Seattle for 3 guest(s). Find the best-rated stay you can under $180 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-76057491-3668-425e-b6cf-cd81cb90d04a",
+      "trace_id": "trace-058d6bbb-0a99-413f-92a9-039486d5b6f1",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 781.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 9,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0094",
+          "P-0169",
+          "P-0019",
+          "P-0144",
+          "P-0029",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0109",
+          "P-0069",
+          "P-0049",
+          "P-0094",
+          "P-0169",
+          "P-0019",
+          "P-0144",
+          "P-0029",
+          "P-0004"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0019",
+          "P-0094",
+          "P-0029",
+          "P-0144"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0109",
+          "P-0169",
+          "P-0019",
+          "P-0094",
+          "P-0029",
+          "P-0144"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.686616
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-036",
+      "request_text": "I'm visiting Austin for museums and restaurants with 4 guests. Keep it under $215 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-3bb89dc0-6c1a-4e21-bbc2-d7bdc833471e",
+      "trace_id": "trace-b62d9dca-2761-4484-91bb-4b68a5cbf6a6",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 649.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 6,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0008",
+          "P-0053",
+          "P-0118",
+          "P-0023",
+          "P-0058",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0008",
+          "P-0023",
+          "P-0053",
+          "P-0118",
+          "P-0058",
+          "P-0003"
+        ],
+        "full_debate_without_auditor": [
+          "P-0118",
+          "P-0053",
+          "P-0003",
+          "P-0008",
+          "P-0058",
+          "P-0023"
+        ],
+        "full_debate_with_auditor": [
+          "P-0118",
+          "P-0053",
+          "P-0003",
+          "P-0008",
+          "P-0058",
+          "P-0023"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0118",
+        "runner_up_property_id": "P-0053",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0118.",
+        "confidence": 0.955572
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-037",
+      "request_text": "We're taking a family trip to San Jose with 2 guests. We need a kitchen and a place under $250 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-975d3854-b249-4a9f-a4f0-0797ae3c558b",
+      "trace_id": "trace-cd29c87e-d6ab-4d44-be3b-61a63f2448cd",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 479.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 6,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0081",
+          "P-0151",
+          "P-0051",
+          "P-0116",
+          "P-0096",
+          "P-0146"
+        ],
+        "single_agent_matching": [
+          "P-0081",
+          "P-0151",
+          "P-0051",
+          "P-0116",
+          "P-0096",
+          "P-0146"
+        ],
+        "full_debate_without_auditor": [
+          "P-0081",
+          "P-0096",
+          "P-0116",
+          "P-0051",
+          "P-0146",
+          "P-0151"
+        ],
+        "full_debate_with_auditor": [
+          "P-0081",
+          "P-0096",
+          "P-0116",
+          "P-0051",
+          "P-0146",
+          "P-0151"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0081",
+        "runner_up_property_id": "P-0096",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0081.",
+        "confidence": 0.967242
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-038",
+      "request_text": "I need a quiet work stay in Seattle for 2 guest(s), with Wi-Fi and a workspace. My limit is $285 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-18349dda-05c2-43e7-b2c6-25b64457309d",
+      "trace_id": "trace-009039d9-1dd8-405f-989d-2811b22136bf",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 512.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 8,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0199",
+          "P-0149",
+          "P-0064",
+          "P-0019",
+          "P-0034",
+          "P-0029",
+          "P-0079",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0199",
+          "P-0149",
+          "P-0064",
+          "P-0019",
+          "P-0034",
+          "P-0029",
+          "P-0079",
+          "P-0004"
+        ],
+        "full_debate_without_auditor": [
+          "P-0064",
+          "P-0149",
+          "P-0004",
+          "P-0029",
+          "P-0034",
+          "P-0079",
+          "P-0019",
+          "P-0199"
+        ],
+        "full_debate_with_auditor": [
+          "P-0064",
+          "P-0149",
+          "P-0004",
+          "P-0029",
+          "P-0034",
+          "P-0079",
+          "P-0019",
+          "P-0199"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0064",
+        "runner_up_property_id": "P-0149",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0064.",
+        "confidence": 0.610769
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-039",
+      "request_text": "I'm planning an outdoor weekend near San Francisco for 3 guests. Please find trail access and parking for less than $320 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-4610227d-580b-4c39-b2c9-08075c6f145e",
+      "trace_id": "trace-c6d94b85-e0f5-4bdc-8ea3-32425b7af48e",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 466.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0107",
+          "P-0027",
+          "P-0167",
+          "P-0067",
+          "P-0172"
+        ],
+        "single_agent_matching": [
+          "P-0107",
+          "P-0027",
+          "P-0167",
+          "P-0067",
+          "P-0172"
+        ],
+        "full_debate_without_auditor": [
+          "P-0107",
+          "P-0167",
+          "P-0027",
+          "P-0172",
+          "P-0067"
+        ],
+        "full_debate_with_auditor": [
+          "P-0107",
+          "P-0167",
+          "P-0027",
+          "P-0172",
+          "P-0067"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0107",
+        "runner_up_property_id": "P-0167",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0107.",
+        "confidence": 0.708908
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-040",
+      "request_text": "I'm on a tight budget in Denver for 4 guest(s). Find the best-rated stay you can under $355 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-d8fe32c0-4672-4210-815e-e50ac1bf4109",
+      "trace_id": "trace-03878bad-ff70-407d-89ed-4cde3031f154",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 835.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 18,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0135",
+          "P-0190",
+          "P-0015",
+          "P-0075",
+          "P-0095",
+          "P-0090",
+          "P-0140",
+          "P-0175",
+          "P-0060",
+          "P-0055"
+        ],
+        "single_agent_matching": [
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0135",
+          "P-0190"
+        ],
+        "full_debate_without_auditor": [
+          "P-0045",
+          "P-0195",
+          "P-0080",
+          "P-0145",
+          "P-0090",
+          "P-0190",
+          "P-0075",
+          "P-0200",
+          "P-0015",
+          "P-0140",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0135",
+          "P-0055",
+          "P-0060",
+          "P-0095"
+        ],
+        "full_debate_with_auditor": [
+          "P-0045",
+          "P-0195",
+          "P-0080",
+          "P-0145",
+          "P-0090",
+          "P-0190",
+          "P-0075",
+          "P-0200",
+          "P-0015",
+          "P-0140",
+          "P-0185",
+          "P-0040",
+          "P-0100",
+          "P-0135",
+          "P-0055",
+          "P-0060",
+          "P-0095"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0045",
+        "runner_up_property_id": "P-0195",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0045.",
+        "confidence": 0.726085
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-041",
+      "request_text": "I'm visiting Seattle for museums and restaurants with 1 guests. Keep it under $110 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-0dd6544b-3b30-465b-8e23-5ec2bc323a7e",
+      "trace_id": "trace-83a792ab-d705-4dbc-bfee-730e8070b905",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 359.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 7,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0069",
+          "P-0059",
+          "P-0049",
+          "P-0169",
+          "P-0019",
+          "P-0004",
+          "P-0104"
+        ],
+        "single_agent_matching": [
+          "P-0069",
+          "P-0059",
+          "P-0049",
+          "P-0169",
+          "P-0019",
+          "P-0004",
+          "P-0104"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0169",
+          "P-0104",
+          "P-0019",
+          "P-0059"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0169",
+          "P-0104",
+          "P-0019",
+          "P-0059"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.685366
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-042",
+      "request_text": "We're taking a family trip to San Francisco with 3 guests. We need a kitchen and a place under $145 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-2a0c5145-0842-45a2-8991-89e536d7c6b5",
+      "trace_id": "trace-1d66452e-fb86-4c6d-855f-d5f04904c077",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 217.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 6,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0007",
+          "P-0127",
+          "P-0067",
+          "P-0182",
+          "P-0012",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0007",
+          "P-0127",
+          "P-0067",
+          "P-0182",
+          "P-0012",
+          "P-0102"
+        ],
+        "full_debate_without_auditor": [
+          "P-0102",
+          "P-0007",
+          "P-0182",
+          "P-0012",
+          "P-0127",
+          "P-0067"
+        ],
+        "full_debate_with_auditor": [
+          "P-0102",
+          "P-0007",
+          "P-0182",
+          "P-0012",
+          "P-0127",
+          "P-0067"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0102",
+        "runner_up_property_id": "P-0007",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0102.",
+        "confidence": 0.90873
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-043",
+      "request_text": "I need a quiet work stay in Denver for 3 guest(s), with Wi-Fi and a workspace. My limit is $180 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-1103dd42-7e2c-45cf-a97f-11c16e058748",
+      "trace_id": "trace-580b7293-1699-42f4-9554-944e355c3c3a",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 153.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 3,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0075",
+          "P-0095",
+          "P-0060"
+        ],
+        "single_agent_matching": [
+          "P-0075",
+          "P-0095",
+          "P-0060"
+        ],
+        "full_debate_without_auditor": [
+          "P-0075",
+          "P-0060",
+          "P-0095"
+        ],
+        "full_debate_with_auditor": [
+          "P-0075",
+          "P-0060",
+          "P-0095"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0075",
+        "runner_up_property_id": "P-0060",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0075.",
+        "confidence": 0.831646
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-044",
+      "request_text": "I'm planning an outdoor weekend near Austin for 4 guests. Please find trail access and parking for less than $215 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-34c2334c-1350-4255-8b2f-372c5f5204df",
+      "trace_id": "trace-afb9743c-4fb7-4787-9ac9-f8cd6e754cd4",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 224.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0053",
+          "P-0118",
+          "P-0023",
+          "P-0058",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0023",
+          "P-0053",
+          "P-0118",
+          "P-0058",
+          "P-0003"
+        ],
+        "full_debate_without_auditor": [
+          "P-0118",
+          "P-0053",
+          "P-0003",
+          "P-0058",
+          "P-0023"
+        ],
+        "full_debate_with_auditor": [
+          "P-0118",
+          "P-0053",
+          "P-0003",
+          "P-0058",
+          "P-0023"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0118",
+        "runner_up_property_id": "P-0053",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0118.",
+        "confidence": 0.945453
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-045",
+      "request_text": "I'm on a tight budget in San Jose for 1 guest(s). Find the best-rated stay you can under $250 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-62cb4a4e-b501-4870-b7f6-46ca873a6968",
+      "trace_id": "trace-59ac11f3-8346-40da-a975-af52d885a5fd",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 526.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 17,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0006",
+          "P-0106",
+          "P-0176",
+          "P-0081",
+          "P-0151",
+          "P-0086",
+          "P-0051",
+          "P-0046",
+          "P-0136",
+          "P-0116",
+          "P-0056",
+          "P-0016",
+          "P-0096",
+          "P-0146",
+          "P-0036",
+          "P-0001",
+          "P-0101"
+        ],
+        "single_agent_matching": [
+          "P-0006",
+          "P-0106",
+          "P-0081",
+          "P-0176",
+          "P-0086",
+          "P-0151",
+          "P-0046",
+          "P-0051",
+          "P-0136",
+          "P-0116"
+        ],
+        "full_debate_without_auditor": [
+          "P-0081",
+          "P-0086",
+          "P-0006",
+          "P-0046",
+          "P-0136",
+          "P-0051",
+          "P-0176",
+          "P-0116",
+          "P-0016",
+          "P-0096",
+          "P-0056",
+          "P-0106",
+          "P-0151",
+          "P-0146",
+          "P-0036",
+          "P-0001",
+          "P-0101"
+        ],
+        "full_debate_with_auditor": [
+          "P-0081",
+          "P-0086",
+          "P-0006",
+          "P-0046",
+          "P-0136",
+          "P-0051",
+          "P-0176",
+          "P-0116",
+          "P-0016",
+          "P-0096",
+          "P-0056",
+          "P-0106",
+          "P-0151",
+          "P-0146",
+          "P-0036",
+          "P-0001",
+          "P-0101"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0081",
+        "runner_up_property_id": "P-0086",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0081.",
+        "confidence": 0.662579
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-046",
+      "request_text": "I'm visiting Denver for museums and restaurants with 2 guests. Keep it under $285 a night and prefer somewhere near Downtown. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-cd39db62-d828-41a4-9ce9-93cc139d6c0a",
+      "trace_id": "trace-ccd82308-c889-47b2-be1a-aa3636b3c3a6",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 664.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 25,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0010",
+          "P-0200",
+          "P-0030",
+          "P-0110",
+          "P-0080",
+          "P-0045",
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0065",
+          "P-0145",
+          "P-0170",
+          "P-0015",
+          "P-0075",
+          "P-0095",
+          "P-0115",
+          "P-0125",
+          "P-0085",
+          "P-0090",
+          "P-0105",
+          "P-0140",
+          "P-0175",
+          "P-0060",
+          "P-0055",
+          "P-0005"
+        ],
+        "single_agent_matching": [
+          "P-0010",
+          "P-0030",
+          "P-0200",
+          "P-0110",
+          "P-0080",
+          "P-0045",
+          "P-0040",
+          "P-0100",
+          "P-0065",
+          "P-0195"
+        ],
+        "full_debate_without_auditor": [
+          "P-0030",
+          "P-0195",
+          "P-0045",
+          "P-0090",
+          "P-0075",
+          "P-0080",
+          "P-0200",
+          "P-0005",
+          "P-0015",
+          "P-0085",
+          "P-0115",
+          "P-0125",
+          "P-0140",
+          "P-0010",
+          "P-0110",
+          "P-0040",
+          "P-0100",
+          "P-0065",
+          "P-0105",
+          "P-0060",
+          "P-0095"
+        ],
+        "full_debate_with_auditor": [
+          "P-0030",
+          "P-0195",
+          "P-0045",
+          "P-0090",
+          "P-0075",
+          "P-0080",
+          "P-0200",
+          "P-0005",
+          "P-0015",
+          "P-0085",
+          "P-0115",
+          "P-0125",
+          "P-0140",
+          "P-0010",
+          "P-0110",
+          "P-0040",
+          "P-0100",
+          "P-0065",
+          "P-0105",
+          "P-0060",
+          "P-0095"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0030",
+        "runner_up_property_id": "P-0195",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0030.",
+        "confidence": 0.68858
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-047",
+      "request_text": "We're taking a family trip to Austin with 4 guests. We need a kitchen and a place under $320 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-309ec6fa-250f-457b-9f39-15b424a789b9",
+      "trace_id": "trace-a06c223a-e609-45a7-ba26-30f3f19dcfc6",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 489.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 13,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0168",
+          "P-0008",
+          "P-0093",
+          "P-0123",
+          "P-0063",
+          "P-0053",
+          "P-0023",
+          "P-0143",
+          "P-0128",
+          "P-0058",
+          "P-0078",
+          "P-0173",
+          "P-0003"
+        ],
+        "single_agent_matching": [
+          "P-0168",
+          "P-0008",
+          "P-0093",
+          "P-0123",
+          "P-0063",
+          "P-0023",
+          "P-0053",
+          "P-0143",
+          "P-0128",
+          "P-0058"
+        ],
+        "full_debate_without_auditor": [
+          "P-0168",
+          "P-0093",
+          "P-0143",
+          "P-0063",
+          "P-0008",
+          "P-0058",
+          "P-0023",
+          "P-0128",
+          "P-0053",
+          "P-0123",
+          "P-0003",
+          "P-0173"
+        ],
+        "full_debate_with_auditor": [
+          "P-0168",
+          "P-0093",
+          "P-0143",
+          "P-0063",
+          "P-0008",
+          "P-0058",
+          "P-0023",
+          "P-0128",
+          "P-0053",
+          "P-0123",
+          "P-0003",
+          "P-0173"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0168",
+        "runner_up_property_id": "P-0093",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0168.",
+        "confidence": 0.955453
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-048",
+      "request_text": "I need a quiet work stay in San Jose for 4 guest(s), with Wi-Fi and a workspace. My limit is $355 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-12a9596f-8acc-426f-845e-f29e2030abf9",
+      "trace_id": "trace-7cb0ff57-693f-4a10-886d-8cc2dcbe7c05",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 364.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 6,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0081",
+          "P-0051",
+          "P-0041",
+          "P-0056",
+          "P-0131",
+          "P-0196"
+        ],
+        "single_agent_matching": [
+          "P-0081",
+          "P-0051",
+          "P-0041",
+          "P-0056",
+          "P-0131",
+          "P-0196"
+        ],
+        "full_debate_without_auditor": [
+          "P-0081",
+          "P-0056",
+          "P-0041",
+          "P-0196",
+          "P-0051",
+          "P-0131"
+        ],
+        "full_debate_with_auditor": [
+          "P-0081",
+          "P-0056",
+          "P-0041",
+          "P-0196",
+          "P-0051",
+          "P-0131"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0081",
+        "runner_up_property_id": "P-0056",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0081.",
+        "confidence": 0.695592
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-049",
+      "request_text": "I'm planning an outdoor weekend near Seattle for 1 guests. Please find trail access and parking for less than $110 a night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-fa84c745-2dc1-4be2-84fe-f03187146297",
+      "trace_id": "trace-7927c1c2-2f98-4bcc-aaa2-0770f97ff143",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 249.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 5,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0069",
+          "P-0059",
+          "P-0049",
+          "P-0019",
+          "P-0004"
+        ],
+        "single_agent_matching": [
+          "P-0069",
+          "P-0059",
+          "P-0049",
+          "P-0019",
+          "P-0004"
+        ],
+        "full_debate_without_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0019",
+          "P-0059"
+        ],
+        "full_debate_with_auditor": [
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0019",
+          "P-0059"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0069",
+        "runner_up_property_id": "P-0049",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0069.",
+        "confidence": 0.913822
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "request_id": "R-050",
+      "request_text": "I'm on a tight budget in San Francisco for 2 guest(s). Find the best-rated stay you can under $145 per night. The stay is from 2027-03-10 to 2027-03-13.",
+      "task_id": "task-44576f8b-80c3-4e64-8282-ae6a78c4dc34",
+      "trace_id": "trace-24b84727-69d3-49e2-837d-ac1c6b2c9408",
+      "state": "AWAITING_APPROVAL",
+      "latency_ms": 1127.0,
+      "parser": {
+        "method": "rules",
+        "model": "deterministic-rules",
+        "version": "1"
+      },
+      "pool_size": 10,
+      "rankings": {
+        "filter_count_baseline": [
+          "P-0017",
+          "P-0007",
+          "P-0127",
+          "P-0037",
+          "P-0067",
+          "P-0187",
+          "P-0182",
+          "P-0012",
+          "P-0002",
+          "P-0102"
+        ],
+        "single_agent_matching": [
+          "P-0007",
+          "P-0017",
+          "P-0127",
+          "P-0037",
+          "P-0067",
+          "P-0187",
+          "P-0182",
+          "P-0012",
+          "P-0002",
+          "P-0102"
+        ],
+        "full_debate_without_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0007",
+          "P-0182",
+          "P-0037",
+          "P-0012",
+          "P-0127",
+          "P-0067",
+          "P-0187",
+          "P-0002"
+        ],
+        "full_debate_with_auditor": [
+          "P-0017",
+          "P-0102",
+          "P-0007",
+          "P-0182",
+          "P-0037",
+          "P-0012",
+          "P-0127",
+          "P-0067",
+          "P-0187",
+          "P-0002"
+        ]
+      },
+      "replay_matches_stored": true,
+      "auditor_changed_recommendation": false,
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0017",
+        "runner_up_property_id": "P-0102",
+        "missing_agents": [],
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0017.",
+        "confidence": 0.924137
+      },
+      "opinions": {
+        "matcher": {
+          "agent_version": "matcher-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "risk": {
+          "agent_version": "risk-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        },
+        "value": {
+          "agent_version": "value-v1",
+          "reflection": {
+            "cycles": 0,
+            "action": "KEEP",
+            "reason": null
+          }
+        }
+      }
+    }
+  ]
+}

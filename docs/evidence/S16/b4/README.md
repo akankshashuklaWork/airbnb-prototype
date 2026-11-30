@@ -43,3 +43,7 @@ value-v2 is not promoted. The guide asks to promote only if the change helps, an
 When the labels and the adjudication are committed: repeat both runs (a run has to start after the adjudication), score each with `python -m evaluation.runner --runs-dir FOLDER --output-dir RESULTS`, which also scores the filter-count baseline, add value-v2 to `agent_versions` as a CANDIDATE with the three results as its `evaluation`, and promote it through `POST /ai/versions/value-v2/promote` only if it beats value-v1; `previous_version_id` then keeps value-v1 for rollback.
 
 Tests: `tests/test_version_evaluation.py`, 7 tests. Each of these deliberate breaks made one fail: the file's version given to every agent, a file whose weights do not add up to 1 accepted, and every unrequested factor counted as `amenity_extras`.
+
+## Precision, recall and rank
+
+Scored against a provisional, rule-based adjudication in `docs/evidence/S16/benchmark-provisional/`: value-v2 leaves precision (0.288) and recall (0.657) unchanged and improves the mean rank of the top choice from 12.40 to 12.32; both stay below the filter-count baseline (0.306, 0.707, 11.90). value-v2 is not promoted; the reasons are there.

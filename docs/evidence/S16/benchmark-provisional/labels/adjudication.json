@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "dataset_id": "us37-v1-274f1fca8c60f3d4",
+  "adjudicator_id": "provisional-rule-not-a-human-adjudication",
+  "adjudicated_at": "2026-11-30T10:48:32Z",
+  "method": "Provisional, made by a fixed rule from reviewer_a.json and reviewer_b.json, not by a person. Relevant set: the properties in both reviewers' top 10; if none, each reviewer's top choice. Top choice: the shared first choice when both agree, otherwise the relevant property with the lowest sum of ranks across both reviewers (a property a reviewer did not list counts as rank 11), ties to the smaller id. To be replaced by D1's adjudication.",
+  "requests": {
+    "R-001": {
+      "relevant_property_ids": [
+        "P-0176",
+        "P-0001",
+        "P-0101",
+        "P-0081"
+      ],
+      "top_choice_property_id": "P-0176",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0176: both reviewers ranked it first."
+    },
+    "R-002": {
+      "relevant_property_ids": [
+        "P-0069",
+        "P-0109",
+        "P-0169",
+        "P-0004",
+        "P-0029"
+      ],
+      "top_choice_property_id": "P-0109",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0109: lowest rank sum (2 in A, 2 in B)."
+    },
+    "R-003": {
+      "relevant_property_ids": [
+        "P-0017",
+        "P-0067",
+        "P-0102",
+        "P-0007",
+        "P-0012",
+        "P-0002"
+      ],
+      "top_choice_property_id": "P-0017",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0017: both reviewers ranked it first."
+    },
+    "R-004": {
+      "relevant_property_ids": [
+        "P-0100",
+        "P-0045",
+        "P-0145",
+        "P-0015",
+        "P-0090"
+      ],
+      "top_choice_property_id": "P-0015",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0015: lowest rank sum (6 in A, 1 in B)."
+    },
+    "R-005": {
+      "relevant_property_ids": [
+        "P-0008",
+        "P-0083",
+        "P-0123",
+        "P-0063",
+        "P-0118"
+      ],
+      "top_choice_property_id": "P-0008",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0008: lowest rank sum (3 in A, 1 in B)."
+    },
+    "R-006": {
+      "relevant_property_ids": [
+        "P-0197",
+        "P-0002",
+        "P-0102",
+        "P-0127",
+        "P-0037"
+      ],
+      "top_choice_property_id": "P-0002",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0002: lowest rank sum (2 in A, 3 in B)."
+    },
+    "R-007": {
+      "relevant_property_ids": [
+        "P-0080",
+        "P-0045",
+        "P-0100",
+        "P-0185",
+        "P-0195",
+        "P-0095"
+      ],
+      "top_choice_property_id": "P-0080",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0080: lowest rank sum (2 in A, 1 in B)."
+    },
+    "R-008": {
+      "relevant_property_ids": [
+        "P-0168",
+        "P-0128",
+        "P-0058"
+      ],
+      "top_choice_property_id": "P-0058",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0058: lowest rank sum (8 in A, 1 in B)."
+    },
+    "R-009": {
+      "relevant_property_ids": [
+        "P-0016",
+        "P-0056"
+      ],
+      "top_choice_property_id": "P-0016",
+      "note": "Provisional rule. 0 of 10 properties shared by both reviewers; none shared, so each reviewer's top choice is kept. Top choice P-0016: lowest rank sum (1 in A, 11 in B)."
+    },
+    "R-010": {
+      "relevant_property_ids": [
+        "P-0109",
+        "P-0069",
+        "P-0019",
+        "P-0004"
+      ],
+      "top_choice_property_id": "P-0069",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0069: lowest rank sum (2 in A, 5 in B)."
+    },
+    "R-011": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0073",
+        "P-0058",
+        "P-0088",
+        "P-0118"
+      ],
+      "top_choice_property_id": "P-0053",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0053: lowest rank sum (2 in A, 3 in B)."
+    },
+    "R-012": {
+      "relevant_property_ids": [
+        "P-0051",
+        "P-0131",
+        "P-0171"
+      ],
+      "top_choice_property_id": "P-0051",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0051: lowest rank sum (1 in A, 4 in B)."
+    },
+    "R-013": {
+      "relevant_property_ids": [
+        "P-0019",
+        "P-0079"
+      ],
+      "top_choice_property_id": "P-0019",
+      "note": "Provisional rule. 2 of 10 properties shared by both reviewers. Top choice P-0019: lowest rank sum (6 in A, 1 in B)."
+    },
+    "R-014": {
+      "relevant_property_ids": [
+        "P-0092",
+        "P-0017",
+        "P-0127",
+        "P-0107"
+      ],
+      "top_choice_property_id": "P-0092",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0092: lowest rank sum (1 in A, 3 in B)."
+    },
+    "R-015": {
+      "relevant_property_ids": [
+        "P-0100",
+        "P-0195"
+      ],
+      "top_choice_property_id": "P-0100",
+      "note": "Provisional rule. 2 of 10 properties shared by both reviewers. Top choice P-0100: lowest rank sum (6 in A, 1 in B)."
+    },
+    "R-016": {
+      "relevant_property_ids": [
+        "P-0069",
+        "P-0109"
+      ],
+      "top_choice_property_id": "P-0109",
+      "note": "Provisional rule. 2 of 10 properties shared by both reviewers. Top choice P-0109: lowest rank sum (6 in A, 8 in B)."
+    },
+    "R-017": {
+      "relevant_property_ids": [
+        "P-0037",
+        "P-0012",
+        "P-0072"
+      ],
+      "top_choice_property_id": "P-0037",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0037: lowest rank sum (3 in A, 5 in B)."
+    },
+    "R-018": {
+      "relevant_property_ids": [
+        "P-0005",
+        "P-0110",
+        "P-0090"
+      ],
+      "top_choice_property_id": "P-0005",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0005: lowest rank sum (5 in A, 9 in B)."
+    },
+    "R-019": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0073",
+        "P-0118",
+        "P-0058",
+        "P-0003"
+      ],
+      "top_choice_property_id": "P-0053",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0053: lowest rank sum (1 in A, 2 in B)."
+    },
+    "R-020": {
+      "relevant_property_ids": [
+        "P-0051",
+        "P-0116",
+        "P-0056",
+        "P-0076"
+      ],
+      "top_choice_property_id": "P-0051",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0051: lowest rank sum (2 in A, 2 in B)."
+    },
+    "R-021": {
+      "relevant_property_ids": [
+        "P-0045",
+        "P-0085"
+      ],
+      "top_choice_property_id": "P-0085",
+      "note": "Provisional rule. 2 of 10 properties shared by both reviewers. Top choice P-0085: lowest rank sum (4 in A, 2 in B)."
+    },
+    "R-022": {
+      "relevant_property_ids": [
+        "P-0168",
+        "P-0053",
+        "P-0058",
+        "P-0088",
+        "P-0078"
+      ],
+      "top_choice_property_id": "P-0168",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0168: lowest rank sum (1 in A, 2 in B)."
+    },
+    "R-023": {
+      "relevant_property_ids": [
+        "P-0051",
+        "P-0081",
+        "P-0131",
+        "P-0121"
+      ],
+      "top_choice_property_id": "P-0051",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0051: both reviewers ranked it first."
+    },
+    "R-024": {
+      "relevant_property_ids": [
+        "P-0094",
+        "P-0174"
+      ],
+      "top_choice_property_id": "P-0094",
+      "note": "Provisional rule. 2 of 10 properties shared by both reviewers. Top choice P-0094: lowest rank sum (2 in A, 2 in B)."
+    },
+    "R-025": {
+      "relevant_property_ids": [
+        "P-0017",
+        "P-0102",
+        "P-0067",
+        "P-0012",
+        "P-0187"
+      ],
+      "top_choice_property_id": "P-0017",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0017: lowest rank sum (1 in A, 3 in B)."
+    },
+    "R-026": {
+      "relevant_property_ids": [
+        "P-0081",
+        "P-0116",
+        "P-0096",
+        "P-0051",
+        "P-0151",
+        "P-0046"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0081: lowest rank sum (2 in A, 1 in B)."
+    },
+    "R-027": {
+      "relevant_property_ids": [
+        "P-0069",
+        "P-0109",
+        "P-0049",
+        "P-0169",
+        "P-0019"
+      ],
+      "top_choice_property_id": "P-0069",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0069: lowest rank sum (1 in A, 3 in B)."
+    },
+    "R-028": {
+      "relevant_property_ids": [
+        "P-0192",
+        "P-0107",
+        "P-0012",
+        "P-0197"
+      ],
+      "top_choice_property_id": "P-0192",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0192: lowest rank sum (2 in A, 5 in B)."
+    },
+    "R-029": {
+      "relevant_property_ids": [
+        "P-0100",
+        "P-0075",
+        "P-0135",
+        "P-0145",
+        "P-0055",
+        "P-0160",
+        "P-0045"
+      ],
+      "top_choice_property_id": "P-0075",
+      "note": "Provisional rule. 7 of 10 properties shared by both reviewers. Top choice P-0075: lowest rank sum (3 in A, 1 in B)."
+    },
+    "R-030": {
+      "relevant_property_ids": [
+        "P-0168",
+        "P-0108",
+        "P-0053"
+      ],
+      "top_choice_property_id": "P-0108",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0108: lowest rank sum (3 in A, 1 in B)."
+    },
+    "R-031": {
+      "relevant_property_ids": [
+        "P-0102",
+        "P-0127",
+        "P-0192",
+        "P-0027",
+        "P-0067",
+        "P-0167"
+      ],
+      "top_choice_property_id": "P-0102",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0102: lowest rank sum (2 in A, 6 in B)."
+    },
+    "R-032": {
+      "relevant_property_ids": [
+        "P-0095",
+        "P-0015",
+        "P-0140",
+        "P-0055",
+        "P-0020"
+      ],
+      "top_choice_property_id": "P-0015",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0015: lowest rank sum (5 in A, 1 in B)."
+    },
+    "R-033": {
+      "relevant_property_ids": [
+        "P-0138",
+        "P-0103",
+        "P-0053",
+        "P-0003",
+        "P-0118",
+        "P-0163"
+      ],
+      "top_choice_property_id": "P-0138",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0138: lowest rank sum (1 in A, 4 in B)."
+    },
+    "R-034": {
+      "relevant_property_ids": [
+        "P-0101",
+        "P-0046",
+        "P-0181"
+      ],
+      "top_choice_property_id": "P-0101",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0101: lowest rank sum (1 in A, 4 in B)."
+    },
+    "R-035": {
+      "relevant_property_ids": [
+        "P-0069",
+        "P-0049",
+        "P-0169",
+        "P-0029",
+        "P-0004"
+      ],
+      "top_choice_property_id": "P-0049",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0049: lowest rank sum (3 in A, 2 in B)."
+    },
+    "R-036": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0008",
+        "P-0118",
+        "P-0078",
+        "P-0168"
+      ],
+      "top_choice_property_id": "P-0053",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0053: lowest rank sum (3 in A, 5 in B)."
+    },
+    "R-037": {
+      "relevant_property_ids": [
+        "P-0081",
+        "P-0151",
+        "P-0116",
+        "P-0096",
+        "P-0196"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0081: lowest rank sum (1 in A, 5 in B)."
+    },
+    "R-038": {
+      "relevant_property_ids": [
+        "P-0149",
+        "P-0034",
+        "P-0019",
+        "P-0064",
+        "P-0029",
+        "P-0079"
+      ],
+      "top_choice_property_id": "P-0034",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0034: lowest rank sum (2 in A, 3 in B)."
+    },
+    "R-039": {
+      "relevant_property_ids": [
+        "P-0172",
+        "P-0017",
+        "P-0127",
+        "P-0072",
+        "P-0027",
+        "P-0067",
+        "P-0167"
+      ],
+      "top_choice_property_id": "P-0172",
+      "note": "Provisional rule. 7 of 10 properties shared by both reviewers. Top choice P-0172: lowest rank sum (1 in A, 5 in B)."
+    },
+    "R-040": {
+      "relevant_property_ids": [
+        "P-0040",
+        "P-0195",
+        "P-0135",
+        "P-0190"
+      ],
+      "top_choice_property_id": "P-0195",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0195: lowest rank sum (7 in A, 2 in B)."
+    },
+    "R-041": {
+      "relevant_property_ids": [
+        "P-0004",
+        "P-0069",
+        "P-0019",
+        "P-0029",
+        "P-0144"
+      ],
+      "top_choice_property_id": "P-0069",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0069: lowest rank sum (2 in A, 6 in B)."
+    },
+    "R-042": {
+      "relevant_property_ids": [
+        "P-0007",
+        "P-0067",
+        "P-0182",
+        "P-0197"
+      ],
+      "top_choice_property_id": "P-0182",
+      "note": "Provisional rule. 4 of 10 properties shared by both reviewers. Top choice P-0182: lowest rank sum (4 in A, 4 in B)."
+    },
+    "R-043": {
+      "relevant_property_ids": [
+        "P-0095",
+        "P-0075"
+      ],
+      "top_choice_property_id": "P-0095",
+      "note": "Provisional rule. 2 of 10 properties shared by both reviewers. Top choice P-0095: lowest rank sum (1 in A, 7 in B)."
+    },
+    "R-044": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0118",
+        "P-0023"
+      ],
+      "top_choice_property_id": "P-0023",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0023: lowest rank sum (3 in A, 3 in B)."
+    },
+    "R-045": {
+      "relevant_property_ids": [
+        "P-0006",
+        "P-0106",
+        "P-0176",
+        "P-0081",
+        "P-0086",
+        "P-0046"
+      ],
+      "top_choice_property_id": "P-0006",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0006: lowest rank sum (1 in A, 4 in B)."
+    },
+    "R-046": {
+      "relevant_property_ids": [
+        "P-0065",
+        "P-0085",
+        "P-0110"
+      ],
+      "top_choice_property_id": "P-0065",
+      "note": "Provisional rule. 3 of 10 properties shared by both reviewers. Top choice P-0065: lowest rank sum (3 in A, 6 in B)."
+    },
+    "R-047": {
+      "relevant_property_ids": [
+        "P-0168",
+        "P-0053",
+        "P-0123",
+        "P-0063",
+        "P-0023",
+        "P-0143"
+      ],
+      "top_choice_property_id": "P-0063",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0063: lowest rank sum (6 in A, 4 in B)."
+    },
+    "R-048": {
+      "relevant_property_ids": [
+        "P-0051",
+        "P-0081",
+        "P-0196",
+        "P-0121",
+        "P-0181"
+      ],
+      "top_choice_property_id": "P-0051",
+      "note": "Provisional rule. 5 of 10 properties shared by both reviewers. Top choice P-0051: lowest rank sum (1 in A, 4 in B)."
+    },
+    "R-049": {
+      "relevant_property_ids": [
+        "P-0019",
+        "P-0199"
+      ],
+      "top_choice_property_id": "P-0019",
+      "note": "Provisional rule. 2 of 10 properties shared by both reviewers. Top choice P-0019: lowest rank sum (1 in A, 7 in B)."
+    },
+    "R-050": {
+      "relevant_property_ids": [
+        "P-0127",
+        "P-0007",
+        "P-0067",
+        "P-0182",
+        "P-0012",
+        "P-0002"
+      ],
+      "top_choice_property_id": "P-0067",
+      "note": "Provisional rule. 6 of 10 properties shared by both reviewers. Top choice P-0067: lowest rank sum (5 in A, 1 in B)."
+    }
+  }
+}
