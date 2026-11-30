@@ -47,7 +47,7 @@ function TripReview({ reservation }: { reservation: Reservation }) {
       return saved;
     }
   }
-  return <section id="review" aria-labelledby="trip-review-heading" className="my-8 scroll-mt-24 border-t border-line pt-8">
+  return <section id="review" aria-labelledby="trip-review-heading" className="my-8 scroll-mt-24 rounded-xl border border-line bg-surface p-6 shadow-sm sm:p-8">
     <h2 ref={heading} id="trip-review-heading" tabIndex={-1} className="text-h2 font-semibold">Your review</h2>
     <p className="mt-2 text-ink-2">For your stay from {formatDate(reservation.check_in)} to {formatDate(reservation.check_out)}.</p>
     <p role="status" className="mt-3 text-small text-ink-2">{published ? "Your review is published." : ""}</p>
