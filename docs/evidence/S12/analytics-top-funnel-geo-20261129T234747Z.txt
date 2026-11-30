@@ -1,0 +1,18 @@
+# GET /analytics/properties/top, /analytics/funnel, /analytics/geo, 20261129T234747Z
+## services/analytics-service tests, MONGO_URL=mongodb://127.0.0.1:27017 (real MongoDB)
+111 passed, 1 warning in 10.16s
+## the new tests alone (tests/test_market.py)
+14 passed, 1 warning in 0.33s
+## ruff
+All checks passed!
+## real stack (scripts/run_services.sh up; Kafka, MongoDB, MySQL in Docker): a new guest records views through POST /events/ingest, they travel Kafka -> event-logger -> event_log, then the endpoints are called over HTTP
+  properties: [('2a551d', 'Oracle City 139389c0'), ('a17d07', 'Oracle City 139389c0'), ('a3f85f', 'Oracle City 139389c0')]
+  top status 200
+  2a551d views before 1 after 2 expected + 1 title ok True
+  a17d07 views before 2 after 4 expected + 2 title ok True
+  a3f85f views before 3 after 6 expected + 3 title ok True
+  funnel host {'views': 8, 'saves': 0, 'requests': 0, 'approved': 0, 'conversion': {'view_to_request': 0.0, 'request_to_approved': None}}
+  geo [{"city": "Oracle City 139389c0", "state": "CA", "lat": null, "lng": null, "value": 12}, {"city": "city-sample", "state": null, "lat": null, "lng": null, "value": 12}]
+  revenue top [{'property_id': 'property-0325a5ef-0dda-413a-8d77-5a1e74438319', 'title': 'E2E loft', 'value': 421.0}, {'property_id': 'property-0a888ef5-49ba-41a8-b05e-4df1e121fcbb', 'title': 'E2E loft', 'value': 421.0}, {'property_id': 'property-4a2e4778-814e-4128-b1f8-6f57979692bf', 'title': 'E2E loft', 'value': 421.0}]
+  no token 401
+  independent check: a MongoDB count of property.viewed for the first property's host in the last day equals the funnel views value
