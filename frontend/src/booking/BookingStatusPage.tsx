@@ -8,6 +8,7 @@ import { rejectionMessage, type ReservationStatus } from "../ui/StatusPill";
 import { formatDate, outcomeNote, readAttempt, saveAttempt, type Price, type Reservation } from "./booking";
 import { PriceBreakdown } from "./PriceSummary";
 import { postWithDeadline } from "./api";
+import { GuestCancel, readCancel } from "./GuestCancel";
 import { ReviewPanel } from "../reviews/ReviewPanel";
 import { utcToday } from "../reviews/data";
 
@@ -97,6 +98,8 @@ function ReservationView({ reservationId }: { reservationId: string }) {
       </dl></div>
       {hasCompletePrice(price) && <div><h2 className="mb-4 text-h3 font-semibold">Final price</h2><PriceBreakdown price={price} /></div>}
     </div>}
+    {reservation && session?.user.role === "guest" && (((reservation.status === "PENDING" || reservation.status === "CONFIRMED") && reservation.check_in > utcToday()) || readCancel(session.user.id, reservationId))
+      && <GuestCancel reservation={reservation} guestId={session.user.id} onCancelled={() => setRetry(n => n + 1)} />}
     {reservation && (reservation.status === "CONFIRMED" || reservation.status === "CANCELLED") && reservation.check_out <= utcToday() && <ReviewPanel reservation={reservation} />}
     <p className="my-6 break-all text-small text-ink-2">Reservation reference: {reservationId}</p>
     <div className="flex flex-wrap items-center gap-3">

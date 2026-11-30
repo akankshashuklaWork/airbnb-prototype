@@ -1,0 +1,24 @@
+# Guest cancellation of a pending request or a confirmed stay, 20261130T000223Z
+## frontend: npx vitest run (all tests)
+ Test Files  33 passed (33)
+      Tests  367 passed (367)
+## frontend: the new cancellation tests alone (src/booking/cancel.test.tsx)
+      Tests  8 passed (8)
+## frontend: npm run build (type check and production build)
+built in 222ms
+## real browser against the real stack (scripts/run_services.sh up with the booking worker, vite dev server, Chrome), three runs: BASE_URL=http://localhost:5173 node e2e/cancel.e2e.mjs
+  PASS cancel form has no accessibility violations
+  PASS pending request is withdrawn with the guest's reason
+  PASS approved stay holds its nights
+  PASS confirmed stay is cancelled by the guest and its nights are free again
+  {"result":"passed","checks":4,"reservations":["reservation-1a29aa77-e60e-54e2-ba99-26b601b27495","reservation-61e8746d-aae9-5c18-868b-0e4dfebdfccd"]}
+  PASS cancel form has no accessibility violations
+  PASS pending request is withdrawn with the guest's reason
+  PASS approved stay holds its nights
+  PASS confirmed stay is cancelled by the guest and its nights are free again
+  {"result":"passed","checks":4,"reservations":["reservation-0a60ffcd-bdfa-5eb7-891c-4e0b850af64e","reservation-59ac4bdd-7166-58d7-878a-3aca7183bb54"]}
+  PASS cancel form has no accessibility violations
+  PASS pending request is withdrawn with the guest's reason
+  PASS approved stay holds its nights
+  PASS confirmed stay is cancelled by the guest and its nights are free again
+  {"result":"passed","checks":4,"reservations":["reservation-5cd543f2-32f8-5cb4-a20a-dfafa3e005b6","reservation-2fdcc6ee-03a9-5a8d-90c2-61acd81893ac"]}
