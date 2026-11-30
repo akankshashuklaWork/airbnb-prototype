@@ -12,6 +12,18 @@ from .requirements import OllamaParser, Requirements, parse_request
 MAX_POOL_SIZE = 40
 
 
+def _stated_limits(requirements: Requirements) -> str:
+    """Names the hard limits the guest stated (budget, amenities, rating), for the no-match warning."""
+    limits = []
+    if requirements.max_price_per_night is not None:
+        limits.append(f"budget of ${requirements.max_price_per_night:g} per night")
+    if requirements.required_amenities:
+        limits.append("required amenities (" + ", ".join(requirements.required_amenities) + ")")
+    if requirements.min_rating is not None:
+        limits.append(f"minimum rating of {requirements.min_rating:g}")
+    return ", ".join(limits)
+
+
 class PropertySearch(Protocol):
     def search(self, requirements: Requirements) -> list[dict[str, Any]]: ...
 
@@ -117,7 +129,16 @@ class ParserAgent:
         ctx.guard.check("write_pool")
         properties = self.property_search.search(requirements)[:MAX_POOL_SIZE] if can_search else []
         if can_search and not properties:
-            warnings.append("No active properties matched the available location, date, and guest-count requirements.")
+            limits = _stated_limits(requirements)
+            message = "No active properties matched the available location, date, and guest-count requirements"
+            if limits:
+                message += (
+                    f" together with your {limits}. "
+                    "Try a higher budget, fewer required amenities or a lower minimum rating."
+                )
+            else:
+                message += "."
+            warnings.append(message)
         pool = {
             "pool_id": pool_id,
             "task_id": task_id,

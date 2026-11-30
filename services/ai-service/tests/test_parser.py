@@ -495,6 +495,32 @@ def test_property_search_sends_the_guests_budget_amenities_and_minimum_rating():
     assert captured["min_rating"] == 4.5
 
 
+def test_no_match_warning_names_the_limits_the_guest_set():
+    store = FakePoolStore()
+    agent = ParserAgent(FakeSearch([]), store)
+    result = agent.handle(
+        {"trace_id": "trace-12345678", "payload": {
+            "task_id": "task-1", "request_text": "Stay in Rome for 2 guests under $50 per night with wifi and parking"}},
+        context(),
+    )
+    warning = result[0].payload["warnings"][0]
+    assert "budget of $50 per night" in warning
+    assert "wifi, parking" in warning
+    assert result[0].payload["pool_size"] == 0
+
+
+def test_no_match_warning_without_limits_stays_about_location_dates_and_guests():
+    store = FakePoolStore()
+    agent = ParserAgent(FakeSearch([]), store)
+    result = agent.handle(
+        {"trace_id": "trace-12345678", "payload": {"task_id": "task-1", "request_text": "Stay in Rome for 2 guests"}},
+        context(),
+    )
+    warning = result[0].payload["warnings"][0]
+    assert warning.endswith("guest-count requirements.")
+    assert "budget" not in warning
+
+
 def test_property_search_leaves_out_constraints_the_guest_did_not_state():
     captured = {}
 
