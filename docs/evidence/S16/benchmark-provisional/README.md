@@ -1,3 +1,5 @@
+> **SUPERSEDED by `docs/evidence/S16/benchmark-final/`.** These runs were scored against a rule-made provisional adjudication. They are kept as the record of the first run; use the `benchmark-final` numbers.
+
 # The 50-request benchmark against provisional labels (B3, with B2 and B4)
 
 **These numbers are provisional.** The adjudication used here (`labels/adjudication.json`) is not D1's adjudication. It was made by a fixed rule from the two label sets, with no human judgment: the relevant set of a request is the properties both reviewers put in their top 10 (if none, each reviewer's top choice), and the top choice is the shared first choice when both agree, otherwise the relevant property with the lowest sum of ranks across both reviewers. Its `adjudicator_id` says so. Reviewer A's labels (`labels/reviewer_a.json`) come from C's C1 workbook, which marks every row "Reviewed (AI-assisted)": they started from an AI draft and are not an independent human pass. When D1's adjudication exists, the runs are made again after its timestamp and these tables are replaced.

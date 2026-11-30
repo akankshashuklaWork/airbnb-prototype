@@ -41,4 +41,4 @@ When Reviewer A's labels and the adjudication are committed: seed, start the sta
 
 ## Results
 
-The four configurations were run and scored on 2026-11-30 against a provisional, rule-based adjudication (D1's adjudication does not exist yet): `docs/evidence/S16/benchmark-provisional/README.md` has the metrics table, the human ceiling and every case where the debate does not beat the baseline.
+The four configurations were run again after D1's adjudication (#187, 2026-11-30T16:52Z) and scored on 2026-11-30: `docs/evidence/S16/benchmark-final/README.md` has the metrics table, the human "ceiling" and every case where the debate does not beat the baseline (the first run, against a rule-based provisional adjudication, is in `benchmark-provisional/` and superseded). The labels behind the adjudication are not yet two independent human passes.

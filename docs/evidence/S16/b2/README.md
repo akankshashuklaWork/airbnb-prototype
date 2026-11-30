@@ -66,4 +66,4 @@ Tests: `tests/test_reflection_compare.py`, 5 tests. Each of these deliberate bre
 
 ## Precision with reflection on and off
 
-Scored against a provisional, rule-based adjudication in `docs/evidence/S16/benchmark-provisional/`: precision, recall and the rank of the top choice are identical with reflection on and off, for every configuration.
+Re-run after D1's adjudication (the first run, against a rule-based provisional one, is in `docs/evidence/S16/benchmark-provisional/`, superseded): `docs/evidence/S16/benchmark-final/` (`reflection-comparison-50.json`). Precision, recall and the rank of the top choice are identical with reflection on and off for every configuration, no recommendation or ranking changed, and the matcher and the risk agent answered KEEP in all 50 debates in both runs. Median latency 189.5 ms with reflection on, 196 ms off.
