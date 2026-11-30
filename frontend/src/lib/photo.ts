@@ -58,3 +58,21 @@ export function generatedPhoto(seed: string, variant = 0, propertyType?: string)
   const n = (hash(`${seed}:${variant}`) % pool.count) + 1;
   return `/stays/${pool.folder}-${n}.jpg`;
 }
+
+/** The demo photos in public/stays, offered in the host's listing form ("Choose a demo photo"). Credits: public/stays/CREDITS.md. */
+export const DEMO_PHOTOS: ReadonlyArray<{ file: string; description: string }> = [
+  { file: "apartment-1.jpg", description: "Apartment building with shops below, Santana Row, San José" },
+  { file: "apartment-2.jpg", description: "Apartment building and street, Santana Row, San José" },
+  { file: "apartment-3.jpg", description: "Apartment building exterior, Santana Row, San José" },
+  { file: "apartment-4.jpg", description: "Apartment tower in the Potrero neighborhood, San Francisco" },
+  { file: "apartment-5.jpg", description: "Apartment buildings over Yerba Buena Gardens, San Francisco" },
+  { file: "house-1.jpg", description: "Historic mansion with a tower and a wide front lawn" },
+  { file: "house-2.jpg", description: "Historic two-story building with a wooden balcony" },
+  { file: "house-3.jpg", description: "Historic brick-and-wood house with a covered porch" },
+  { file: "house-4.jpg", description: "Low historic adobe house with a front porch" },
+  { file: "cabin-1.jpg", description: "Log cabin in a pine forest at golden hour" },
+  { file: "cabin-2.jpg", description: "Lakeside log cabin with a wooden deck" },
+  { file: "cabin-3.jpg", description: "Cabin living room with a stone fireplace" },
+  { file: "loft-1.jpg", description: "Industrial loft with exposed brick and tall windows" },
+  { file: "loft-2.jpg", description: "Loft bedroom with a large bed under a skylight" },
+];

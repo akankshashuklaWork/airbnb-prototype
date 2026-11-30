@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ApiError, post } from "../lib/api";
 import { Button, ErrorState, TextField, useToast } from "../ui";
+import { DEMO_PHOTOS } from "../lib/photo";
 import { mutate } from "./data";
 
 export const PROPERTY_TYPES = ["APARTMENT", "HOUSE", "CONDO", "ROOM", "CABIN", "LOFT", "VILLA"] as const;
@@ -160,6 +161,7 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
   const [serverError, setServerError] = useState<ApiError | null>(null);
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [picking, setPicking] = useState(false);
   const deleteButton = useRef<HTMLButtonElement>(null);
   const wasConfirmingDelete = useRef(false);
   useEffect(() => {
@@ -323,7 +325,19 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
         <Button className="self-end" variant="ghost" onClick={() => set("images", draft.images.filter((_, i) => i !== index))}>Remove photo {index + 1}</Button>
       </div>)}
       {errors.images && <p role="alert" className="text-caption font-medium text-danger">{errors.images}</p>}
-      <Button variant="secondary" disabled={draft.images.length >= 20} onClick={() => set("images", [...draft.images, { url: "", alt_text: "" }])}>Add a photo</Button>
+      <div className="flex flex-wrap gap-3">
+        <Button variant="secondary" disabled={draft.images.length >= 20} onClick={() => set("images", [...draft.images, { url: "", alt_text: "" }])}>Add a photo</Button>
+        <Button variant="secondary" aria-expanded={picking} aria-controls="demo-photo-picker" disabled={draft.images.length >= 20} onClick={() => setPicking(open => !open)}>Choose a demo photo</Button>
+      </div>
+      <p className="text-caption text-ink-2">Photos are added by link. Paste a link to a photo that is already online, or choose one of the demo photos.</p>
+      {picking && <div id="demo-photo-picker" role="group" aria-label="Demo photos" className="grid grid-cols-2 gap-3 rounded-xl border border-line p-3 sm:grid-cols-3 lg:grid-cols-5">
+        {DEMO_PHOTOS.map(photo => <button key={photo.file} type="button" aria-label={`Add demo photo: ${photo.description}`} disabled={draft.images.length >= 20}
+          onClick={() => { set("images", [...draft.images, { url: `/stays/${photo.file}`, alt_text: photo.description }]); setPicking(false); }}
+          className="overflow-hidden rounded-lg border border-line text-left transition-shadow hover:shadow-md focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+          <img src={`/stays/${photo.file}`} alt="" loading="lazy" width={200} height={150} className="aspect-[4/3] w-full object-cover" />
+          <span className="block p-2 text-caption text-ink-2">{photo.description}</span>
+        </button>)}
+      </div>}
     </fieldset>
     <div className="flex flex-wrap gap-3">
       <Button type="submit" loading={saving}>{loaded ? "Save changes" : "Create listing"}</Button>
