@@ -10,6 +10,36 @@ npm test           # component tests incl. automated accessibility scan
 npm run build      # type-check + production build
 ```
 
+## Accessibility audit (US-52)
+
+With the local APIs, gateway and frontend running, seed disposable guest/host data using
+`scripts/seed_audit_data.py`, then run from `frontend/`:
+
+```bash
+BASE_URL=http://127.0.0.1:5173 CREDS=/absolute/external/creds.json \
+  EVIDENCE_DIR=/absolute/external/audit npm run e2e:a11y
+BASE_URL=http://127.0.0.1:5173 CREDS=/absolute/external/creds.json \
+  EVIDENCE_DIR=/absolute/external/forms npm run e2e:a11y:forms
+```
+
+The audit uses real API responses, checks whole pages with axe at 375, 768 and 1280 px,
+and walks keyboard paths through forms, booking, host management, inbox and dashboard controls.
+It sends test messages only in the seeded conversation; it does not submit a booking or create
+accounts through the browser. The seed credentials must remain outside Git. `CHROME_PATH`
+overrides the installed Chrome path; `AUDIT_MATCH` optionally filters case names for diagnosis.
+An unfiltered run is required for the complete matrix. Results and screenshots are written
+outside the repository, including axe checks that require manual review. Failures return a
+nonzero status. On macOS, check the AI period menu's Space/arrow/Enter keys in a headed
+browser too: the headless suite uses native select automation after reaching it with Tab.
+Run `node e2e/saved.e2e.mjs` with the same local `BASE_URL` for saved-stay actions.
+Real AI decisions require the separate debate workers;
+`e2e/recommendation-decision.e2e.mjs` tests completed decisions with controlled responses.
+
+Keep `e2e:booking` and `e2e:reviews` alongside this audit for error, retry and populated form
+states that use controlled API responses. Those suites also cover all three required widths.
+The forms audit covers profile editing, listing forms, cancellation/deletion confirmation
+backouts, and the platform/trace pages. It does not save changes, delete data or cancel bookings.
+
 ## Rules
 * Tokens live **only** in `src/styles/index.css` (`@theme`). Do not hard-code colours, sizes or shadows in components.
 * Build pages from `src/ui/*` components; add a new component there (with a test and a `/design` example) instead of styling a page directly.

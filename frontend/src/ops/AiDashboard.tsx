@@ -149,7 +149,7 @@ export function AiDashboard() {
 
         {error ? <ErrorState headingLevel={2} title="AI numbers are unavailable" message={error.message} traceId={error.traceId} onRetry={reload} className="[&_code]:text-ink-2 [&_button]:min-h-11" />
           : !data ? <p role="status">Loading AI numbers…</p>
-          : empty ? <EmptyState title="No debates recorded in this period" description={`Nothing was recorded in the last ${days === 1 ? "day" : `${days} days`}. Ask the assistant for a stay, or pick a longer period.`} />
+          : empty ? <EmptyState headingLevel={2} title="No debates recorded in this period" description={`Nothing was recorded in the last ${days === 1 ? "day" : `${days} days`}. Ask the assistant for a stay, or pick a longer period.`} />
           : <Content data={data} />}
       </div>
     </OpsLayout>
