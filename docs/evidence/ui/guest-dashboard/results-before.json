@@ -1,0 +1,97 @@
+{
+  "tag": "before",
+  "run_at": "2026-11-30T02:39:35.321Z",
+  "checks": [
+    {
+      "name": "desktop-real",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Add date\"]",
+            "button[aria-label=\"Check-out: Add date\"]",
+            "button[aria-label=\"Guests: Add guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop-populated-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Add date\"]",
+            "button[aria-label=\"Check-out: Add date\"]",
+            "button[aria-label=\"Guests: Add guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop-saved-error-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Add date\"]",
+            "button[aria-label=\"Check-out: Add date\"]",
+            "button[aria-label=\"Guests: Add guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tablet-real",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "tablet-populated-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "tablet-saved-error-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-real",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-populated-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-saved-error-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    }
+  ],
+  "notes": []
+}
