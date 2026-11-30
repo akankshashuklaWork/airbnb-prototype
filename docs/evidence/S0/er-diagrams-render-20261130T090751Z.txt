@@ -1,0 +1,15 @@
+# R-3.10: the two Mermaid diagrams in docs/database-design.md section 11 parsed and rendered with Mermaid 10.9.1 in headless Chrome, 2026-11-30T09:07:51Z
+# $ node mermaid_check.mjs   (extracts every mermaid block from docs/database-design.md, mermaid.parse then mermaid.render)
+mermaid blocks: 2
+[
+ {
+  "i": 0,
+  "ok": true,
+  "size": 76495
+ },
+ {
+  "i": 1,
+  "ok": true,
+  "size": 68367
+ }
+]

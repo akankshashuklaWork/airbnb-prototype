@@ -623,7 +623,7 @@ All are **eventually consistent** (typically < 1 s); none is used for a correctn
 
 - `databases/mysql/<schema>/V001__init.sql`, `V002__…sql` … plain SQL, applied in order by `scripts/migrate.py`, recorded in a `schema_migrations(version, applied_at)` table per schema. Mongo scripts are idempotent (`createCollection` guarded, `createIndex` is idempotent).
 - Compose runs the init scripts on first start (`/docker-entrypoint-initdb.d`) and `migrate.py` on every start.
-- **Live-change drill (R-13.12):** example "add pet-friendly filter" = (1) `V00N__add_pet_friendly.sql` inserts `pet_friendly` into `amenities`; (2) search accepts it in `amenities[]` (no code change if validation reads the table); (3) cache namespace bump; (4) seed some listings; (5) test + dashboard label. Example "change cancellation rules" = edit `CANCELLATION_WINDOW_HOURS` / policy function in `booking-service/rules.py`, update tests, no schema change.
+- **Live-change drill (R-13.12):** the steps that match the code today are in [change-impact.md](change-impact.md); the original sketch follows and is partly out of date (the amenity list is a `Literal` in property-service, not read from the table, and there is no `scripts/migrate.py`). Example "add pet-friendly filter" = (1) `V00N__add_pet_friendly.sql` inserts `pet_friendly` into `amenities`; (2) search accepts it in `amenities[]` (no code change if validation reads the table); (3) cache namespace bump; (4) seed some listings; (5) test + dashboard label. Example "change cancellation rules" = edit `CANCELLATION_WINDOW_HOURS` / policy function in `booking-service/rules.py`, update tests, no schema change.
 
 ## 10. Sample rows
 
@@ -638,3 +638,209 @@ VALUES ('property-0001','host-0001','Sunny 1BR near Santana Row','Walkable, quie
 
 INSERT INTO property_amenities VALUES ('property-0001','kitchen'),('property-0001','parking'),('property-0001','wifi');
 ```
+
+---
+
+## 11. Schema diagrams (R-3.10)
+
+Drawn from the DDL in sections 2 to 4 and `databases/mysql/*.sql`, and the collections in `databases/mongodb/001_init.js`. Only keys and the columns that carry a relationship are shown; the full column lists are in the DDL above. A solid line is a foreign key enforced by MySQL. A dotted line is a logical link: the two tables are in different schemas (one database user per service, so no cross-service foreign key) or the id is checked by the service, not by the database. Infrastructure tables that every schema has (`outbox_events`, `processed_events`, `api_idempotency`) are left out.
+
+### 11.1 MySQL: `user_db`, `property_db`, `booking_db`
+
+```mermaid
+erDiagram
+  hosts ||..o{ properties : "owns (logical, host_id)"
+  guests ||..o{ saved_properties : "saves (logical, guest_id)"
+  guests ||..o{ reservations : "requests (logical, guest_id)"
+  hosts ||..o{ reservations : "decides (logical, host_id)"
+  properties ||--o{ property_amenities : "has"
+  amenities ||--o{ property_amenities : "names"
+  properties ||--o{ property_images : "shows"
+  properties ||--o{ saved_properties : "saved as"
+  properties ||--o{ availability_blocks : "blocked by"
+  availability_blocks ||--o{ calendar_nights : "covers"
+  properties ||..o{ reservations : "booked for (logical, property_id)"
+  availability_blocks ||..o| reservations : "reserved by (logical, reservation_id)"
+  reservations ||--o{ reservation_status_history : "changes"
+  reservations ||..o| waitlist_entries : "offered as (logical, offer_reservation_id)"
+
+  guests {
+    varchar guest_id PK
+    varchar email UK
+    json preferences
+    int saved_properties_count
+    int booking_count
+  }
+  hosts {
+    varchar host_id PK
+    varchar email UK
+    enum verification_status
+    decimal response_rate
+    int response_time
+  }
+  credentials {
+    enum role PK
+    varchar user_id PK
+    varchar email UK
+  }
+  properties {
+    varchar property_id PK
+    varchar host_id "logical FK to hosts"
+    enum property_type
+    varchar city "idx_prop_search"
+    decimal nightly_price
+    decimal rating
+    int availability_version
+  }
+  amenities {
+    varchar amenity PK
+  }
+  property_amenities {
+    varchar property_id PK, FK
+    varchar amenity PK, FK
+  }
+  property_images {
+    int image_id PK
+    varchar property_id FK
+  }
+  saved_properties {
+    varchar guest_id PK
+    varchar property_id PK, FK
+  }
+  availability_blocks {
+    varchar availability_id PK
+    varchar property_id FK
+    varchar reservation_id UK "one block per reservation"
+    date start_date
+    date end_date
+  }
+  calendar_nights {
+    varchar property_id PK, FK
+    date night PK "double-booking guard"
+    varchar availability_id FK
+  }
+  reservations {
+    varchar reservation_id PK
+    varchar property_id "logical"
+    varchar guest_id "logical"
+    varchar host_id "logical"
+    enum status
+    varchar idempotency_key UK
+    varchar trace_id
+  }
+  reservation_status_history {
+    bigint history_id PK
+    varchar reservation_id FK
+  }
+  ai_approvals {
+    varchar task_id PK "copy of the guest decision"
+  }
+  waitlist_entries {
+    varchar waitlist_id PK
+    varchar property_id "logical"
+    varchar guest_id "logical"
+    varchar offer_reservation_id UK
+  }
+```
+
+`calendar_nights PRIMARY KEY (property_id, night)` is what makes a second booking of the same night impossible (section 5). `ai_approvals` is read by the booking worker to refuse an AI-originated booking without a human approval (R-7.36); it has no foreign key because the approval is made in the AI service.
+
+### 11.2 MongoDB: `rental_mongo`
+
+Collections are joined by id in the services, never by the database.
+
+```mermaid
+erDiagram
+  reviews ||..o| reservation_facts : "reservation_id"
+  threads ||--o{ messages : "thread_id"
+  ai_tasks ||..|| property_pools : "pool_id, trace_id"
+  ai_tasks ||..o| ai_plans : "trace_id"
+  ai_tasks ||..o{ debate_messages : "task_id, trace_id"
+  ai_tasks ||..o| approvals : "task_id"
+  ai_tasks ||..o{ feedback : "trace_id"
+  ai_tasks ||..o{ event_log : "trace_id"
+  ai_tasks ||..o{ step_log : "trace_id"
+  property_pools }o..o{ property_features : "property_id"
+  agent_versions ||..o{ debate_messages : "agent_version on each opinion"
+  eval_requests ||..o{ eval_runs : "request_id"
+
+  reviews {
+    string review_id UK
+    string reservation_id UK "one review per reservation"
+    string property_id
+    int rating
+    string response_text
+  }
+  reservation_facts {
+    string reservation_id UK
+  }
+  threads {
+    string thread_id UK
+    string guest_id "unique with host_id and property_id"
+    string host_id
+    string property_id
+  }
+  messages {
+    string message_id UK
+    string thread_id
+    string sender_id
+    enum delivery_status
+  }
+  event_log {
+    string idempotency_key UK "with topic"
+    string trace_id
+    string topic
+  }
+  step_log {
+    string trace_id
+    string service
+    date timestamp "14-day TTL"
+  }
+  property_features {
+    string property_id UK
+    float host_cancel_rate
+    float cleanliness_complaint_rate
+  }
+  property_pools {
+    string pool_id UK
+    string trace_id
+  }
+  ai_tasks {
+    string task_id UK
+    string trace_id UK
+    string state
+  }
+  ai_plans {
+    string plan_id UK
+    string trace_id
+  }
+  debate_messages {
+    string idempotency_key UK
+    string trace_id
+    string task_id
+    int round
+  }
+  approvals {
+    string approval_id UK
+    string task_id UK "one decision per task"
+    string decision
+  }
+  feedback {
+    string trace_id
+    string decision
+  }
+  agent_versions {
+    string version_id UK
+    string agent
+    string status "ACTIVE, CANDIDATE, REJECTED, ROLLED_BACK"
+  }
+  eval_requests {
+    string request_id UK
+  }
+  eval_runs {
+    string config PK
+    string request_id PK "unique with config"
+  }
+```
+
+`trace_id` is the one id that follows a request through the event log, the step log and every AI collection (R-8.6, R-8.7).
