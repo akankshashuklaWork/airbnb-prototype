@@ -42,13 +42,14 @@ PID=$(curl -s -X POST "$API/properties/create" -H 'content-type: application/jso
        \"bathrooms\": 1, \"nightly_price\": 120, \"status\": \"ACTIVE\"}" | field 'd["data"]["property_id"]')
 trap 'curl -s -o /dev/null -X POST "$API/properties/delete" -H "content-type: application/json" -H "$AUTH" -d "{\"property_id\": \"$PID\"}"' EXIT
 echo "Demo listing $PID in \"$CITY\" at \$120 a night"
+echo "  waiting 2 s for the cache-invalidator worker to apply the listing event"; sleep 2
 
 step "1. First search: not cached yet"; search
 step "2. Same search again: served from Redis"; search
 step "3. Host changes the price to \$175 (the service bumps the city's cache version right after the commit)"
 curl -s -o /dev/null -X POST "$API/properties/update" -H 'content-type: application/json' -H "$AUTH" \
   -d "{\"property_id\": \"$PID\", \"nightly_price\": 175}"
-echo "  updated"
+echo "  updated; waiting 2 s for the cache-invalidator worker to apply the update event"; sleep 2
 step "4. Same search: the old entry is unreachable, so it reads MySQL and shows the NEW price"; search
 step "5. Again: cached with the new price"; search
 
