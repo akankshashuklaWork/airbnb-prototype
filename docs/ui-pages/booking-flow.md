@@ -42,3 +42,11 @@ BookingStatusPage: section > aria-live region(StatusPill + h1 + reason + sentenc
 
 ## 7 Accessibility notes
 One `h1` per step, focused on every step change; progress marks the current step with `aria-current`; the status region is `aria-live="polite"`; errors use `role="alert"`; the done-step check has an accessible name. The component tests and the browser run include an axe scan with no violations.
+
+## 8 Marketplace-style polish (UI only, 2026-11-29)
+Presentation changes only: no change to the request, the idempotency key, the saved attempt, the retries, the live updates or the status page logic.
+* **Progress:** the three steps are a segmented bar (a thick line in the accent colour for done and current steps, grey for the rest). Same list, same `aria-current`.
+* **Price card:** rounded, raised (`shadow-md`), with a listing photo above "Price details" from `/properties/get` `images[0]` (a generated illustration when there is none). The photo is decorative (`alt=""`) and shows from `lg` up only; on a phone the card is the same collapsible "Price details".
+* **Confirm step:** dates, guests and message sit in one bordered panel with dividers; the instant-book or host-approval note has an icon (decorative) and the same text; the "Request to book" button is large.
+* **Checked:** `tsc --noEmit` clean; the full frontend suite passes (362 tests, none edited). Real page with the running backend and a signed-in test guest, steps 1 to 3 at 1280 px, and 375 and 768 px for no sideways scroll. Nothing was submitted.
+* **Not checked:** the status page (`/trips/:id`), because that needs a real booking request and none was sent; the error, saved-attempt and "nights taken" states; step 2 at all three widths; axe in a browser; a screen reader. No screenshots saved under `docs/evidence/`.
