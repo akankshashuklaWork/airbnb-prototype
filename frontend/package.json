@@ -10,6 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "node e2e/header-search.e2e.mjs",
+    "e2e:a11y": "node e2e/accessibility.e2e.mjs",
+    "e2e:a11y:forms": "node e2e/accessibility-forms.e2e.mjs",
     "e2e:booking": "node e2e/booking.e2e.mjs",
     "e2e:host": "node e2e/host.e2e.mjs",
     "e2e:messaging": "node e2e/messaging.e2e.mjs",

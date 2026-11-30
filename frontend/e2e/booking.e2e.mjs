@@ -47,7 +47,7 @@ async function open(viewport) {
 async function inspect(page, name) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name}: horizontal overflow`);
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
-  const violations = await page.evaluate(async () => (await window.axe.run(document.querySelector("main"))).violations);
+  const violations = await page.evaluate(async () => (await window.axe.run(document)).violations);
   assert.deepEqual(violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })), [], `${name}: accessibility`);
   if (evidence) {
     await page.evaluate(async () => {
@@ -92,7 +92,16 @@ try {
   await inspect(page, "booking-desktop-status");
   await page.context().close();
 
-  page = await open({ width: 390, height: 844 });
+  page = await open({ width: 768, height: 1024 });
+  await inspect(page, "booking-tablet-review");
+  await advance(page);
+  await inspect(page, "booking-tablet-confirm");
+  await page.getByRole("button", { name: "Request to book" }).press("Enter");
+  await page.getByRole("heading", { name: "Waiting for your host" }).waitFor();
+  await inspect(page, "booking-tablet-status");
+  await page.context().close();
+
+  page = await open({ width: 375, height: 812 });
   assert.equal(await page.getByText("$431.00", { exact: true }).isVisible(), false, "mobile summary initially collapsed");
   await page.locator("summary").click();
   assert.equal(await page.getByText("$431.00", { exact: true }).isVisible(), true);

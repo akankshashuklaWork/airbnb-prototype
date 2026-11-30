@@ -73,14 +73,14 @@ async function inspect(page, name) {
     assert.ok(box && box.width >= 44 && box.height >= 44, `${name}: touch target ${await control.getAttribute("aria-label") ?? await control.innerText()} ${JSON.stringify(box)}`);
   }
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
-  const violations = await page.evaluate(async () => (await window.axe.run(document.querySelector("main"))).violations);
+  const violations = await page.evaluate(async () => (await window.axe.run(document)).violations);
   assert.deepEqual(violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), [], `${name}: accessibility`);
   if (evidence) await page.screenshot({ path: join(evidence, `${name}.png`), fullPage: true });
   console.log(`ok ${name}: controlled test data; no overflow or accessibility violations`);
 }
 
 try {
-  for (const [width, label] of [[1280, "desktop"], [375, "mobile"]]) {
+  for (const [width, label] of [[1280, "desktop"], [768, "tablet"], [375, "mobile"]]) {
     const state = { rows: [], failCreate: true };
     const guest = await open(width, "guest", "/dashboard", state);
     const history = guest.getByRole("region", { name: "History", exact: true });
