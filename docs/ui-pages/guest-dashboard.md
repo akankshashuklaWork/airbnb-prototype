@@ -36,3 +36,11 @@ Each section is a labelled region with a focusable heading; links and buttons ar
 
 ## 7 Not done
 Individual recommendation-task history, and a single guest-wide review history: the Reviews section looks up one past stay at a time through the existing property-review route, so a very long history costs one request per stay on the page; a guest-wide route would need a new contract.
+
+## Marketplace-style polish (UI only, 2026-11-29)
+Presentation changes only: the requests, paging, loading and error states, section order and link targets are unchanged.
+* **Section links:** pills (a horizontally scrolling row on a phone) instead of a row of red underlined text.
+* **Rows:** titles are dark and bold with an underline and the accent colour only on hover; a small decorative photo (hidden on a phone) beside each stay (the listing's first photo from the `/properties/get` call the row already made, else the generated illustration) and each saved place (generated illustration; the saved list has no photo field); unread messages are a tinted badge; "Explore stays" is a bordered button; panels are rounder with a soft shadow.
+* **Left alone:** the action links inside Reviews and Recommendation activity, and the charts (US-51 chart kit).
+* **Checked:** `tsc --noEmit` clean; the full frontend suite passes (362 tests, none edited). Real Chrome before and after at 1280, 768 and 375 px (`docs/evidence/ui/guest-dashboard/`): the real state for the test guest (mostly empty sections), a simulated populated state and a simulated saved-list error; no overflow; axe 0 findings in `main`.
+* **Not checked:** paging, the review forms, a screen reader.
