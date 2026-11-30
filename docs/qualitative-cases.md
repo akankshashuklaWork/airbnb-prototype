@@ -1,8 +1,65 @@
 # Qualitative cases (brief 7.3.3)
 
-The brief asks for three cases where the system was wrong, three where the fairness auditor changed the outcome, and one deadlock that forced resolution. This document has the three auditor cases and the deadlock, all from real debates on the local stack: case 4 found in the stored debates, cases 5 and 6 and the deadlock constructed on purpose. The three wrong recommendations need the adjudicated labels and are listed at the end with what is missing.
+The brief asks for three cases where the system was wrong, three where the fairness auditor changed the outcome, and one deadlock that forced resolution. This document has all seven, from real debates on the local stack: cases 1 to 3 from the 50-request benchmark run, case 4 found in the stored debates, cases 5 and 6 and the deadlock constructed on purpose. Cases 1 to 3 are judged against a provisional adjudication, not D1's (see below).
 
 Every case names its `task_id` and `trace_id`. The full stored messages are in `docs/evidence/S16/b5/`. Property ids are shortened to their last six characters where a table would otherwise be unreadable; the JSON files have the full ids.
+
+## Cases 1 to 3: the system was wrong
+
+Taken from the benchmark run `docs/evidence/S16/benchmark-provisional/runs/main` (reflection on, value-v1, every agent present). "Wrong" means the recommendation is not in the request's relevant set in `docs/evidence/S16/benchmark-provisional/labels/adjudication.json`. That adjudication is provisional: made by a fixed rule from the two label sets (the properties both reviewers listed), not by D1, and reviewer A's labels are AI-assisted; the README there explains both. The recommendation was outside the relevant set in 19 of 50 requests. Some of the 19 are label problems rather than system errors (in R-009 and R-017 the labels' top choice is over the guest's budget; in R-024 and R-050 the recommendation is better rated than the labels' pick), so the three below are ones where the stored messages show the system at fault, each for a different reason. All their stored messages are in `docs/evidence/S16/benchmark-provisional/b5-cases-1-3.json`.
+
+### Case 1: "best-rated" was lost, and the best-rated listing was cut from two agents' lists
+
+R-015, `task-5ab096ef-8b74-4bac-9ceb-7d959344a01e`, `trace-bcb09d1d-bbb6-4607-977d-282ec083493c`. "I'm on a tight budget in Denver for 3 guest(s). Find the best-rated stay you can under $320 per night."
+
+Recommended P-0075 ($90.47, rating 3.6, 102 reviews). Labels' top choice P-0100 ($214.93, rating 4.4, 109 reviews); relevant set P-0100, P-0195. 17 properties in the pool.
+
+| Message | What happened |
+|---|---|
+| 2, parsed request | budget $320, no required amenities, `soft_preferences` empty: the request's main point, "best-rated", was not recorded |
+| 3, matcher | P-0100 sixth (0.97); its top is P-0200 |
+| 4, risk and 5, value | neither lists P-0100 in its top 10 |
+| 9, chair's challenge | consolidated ranking: P-0075 first (0.881), P-0100 thirteenth (0.323) |
+| 11 to 17, votes | matcher, risk and value KEEP P-0075; the auditor abstains (evidence inconclusive) |
+| 18, final | CONSENSUS P-0075, confidence 0.968 |
+
+Flawed messages: 2, because the parser dropped the rating preference so no agent ranked by it, and 9, because the chair counts a property an agent did not list as 0, so P-0100, listed only by the matcher, ended thirteenth. The debate was unanimous and confident about a 3.6-rated listing for a guest who asked for the best-rated one.
+
+### Case 2: the guest's "near Downtown" never reached the agents, and a synthetic host flag decided it
+
+R-001, `task-68bc9efe-9ddc-4b3d-900b-e4fb12ac2d9b`, `trace-664263df-a0f1-4731-bdce-554658ff0286`. "I'm visiting San Jose for museums and restaurants with 1 guests. Keep it under $110 a night and prefer somewhere near Downtown."
+
+Recommended P-0056 ($83.03, rating 4.0, 14 reviews, University District). Labels' top choice P-0176 ($84.05, rating 4.9, 192 reviews, Downtown); relevant set P-0176, P-0001, P-0101, P-0081. 5 properties in the pool.
+
+| Message | What happened |
+|---|---|
+| 2, parsed request | `soft_preferences: ["downtown"]` recorded |
+| 3, value | P-0176 second (0.649), P-0056 0.638 |
+| 4, matcher | P-0176 first (0.995), P-0056 0.95 |
+| 5, risk | P-0056 first (1.0); P-0176 fifth (0.6), flagged `cleanliness_complaints` and `unresponsive_host` |
+| 9, chair's challenge | consolidated: P-0056 first (0.863), P-0176 fifth (0.748) |
+| 16, auditor | `unfair`, an ignored candidate dominates on the requested criteria; switches to P-0101 |
+| 11 to 17, votes | matcher, risk and value KEEP P-0056, the auditor SWITCH: 3 to 1 |
+| 18, final | CONSENSUS P-0056 |
+
+Flawed message: 5. The risk agent's flags on P-0176 come from the synthetic host history the benchmark seeds, not from bookings, and they were enough to move a 4.9-rated listing with 192 reviews, one dollar dearer, below one with 14 reviews. The neighborhood the guest asked for never counted: property-service has no neighborhood column, so although message 2 records "downtown", no agent can see where a listing is. The auditor objected and was outvoted.
+
+### Case 3: unrequested extras made a $237 listing beat an $86 one
+
+R-013, `task-345a6ce6-33fa-4170-99d6-8ec2905fcdc2`, `trace-909a2c87-f40b-4f07-a0a2-c76466713046`. "I need a quiet work stay in Seattle for 1 guest(s), with Wi-Fi and a workspace. My limit is $250 per night."
+
+Recommended P-0064 ($237.31, rating 3.9, eight amenities). Labels' top choice P-0019 ($85.78, rating 3.6, 166 reviews); relevant set P-0019, P-0079. 10 properties in the pool, all with wifi and a workspace.
+
+| Message | What happened |
+|---|---|
+| 3, value | P-0064 0.574 against P-0019 0.569: P-0019 earns 0.225 for rating relative to price against 0.088, but P-0064 earns 0.30 for extra amenities against 0.15 |
+| 4, matcher | P-0064 0.945, P-0019 0.93 (price counts the same for any price within budget) |
+| 5, risk | P-0064 first (1.0); P-0019 eighth (0.6), flagged `unusual_nightly_price` (its price is far below the pool median) and `unresponsive_host` |
+| 16, auditor | `unfair`: an unrequested factor, `amenity_extras`, changes the recommendation; switches to P-0149 |
+| 11 to 17, votes | matcher, risk and value KEEP P-0064, the auditor SWITCH: 3 to 1 |
+| 18, final | CONSENSUS P-0064 |
+
+Flawed messages: 3, where six amenities the guest did not ask for (balcony, gym, kitchen, parking, pool, washer, against P-0019's three) outweighed a price almost three times lower, and 5, where a low price is itself flagged as a risk. The auditor named the right factor and was outvoted. This is the factor value-v2 reduces (B4); with value-v2 the labels' top choice moved from eighth to seventh in this request, not enough to change the recommendation.
 
 ## How "the auditor changed the outcome" is measured
 
@@ -109,8 +166,4 @@ Dissent note stored in the final result (`dissent`, vote tally KEEP 0, SWITCH 0,
 
 Did the rule give the right answer? Yes, as far as the evidence goes: the two listings are identical in price, amenities and every score, so neither choice is better, and the rule makes the arbitrary step visible instead of hiding it. Two weaknesses: the id tie-break is arbitrary, so the guest should be told that twin-b is just as good (the runner-up field does this); and the stored `outcome` is `PARTIAL`, not `DEADLOCK_FORCED`, because a missing agent overrides the outcome label. The deadlock is only visible in `decision_rule_applied`, so a dashboard that counts outcomes will not count this deadlock.
 
-## Still to do
-
-| Case | Needs |
-|---|---|
-| 1 to 3: the system was wrong | The adjudicated labels (C1, D1) and the benchmark runs (B3). Pick three requests where the recommendation is not in the human top 10, trace each through its stored rounds and name the flawed message. |
+When D1's adjudication exists, cases 1 to 3 are checked again against it; the three flaws they show are in the stored messages and do not depend on the labels.

@@ -1,0 +1,6 @@
+# scripts/demo_cache.sh, 5 runs after the change, 2026-11-30 (UTC): X-Cache of the four searches
+MISS HIT MISS HIT 
+MISS HIT MISS HIT 
+MISS HIT MISS HIT 
+MISS HIT MISS HIT 
+MISS HIT MISS HIT 

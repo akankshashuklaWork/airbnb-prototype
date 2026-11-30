@@ -141,6 +141,8 @@ The matcher and value agents read their ACTIVE record from `agent_versions` for 
 
 The fixtures do not replace the pending human labels, adjudication, real agent runs, or the real reflection hook. The current base branch does not contain the matcher, value, and risk agents needed to measure their performance or apply fairness revisions to production ranking behavior. Candidate creation from a completed real benchmark is also not wired to an API endpoint.
 
+To measure a candidate before it is promoted, start the stack with `AI_EVALUATE_VERSION=PATH` pointing at a version file such as `evaluation/versions/value-v2.json` (`agent`, `version_id`, `weights`). The agent it names uses those weights instead of its ACTIVE version and records that `version_id` in every opinion; the file is checked like a registry record and a bad file stops the agent. Run `app.harness.benchmark_run` once without the setting and once with it, then `python -m app.harness.version_compare --before FOLDER --after FOLDER`. B4's run is in `docs/evidence/S16/b4/`.
+
 ## Live reflection
 
 The matcher and risk agents run five checks on their own round 0 ranking before they publish it, with one initial pass and at most one revision:

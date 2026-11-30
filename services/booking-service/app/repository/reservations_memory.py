@@ -19,6 +19,7 @@ class InMemoryReservationRepository:
         self.outbox: list[tuple[str, str, dict]] = []  # topic, key, envelope
         self.processed: set[tuple[str, str]] = set()
         self.approvals: set[tuple[str, str]] = set()  # (task_id, property_id) with an approved decision
+        self.approval_rows: dict[str, tuple[datetime, str, str]] = {}
         self.rows: dict[str, dict[str, Any]] = {}  # what the read endpoints see, in the same shape as the MySQL rows
         self.history_rows: dict[str, list[dict[str, Any]]] = {}
         self._lock = threading.RLock()  # also held for a whole transaction (a coarse stand-in for row locks)
@@ -76,6 +77,17 @@ class InMemoryReservationRepository:
             and o.idempotency_key != idempotency_key
             for o in self.reservations.values()
         )
+
+    def save_ai_approval(self, task_id: str, approval_id: str, decision: str, property_id: str, decided_by: str,
+                         decided_at: datetime) -> None:
+        with self._lock:
+            current = self.approval_rows.get(task_id)
+            if current is not None and current[0] > decided_at:
+                return
+            self.approval_rows[task_id] = (decided_at, decision, property_id)
+            self.approvals = {pair for pair in self.approvals if pair[0] != task_id}
+            if decision in ("APPROVED_AS_IS", "EDITED"):
+                self.approvals.add((task_id, property_id))
 
     def has_ai_approval(self, task_id: str, property_id: str) -> bool:
         return (task_id, property_id) in self.approvals

@@ -5,11 +5,14 @@ dead-lettered). A crash anywhere before that point means Kafka redelivers the me
 """
 from __future__ import annotations
 
+import logging
 import time
 from collections.abc import Callable
 from typing import Any
 
 from .processor import MessageProcessor
+
+log = logging.getLogger(__name__)
 
 
 class ConsumerRunner:
@@ -30,6 +33,7 @@ class ConsumerRunner:
         self.poll_timeout = poll_timeout
         self._pending: list[Any] = []
         self._assigned = False
+        self.commit_failures = 0
         if consumer is None:
             from confluent_kafka import Consumer  # lazy import (see producer.py)
 
@@ -103,9 +107,22 @@ class ConsumerRunner:
             if msg is None:
                 continue
             self.processor.process(msg)                       # may raise if the DLQ write fails -> no commit
-            self._consumer.commit(message=msg, asynchronous=False)
+            self._commit(msg)
             handled += 1
         return handled
+
+    def _commit(self, msg: Any) -> None:
+        from confluent_kafka import KafkaException
+
+        try:
+            self._consumer.commit(message=msg, asynchronous=False)
+        except KafkaException as exc:
+            error = exc.args[0] if exc.args else None
+            if error is None or not hasattr(error, "fatal") or error.fatal():
+                raise
+            self.commit_failures += 1
+            log.warning("offset commit failed for %s[%s]@%s, continuing: %s",
+                        msg.topic(), msg.partition(), msg.offset(), error)
 
     def committed_offsets(self) -> list[dict[str, int | str]]:
         """Committed offset per assigned partition (evidence for R-13.2)."""

@@ -12,6 +12,6 @@ Run on 2026-11-30 (UTC) on one laptop with the full local stack started from mai
 | `b5-tests.txt` | 22 tests passed: the new `test_case_check.py` (4, one on a real MongoDB), `test_debate_check.py` and `test_concurrent_debates.py` |
 | `b5-ruff.txt` | `ruff check .` over the whole repo |
 
-Done: the three auditor cases (4, 5 and 6) and the deadlock (case 7). Not done: the three wrong recommendations (cases 1 to 3), which need the adjudicated labels and the benchmark runs.
+Done: the three auditor cases (4, 5 and 6) and the deadlock (case 7). Cases 1 to 3 (wrong recommendations) come from the benchmark run in `docs/evidence/S16/benchmark-provisional/`, judged against a provisional rule-based adjudication, with their stored messages in `b5-cases-1-3.json` there.
 
 Cases 5 and 6 were added later on 2026-11-30 (UTC) on main including #165. `b5-tests.txt` and `b5-ruff.txt` are from that change: the full ai-service suite against a real MongoDB with none skipped, including `test_case_check.py` (9 tests: both constructed setups through the real agents in-process with the four votes and both replays checked, and the helpers). Two deliberate breaks each made a test fail: rating a listing that has no rating, and giving the leader a reliable host.
