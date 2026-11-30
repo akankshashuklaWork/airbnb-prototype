@@ -18,6 +18,7 @@ class TraceStore(Protocol):
     def window(self, now: datetime, minutes: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]: ...
     def ai_window(self, now: datetime, days: int) -> AiRows: ...
     def dashboard_events(self, owner: str, role: str, property_ids: list[str], now: datetime) -> list[dict]: ...
+    def market_events(self, event_types: tuple[str, ...]) -> list[dict[str, Any]]: ...
 
 
 def to_datetime(value: Any) -> datetime:
@@ -121,3 +122,11 @@ class MongoStore:
                                                                        "ai.results.final", "ai.results.approval"]}},
                                                {"_id": 0}))
             return rows
+
+    def market_events(self, event_types: tuple[str, ...]) -> list[dict[str, Any]]:
+        from pymongo import timeout
+
+        with timeout(3):
+            query = {"malformed": {"$ne": True}, "is_dlq": {"$ne": True}, "event_type": {"$in": list(event_types)}}
+            fields = {"_id": 0, "event_type": 1, "timestamp": 1, "payload": 1}
+            return list(self.event_log.find(query, fields))
