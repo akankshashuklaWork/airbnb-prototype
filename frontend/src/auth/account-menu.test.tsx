@@ -29,13 +29,13 @@ describe("account menu", () => {
     signedIn("guest");
     const guest = render(shell(<AccountMenu />));
     await userEvent.click(await screen.findByRole("button", { name: "Account menu" }));
-    expect(within(screen.getByRole("list")).getAllByRole("link").map((a) => a.textContent)).toEqual(["Trips", "Saved", "Messages", "Profile", "Dashboard", "Assistant"]);
+    expect(within(screen.getByRole("list")).getAllByRole("link").map((a) => a.textContent)).toEqual(["Trips", "Saved", "Messages", "Profile", "Dashboard", "Assistant", "AI dashboard"]);
     guest.unmount();
     sessionStorage.clear();
     signedIn("host");
     render(shell(<AccountMenu />));
     await userEvent.click(await screen.findByRole("button", { name: "Account menu" }));
-    expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual(["Host console", "Messages", "Profile", "Dashboard"]);
+    expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual(["Host console", "Messages", "Profile", "Dashboard", "AI dashboard"]);
     expect(screen.getByRole("button", { name: "Log out" })).toBeInTheDocument();
   });
 

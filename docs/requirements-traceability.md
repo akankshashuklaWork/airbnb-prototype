@@ -161,7 +161,7 @@
 | R-8.1 | 8 | Guest dashboard: bookings/30d, status summary, saved-property activity, avg match score, recommendation approvals | M | 14 | S12 | Real-data charts | ⬜ |
 | R-8.2 | 8 | Host dashboard: views→booking funnel, occupancy, avg nightly price, revenue trend, cancellations, rating trend, response time | M | 14 | S12 | Real-data charts | ⬜ |
 | R-8.3 | 8 | Platform dashboard: events by topic, consumer lag, throughput, error/retry counts, DLT messages, avg workflow latency, rejected-envelope count | M | 14 | S12 | Real-data charts | ⬜ |
-| R-8.4 | 8 | AI dashboard: agent publication timeline, disagreement size, challenge count, votes, dissent rate, precision@10, recall@10, human approval categories | M | 14 | S12, S15 | Real-data charts | ⬜ |
+| R-8.4 | 8 | AI dashboard: agent publication timeline, disagreement size, challenge count, votes, dissent rate, precision@10, recall@10, human approval categories | M | 14 | S12, S15 | Real-data charts | 🟨 screen at `/ops/ai` on real data (`docs/evidence/S12/ai-dashboard-browser-*.txt`); precision/recall show no value until an evaluation run is stored |
 | R-8.5 | 8 | Dashboards combine DB records + Kafka events + service logs + AI traces (no static sample charts) | M | 14 | S12 | Charts change when system is exercised | ⬜ |
 | R-8.6 | 8 | Persist trace_id, event_type, service name, timestamp, latency, status, error details for every important workflow step | M | 5, 9 | S0, S12 | Event-log collection/table | ⬜ |
 | R-8.7 | 8 | Dashboard filterable by trace_id to show one full booking/recommendation journey | M | 14 | S12 | Demo | ⬜ |

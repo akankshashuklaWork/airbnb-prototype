@@ -10,10 +10,12 @@ const ROW = "flex min-h-11 w-full items-center rounded-md px-3 text-left text-sm
 const GUEST = [
   { to: "/trips", text: "Trips" }, { to: "/saved", text: "Saved" }, { to: "/messages", text: "Messages" },
   { to: "/account", text: "Profile" }, { to: "/dashboard", text: "Dashboard" }, { to: "/assistant", text: "Assistant", phoneOnly: true },
+  { to: "/ops/ai", text: "AI dashboard" },
 ];
 const HOST = [
   { to: "/host", text: "Host console", phoneOnly: true }, { to: "/messages", text: "Messages" },
   { to: "/account", text: "Profile" }, { to: "/host", text: "Dashboard" },
+  { to: "/ops/ai", text: "AI dashboard" },
 ];
 
 /** Avatar button with a menu of the signed-in user's pages (ui-spec 9). A dot on the button says a live update arrived.
