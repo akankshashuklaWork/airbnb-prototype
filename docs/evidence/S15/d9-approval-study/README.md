@@ -1,6 +1,6 @@
 # D9: human approval study (brief 7.3.2, R-7.21)
 
-Date: 2026-11-29. Reviewer: Srusti (one person). Stack: latest main, run locally with `make up`, `make services-up`
+Date: 2026-11-29. Reviewer: Shrusti Shetty (one person). Stack: latest main, run locally with `make up`, `make services-up`
 (ai-service, recorder, watchdog and the seven agents), the frontend on `localhost:5173`, Ollama with `qwen3:8b`.
 
 ## What was done
