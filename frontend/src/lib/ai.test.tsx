@@ -48,14 +48,14 @@ describe("useDebateStream", () => {
     act(() => vi.advanceTimersByTime(2));
     expect(FakeSocket.all).toHaveLength(2);
     FakeSocket.all[1].open();
-    FakeSocket.all[1].send(opinion(1, "matcher")); // the replay
+    FakeSocket.all[1].send(opinion(1, "matcher"));
     FakeSocket.all[1].send(opinion(2, "risk"));
     expect(result.current.state).toBe("live");
     expect(result.current.debate.opinions.map((o) => o.agent)).toEqual(["matcher", "risk"]);
-    FakeSocket.all[1].end(1006); // it had connected, so the wait starts again at 1 s
+    FakeSocket.all[1].end(1006);
     act(() => vi.advanceTimersByTime(1001));
     expect(FakeSocket.all).toHaveLength(3);
-    FakeSocket.all[2].end(1006); // never connected: the wait doubles
+    FakeSocket.all[2].end(1006);
     act(() => vi.advanceTimersByTime(1999));
     expect(FakeSocket.all).toHaveLength(3);
     act(() => vi.advanceTimersByTime(2));
