@@ -218,3 +218,14 @@ it("focuses the missing photo link or description without saving", async () => {
   expect(screen.getByLabelText("Photo 1 description")).toHaveAttribute("aria-invalid", "true");
   expect(calls("/properties/update")).toHaveLength(0);
 });
+
+it("adds a demo photo from the picker with a link and description, ready to edit", async () => {
+  server(routes());
+  mount();
+  await userEvent.click(await screen.findByRole("button", { name: "Add a listing" }));
+  await userEvent.click(screen.getByRole("button", { name: "Choose a demo photo" }));
+  await userEvent.click(screen.getByRole("button", { name: /Add demo photo: Lakeside log cabin/ }));
+  expect(screen.getByLabelText("Photo 1 link")).toHaveValue("/stays/cabin-2.jpg");
+  expect(screen.getByLabelText("Photo 1 description")).toHaveValue("Lakeside log cabin with a wooden deck");
+  expect(screen.queryByRole("group", { name: "Demo photos" })).not.toBeInTheDocument();
+});
