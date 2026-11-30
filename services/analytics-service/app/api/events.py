@@ -1,4 +1,3 @@
-"""POST /events/ingest: a visitor's event (property.viewed) or, for tests, a ready-made envelope."""
 from __future__ import annotations
 
 from typing import Annotated
