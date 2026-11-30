@@ -1,8 +1,3 @@
-"""POST /properties/facets (docs/api-specification.md 3): suggestions and bounds for the search bar and filters.
-
-The contract is checked on the in-memory repository, then the same questions are put to a REAL MySQL and compared with
-plain SQL written independently of the repository code (skipped when MySQL is not reachable).
-"""
 import uuid
 from decimal import Decimal
 
@@ -56,7 +51,7 @@ def test_it_is_public_and_counts_only_active_listings_most_first(client):
     assert d["property_types"] == [{"type": "APARTMENT", "count": 3}, {"type": "CABIN", "count": 1},
                                    {"type": "HOUSE", "count": 1}]
     assert d["price"] == {"min": 60.0, "max": 250.0}
-    assert d["capacity"] == {"max": 10}  # the INACTIVE listing (5 dollars, 16 guests) does not count
+    assert d["capacity"] == {"max": 10}
 
 
 def test_the_typed_text_narrows_everything_ignoring_case(client):
@@ -70,7 +65,7 @@ def test_the_typed_text_narrows_everything_ignoring_case(client):
 def test_text_in_the_middle_of_a_name_is_not_a_match_and_nothing_found_gives_empty_lists_and_nulls(client):
     d = facets(client, {"city": "Jose"})
     assert d["cities"] == [] and d["property_types"] == [] and d["price"] is None and d["capacity"] == {"max": None}
-    assert len(d["amenities"]) == VOCABULARY and "wifi" in d["amenities"]  # the vocabulary does not depend on the text
+    assert len(d["amenities"]) == VOCABULARY and "wifi" in d["amenities"]
 
 
 def test_it_never_returns_more_than_twenty_cities(repo, client):
@@ -89,7 +84,6 @@ def test_a_token_is_not_needed_but_a_valid_one_changes_nothing(client):
     assert a == facets(client)
 
 
-# ------------------------------------------------------------------ real MySQL
 @pytest.fixture(scope="module")
 def mysql():
     from app.repository.mysql import MySQLPropertyRepository
@@ -135,9 +129,9 @@ def test_real_mysql_answers_like_plain_sql_and_a_wildcard_is_just_text(mysql):
         agg = sql(settings, "SELECT MIN(nightly_price) lo, MAX(nightly_price) hi, MAX(capacity) cap FROM properties"
                             " WHERE status='ACTIVE' AND city LIKE %s", (f"Zq{tag}%",))[0]
         assert d["price"] == {"min": float(agg["lo"]), "max": float(agg["hi"])} and d["capacity"] == {"max": agg["cap"]}
-        assert d["price"] == {"min": 80.0, "max": 300.0} and d["capacity"] == {"max": 9}  # the INACTIVE listing is left out
+        assert d["price"] == {"min": 80.0, "max": 300.0} and d["capacity"] == {"max": 9}
         assert {t["type"]: t["count"] for t in d["property_types"]} == {"LOFT": 2, "VILLA": 1}
-        for wildcard in ("%", "_", "Zq%", "Zq_"):  # typed text, never a pattern
+        for wildcard in ("%", "_", "Zq%", "Zq_"):
             assert client.post("/properties/facets", json={"city": wildcard}).json()["data"]["cities"] == [], wildcard
     finally:
         for pid in made:
