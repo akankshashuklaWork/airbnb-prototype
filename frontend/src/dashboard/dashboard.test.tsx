@@ -195,3 +195,22 @@ it("aborts review lookups and discards the old guest's late review after account
   await act(async () => resolveReview(new Response(JSON.stringify({ data: [review] }))));
   expect(screen.queryByText("A lovely quiet stay")).not.toBeInTheDocument();
 });
+
+it("asks the messaging service only for what its API accepts (found by a real-stack run: a page_size field gave HTTP 422) and shows the newest three", async () => {
+  const thread = (n: number) => ({ thread_id: `thread-${n}`, participants: [{ user_id: "host-1", role: "host" }], property_id: null, unread_count: 0, last_message: { message_text: `Message ${n}`, timestamp: "2026-11-27T12:00:00Z" } });
+  server({
+    "/bookings/byGuest": () => paged([]), "/properties/saved": () => paged([]),
+    // the real service: user_id and page only, anything else is rejected, 20 a page
+    "/threads/byUser": body => Object.keys(body).some(key => !["user_id", "page"].includes(key))
+      ? fail(422, "VALIDATION_ERROR", "Extra inputs are not permitted")
+      : { body: { data: [1, 2, 3, 4, 5].map(thread), page: { page: 1, page_size: 20, total: 5 } } },
+    "/hosts/get": () => ok({ name: "Dev Patel" }),
+  });
+  mount();
+  expect(await region("Messages").findAllByRole("link", { name: /Dev Patel/ })).toHaveLength(3);
+  expect(region("Messages").getByText("Message 1")).toBeInTheDocument();
+  expect(region("Messages").queryByText("Message 4")).not.toBeInTheDocument();
+  expect(region("Messages").getByText("Showing the latest 3 of 5 conversations. Open the inbox for the rest.")).toBeInTheDocument();
+  expect(region("Messages").queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
+  expect(log.calls.filter(call => call.path === "/threads/byUser").every(call => JSON.stringify(call.body) === JSON.stringify({ user_id: "guest-1", page: 1 }))).toBe(true);
+});

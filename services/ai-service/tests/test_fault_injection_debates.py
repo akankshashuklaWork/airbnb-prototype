@@ -177,9 +177,16 @@ def run_debate(fault=None, enabled=True):
 
     wait_for(lambda: finished() or settled())
     wait_for(lambda: finished() or opinions_recorded())
-    if not finished() and chair_state().get("phase") == "COLLECTING_OPINIONS":
+    # Jump past the round-zero deadline only when an opinion agent really is missing (invalid or late). When all three
+    # opinions arrived the chair may be a moment from leaving this phase, and jumping the clock then broke the debate.
+    opinion_agents = {"matcher", "value", "risk"}
+    if not finished() and chair_state().get("phase") == "COLLECTING_OPINIONS" and published(
+            "debate.round.0.opinion") < opinion_agents:
         clock.advance(ROUND_ZERO_SECONDS + 1)
         wait_for(lambda: finished() or chair_state().get("phase") != "COLLECTING_OPINIONS")
+    # Move the fake clock only after the chair is collecting votes AND has recorded every vote already published.
+    # round_two_recorded() alone returns True while the chair is still before that phase.
+    wait_for(lambda: finished() or chair_state().get("phase") == "COLLECTING_VOTES")
     wait_for(lambda: finished() or round_two_recorded())
 
     def someone_failed_round_two():
@@ -313,12 +320,16 @@ def test_fault_is_ignored_when_the_server_does_not_enable_injection():
 
 def test_delay_shorter_than_the_deadline_still_counts():
     run = run_debate("delay:risk:5")
-    assert run["timers"]["risk"].slept == [5.0, 5.0, 5.0]
-    assert sorted(statuses(run, "risk")) == [
+    # the fault applies to every message the risk agent sends; a repeated challenge makes it send more than three
+    slept = run["timers"]["risk"].slept
+    assert set(slept) == {5.0} and len(slept) >= 3
+    # a challenge the chair re-sends makes the risk agent answer again (at-least-once delivery; the recorder dedupes by
+    # idempotency key), so ask for these three outcomes and nothing else, not for exactly one of each
+    assert set(statuses(run, "risk")) == {
         ("debate.round.0.opinion", "PUBLISHED"),
         ("debate.round.2.response", "PUBLISHED"),
         ("debate.round.2.vote", "PUBLISHED"),
-    ]
+    }
     assert run["final"]["missing_agents"] == []
 
 

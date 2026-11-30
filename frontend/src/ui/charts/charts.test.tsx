@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { configureAxe } from "vitest-axe";
 import { BarChartCard, SERIES, seriesColor } from "./index";
-import { columnPath, niceTicks, tickFormatter } from "./scale";
+import { allWhole, columnPath, niceTicks, tickFormatter } from "./scale";
 
 // jsdom cannot compute colour contrast; the palette is checked with the CVD validator instead (palette.ts).
 const axe = configureAxe({ rules: { region: { enabled: false } } });
@@ -19,6 +19,14 @@ describe("BarChartCard", () => {
     expect(chart.querySelectorAll("path")).toHaveLength(3);
     expect(screen.getAllByText("30").length).toBeGreaterThan(0); // value on the cap
     expect(screen.queryByRole("list", { name: "Legend" })).not.toBeInTheDocument(); // one series: the title names it
+  });
+
+  it("draws whole-number ticks for counts and keeps fractions for fractional data", () => {
+    const { container, rerender } = render(<BarChartCard title="Saves" categoryLabel="Day" categories={DAYS} series={[{ name: "Saved", values: [0, 1, 0] }]} />);
+    const ticks = () => [...container.querySelectorAll("text")].map((node) => node.textContent);
+    expect(ticks()).not.toContain("0.5");
+    rerender(<BarChartCard title="Saves" categoryLabel="Day" categories={DAYS} series={[{ name: "Saved", values: [0, 0.4, 1] }]} />);
+    expect(ticks()).toContain("0.5");
   });
 
   it("toggles to a real table with every value and back", async () => {
@@ -77,6 +85,16 @@ describe("scales and palette", () => {
     expect(niceTicks(30)).toEqual([0, 10, 20, 30]);
     expect(niceTicks(7)).toEqual([0, 2, 4, 6, 8]);
     expect(niceTicks(0)).toEqual([0, 1]);
+  });
+
+  it("never puts a fractional tick on a count axis", () => {
+    expect(niceTicks(1)).toEqual([0, 0.5, 1]);            // money or ratings may need fractions
+    expect(niceTicks(1, 4, true)).toEqual([0, 1]);
+    expect(niceTicks(2, 4, true)).toEqual([0, 1, 2]);
+    expect(niceTicks(3, 4, true)).toEqual([0, 1, 2, 3]);
+    expect(niceTicks(7, 4, true)).toEqual([0, 2, 4, 6, 8]);   // larger counts are unchanged
+    expect(allWhole([0, 1, null, 3])).toBe(true);
+    expect(allWhole([0, 1.5])).toBe(false);
   });
 
   it("writes ticks in full under 10,000 and compact above", () => {

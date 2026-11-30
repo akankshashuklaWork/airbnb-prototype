@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ChartCard, ChartTooltip, type ChartState } from "./ChartCard";
 import { CHROME, seriesColor } from "./palette";
-import { formatNumber, niceTicks, tickFormatter } from "./scale";
+import { allWhole, formatNumber, niceTicks, tickFormatter } from "./scale";
 
 export interface LineSeries {
   name: string;
@@ -30,7 +30,8 @@ export function LineChart({ categories, series, width, height = 220, valueFormat
   const n = categories.length;
   const plotW = Math.max(width - M.left - M.right, 40);
   const plotH = height - M.top - M.bottom;
-  const ticks = niceTicks(Math.max(0, ...series.flatMap((s) => s.values.filter((v): v is number => v !== null))));
+  const ticks = niceTicks(Math.max(0, ...series.flatMap((s) => s.values.filter((v): v is number => v !== null))), 4,
+    allWhole(series.flatMap((s) => s.values)));
   const top = ticks[ticks.length - 1];
   const fmtTick = tickFormatter(top);
   const x = (i: number) => M.left + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
