@@ -17,6 +17,7 @@ from ..store.tasks import DuplicateTask, TaskStore
 
 EVENT_TYPE = "ai.requests.created"
 AGENTS = ("parser", "matcher", "risk", "value", "auditor", "chair")
+VIEW_AGENTS = (*AGENTS, "explainer")
 
 
 def fingerprint(body: AIRequest) -> str:
@@ -28,7 +29,7 @@ def iso(value: Any) -> str:
 
 
 def task_view(task: dict[str, Any]) -> dict[str, Any]:
-    agents = {a: {"status": "WAITING", **task.get("agents", {}).get(a, {})} for a in AGENTS}
+    agents = {a: {"status": "WAITING", **task.get("agents", {}).get(a, {})} for a in VIEW_AGENTS}
     return {
         "task_id": task["task_id"], "trace_id": task["trace_id"], "state": task["state"],
         "state_history": task["state_history"], "requirements": task.get("requirements"), "plan": task.get("plan"),

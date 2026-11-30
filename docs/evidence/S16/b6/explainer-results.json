@@ -1,0 +1,142 @@
+{
+  "final": {
+    "task_id": "task-94679d42-4302-492e-a443-b55f3443237a",
+    "recommended_property_id": "property-85624459-7f0d-4c77-807d-9055dfc4bcee",
+    "runner_up_property_id": "property-cae1246a-97a2-4340-8f87-70afe47f26ed",
+    "confidence": 0.455556,
+    "outcome": "CONSENSUS",
+    "rationale": [
+      "A strict majority (2 of 3 non-abstaining votes) selected property-85624459-7f0d-4c77-807d-9055dfc4bcee."
+    ],
+    "risks": [
+      "repeated_host_cancellations is flagged by the risk assessment."
+    ],
+    "dissent": [
+      {
+        "agent": "auditor",
+        "vote": "SWITCH",
+        "chosen_property_id": "property-3a657265-77a3-4be6-9ad1-eb9406725f06",
+        "reason": "Switched to property-3a657265-77a3-4be6-9ad1-eb9406725f06 because stored evidence supports a fairness objection."
+      },
+      {
+        "agent": "value",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient."
+      }
+    ],
+    "vote_tally": {
+      "KEEP": 2,
+      "SWITCH": 1,
+      "ABSTAIN": 1,
+      "by_property": {
+        "property-3a657265-77a3-4be6-9ad1-eb9406725f06": 1,
+        "property-85624459-7f0d-4c77-807d-9055dfc4bcee": 2
+      }
+    },
+    "missing_agents": [],
+    "limitations": [],
+    "decision_rule_applied": "A strict majority (2 of 3 non-abstaining votes) selected property-85624459-7f0d-4c77-807d-9055dfc4bcee.",
+    "decision_inputs": {
+      "pool_id": "pool-task-94679d42-4302-492e-a443-b55f3443237a",
+      "opinion_message_ids": {
+        "matcher": "debate.round.0.opinion-task-94679d42-4302-492e-a443-b55f3443237a-matcher",
+        "risk": "debate.round.0.opinion-task-94679d42-4302-492e-a443-b55f3443237a-risk",
+        "value": "debate.round.0.opinion-task-94679d42-4302-492e-a443-b55f3443237a-value"
+      },
+      "challenge_message_ids": [
+        "debate.round.1.challenge-task-94679d42-4302-492e-a443-b55f3443237a-challenge-152af26a9b805f898a291dafc2c6fee2",
+        "debate.round.1.challenge-task-94679d42-4302-492e-a443-b55f3443237a-challenge-272d345b575357b0a32514059616370b",
+        "debate.round.1.challenge-task-94679d42-4302-492e-a443-b55f3443237a-challenge-a1da00350e3b5009a9ebb998fced6806",
+        "debate.round.1.challenge-task-94679d42-4302-492e-a443-b55f3443237a-challenge-d0511f2341605f17b240442841e1988b"
+      ],
+      "response_message_ids": [
+        "debate.round.2.response-task-94679d42-4302-492e-a443-b55f3443237a-challenge-152af26a9b805f898a291dafc2c6fee2",
+        "debate.round.2.response-task-94679d42-4302-492e-a443-b55f3443237a-challenge-272d345b575357b0a32514059616370b",
+        "debate.round.2.response-task-94679d42-4302-492e-a443-b55f3443237a-challenge-a1da00350e3b5009a9ebb998fced6806",
+        "debate.round.2.response-task-94679d42-4302-492e-a443-b55f3443237a-challenge-d0511f2341605f17b240442841e1988b"
+      ],
+      "vote_message_ids": {
+        "auditor": "debate.round.2.vote-task-94679d42-4302-492e-a443-b55f3443237a-auditor",
+        "matcher": "debate.round.2.vote-task-94679d42-4302-492e-a443-b55f3443237a-matcher",
+        "risk": "debate.round.2.vote-task-94679d42-4302-492e-a443-b55f3443237a-risk",
+        "value": "debate.round.2.vote-task-94679d42-4302-492e-a443-b55f3443237a-value"
+      },
+      "available_property_ids": [
+        "property-3a657265-77a3-4be6-9ad1-eb9406725f06",
+        "property-85624459-7f0d-4c77-807d-9055dfc4bcee",
+        "property-cae1246a-97a2-4340-8f87-70afe47f26ed"
+      ],
+      "availability_checked": true
+    },
+    "plan_id": "plan-f223325d-cf0c-403f-be59-00c1322ad97d",
+    "availability_verified_at": "2026-11-30T08:25:31.006Z",
+    "status": "AWAITING_APPROVAL"
+  },
+  "explanation": {
+    "task_id": "task-94679d42-4302-492e-a443-b55f3443237a",
+    "explanation_text": "The recommended stay is \u201cB6 b listing in Ostrava Mksflj\u201d in Ostrava Mksflj. It costs $120 per night. That is within your budget of $150 per night. It sleeps up to 4 guests. It offers the amenities you asked for: wifi.\n\nThe debate: The matcher agent placed it number 2 of 3 with a score of 0.75. The value agent placed it number 1 of 3 with a score of 0.3. The risk agent placed it number 2 of 3 with a score of 0.8. The final votes were keep 2, switch 1 and abstain 1. A strict majority (2 of 3 non-abstaining votes) selected \u201cB6 b listing in Ostrava Mksflj\u201d. The auditor agent disagreed: Switched to \u201cB6 a listing in Ostrava Mksflj\u201d because stored evidence supports a fairness objection. The runner-up was \u201cB6 c listing in Ostrava Mksflj\u201d at $140 per night. The overall confidence is 0.455556 on a scale from 0 to 1.\n\nRemaining risks: Flagged on repeated host cancellations: Cancellation rate is 26.6% across 11 host stays.",
+    "evidence_facts": [
+      {
+        "fact": "The recommended stay is \u201cB6 b listing in Ostrava Mksflj\u201d in Ostrava Mksflj.",
+        "source_ref": "pool:pool-task-94679d42-4302-492e-a443-b55f3443237a/property-85624459-7f0d-4c77-807d-9055dfc4bcee"
+      },
+      {
+        "fact": "It costs $120 per night.",
+        "source_ref": "pool:pool-task-94679d42-4302-492e-a443-b55f3443237a/property-85624459-7f0d-4c77-807d-9055dfc4bcee/nightly_price"
+      },
+      {
+        "fact": "That is within your budget of $150 per night.",
+        "source_ref": "pool:pool-task-94679d42-4302-492e-a443-b55f3443237a/requirements/max_price_per_night"
+      },
+      {
+        "fact": "It sleeps up to 4 guests.",
+        "source_ref": "pool:pool-task-94679d42-4302-492e-a443-b55f3443237a/property-85624459-7f0d-4c77-807d-9055dfc4bcee/capacity"
+      },
+      {
+        "fact": "It offers the amenities you asked for: wifi.",
+        "source_ref": "pool:pool-task-94679d42-4302-492e-a443-b55f3443237a/property-85624459-7f0d-4c77-807d-9055dfc4bcee/amenities"
+      },
+      {
+        "fact": "The matcher agent placed it number 2 of 3 with a score of 0.75.",
+        "source_ref": "message:debate.round.0.opinion-task-94679d42-4302-492e-a443-b55f3443237a-matcher"
+      },
+      {
+        "fact": "The value agent placed it number 1 of 3 with a score of 0.3.",
+        "source_ref": "message:debate.round.0.opinion-task-94679d42-4302-492e-a443-b55f3443237a-value"
+      },
+      {
+        "fact": "The risk agent placed it number 2 of 3 with a score of 0.8.",
+        "source_ref": "message:debate.round.0.opinion-task-94679d42-4302-492e-a443-b55f3443237a-risk"
+      },
+      {
+        "fact": "The final votes were keep 2, switch 1 and abstain 1.",
+        "source_ref": "final:task-94679d42-4302-492e-a443-b55f3443237a/vote_tally"
+      },
+      {
+        "fact": "A strict majority (2 of 3 non-abstaining votes) selected \u201cB6 b listing in Ostrava Mksflj\u201d.",
+        "source_ref": "final:task-94679d42-4302-492e-a443-b55f3443237a/decision_rule_applied"
+      },
+      {
+        "fact": "The auditor agent disagreed: Switched to \u201cB6 a listing in Ostrava Mksflj\u201d because stored evidence supports a fairness objection.",
+        "source_ref": "final:task-94679d42-4302-492e-a443-b55f3443237a/dissent"
+      },
+      {
+        "fact": "The runner-up was \u201cB6 c listing in Ostrava Mksflj\u201d at $140 per night.",
+        "source_ref": "pool:pool-task-94679d42-4302-492e-a443-b55f3443237a/property-cae1246a-97a2-4340-8f87-70afe47f26ed"
+      },
+      {
+        "fact": "The overall confidence is 0.455556 on a scale from 0 to 1.",
+        "source_ref": "final:task-94679d42-4302-492e-a443-b55f3443237a/confidence"
+      },
+      {
+        "fact": "Flagged on repeated host cancellations: Cancellation rate is 26.6% across 11 host stays.",
+        "source_ref": "message:debate.round.0.opinion-task-94679d42-4302-492e-a443-b55f3443237a-risk"
+      }
+    ],
+    "generated_by": {
+      "method": "template"
+    }
+  },
+  "approval": null
+}
