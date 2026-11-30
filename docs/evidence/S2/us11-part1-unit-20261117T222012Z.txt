@@ -1,4 +1,4 @@
-# US-11 part 1 (create/get listings) — unit and contract tests, in-memory repository
+# US-11 part 1 (create/get listings) - unit and contract tests, in-memory repository
 # Run: 2026-11-17T22:20:12Z  base commit: ae4c954  python: Python 3.12.15
 # Command: python -m pytest services/property-service/tests -v
 
