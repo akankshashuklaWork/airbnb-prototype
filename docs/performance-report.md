@@ -15,7 +15,7 @@ comparisons*, not as capacity claims. Rerun on a quiet machine before quoting an
 | Requirement | Status | Where |
 |---|---|---|
 | PERF-01 search under concurrency | **Measured**, again with JMeter on 20,000 listings, with and without the cache and indexes | Search, below |
-| PERF-02 booking end to end | **Measured in part**: requests accepted per second and the worker's catch-up time. No synchronous baseline exists to compare with | Booking, below |
+| PERF-02 booking end to end | **Measured**: per-request time from the API through Kafka to the database row, plus accepted rate and catch-up. No synchronous baseline exists to compare with | Booking, below |
 | PERF-03 AI debate timing | **Partly**: the plumbing only (measured before the agents existed). Agent thinking time is not measured here | AI stream, below |
 | PERF-04 Kafka scaling | **Measured** (1 vs 3 consumers, and 2 groups) | Kafka, below |
 | PERF-05 index impact | **Measured** | Indexes, below |
@@ -95,9 +95,23 @@ every reservation and counts them.
 - **Rejected messages: none from these runs.** `booking.requested.dlq` holds 129 messages, all created before the runs (18 on
   24 November, 111 on 29 November at 18:50). About 9% of the reservations were `REJECTED` (301 of 3,249): the booking rules refusing
   nights that are not available, which is a business outcome, not a failed message.
+- **End to end per request** (the API's saved-request time to the worker's reservation insert, from the database rows):
+
+  | Offered load | p50 | p95 | p99 | Requests |
+  |---|---:|---:|---:|---:|
+  | 1 user, 1 request per second | 0.16 s | 0.25 s | 0.29 s | 26 |
+  | 1 user, about 2.6 per second | 0.17 s | 0.25 s | 0.26 s | 74 |
+  | 1 user, no pause (13.9 per second) | 25.5 s | 40.4 s | 42.0 s | 400 |
+  | 5 users, no pause | 89.6 s | 154 s | 160 s | 1,162 |
+  | 25 users, no pause | 130 s | 247 s | 256 s | 1,630 |
+
+  Below the worker's capacity a booking is a reservation row in about a sixth of a second. Above it (the no-pause rows) the time
+  is the wait in the queue, not the work: it grows with the backlog. The worker is the bottleneck, so more booking throughput
+  means more partitions and workers, which was not tested.
 - Not measured: a version of the booking path without Kafka. None exists, so "with against without Kafka" cannot be stated.
 
-Evidence: `docs/evidence/perf/jmeter-20261129/booking/booking_summary.csv`.
+Evidence: `docs/evidence/perf/jmeter-20261129/booking/` (`booking_summary.csv`, the paced runs, and the per-request delays of the
+backlog runs).
 
 ## Indexes (PERF-05)
 
@@ -229,8 +243,16 @@ per-call price here, so these are relative units, not dollars.
 3. **A consumer** is bound by one insert and one synchronous commit per message; batching would help throughput. Untested, and it
    changes the delivery guarantee, so it needs a decision first.
 
-**Demo configuration.** For the course demo, one search worker is enough for about 10 simultaneous users (p95 about 215 ms); more users
-mean waiting, not errors. Run three event-logger consumers if lag matters. Keep the stream poll at 0.5 s unless the live view feels slow.
+**Demo configuration, and why.**
+- **Search:** one property-service worker with the Redis cache on and `REDIS_TIMEOUT_SECONDS=0.25`. The cache gave 12 to 23 times the
+  throughput and kept p95 under 0.5 s up to 100 users, where uncached search took 8 s. The default 50 ms Redis limit made a loaded
+  laptop skip the cache (BYPASS) in the first pass; 250 ms had no fallbacks. The indexes stay on: no-index was not slower on our mix, but
+  the selective city, price and type search, the one the UI sends most, ran 4 to 9 times faster with them.
+- **AI parser:** `SEMANTIC_CACHE=1`. A repeated or reworded request costs about 0.15 s instead of 14 to 22 s, and the facts check
+  kept a changed city from ever hitting. Off by default; turn it on for the demo and keep Ollama's models loaded.
+- **Booking:** the Kafka path with one booking worker. At the demo's pace a reservation appears in about 0.2 s; at more than about
+  10 requests per second the worker falls behind and requests wait, with none lost.
+- **Streams and consumers:** keep the stream poll at 0.5 s unless the live view feels slow. Run three event-logger consumers if lag matters.
 
 ## How to reproduce
 
