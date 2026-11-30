@@ -1,0 +1,128 @@
+# Accessibility and overflow audit on main f99807d (after the restyles #172, #173, #175, #176), 20261130T101828Z (UTC)
+# Frontend of f99807d served by Vite on 127.0.0.1:5199 from a worktree, against the real local services (seeded by scripts/seed_audit_data.py).
+# Gateway: a second realtime-gateway on :8018 allowing origin :5199 (the running one only allows :5173, so the browser's /ws was refused there).
+# Chrome headless; axe-core whole page; widths 375, 768, 1280; guest and host.
+
+## $ node e2e/accessibility.e2e.mjs   (US-52 whole-page axe + keyboard + overflow)
+PASS: home-375
+PASS: login-375
+PASS: register-guest-375
+PASS: register-host-375
+PASS: property-375
+PASS: reviews-375
+PASS: dashboard-375
+PASS: account-guest-375
+PASS: account-host-375
+PASS: trips-375
+PASS: saved-375
+PASS: booking-375
+PASS: reservation-375
+PASS: host-375
+PASS: assistant-375
+PASS: task-waiting-375
+PASS: inbox-guest-375
+PASS: new-message-guest-375
+PASS: conversation-guest-375
+PASS: ai-dashboard-guest-375
+PASS: inbox-host-375
+PASS: new-message-host-375
+PASS: conversation-host-375
+PASS: ai-dashboard-host-375
+PASS: home-768
+PASS: login-768
+PASS: register-guest-768
+PASS: register-host-768
+PASS: property-768
+PASS: reviews-768
+PASS: dashboard-768
+PASS: account-guest-768
+PASS: account-host-768
+PASS: trips-768
+PASS: saved-768
+PASS: booking-768
+PASS: reservation-768
+PASS: host-768
+PASS: assistant-768
+PASS: task-waiting-768
+PASS: inbox-guest-768
+PASS: new-message-guest-768
+PASS: conversation-guest-768
+PASS: ai-dashboard-guest-768
+PASS: inbox-host-768
+PASS: new-message-host-768
+PASS: conversation-host-768
+PASS: ai-dashboard-host-768
+PASS: home-1280
+PASS: login-1280
+PASS: register-guest-1280
+PASS: register-host-1280
+PASS: property-1280
+PASS: reviews-1280
+PASS: dashboard-1280
+PASS: account-guest-1280
+PASS: account-host-1280
+PASS: trips-1280
+PASS: saved-1280
+PASS: booking-1280
+PASS: reservation-1280
+PASS: host-1280
+PASS: assistant-1280
+PASS: task-waiting-1280
+PASS: inbox-guest-1280
+PASS: new-message-guest-1280
+PASS: conversation-guest-1280
+PASS: ai-dashboard-guest-1280
+PASS: inbox-host-1280
+PASS: new-message-host-1280
+PASS: conversation-host-1280
+PASS: ai-dashboard-host-1280
+exit 0
+
+## $ node e2e/accessibility-forms.e2e.mjs   (account guest/host, listing, cancel, platform, trace)
+PASS: account-guest-375
+PASS: account-host-375
+PASS: listing-new-375
+PASS: listing-edit-375
+PASS: cancel-pending-375
+PASS: cancel-confirmed-375
+PASS: platform-375
+PASS: trace-375
+PASS: account-guest-768
+PASS: account-host-768
+PASS: listing-new-768
+PASS: listing-edit-768
+PASS: cancel-pending-768
+PASS: cancel-confirmed-768
+PASS: platform-768
+PASS: trace-768
+PASS: account-guest-1280
+PASS: account-host-1280
+PASS: listing-new-1280
+PASS: listing-edit-1280
+PASS: cancel-pending-1280
+PASS: cancel-confirmed-1280
+PASS: platform-1280
+PASS: trace-1280
+exit 0
+
+## $ node e2e/real-stack-audit.e2e.mjs   (dashboard and inbox on real data; second gateway)
+CHECK: dashboard @375: overflow 0px, axe 0 violation(s), 1 problem(s)
+FINDING: dashboard @375: console: Failed to load resource: the server responded with a status of 404 (Not Found)
+ok: dashboard @768: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: dashboard @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @768: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-guest @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-host @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-host @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: live-conversation-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: live-delivery: the host's message appeared in the open conversation after 294 ms, no reload
+
+1 finding(s)
+
+## Notes
+# - The first inbox run (gateway on :5173 only) reported the page saying live updates were interrupted: the gateway refused the :5199 origin. Gateway checked directly with a token: socket stays open, subscribe works. With the second gateway the live-update check passes (host message visible in 294 ms).
+# - The one remaining finding is a favicon 404 on the first load of the dev server (/favicon.ico), not seen on later loads.
+# - Not covered: VoiceOver or other screen readers, other browsers, the guest-only delete-account flow beyond the account-guest cases above.
