@@ -26,11 +26,6 @@ export function Header({ children, search }: { children?: ReactNode; search?: Re
         {search && <div className="order-last w-full pb-3 lg:order-none lg:w-auto lg:pb-0">{search}</div>}
         <nav aria-label="Main" className="flex min-h-16 items-center lg:min-h-0">
           <ul className="flex items-center gap-4 text-small font-medium">
-            <li className="hidden xl:block">
-              <a href="/design" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 hover:bg-surface-muted">
-                Design system
-              </a>
-            </li>
             {children}
           </ul>
         </nav>
