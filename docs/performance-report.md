@@ -200,15 +200,45 @@ Four phases against an empty cache, 40 requests in all:
 
 Evidence: `docs/evidence/perf/semantic-cache-20261129/` (`summary.json`, `requests.csv`).
 
-## Throughput by stage: B, B+S, B+S+K, B+S+K+Other
+## Throughput by configuration: B, B+S, B+S+K, B+S+K+Other (slide 5)
 
-![Throughput by stage](evidence/perf/four-bar-20261129.svg)
+![Throughput of the AI request intake](evidence/perf/four-bar-20261130.svg)
 
-Built by `tests/performance/four_bar_chart.py` from the files above. **The four bars are four different measured workloads, not one
-flow with parts added**: B is the AI parse with no cache (0.045 per second, one request at a time); B+S the same parse answered from
-the semantic cache on repeated requests (6.4 per second); B+S+K booking requests accepted through Kafka at 25 users (55 per second);
-B+S+K+Other cached search at 25 users (291 per second). A single mixed flow would need AI requests, search and booking in one
-run, and none was built or measured. The axis is logarithmic so all four are readable.
+**One workload, four configurations, JMeter at 100 users.** `jmeter/ai_intake_load.jmx`, run by `tests/performance/ai_intake_compare.py`: each of 100
+users sends `POST /ai/requests` and then polls `GET /ai/tasks/{id}` once a second until the parser stage (parse plus property pool) ends, then
+starts the next request. 10 s ramp-up, 300 s per configuration, 20,000 listings, 24 request texts in rotation (8 distinct requests and 16
+rewordings of them), one laptop (16 CPUs, Docker with 8 GB) running the load generator, services, Kafka, databases and Ollama (`qwen3:8b`). The
+semantic cache was warmed once with the 8 distinct requests. Throughput is completed round trips per second; a request still waiting when the
+window closes is not counted.
+
+| Config | What is switched on | Completed | Per second | Avg s | Median s | p95 s |
+|---|---|---:|---:|---:|---:|---:|
+| B | one parser consumer, no cache | 17 | 0.06 | 152 | 155 | 284 |
+| B+S | semantic cache on the parser | 90 | 0.31 | 162 | 195 | 278 |
+| B+S+K | three parser consumers in one Kafka consumer group | 97 | 0.34 | 107 | 78 | 278 |
+| B+S+K+Other | three recorder consumers (the status writer) in one group | 57 | 0.20 | 137 | 123 | 280 |
+| (tried, not a bar) | B+S+K plus Redis on the property search | 53 | 0.18 | 206 | 202 | 289 |
+
+- **The semantic cache is the one optimization that paid off here: about 5 times the throughput of the baseline** (0.06 to 0.31 per second). The window
+  needed 2 model calls; every other request was a cache hit. The fastest request fell from 26.5 s to 1.7 s.
+- **The next two did not add to it.** Three parser consumers gave 0.34 (about 9% more, within run-to-run noise), and three recorder consumers gave
+  0.20. Redis on the property search, tried first as the other optimization, gave 0.18. We kept it in the table because a result that did not help
+  is still a result.
+- **Why they did not help: the limit moved, and we did not find it.** After the cache the parser is mostly idle (median 0.3 s per message), so more parser
+  consumers had nothing to speed up; more recorders and a cached property search did not lift the rate either. Candidates we did not test: the
+  MongoDB writes for task status and property pools, the polling load of 100 users on the AI service, and the debate agents sharing the laptop.
+- **Read the averages with care.** In a closed test the average counts only requests that finished inside the window, so the baseline's 152 s hides 83
+  requests that were still waiting; throughput is the comparable number. The fastest request (26.5 s baseline, 1.7 to 2.4 s with the cache) is the uncontended cost.
+- **Limits.** Each configuration ran once, and the baseline completed only 17 requests. The debate agents were running during every run and were
+  stuck behind a backlog by the end (restarting them fixed the debate), so a rerun with them stopped might change the K and Other bars. The
+  configurations ran in three invocations of the same script (B, then B+S with B+S+K and the Redis try, then B+S+K+Other). The workload stops at
+  the parser stage: the debate itself is not part of this comparison.
+- **Settings that matter for a demo.** With the shipped defaults (model timeout 8 s, harness deadline 20 s, task timeout 60 s) `qwen3:8b` on a CPU
+  times out, every parse falls back to the rules, and the semantic cache is never used. The runs set `PARSER_TIMEOUT_S=150`, `PARSER_DEADLINE_S=200`
+  and a task timeout of 900 s for every configuration.
+
+Evidence: `docs/evidence/perf/four-configs-20261130/` (`ai_intake_summary.csv`, `metadata.json`, and the JMeter dashboards of the four
+configurations; the Redis try is in the summary only).
 
 ## Model routing and cost: an estimate, not a measurement
 
@@ -223,6 +253,10 @@ one tenth of the large one per call.**
 
 The last row also assumes the small model parses these requests as well as the large one, which was not tested. A local model has no
 per-call price here, so these are relative units, not dollars.
+
+**One request through the real agents (2026-11-30, a single probe, not a benchmark).** After restarting the agents, one request produced the first
+agent opinions 8.7 s after the request, the first challenge at 23.8 s, the votes at 23.8 s and the final verdict at 24.8 s (the parser's model call is most of the
+first 8.7 s). The proper repeated measurement of these four times, with WebSocket delivery latency, is still to be done by the owner of the agents.
 
 ## Recovery (PERF-06): existing evidence, not re-measured
 
@@ -249,8 +283,9 @@ per-call price here, so these are relative units, not dollars.
   throughput and kept p95 under 0.5 s up to 100 users, where uncached search took 8 s. The default 50 ms Redis limit made a loaded
   laptop skip the cache (BYPASS) in the first pass; 250 ms had no fallbacks. The indexes stay on: no-index was not slower on our mix, but
   the selective city, price and type search, the one the UI sends most, ran 4 to 9 times faster with them.
-- **AI parser:** `SEMANTIC_CACHE=1`. A repeated or reworded request costs about 0.15 s instead of 14 to 22 s, and the facts check
-  kept a changed city from ever hitting. Off by default; turn it on for the demo and keep Ollama's models loaded.
+- **AI parser:** `SEMANTIC_CACHE=1`, with `PARSER_TIMEOUT_S=150` and `PARSER_DEADLINE_S=200` (the defaults of 8 s and 20 s make `qwen3:8b` on a
+  CPU time out, so the cache never fires). A repeated or reworded request costs about 0.15 s instead of 14 to 22 s, and the facts check kept a
+  changed city from ever hitting. Keep Ollama's models loaded. Restart the recorder and the agents after any heavy load test: they can get stuck.
 - **Booking:** the Kafka path with one booking worker. At the demo's pace a reservation appears in about 0.2 s; at more than about
   10 requests per second the worker falls behind and requests wait, with none lost.
 - **Streams and consumers:** keep the stream poll at 0.5 s unless the live view feels slow. Run three event-logger consumers if lag matters.
@@ -261,7 +296,8 @@ per-call price here, so these are relative units, not dollars.
 .venv/bin/python tests/performance/cache_compare.py --driver jmeter --base http://127.0.0.1:8012 --cached-base http://127.0.0.1:8013 --noindex-base http://127.0.0.1:8014 --check-in 2026-12-11 --users 1,5,25,50,100 --seconds 30 --timeout 60 ...   # see tests/performance/README.md
 .venv/bin/python tests/performance/booking_load.py --users 1,5,25 --seconds 30 --out <folder>   # then --clean
 .venv/bin/python tests/performance/semantic_cache_bench.py --out <folder> --mongo
-.venv/bin/python tests/performance/four_bar_chart.py --semantic <summary.json> --booking <booking_summary.csv> --search <summary.csv> --out <chart.svg>
+.venv/bin/python tests/performance/ai_intake_compare.py --users 100 --seconds 300 --out <folder>
+.venv/bin/python tests/performance/four_bar_chart.py --summary <ai_intake_summary.csv> --out <chart.svg>
 .venv/bin/python tests/performance/seed_properties.py --count 2000        # then start property-service on :8002
 .venv/bin/python tests/performance/search_load.py --out docs/evidence/perf/search
 .venv/bin/python tests/performance/seed_properties.py --count 20000

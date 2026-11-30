@@ -31,7 +31,7 @@ def main() -> None:
             pools,
             build_llm(settings, database),
         )
-        run_agent(agent, ["ai.requests"], deadline_s=20.0)
+        run_agent(agent, ["ai.requests"], deadline_s=settings.parser_deadline_s)
     finally:
         client.close()
 
