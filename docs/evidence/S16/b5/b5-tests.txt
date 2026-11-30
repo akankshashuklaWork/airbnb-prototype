@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python
+rootdir: <repo>
+configfile: pyproject.toml
+plugins: locust-2.47.0, anyio-4.16.0
+collecting ... collected 22 items
+
+tests/test_case_check.py::test_without_auditor_drops_only_the_auditor_and_does_not_mark_it_missing PASSED [  4%]
+tests/test_case_check.py::test_without_auditor_needs_exactly_one_final_with_its_inputs PASSED [  9%]
+tests/test_case_check.py::test_decided_keeps_the_decision_fields_only PASSED [ 13%]
+tests/test_case_check.py::test_auditor_case_and_scan_on_real_mongo PASSED [ 18%]
+tests/test_debate_check.py::test_audit_command_checks_the_most_recent_decided_tasks_and_all_replay PASSED [ 22%]
+tests/test_debate_check.py::test_audit_command_reports_a_contaminated_trace PASSED [ 27%]
+tests/test_debate_check.py::test_unknown_task_is_reported_as_missing PASSED [ 31%]
+tests/test_debate_check.py::test_summary_counts_and_debate_window PASSED [ 36%]
+tests/test_concurrent_debates.py::test_three_concurrent_debates_each_finish_with_a_final_result PASSED [ 40%]
+tests/test_concurrent_debates.py::test_every_message_belongs_to_exactly_one_debate_and_traces_do_not_mix PASSED [ 45%]
+tests/test_concurrent_debates.py::test_per_trace_audit_finds_no_foreign_messages_and_replay_matches PASSED [ 50%]
+tests/test_concurrent_debates.py::test_votes_and_opinions_are_tied_to_their_own_trace PASSED [ 54%]
+tests/test_concurrent_debates.py::test_unavailable_property_is_never_recommended_and_is_recorded PASSED [ 59%]
+tests/test_concurrent_debates.py::test_foreign_message_from_another_debate_is_detected PASSED [ 63%]
+tests/test_concurrent_debates.py::test_message_with_own_trace_but_another_pool_property_is_detected PASSED [ 68%]
+tests/test_concurrent_debates.py::test_evidence_reference_to_another_debate_is_detected PASSED [ 72%]
+tests/test_concurrent_debates.py::test_pool_of_another_task_is_detected PASSED [ 77%]
+tests/test_concurrent_debates.py::test_replay_detects_a_changed_stored_vote PASSED [ 81%]
+tests/test_concurrent_debates.py::test_replay_detects_a_changed_availability_record PASSED [ 86%]
+tests/test_concurrent_debates.py::test_missing_decision_inputs_make_a_final_not_replayable PASSED [ 90%]
+tests/test_concurrent_debates.py::test_decision_input_pointing_at_a_missing_message_is_detected PASSED [ 95%]
+tests/test_concurrent_debates.py::test_no_match_decision_records_its_inputs_and_replays PASSED [100%]
+
+============================== 22 passed in 1.83s ==============================

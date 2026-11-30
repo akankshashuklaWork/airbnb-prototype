@@ -1,0 +1,930 @@
+{
+  "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+  "trace_id": "trace-42006f64-dcf7-4d65-879a-21248dd4543a",
+  "stored": {
+    "outcome": "PARTIAL",
+    "recommended_property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+    "runner_up_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+    "decision_rule_applied": "The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price.",
+    "missing_agents": [
+      "matcher"
+    ]
+  },
+  "replayed_with_auditor": {
+    "outcome": "PARTIAL",
+    "recommended_property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+    "runner_up_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+    "decision_rule_applied": "The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price.",
+    "missing_agents": [
+      "matcher"
+    ]
+  },
+  "replayed_without_auditor": {
+    "outcome": "PARTIAL",
+    "recommended_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+    "runner_up_property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+    "decision_rule_applied": "A strict majority (1 of 1 non-abstaining votes) selected property-a8ddb83b-62c6-4ef5-8e12-af45111b1147.",
+    "missing_agents": [
+      "matcher"
+    ]
+  },
+  "replay_matches_stored": true,
+  "auditor_changed_recommendation": true,
+  "messages": [
+    {
+      "seq": 1,
+      "message_id": "ai.requests.created-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+      "event_type": "ai.requests.created",
+      "timestamp": "2026-11-29 23:13:09.347000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "guest_id": "guest-3425c1e4-3f02-4c70-8dfb-32cfa68268e9",
+        "request_text": "Looking for a place in Corvale Ypxzbv for 2 guests from 2027-05-28 to 2027-05-31 under $170 per night with wifi",
+        "inject_fault": "invalid:matcher"
+      }
+    },
+    {
+      "seq": 2,
+      "message_id": "ai.requests.parsed-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+      "event_type": "ai.requests.parsed",
+      "timestamp": "2026-11-29 23:13:09.418000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "requirements": {
+          "city": "Corvale Ypxzbv",
+          "check_in": "2027-05-28",
+          "check_out": "2027-05-31",
+          "nights": 3,
+          "guests": 2,
+          "max_price_per_night": 170.0,
+          "min_rating": null,
+          "required_amenities": [
+            "wifi"
+          ],
+          "property_types": [],
+          "soft_preferences": []
+        },
+        "pool_id": "pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "pool_size": 4,
+        "parser": {
+          "method": "rules",
+          "model": "deterministic-rules",
+          "version": "1"
+        },
+        "warnings": [
+          "AI parsing was unavailable; deterministic rules were used."
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "message_id": "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value",
+      "event_type": "debate.round.0.opinion",
+      "timestamp": "2026-11-29 23:13:09.424000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 0,
+        "agent": "value",
+        "agent_version": "value-v1",
+        "pool_id": "pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "ranking": [
+          {
+            "property_id": "property-dba17178-2901-46ed-b28d-a22ec0528074",
+            "score": 0.3,
+            "factors": {
+              "rating_price_ratio": 0.0,
+              "amenity_extras": 0.3,
+              "review_confidence": 0.0
+            }
+          },
+          {
+            "property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "score": 0.15,
+            "factors": {
+              "rating_price_ratio": 0.0,
+              "amenity_extras": 0.15,
+              "review_confidence": 0.0
+            }
+          },
+          {
+            "property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+            "score": 0.15,
+            "factors": {
+              "rating_price_ratio": 0.0,
+              "amenity_extras": 0.15,
+              "review_confidence": 0.0
+            }
+          },
+          {
+            "property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+            "score": 0.0,
+            "factors": {
+              "rating_price_ratio": 0.0,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.0
+            }
+          }
+        ],
+        "top1": "property-dba17178-2901-46ed-b28d-a22ec0528074",
+        "reasons": [
+          "The value ranking balances rating relative to price, extra amenities, and review-count confidence.",
+          "The score is the sum of the three weighted value contributions."
+        ],
+        "confidence": 0.3,
+        "reflection": {
+          "cycles": 0,
+          "checks": [
+            {
+              "name": "weighted_factors_sum_to_score",
+              "passed": true,
+              "note": "The rounded contributions sum to each ranking score."
+            }
+          ],
+          "action": "KEEP"
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "message_id": "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+      "event_type": "debate.round.0.opinion",
+      "timestamp": "2026-11-29 23:13:09.424000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 0,
+        "agent": "risk",
+        "agent_version": "risk-v1",
+        "pool_id": "pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "ranking": [
+          {
+            "property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "score": 0.8,
+            "factors": {
+              "repeated_host_cancellations": 0.2,
+              "cleanliness_complaints": 0.2,
+              "missing_requested_amenities": 0.2,
+              "unusual_nightly_price": 0.2,
+              "unresponsive_host": 0.0
+            },
+            "flags": [
+              "unresponsive_host"
+            ],
+            "signals": [
+              {
+                "name": "repeated_host_cancellations",
+                "status": "CLEAR",
+                "evidence": "Cancellation rate is 0.9% across 28 host stays."
+              },
+              {
+                "name": "cleanliness_complaints",
+                "status": "CLEAR",
+                "evidence": "Complaint rate is 3.1% across 26 cleanliness reviews."
+              },
+              {
+                "name": "missing_requested_amenities",
+                "status": "CLEAR",
+                "evidence": "All requested amenities are present."
+              },
+              {
+                "name": "unusual_nightly_price",
+                "status": "CLEAR",
+                "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 115."
+              },
+              {
+                "name": "unresponsive_host",
+                "status": "FLAGGED",
+                "evidence": "Host response rate is 100% and median response time is 1855 minutes."
+              }
+            ],
+            "confidence": 1.0
+          },
+          {
+            "property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+            "score": 0.8,
+            "factors": {
+              "repeated_host_cancellations": 0.0,
+              "cleanliness_complaints": 0.2,
+              "missing_requested_amenities": 0.2,
+              "unusual_nightly_price": 0.2,
+              "unresponsive_host": 0.2
+            },
+            "flags": [
+              "repeated_host_cancellations"
+            ],
+            "signals": [
+              {
+                "name": "repeated_host_cancellations",
+                "status": "FLAGGED",
+                "evidence": "Cancellation rate is 19.5% across 37 host stays."
+              },
+              {
+                "name": "cleanliness_complaints",
+                "status": "CLEAR",
+                "evidence": "Complaint rate is 9.0% across 9 cleanliness reviews."
+              },
+              {
+                "name": "missing_requested_amenities",
+                "status": "CLEAR",
+                "evidence": "All requested amenities are present."
+              },
+              {
+                "name": "unusual_nightly_price",
+                "status": "CLEAR",
+                "evidence": "Nightly price 95 is within 0.5x to 2x the eligible pool median 115."
+              },
+              {
+                "name": "unresponsive_host",
+                "status": "CLEAR",
+                "evidence": "Host response rate is 99.19% and median response time is 31 minutes."
+              }
+            ],
+            "confidence": 1.0
+          },
+          {
+            "property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+            "score": 0.8,
+            "factors": {
+              "repeated_host_cancellations": 0.0,
+              "cleanliness_complaints": 0.2,
+              "missing_requested_amenities": 0.2,
+              "unusual_nightly_price": 0.2,
+              "unresponsive_host": 0.2
+            },
+            "flags": [
+              "repeated_host_cancellations"
+            ],
+            "signals": [
+              {
+                "name": "repeated_host_cancellations",
+                "status": "FLAGGED",
+                "evidence": "Cancellation rate is 19.4% across 22 host stays."
+              },
+              {
+                "name": "cleanliness_complaints",
+                "status": "CLEAR",
+                "evidence": "Complaint rate is 2.4% across 25 cleanliness reviews."
+              },
+              {
+                "name": "missing_requested_amenities",
+                "status": "CLEAR",
+                "evidence": "All requested amenities are present."
+              },
+              {
+                "name": "unusual_nightly_price",
+                "status": "CLEAR",
+                "evidence": "Nightly price 110 is within 0.5x to 2x the eligible pool median 115."
+              },
+              {
+                "name": "unresponsive_host",
+                "status": "CLEAR",
+                "evidence": "Host response rate is 96.18% and median response time is 945 minutes."
+              }
+            ],
+            "confidence": 1.0
+          },
+          {
+            "property_id": "property-dba17178-2901-46ed-b28d-a22ec0528074",
+            "score": 0.6,
+            "factors": {
+              "repeated_host_cancellations": 0.0,
+              "cleanliness_complaints": 0.0,
+              "missing_requested_amenities": 0.2,
+              "unusual_nightly_price": 0.2,
+              "unresponsive_host": 0.2
+            },
+            "flags": [
+              "repeated_host_cancellations",
+              "cleanliness_complaints"
+            ],
+            "signals": [
+              {
+                "name": "repeated_host_cancellations",
+                "status": "FLAGGED",
+                "evidence": "Cancellation rate is 17.2% across 28 host stays."
+              },
+              {
+                "name": "cleanliness_complaints",
+                "status": "FLAGGED",
+                "evidence": "Complaint rate is 17.3% across 20 cleanliness reviews."
+              },
+              {
+                "name": "missing_requested_amenities",
+                "status": "CLEAR",
+                "evidence": "All requested amenities are present."
+              },
+              {
+                "name": "unusual_nightly_price",
+                "status": "CLEAR",
+                "evidence": "Nightly price 160 is within 0.5x to 2x the eligible pool median 115."
+              },
+              {
+                "name": "unresponsive_host",
+                "status": "CLEAR",
+                "evidence": "Host response rate is 99.97% and median response time is 84 minutes."
+              }
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "top1": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+        "reasons": [
+          "Flagged risk signals for property-a8ddb83b-62c6-4ef5-8e12-af45111b1147: unresponsive_host.",
+          "Risk evidence covers 5 of 5 signals for property-a8ddb83b-62c6-4ef5-8e12-af45111b1147."
+        ],
+        "confidence": 1.0,
+        "reflection": {
+          "cycles": 0,
+          "checks": [
+            {
+              "name": "risk_flags_match_signal_status",
+              "passed": true,
+              "note": "Every flag in the ranking is a signal whose status is FLAGGED, and no flagged signal is missing."
+            }
+          ],
+          "action": "KEEP"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "message_id": "debate.round.1.challenge-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-8fea5466c31952aeb303aa82126f98cf",
+      "event_type": "debate.round.1.challenge",
+      "timestamp": "2026-11-29 23:13:24.651000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 1,
+        "challenge_id": "challenge-8fea5466c31952aeb303aa82126f98cf",
+        "to_agent": "risk",
+        "kind": "DISAGREEMENT",
+        "disagreement": {
+          "score": 0.5,
+          "consolidated_leader": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+          "top1_by_agent": {
+            "risk": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "value": "property-dba17178-2901-46ed-b28d-a22ec0528074"
+          }
+        },
+        "question": "Defend the consolidated leader property-a8ddb83b-62c6-4ef5-8e12-af45111b1147 against the strongest available alternative property-e8d7716f-0601-4149-9288-5ed1835c67dc, using only the cited pool evidence.",
+        "subject_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+        "consolidated_ranking": [
+          {
+            "property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "avg_score": 0.475
+          },
+          {
+            "property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+            "avg_score": 0.475
+          },
+          {
+            "property_id": "property-dba17178-2901-46ed-b28d-a22ec0528074",
+            "avg_score": 0.45
+          },
+          {
+            "property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+            "avg_score": 0.4
+          }
+        ],
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ],
+        "respond_by": "2026-11-29T23:13:34.632Z",
+        "rival_property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc"
+      }
+    },
+    {
+      "seq": 6,
+      "message_id": "debate.round.1.challenge-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-5ee6e2b2bd745a0b8dae3f5338448ff8",
+      "event_type": "debate.round.1.challenge",
+      "timestamp": "2026-11-29 23:13:24.654000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 1,
+        "challenge_id": "challenge-5ee6e2b2bd745a0b8dae3f5338448ff8",
+        "to_agent": "value",
+        "kind": "DISAGREEMENT",
+        "disagreement": {
+          "score": 0.5,
+          "consolidated_leader": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+          "top1_by_agent": {
+            "risk": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "value": "property-dba17178-2901-46ed-b28d-a22ec0528074"
+          }
+        },
+        "question": "Explain why your top choice property-dba17178-2901-46ed-b28d-a22ec0528074 differs from the consolidated leader property-a8ddb83b-62c6-4ef5-8e12-af45111b1147, using only the cited pool evidence.",
+        "subject_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+        "consolidated_ranking": [
+          {
+            "property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "avg_score": 0.475
+          },
+          {
+            "property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+            "avg_score": 0.475
+          },
+          {
+            "property_id": "property-dba17178-2901-46ed-b28d-a22ec0528074",
+            "avg_score": 0.45
+          },
+          {
+            "property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+            "avg_score": 0.4
+          }
+        ],
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ],
+        "respond_by": "2026-11-29T23:13:34.632Z",
+        "rival_property_id": "property-dba17178-2901-46ed-b28d-a22ec0528074"
+      }
+    },
+    {
+      "seq": 7,
+      "message_id": "debate.round.1.challenge-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-6923804f9935505dafbba6f9af5cf9ce",
+      "event_type": "debate.round.1.challenge",
+      "timestamp": "2026-11-29 23:13:24.657000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 1,
+        "challenge_id": "challenge-6923804f9935505dafbba6f9af5cf9ce",
+        "to_agent": "auditor",
+        "kind": "AUDIT",
+        "disagreement": {
+          "score": 0.5,
+          "consolidated_leader": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+          "top1_by_agent": {
+            "risk": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "value": "property-dba17178-2901-46ed-b28d-a22ec0528074"
+          }
+        },
+        "question": "Audit the leader and its strongest available alternative for unsupported risk penalties and safer near-tied options.",
+        "subject_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+        "consolidated_ranking": [
+          {
+            "property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "avg_score": 0.475
+          },
+          {
+            "property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+            "avg_score": 0.475
+          },
+          {
+            "property_id": "property-dba17178-2901-46ed-b28d-a22ec0528074",
+            "avg_score": 0.45
+          },
+          {
+            "property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+            "avg_score": 0.4
+          }
+        ],
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ],
+        "respond_by": "2026-11-29T23:13:34.632Z",
+        "audit_context": {
+          "pool_id": "pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+          "requirements": {
+            "city": "Corvale Ypxzbv",
+            "check_in": "2027-05-28",
+            "check_out": "2027-05-31",
+            "nights": 3,
+            "guests": 2,
+            "max_price_per_night": 170.0,
+            "min_rating": null,
+            "required_amenities": [
+              "wifi"
+            ],
+            "property_types": [],
+            "soft_preferences": []
+          },
+          "properties": [
+            {
+              "property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+              "city": "Corvale Ypxzbv",
+              "property_type": "APARTMENT",
+              "nightly_price": 95.0,
+              "capacity": 4,
+              "rating": 0.0,
+              "review_count": 0,
+              "amenities": [
+                "wifi"
+              ]
+            },
+            {
+              "property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+              "city": "Corvale Ypxzbv",
+              "property_type": "APARTMENT",
+              "nightly_price": 110.0,
+              "capacity": 4,
+              "rating": 0.0,
+              "review_count": 0,
+              "amenities": [
+                "parking",
+                "wifi"
+              ]
+            },
+            {
+              "property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+              "city": "Corvale Ypxzbv",
+              "property_type": "APARTMENT",
+              "nightly_price": 120.0,
+              "capacity": 4,
+              "rating": 0.0,
+              "review_count": 0,
+              "amenities": [
+                "kitchen",
+                "wifi"
+              ]
+            },
+            {
+              "property_id": "property-dba17178-2901-46ed-b28d-a22ec0528074",
+              "city": "Corvale Ypxzbv",
+              "property_type": "APARTMENT",
+              "nightly_price": 160.0,
+              "capacity": 4,
+              "rating": 0.0,
+              "review_count": 0,
+              "amenities": [
+                "kitchen",
+                "pool",
+                "wifi"
+              ]
+            }
+          ]
+        },
+        "rival_property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc"
+      }
+    },
+    {
+      "seq": 8,
+      "message_id": "debate.round.2.response-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-8fea5466c31952aeb303aa82126f98cf",
+      "event_type": "debate.round.2.response",
+      "timestamp": "2026-11-29 23:13:24.662000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 2,
+        "challenge_id": "challenge-8fea5466c31952aeb303aa82126f98cf",
+        "agent": "risk",
+        "answer": "Kept property-a8ddb83b-62c6-4ef5-8e12-af45111b1147 because the safety and score thresholds for switching were not both met.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ],
+        "factors_considered": {
+          "confidence": 1.0,
+          "leader_safety": 0.8,
+          "rival_score": 0.8,
+          "agent_best_score": 0.8
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "message_id": "debate.round.2.vote-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+      "event_type": "debate.round.2.vote",
+      "timestamp": "2026-11-29 23:13:24.664000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 2,
+        "agent": "risk",
+        "vote": "KEEP",
+        "chosen_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+        "reason": "Kept property-a8ddb83b-62c6-4ef5-8e12-af45111b1147 because the safety and score thresholds for switching were not both met.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "message_id": "debate.round.2.response-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-5ee6e2b2bd745a0b8dae3f5338448ff8",
+      "event_type": "debate.round.2.response",
+      "timestamp": "2026-11-29 23:13:24.666000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 2,
+        "challenge_id": "challenge-5ee6e2b2bd745a0b8dae3f5338448ff8",
+        "agent": "value",
+        "answer": "Abstained because confidence or stored decision evidence is insufficient.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ],
+        "factors_considered": {
+          "confidence": 0.3,
+          "leader_safety": 0.8,
+          "rival_score": 0.3,
+          "agent_best_score": 0.3
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "message_id": "debate.round.2.vote-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value",
+      "event_type": "debate.round.2.vote",
+      "timestamp": "2026-11-29 23:13:24.669000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 2,
+        "agent": "value",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "message_id": "debate.round.2.response-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-6923804f9935505dafbba6f9af5cf9ce",
+      "event_type": "debate.round.2.response",
+      "timestamp": "2026-11-29 23:13:24.672000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 2,
+        "challenge_id": "challenge-6923804f9935505dafbba6f9af5cf9ce",
+        "agent": "auditor",
+        "answer": "Switched to property-dcec938d-8627-481e-bcae-8c8f8fc84a9b because stored evidence supports a fairness objection.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ],
+        "factors_considered": {
+          "fairness_verdict": "unfair",
+          "findings": [
+            {
+              "rule": "unrequested_factor_changes_recommendation",
+              "verdict": "unfair",
+              "category": "extra_amenities",
+              "evidence": {
+                "factor": "amenity_extras",
+                "agents": [
+                  "value"
+                ],
+                "original_leader": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+                "counterfactual_leader": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+                "original_score_gap": 0.075,
+                "counterfactual_score_gap": -0.0,
+                "candidate_facts": [
+                  {
+                    "property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+                    "values": {
+                      "amenities": [
+                        "kitchen",
+                        "wifi"
+                      ]
+                    }
+                  },
+                  {
+                    "property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+                    "values": {
+                      "amenities": [
+                        "wifi"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "suggested_property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b"
+            }
+          ],
+          "checks": [
+            {
+              "category": "price",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "price_and_rating",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "rating",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "amenities",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "extra_amenities",
+              "verdict": "unfair"
+            },
+            {
+              "category": "area_popularity",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "review_or_host_history",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "property_type",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "ignored_candidate",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "unrecognized_factor",
+              "verdict": "acceptable"
+            }
+          ],
+          "leader_safety": 0.8,
+          "rival_safety": 0.8,
+          "consolidated_score_gap": 0.0
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "message_id": "debate.round.2.vote-task-3c1802c0-031c-4091-84d4-6c988ea4c787-auditor",
+      "event_type": "debate.round.2.vote",
+      "timestamp": "2026-11-29 23:13:24.675000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "round": 2,
+        "agent": "auditor",
+        "vote": "SWITCH",
+        "chosen_property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+        "reason": "Switched to property-dcec938d-8627-481e-bcae-8c8f8fc84a9b because stored evidence supports a fairness objection.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+          "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "message_id": "ai.results.final-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+      "event_type": "ai.results.final",
+      "timestamp": "2026-11-29 23:13:24.779000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "recommended_property_id": "property-e8d7716f-0601-4149-9288-5ed1835c67dc",
+        "runner_up_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+        "confidence": 0.325,
+        "outcome": "PARTIAL",
+        "rationale": [
+          "The written rule selected property-e8d7716f-0601-4149-9288-5ed1835c67dc from the available candidates."
+        ],
+        "risks": [
+          "repeated_host_cancellations is flagged by the risk assessment."
+        ],
+        "dissent": [
+          {
+            "agent": "auditor",
+            "vote": "SWITCH",
+            "chosen_property_id": "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+            "reason": "Switched to property-dcec938d-8627-481e-bcae-8c8f8fc84a9b because stored evidence supports a fairness objection."
+          },
+          {
+            "agent": "risk",
+            "vote": "KEEP",
+            "chosen_property_id": "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "reason": "Kept property-a8ddb83b-62c6-4ef5-8e12-af45111b1147 because the safety and score thresholds for switching were not both met."
+          },
+          {
+            "agent": "value",
+            "vote": "ABSTAIN",
+            "chosen_property_id": null,
+            "reason": "Abstained because confidence or stored decision evidence is insufficient."
+          }
+        ],
+        "vote_tally": {
+          "KEEP": 1,
+          "SWITCH": 1,
+          "ABSTAIN": 1,
+          "by_property": {
+            "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147": 1,
+            "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b": 1
+          }
+        },
+        "missing_agents": [
+          "matcher"
+        ],
+        "limitations": [
+          "No response or vote was received from matcher.",
+          "The recommendation is partial because these agents were missing: matcher."
+        ],
+        "decision_rule_applied": "The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price.",
+        "decision_inputs": {
+          "pool_id": "pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+          "opinion_message_ids": {
+            "risk": "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+            "value": "debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+          },
+          "challenge_message_ids": [
+            "debate.round.1.challenge-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-5ee6e2b2bd745a0b8dae3f5338448ff8",
+            "debate.round.1.challenge-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-6923804f9935505dafbba6f9af5cf9ce",
+            "debate.round.1.challenge-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-8fea5466c31952aeb303aa82126f98cf"
+          ],
+          "response_message_ids": [
+            "debate.round.2.response-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-5ee6e2b2bd745a0b8dae3f5338448ff8",
+            "debate.round.2.response-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-6923804f9935505dafbba6f9af5cf9ce",
+            "debate.round.2.response-task-3c1802c0-031c-4091-84d4-6c988ea4c787-challenge-8fea5466c31952aeb303aa82126f98cf"
+          ],
+          "vote_message_ids": {
+            "auditor": "debate.round.2.vote-task-3c1802c0-031c-4091-84d4-6c988ea4c787-auditor",
+            "risk": "debate.round.2.vote-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk",
+            "value": "debate.round.2.vote-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+          },
+          "available_property_ids": [
+            "property-a8ddb83b-62c6-4ef5-8e12-af45111b1147",
+            "property-dba17178-2901-46ed-b28d-a22ec0528074",
+            "property-dcec938d-8627-481e-bcae-8c8f8fc84a9b",
+            "property-e8d7716f-0601-4149-9288-5ed1835c67dc"
+          ],
+          "availability_checked": true
+        },
+        "plan_id": "plan-d2e8ad29-275c-42f1-9663-ed885f9fc67a",
+        "availability_verified_at": "2026-11-29T23:13:24.777Z",
+        "status": "AWAITING_APPROVAL"
+      }
+    },
+    {
+      "seq": 15,
+      "message_id": "ai.results.explained-task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+      "event_type": "ai.results.explained",
+      "timestamp": "2026-11-29 23:13:24.784000+00:00",
+      "payload": {
+        "task_id": "task-3c1802c0-031c-4091-84d4-6c988ea4c787",
+        "explanation_text": "The recommended stay is \u201cUS-31 listing 4 in Corvale Ypxzbv\u201d in Corvale Ypxzbv. It costs $110 per night. That is within your budget of $170 per night. It sleeps up to 4 guests. It offers the amenities you asked for: wifi.\n\nThe debate: The value agent placed it number 3 of 4 with a score of 0.15. The risk agent placed it number 3 of 4 with a score of 0.8. The final votes were keep 1, switch 1 and abstain 1. The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price. The auditor agent disagreed: Switched to \u201cUS-31 listing 2 in Corvale Ypxzbv\u201d because stored evidence supports a fairness objection. The runner-up was \u201cUS-31 listing 1 in Corvale Ypxzbv\u201d at $120 per night. The overall confidence is 0.325 on a scale from 0 to 1.\n\nRemaining risks: Flagged on repeated host cancellations: Cancellation rate is 19.4% across 22 host stays. The matcher agent did not report in time, so its view is missing. No response or vote was received from matcher. The recommendation is partial because these agents were missing: matcher.",
+        "evidence_facts": [
+          {
+            "fact": "The recommended stay is \u201cUS-31 listing 4 in Corvale Ypxzbv\u201d in Corvale Ypxzbv.",
+            "source_ref": "pool:pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787/property-e8d7716f-0601-4149-9288-5ed1835c67dc"
+          },
+          {
+            "fact": "It costs $110 per night.",
+            "source_ref": "pool:pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787/property-e8d7716f-0601-4149-9288-5ed1835c67dc/nightly_price"
+          },
+          {
+            "fact": "That is within your budget of $170 per night.",
+            "source_ref": "pool:pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787/requirements/max_price_per_night"
+          },
+          {
+            "fact": "It sleeps up to 4 guests.",
+            "source_ref": "pool:pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787/property-e8d7716f-0601-4149-9288-5ed1835c67dc/capacity"
+          },
+          {
+            "fact": "It offers the amenities you asked for: wifi.",
+            "source_ref": "pool:pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787/property-e8d7716f-0601-4149-9288-5ed1835c67dc/amenities"
+          },
+          {
+            "fact": "The value agent placed it number 3 of 4 with a score of 0.15.",
+            "source_ref": "message:debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-value"
+          },
+          {
+            "fact": "The risk agent placed it number 3 of 4 with a score of 0.8.",
+            "source_ref": "message:debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk"
+          },
+          {
+            "fact": "The final votes were keep 1, switch 1 and abstain 1.",
+            "source_ref": "final:task-3c1802c0-031c-4091-84d4-6c988ea4c787/vote_tally"
+          },
+          {
+            "fact": "The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price.",
+            "source_ref": "final:task-3c1802c0-031c-4091-84d4-6c988ea4c787/decision_rule_applied"
+          },
+          {
+            "fact": "The auditor agent disagreed: Switched to \u201cUS-31 listing 2 in Corvale Ypxzbv\u201d because stored evidence supports a fairness objection.",
+            "source_ref": "final:task-3c1802c0-031c-4091-84d4-6c988ea4c787/dissent"
+          },
+          {
+            "fact": "The runner-up was \u201cUS-31 listing 1 in Corvale Ypxzbv\u201d at $120 per night.",
+            "source_ref": "pool:pool-task-3c1802c0-031c-4091-84d4-6c988ea4c787/property-a8ddb83b-62c6-4ef5-8e12-af45111b1147"
+          },
+          {
+            "fact": "The overall confidence is 0.325 on a scale from 0 to 1.",
+            "source_ref": "final:task-3c1802c0-031c-4091-84d4-6c988ea4c787/confidence"
+          },
+          {
+            "fact": "Flagged on repeated host cancellations: Cancellation rate is 19.4% across 22 host stays.",
+            "source_ref": "message:debate.round.0.opinion-task-3c1802c0-031c-4091-84d4-6c988ea4c787-risk"
+          },
+          {
+            "fact": "The matcher agent did not report in time, so its view is missing.",
+            "source_ref": "final:task-3c1802c0-031c-4091-84d4-6c988ea4c787/missing_agents"
+          },
+          {
+            "fact": "No response or vote was received from matcher.",
+            "source_ref": "final:task-3c1802c0-031c-4091-84d4-6c988ea4c787/limitations"
+          },
+          {
+            "fact": "The recommendation is partial because these agents were missing: matcher.",
+            "source_ref": "final:task-3c1802c0-031c-4091-84d4-6c988ea4c787/limitations"
+          }
+        ],
+        "generated_by": {
+          "method": "template"
+        }
+      }
+    }
+  ]
+}
