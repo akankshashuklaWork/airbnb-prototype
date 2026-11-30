@@ -4,6 +4,7 @@ import { homeFor, useAuth, type Role } from "../auth/AuthContext";
 import { ApiError, post } from "../lib/api";
 import { Button, TextField } from "../ui";
 import { ServerError } from "./Login";
+import { AuthShell } from "./AuthShell";
 
 type Field = "first_name" | "last_name" | "name" | "email" | "password";
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -72,8 +73,10 @@ export function Register({ role }: { role: Role }) {
   };
 
   return (
-    <section className="mx-auto w-full max-w-md rounded-lg border border-line p-6 sm:p-8">
-      <h1 className="text-h2 font-semibold">{role === "guest" ? "Create your guest account" : "Become a host"}</h1>
+    <AuthShell
+      title={role === "guest" ? "Create your guest account" : "Become a host"}
+      subtitle={role === "guest" ? "Book stays, message hosts and get recommendations from the assistant." : "List your place and answer booking requests."}
+    >
       <form onSubmit={submit} noValidate className="mt-6 flex flex-col gap-4">
         {role === "guest" ? (
           <>
@@ -96,6 +99,6 @@ export function Register({ role }: { role: Role }) {
           Log in
         </Link>
       </p>
-    </section>
+    </AuthShell>
   );
 }

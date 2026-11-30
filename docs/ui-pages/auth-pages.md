@@ -35,3 +35,9 @@ HostConsole main > h1 + EmptyState "Listings arrive with US-11"
 
 ## 7 Accessibility notes
 One `h1` per page; every input labelled; the Guest/Host choice is a `fieldset` with a `legend` and real radio inputs; errors are announced; focus moves to the first invalid field after a failed submit; 44 px targets; password field has the right `autocomplete` values (`current-password` / `new-password`). Verification: component tests plus `vitest-axe` on all three forms.
+
+## Marketplace-style polish (UI only, 2026-11-29)
+The pages above were "deliberately plain"; they now share a rounded, raised card (`pages/AuthShell.tsx`) with the brand mark, the one `h1`, and a short line under it ("Welcome back. Choose your account type and sign in." on log in; one line per role on sign-up). On log in, the chosen "Guest" or "Host" is filled in the accent tint with a bold label (still radio buttons with the same labels). No change to the forms, validation, API calls, redirects or messages.
+* **Fix:** the "Reference: trace-..." line under a server error used a grey too light on the pale red box (axe `color-contrast`, there before this change); it now uses `text-ink-2`.
+* **Checked:** `tsc --noEmit` clean; full frontend suite passes (362 tests, none edited). Real Chrome run at 1280, 768 and 375 px, signed out: no overflow on 21 states, axe 0 findings in `main` after the fix (`docs/evidence/ui/auth-pages/`); a real wrong-password answer and a real sign-in landing on `/`.
+* **Not checked:** a successful sign-up in the new design (it would create an account), the duplicate-email answer in a browser, a screen reader.
