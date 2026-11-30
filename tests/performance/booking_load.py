@@ -16,7 +16,7 @@ import shutil
 import statistics
 import subprocess
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import jwt
@@ -56,7 +56,7 @@ def summarize(jtl: Path) -> dict:
     rows = list(csv.DictReader(jtl.open()))
     el = [float(r["elapsed"]) for r in rows]
     ts = [int(r["timeStamp"]) for r in rows]
-    span = (max(t + float(r["elapsed"]) for t, r in zip(ts, rows)) - min(ts)) / 1000
+    span = (max(t + float(r["elapsed"]) for t, r in zip(ts, rows, strict=True)) - min(ts)) / 1000
     bad = sum(1 for r in rows if r["success"] != "true")
     return {"requests": len(rows), "errors": bad, "rps": round(len(rows) / span, 1), "avg_ms": round(statistics.mean(el), 1),
             "p50_ms": percentile(el, .5), "p95_ms": percentile(el, .95), "p99_ms": percentile(el, .99)}
@@ -64,8 +64,8 @@ def summarize(jtl: Path) -> dict:
 
 def end_to_end(jtl: Path) -> dict:
     stamps = [int(r["timeStamp"]) for r in csv.DictReader(jtl.open())]
-    lo = datetime.fromtimestamp(min(stamps) / 1000, timezone.utc).replace(tzinfo=None) - timedelta(seconds=2)
-    hi = datetime.fromtimestamp(max(stamps) / 1000, timezone.utc).replace(tzinfo=None) + timedelta(seconds=3)
+    lo = datetime.fromtimestamp(min(stamps) / 1000, UTC).replace(tzinfo=None) - timedelta(seconds=2)
+    hi = datetime.fromtimestamp(max(stamps) / 1000, UTC).replace(tzinfo=None) + timedelta(seconds=3)
     rows = one("SELECT a.created_at, r.booking_datetime FROM reservations r JOIN api_idempotency a "
                "ON r.idempotency_key = CONCAT('booking-request-', a.idem_key) AND a.actor_id = r.guest_id "
                "WHERE r.guest_id=%s AND a.created_at BETWEEN %s AND %s", (GUEST, lo, hi))
@@ -92,7 +92,7 @@ def main() -> None:
         return
     out = Path(a.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
-    token = jwt.encode({"sub": GUEST, "role": "guest", "exp": datetime.now(timezone.utc) + timedelta(hours=3)},
+    token = jwt.encode({"sub": GUEST, "role": "guest", "exp": datetime.now(UTC) + timedelta(hours=3)},
                        os.environ["JWT_SECRET"], algorithm="HS256")
     ids = out / "property_ids.csv"
     ids.write_text("\n".join(f"property-perf-{i:05d}" for i in range(1, a.properties + 1)) + "\n")
