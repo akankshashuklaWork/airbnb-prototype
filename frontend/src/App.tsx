@@ -5,6 +5,7 @@ import { BottomTabBar } from "./auth/BottomTabBar";
 import { UnseenProvider } from "./auth/Unseen";
 import { ProtectedRoute, RoleGuard } from "./auth/guards";
 import { Account } from "./pages/Account";
+import { AiDashboard, PlatformDashboard, TraceExplorer } from "./ops/OpsPages";
 import { AssistantPage } from "./assistant/AssistantPage";
 import { TaskPage } from "./assistant/TaskPage";
 import { BookingPage } from "./booking/BookingPage";
@@ -53,6 +54,11 @@ export default function App() {
                     <Route path="/messages/new" element={<NewConversation />} />
                     <Route path="/messages/:threadId" element={<MessagesPage />} />
                     <Route path="/dashboard" element={<GuestDashboard />} />
+                    <Route path="/ops" element={<Navigate to="/ops/platform" replace />} />
+                    <Route path="/ops/platform" element={<PlatformDashboard />} />
+                    <Route path="/ops/ai" element={<AiDashboard />} />
+                    <Route path="/ops/trace" element={<TraceExplorer />} />
+                    <Route path="/ops/trace/:traceId" element={<TraceExplorer />} />
                     <Route element={<RoleGuard role="guest" />}>
                       <Route path="/book/:propertyId" element={<BookingPage />} />
                       <Route path="/trips/:reservationId" element={<BookingStatusPage />} />
