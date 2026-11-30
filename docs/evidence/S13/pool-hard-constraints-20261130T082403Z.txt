@@ -1,0 +1,23 @@
+# Parser pool: budget, required amenities and minimum rating are sent to property-service (D9 finding)
+# Run 2026-11-30T08:24:03Z on branch fix/ai-pool-budget-amenities, laptop, no Docker stack running (database tests skip).
+# Change: services/ai-service/app/agents/parser.py HttpPropertySearch.search adds max_price, amenities, min_rating when the guest stated them.
+# Semantics read from property-service (repository/mysql.py): price <= max_price, ALL amenities, rating >= min_rating. Not exercised against a live property-service.
+
+$ git stash push parser.py   # WITHOUT the fix
+E       KeyError: 'max_price'
+
+tests/test_parser.py:493: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_parser.py::test_property_search_sends_the_guests_budget_amenities_and_minimum_rating
+1 failed, 1 passed, 49 deselected in 0.15s
+
+$ pytest tests/test_parser.py tests/test_parser_golden.py   # WITH the fix
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 0.24s
+
+$ pytest tests   # whole ai-service suite, WITH the fix (40 skipped: MongoDB/Kafka not running)
+539 passed, 40 skipped, 1 warning in 64.78s (run earlier in this session)
+
+$ ruff check
+All checks passed!
