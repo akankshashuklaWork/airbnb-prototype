@@ -59,3 +59,6 @@ Presentation changes only: no change to routes, API calls, availability, save or
 * **"Show all photos":** a grid icon next to the label on the phone and desktop buttons. The accessible name is still "Show all photos".
 * **Booking card:** a slightly stronger shadow (`shadow-md`) so the sticky card reads as raised.
 * **Checked:** `tsc --noEmit` clean; the full frontend suite passes (362 tests, none edited); a real listing with the running backend at 1280, 768 and 375 px shows no horizontal scroll, two amenity rows with icons, and a 44 px "Show all photos" button on the phone. Not checked: a listing with several photos (the seeded listing has one, so the mosaic was not seen), axe in a browser for the new elements, a screen reader. No new screenshots are saved under `docs/evidence/`.
+
+**Review notes (2026-11-30, #123):** the page was rerun in real Chrome with real data at 375, 768 and 1280 px: axe-core clean (the header search button finding that `property-detail.e2e.mjs` used to print is fixed), no overflow, "Show all photos" at least 44 px high on a phone. See `docs/evidence/S3/ui-marketplace-polish-*.txt`.
+

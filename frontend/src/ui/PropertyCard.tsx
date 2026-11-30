@@ -64,7 +64,8 @@ export function PropertyCard({ className, ...p }: PropertyCardProps) {
           onClick={() => p.onToggleSave(p.id, !p.saved)}
           className={cn(
             "absolute right-3 top-3 z-10 inline-flex size-11 items-center justify-center rounded-full transition-colors duration-150",
-            p.saved ? "bg-white shadow-sm hover:bg-white" : "bg-black/35 hover:bg-black/50",
+            // the white icon sits over any photo: a 55% black circle keeps it above 3:1 even over a pure white one (35% measured 2.9 to 3.1 on real photos)
+            p.saved ? "bg-white shadow-sm hover:bg-white" : "bg-black/55 hover:bg-black/70",
           )}
         >
           <Heart className={cn("size-5", p.saved ? "fill-danger text-danger" : "text-white")} aria-hidden="true" />

@@ -50,7 +50,8 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
     <button
       type="button"
       ref={(el) => void (buttons.current[part] = el)}
-      aria-label={`${name}: ${text}`}
+      // No colon: the name must contain the visible text "Where Anywhere" as written, or axe reports label-content-name-mismatch.
+      aria-label={`${name} ${text}`}
       aria-haspopup="dialog"
       aria-expanded={open === part}
       aria-controls={open === part ? `search-${part === "in" || part === "out" ? "dates" : part}` : undefined}
@@ -61,6 +62,7 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
       )}
     >
       <span className="text-caption font-semibold text-ink">{name}</span>
+      {" "}
       <span className={cn("max-w-24 truncate text-small xl:max-w-32", filled ? "text-ink" : "text-ink-3")}>{text}</span>
     </button>
   );
