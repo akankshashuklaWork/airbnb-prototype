@@ -74,6 +74,23 @@ def test_every_number_from_one_small_debate():
     }
 
 
+def test_a_debate_with_several_disagreement_challenges_counts_once():
+    rows = debate("t1") + debate("t2", 100)
+    # the chair challenges a second agent in t1 over the same disagreement: two records, still one disputed debate
+    rows.append(
+        msg(
+            "t1",
+            "debate.round.1.challenge",
+            6,
+            kind="DISAGREEMENT",
+            disagreement={"score": 0.5, "top1_by_agent": {"matcher": "p1", "risk": "p2", "value": "p1"}},
+        )
+    )
+    out = summarize_ai(rows, [], None, 7)
+    assert out["challenge_count"] == 5  # t1: 3 records (2 disagreement, 1 audit), t2: 2 records
+    assert out["disagreement_size"] == {"challenged_debates": 2, "avg_distinct_top1": 2.0, "avg_score": 0.5}
+
+
 def test_a_guests_id_never_appears_as_a_label_on_the_dashboard():
     rows = [msg("t", "ai.requests.created", 0), msg("t", "ai.results.approval", 5, decision="EDITED")]
     rows[1]["producer"] = "guest-3a7b-secret-id"

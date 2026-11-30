@@ -32,7 +32,15 @@ def summarize_ai(
     for m in messages:
         by_type[m["event_type"]].append(m.get("payload") or {})
     challenges = by_type["debate.round.1.challenge"]
-    disputes = [c["disagreement"] for c in challenges if c.get("kind") == "DISAGREEMENT" and c.get("disagreement")]
+    # One disagreement per debate: the chair can send several DISAGREEMENT challenges in one debate (one per challenged
+    # agent), and counting each record would report more disputed debates than there are debates.
+    disputed: dict[str, dict[str, Any]] = {}
+    for m in messages:
+        payload = m.get("payload") or {}
+        is_dispute = payload.get("kind") == "DISAGREEMENT" and payload.get("disagreement")
+        if m["event_type"] == "debate.round.1.challenge" and is_dispute:
+            disputed.setdefault(m["task_id"], payload["disagreement"])
+    disputes = list(disputed.values())
     finals = by_type["ai.results.final"]
     votes = Counter(v.get("vote") for v in by_type["debate.round.2.vote"])
     decisions = Counter(a["decision"] for a in approvals)
