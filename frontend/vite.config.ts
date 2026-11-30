@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
       port: 5173,
       proxy: {
         "/auth": USER_API, "/guests": USER_API, "/hosts": USER_API, "/properties": PROPERTY_API,
-        "/bookings": BOOKING_API, "/ai": { target: AI_API, ws: true }, "/threads": MESSAGING_API,
+        "/bookings": BOOKING_API, "/waitlist": BOOKING_API, "/ai": { target: AI_API, ws: true }, "/threads": MESSAGING_API,
         "^/messages/(list|send)$": MESSAGING_API, "/ws": { target: GATEWAY_API, ws: true },
         "/reviews": REVIEW_API,
         "/analytics": ANALYTICS_API,

@@ -1,4 +1,4 @@
-# US-11 part 2 (update/delete listings) — unit and contract tests, in-memory repository
+# US-11 part 2 (update/delete listings) - unit and contract tests, in-memory repository
 # Run: 2026-11-17T22:28:26Z  base commit: d0a7be5 (feature/s2-listings-create)  python: Python 3.12.15
 # Command: python -m pytest services/property-service/tests -v
 

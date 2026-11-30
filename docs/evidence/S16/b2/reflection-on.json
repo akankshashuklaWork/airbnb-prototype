@@ -1,0 +1,152 @@
+{
+  "run_id": "20261130T035559Z",
+  "label": "reflection-on",
+  "request_text": "Looking for a place in Ostrava Eualuw for 2 guests from 2027-05-08 to 2027-05-11 under $100 per night with wifi and kitchen",
+  "parsed_budget": 100.0,
+  "listings": {
+    "over-budget": {
+      "property_id": "property-0f42a420-78a2-462b-b1be-524a8cdd4605"
+    },
+    "within-budget": {
+      "property_id": "property-6dd8f49e-aca6-4a0a-9750-50835cf8d34f"
+    },
+    "mid": {
+      "property_id": "property-b6827265-4698-4c75-8055-90aaa9fed332"
+    }
+  },
+  "task_id": "task-d40c4c22-92ca-4f29-815a-a6f8c9087efb",
+  "trace_id": "trace-62b3cae8-2ba5-4169-b75e-c4a3ae555b3d",
+  "state": "AWAITING_APPROVAL",
+  "opinions": {
+    "matcher": {
+      "agent_version": "matcher-v1",
+      "top1": "mid",
+      "ranking": [
+        {
+          "listing": "mid",
+          "score": 0.55
+        },
+        {
+          "listing": "within-budget",
+          "score": 0.35
+        }
+      ],
+      "reflection": {
+        "cycles": 1,
+        "checks": [
+          {
+            "name": "constraint",
+            "passed": true,
+            "note": "Every ranked property meets the city, guest count, property type and minimum rating."
+          },
+          {
+            "name": "evidence",
+            "passed": true,
+            "note": "Every score is the sum of its weighted price, amenity and rating factors."
+          },
+          {
+            "name": "risk",
+            "passed": false,
+            "note": "These properties are over the budget and rank above every property within it: property-0f42a420-78a2-462b-b1be-524a8cdd4605."
+          },
+          {
+            "name": "conflict",
+            "passed": true,
+            "note": "Each property is ranked once and the order follows the scores."
+          },
+          {
+            "name": "action",
+            "passed": true,
+            "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+          }
+        ],
+        "revision": {
+          "dropped": [
+            "over-budget"
+          ],
+          "checks": [
+            {
+              "name": "constraint",
+              "passed": true,
+              "note": "Every ranked property meets the city, guest count, property type and minimum rating."
+            },
+            {
+              "name": "evidence",
+              "passed": true,
+              "note": "Every score is the sum of its weighted price, amenity and rating factors."
+            },
+            {
+              "name": "risk",
+              "passed": true,
+              "note": "The top choice is within the budget, or no ranked property is."
+            },
+            {
+              "name": "conflict",
+              "passed": true,
+              "note": "Each property is ranked once and the order follows the scores."
+            },
+            {
+              "name": "action",
+              "passed": true,
+              "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+            }
+          ]
+        },
+        "action": "REVISE",
+        "reason": "Failed risk; dropped property-0f42a420-78a2-462b-b1be-524a8cdd4605 and all five checks passed."
+      }
+    },
+    "risk": {
+      "agent_version": "risk-v1",
+      "top1": "over-budget",
+      "ranking": [
+        {
+          "listing": "over-budget",
+          "score": 1.0
+        },
+        {
+          "listing": "within-budget",
+          "score": 0.4
+        },
+        {
+          "listing": "mid",
+          "score": 0.25
+        }
+      ],
+      "reflection": {
+        "cycles": 1,
+        "checks": [
+          {
+            "name": "constraint",
+            "passed": true,
+            "note": "Every ranked property meets the city, guest count, property type and minimum rating."
+          },
+          {
+            "name": "evidence",
+            "passed": true,
+            "note": "Every score comes from the assessed signals, and each signal has its evidence."
+          },
+          {
+            "name": "risk",
+            "passed": true,
+            "note": "Flags match the signal results and no flagged property ranks above one with no flags."
+          },
+          {
+            "name": "conflict",
+            "passed": true,
+            "note": "Each property is ranked once and the order follows the scores."
+          },
+          {
+            "name": "action",
+            "passed": true,
+            "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+          }
+        ],
+        "action": "KEEP",
+        "reason": "All five checks passed on the first pass.",
+        "revision": null
+      }
+    }
+  },
+  "final_recommendation": "over-budget"
+}

@@ -64,8 +64,9 @@ try {
     const fresh = await open({ width: 1280, height: 800 });
     await fresh.getByRole("button", { name: /^Check-in/ }).click();
     const dialog = fresh.getByRole("dialog", { name: "Dates" });
-    assert.ok((await dialog.locator("table button[disabled]").count()) > 0 || new Date().getDate() === 1);
-    await dialog.locator("table button:not([disabled])").nth(1).click();
+    assert.ok((await dialog.locator("table button[disabled]").count()) > 0 || new Date().getUTCDate() === 1);
+    // The last day of a month may be the only selectable date in this grid.
+    await dialog.locator("table button:not([disabled])").first().click();
     await fresh.getByRole("button", { name: "Next month" }).click();
     await fresh.getByRole("button", { name: "Next month" }).click();
     assert.match(await dialog.locator("table button[disabled]").last().getAttribute("aria-label"), /more than 30 nights/);

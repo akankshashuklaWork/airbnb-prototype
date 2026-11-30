@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { homeFor, useAuth, type Role } from "../auth/AuthContext";
 import { ApiError } from "../lib/api";
@@ -24,6 +24,8 @@ export function Login() {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
   const [serverError, setServerError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
+  const emailInput = useRef<HTMLInputElement>(null);
+  const passwordInput = useRef<HTMLInputElement>(null);
 
   if (session) return <Navigate to={from ?? homeFor(session.user.role)} replace />;
 
@@ -35,7 +37,10 @@ export function Login() {
     };
     setErrors(next);
     setServerError(null);
-    if (next.email || next.password) return;
+    if (next.email || next.password) {
+      (next.email ? emailInput : passwordInput).current?.focus();
+      return;
+    }
     setBusy(true);
     try {
       await login(email.trim(), password, role);
@@ -60,8 +65,8 @@ export function Login() {
             ))}
           </div>
         </fieldset>
-        <TextField label="Email" type="email" autoComplete="email" value={email} error={errors.email} onChange={(e) => setEmail(e.target.value)} />
-        <TextField label="Password" type="password" autoComplete="current-password" value={password} error={errors.password} onChange={(e) => setPassword(e.target.value)} />
+        <TextField ref={emailInput} label="Email" type="email" autoComplete="email" value={email} error={errors.email} onChange={(e) => setEmail(e.target.value)} />
+        <TextField ref={passwordInput} label="Password" type="password" autoComplete="current-password" value={password} error={errors.password} onChange={(e) => setPassword(e.target.value)} />
         {serverError && <ServerError error={serverError} />}
         <Button type="submit" size="lg" loading={busy} className="w-full">
           Log in

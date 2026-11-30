@@ -93,4 +93,22 @@ The fairness evaluator removes an unrequested factor for its counterfactual rank
 
 The AI service stores owner-submitted feedback with its task trace, recommendation, decision, and reason. Reviewer version routes require `AI_REVIEWER_TOKEN` in the `X-Reviewer-Token` header. Configure that secret outside the repository. A candidate record in `agent_versions` must have `status: CANDIDATE` and an `evaluation` object containing `candidate`, `previous`, and `baseline` metrics. Promotion is a reviewer action. Rollback targets the currently active version and restores the version named by its `previous_version_id`.
 
+The matcher and value agents read their ACTIVE record from `agent_versions` for every new request, so a promote or rollback takes effect on the next debate without a restart. A usable record has a `weights` object with exactly the agent's factor names (matcher: `price_fit`, `amenity_fit`, `rating_fit`; value: `rating_price_ratio`, `amenity_extras`, `review_confidence`), each a number from 0 to 1, adding up to 1. When there is no ACTIVE record, or the record is not usable, the agent uses its fixed weights and records `matcher-v1` or `value-v1`, and a record that is not usable is logged as a warning. Each round 0 opinion stores the version it used in `agent_version`. On startup each agent inserts its fixed weights as `matcher-v1` or `value-v1` with status ACTIVE when the agent has no ACTIVE version and that record does not exist yet, so the first promote has a previous version to roll back to. `python -m app.harness.version_check` (run from `services/ai-service` with the stack up and `AI_REVIEWER_TOKEN` set) with `--agent matcher` or `--agent value` runs one request before a promote, after it, and after the rollback, and checks the recorded version and the agent ranking each time. For the value agent it sets test ratings on its own two listings, because new listings have no ratings.
+
 The fixtures do not replace the pending human labels, adjudication, real agent runs, or the real reflection hook. The current base branch does not contain the matcher, value, and risk agents needed to measure their performance or apply fairness revisions to production ranking behavior. Candidate creation from a completed real benchmark is also not wired to an API endpoint.
+
+## Live reflection
+
+The matcher and risk agents run five checks on their own round 0 ranking before they publish it, with one initial pass and at most one revision:
+
+| Check | Matcher | Risk |
+|---|---|---|
+| constraint | every ranked property meets the city, guest count, property type and minimum rating | the same |
+| evidence | every score is the sum of its weighted factors, each factor within its weight | every score comes from the assessed signals, each signal has evidence, confidence matches the signal coverage |
+| risk | no property over the budget ranks above every property within it | flags match the signal results, and no flagged property ranks above one with no flags |
+| conflict | each property is ranked once, scores are 0 to 1 and in order | the same |
+| action | the ranking only names this task's pool and is not empty | the same |
+
+When every check passes the action is `KEEP`. When only the constraint, evidence or risk check fails and names properties, the agent drops those properties once and runs all five checks again: `REVISE` if they all pass, otherwise `REJECT`. A failed conflict or action check, or a revision that would leave no property, is `REJECT`. A rejected opinion is still published with its original ranking, so the trace shows what was rejected and why. The result is stored in the opinion as `reflection` with `cycles`, the first pass `checks`, `action`, `reason`, and `revision` when one ran.
+
+`AI_REFLECTION=off` turns this off for the on and off comparison: the agents then publish exactly what they published before (one check, `cycles` 0). `python -m app.harness.reflection_check --label NAME` (from `services/ai-service`, stack up) runs one request with a budget against three new listings and saves both agents' reflection and the final recommendation. The comparison of precision, latency and approval on the 50 requests needs the human labels and is not run yet.

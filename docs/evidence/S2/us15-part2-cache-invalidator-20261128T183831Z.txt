@@ -1,4 +1,4 @@
-# US-15 part 2 — property-cache-invalidator worker: the ADR-006 safety net (property.updated / availability.updated -> INCR namespaces)
+# US-15 part 2 - property-cache-invalidator worker: the ADR-006 safety net (property.updated / availability.updated -> INCR namespaces)
 # Run: 2026-11-28T18:38:31Z  MySQL: 8.0.46-0ubuntu0.24.04.5  Redis: redis_version:7.0.15
 # Environment: Linux test machine, native mysqld 127.0.0.1:3307 + redis-server 127.0.0.1:6380 (not docker compose; same ports,
 #   schema and DB user). No Kafka broker here: test_invalidator_with_real_kafka is SKIPPED; CI's integration job runs it.

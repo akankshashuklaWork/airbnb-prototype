@@ -60,7 +60,9 @@ it("cancels a confirmed stay without a reason and asks for confirmation first", 
   server({ "/bookings/get": () => ok(state), "/bookings/cancel": () => { state = cancelled; return ok(state); } });
   open();
   await userEvent.click(await screen.findByRole("button", { name: "Cancel stay" }));
+  expect(screen.getByLabelText("Reason (optional)")).toHaveFocus();
   await userEvent.click(screen.getByRole("button", { name: "Keep it" }));
+  expect(screen.getByRole("button", { name: "Cancel stay" })).toHaveFocus();
   expect(log.calls.filter(call => call.path === "/bookings/cancel")).toHaveLength(0);
   await userEvent.click(screen.getByRole("button", { name: "Cancel stay" }));
   await userEvent.click(screen.getByRole("button", { name: "Yes, cancel my stay" }));

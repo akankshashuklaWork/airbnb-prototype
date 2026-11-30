@@ -35,7 +35,11 @@ export function AssistantPage() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const trimmed = text.trim();
-    if (trimmed.length < MIN) return setError(`Please write at least ${MIN} characters so the agents have something to work with.`);
+    if (trimmed.length < MIN) {
+      setError(`Please write at least ${MIN} characters so the agents have something to work with.`);
+      box.current?.focus();
+      return;
+    }
     setError(null);
     setBusy(true);
     try {
