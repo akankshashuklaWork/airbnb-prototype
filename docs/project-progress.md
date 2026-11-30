@@ -4,21 +4,21 @@ _Last updated: 2026-11-29 (final tasks from the 11/30 Team Work Guide) · Nothin
 
 ## Final tasks from the 11/30 Team Work Guide (owner D: Shrusti Shetty), 2026-11-29
 
-Status of the D tasks. "PR open" means the work and its evidence are pushed and waiting for review; the row moves to done when merged.
+Status of the D tasks, updated after the pull requests below were merged (2026-11-30).
 
 | Task | What | Status | Evidence |
 |---|---|---|---|
-| D1 hand labels | Reviewer B labels: 10 ranked properties for each of the 50 benchmark requests, labeled by hand, committed on their own before any system run | PR open | `evaluation/labels/reviewer_b.json` |
+| D1 hand labels | Reviewer B labels: 10 ranked properties for each of the 50 benchmark requests, labeled by hand, committed on their own before any system run | Done (merged #159) | `evaluation/labels/reviewer_b.json` |
 | D1 second labeler and adjudication | Reviewer A (C1) labels from a second person, then adjudication and the agreement ceiling | Not started: needs a second labeler (not B, who built the matcher) | none yet |
 | D2 analytics endpoints | Verified that top, funnel and geo are merged (#128) with evidence | Done | `docs/evidence/S12/analytics-top-funnel-geo-*.txt` |
 | D3 US-21 double-booking proof | No separate PR: the proof is in the booking work #68, #69, #70, #72 (10 simultaneous approvals give exactly 1 CONFIRMED; 50 requests give 1 CONFIRMED and 49 REJECTED) | Done | `docs/evidence/S7/`, `docs/evidence/S5/` |
-| D4 contributions page | Owner and key pull requests per slice, from git history; each owner confirms their row | PR open (#150) | `docs/contributions.md` |
-| D5 extensions | Removed the draft wording; real owner, pull requests and evidence for E1, E2, E3 (E2 UI panel noted as not built) | PR open | `docs/extensions-proposal.md` |
-| D6 README | Current status, quick start with Ollama and the frontend, every service and port, where the core-challenge evidence is | PR open | `README.md` |
-| D6 tracker | This section, plus the extension and core-challenge rows below brought up to date | PR open | this file |
-| D7 repo cleanup | Removed `jmeter.log`, added `*.log` to `.gitignore`, replaced personal machine paths in the S10 browser results | PR open, CI green | `.gitignore`, `docs/evidence/S10/browser-results.json` |
+| D4 contributions page | Owner and key pull requests per slice, from git history; each owner confirms their row | Done (merged #150) | `docs/contributions.md` |
+| D5 extensions | Removed the draft wording; real owner, pull requests and evidence for E1, E2, E3 (E2 UI panel noted as not built) | Done (merged #152) | `docs/extensions-proposal.md` |
+| D6 README | Current status, quick start with Ollama and the frontend, every service and port, where the core-challenge evidence is | Done (merged #151) | `README.md` |
+| D6 tracker | This section, plus the extension and core-challenge rows below brought up to date | Done (this change) | this file |
+| D7 repo cleanup | Removed `jmeter.log`, added `*.log` to `.gitignore`, replaced personal machine paths in the S10 browser results | Done (merged #148) | `.gitignore`, `docs/evidence/S10/browser-results.json` |
 | D8 demo rehearsal | Full flow, one failure case, one concurrent case, instructor change request | To do with the whole team on 2026-11-30 | none yet |
-| D9 human approval study | 35 recommendations decided in the app: 25 approved as is, 0 edited, 10 rejected. In the 19 checked against price and amenities first: 9 approved, 10 rejected. Finding: recommendations often ignore budget and requested amenities | PR open | `docs/evidence/S15/d9-approval-study/` |
+| D9 human approval study | 35 recommendations decided in the app: 25 approved as is, 0 edited, 10 rejected. In the 19 checked against price and amenities first: 9 approved, 10 rejected. Finding: recommendations often ignore budget and requested amenities | Done (merged #146); one reviewer, one city, see its limitations | `docs/evidence/S15/d9-approval-study/` |
 
 ## Assigned-story integration check — 2026-11-29
 
@@ -235,7 +235,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 
 **Pull requests:** none open. Merged 2026-11-27 after fresh green CI and a code review by P3: US-51 chart kit (#59, #60; #60 was retargeted to `main` first), US-06 saved properties (#62, #73), US-45 guest booking flow (#71, plus #83 for decline and cancel reasons) and US-47 host console (#74; both booking UI PRs got fixes pushed to their branches at the owner's request, and each has a page brief and evidence in the repo), US-25 request parser (#82), US-37 evaluation tooling (#81) and US-49 screen-reader announcements (#80; reviewed and fixed the same way), US-15 part 1 search cache (#86) and US-04 messaging (#87; both got fixes pushed to their branches at the owner's request, with evidence and a page brief added for messaging), and the documentation and tooling PRs #77, #78, #79, #84 and #85.
 
-**Not started, or only begun:** S11 reviews is implemented in this PR (US-05, #103); the AI fairness and chair agents (S14) and the debate itself, and extensions E2 to E3. Live reservation status and availability (US-23) is done for the booking page, the status page and the host console; presence remains not started. US-10 waitlist offers (E1) are merged (#101); the repository SQL is tested against a real MySQL, the Kafka path from a cancellation to an offer is covered only by CI.
+**Not done yet:** the second labeler's set (D1 reviewer A) and the adjudication, so no benchmark precision, recall or human ceiling exists; the four real-system benchmark runs and the reflection on and off comparison over the 50 requests (one constructed case is saved in `docs/evidence/S16/b2/`); a measured before and after for a new agent version (the version switch itself is verified in `docs/evidence/S16/b1/`); the E2 comparison panel in the web app (the API exists); a screen-reader check of any page; the D8 demo rehearsal. The approval study (D9) has one reviewer and one city. The Kafka path from a cancellation to a waitlist offer (E1) is covered only by CI.
 
 **Needs a documentation fix:** none known.
 
