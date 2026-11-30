@@ -1,0 +1,24 @@
+# Saved page for guests (replaces the placeholder), 20261130T000445Z
+## frontend: npx vitest run (all tests)
+ Test Files  33 passed (33)
+      Tests  367 passed (367)
+## frontend: the new saved page tests alone (src/pages/saved.test.tsx)
+      Tests  8 passed (8)
+## frontend: npm run build (type check and production build)
+built in 244ms
+## real browser against the real stack (scripts/run_services.sh up, vite dev server, Chrome), three runs: BASE_URL=http://localhost:5173 node e2e/saved.e2e.mjs
+  PASS saved page lists both saved stays
+  PASS saved page has no accessibility violations or overflow
+  PASS removing a stay unsaves it on the server
+  PASS a saved stay opens its property page
+  {"result":"passed","checks":4}
+  PASS saved page lists both saved stays
+  PASS saved page has no accessibility violations or overflow
+  PASS removing a stay unsaves it on the server
+  PASS a saved stay opens its property page
+  {"result":"passed","checks":4}
+  PASS saved page lists both saved stays
+  PASS saved page has no accessibility violations or overflow
+  PASS removing a stay unsaves it on the server
+  PASS a saved stay opens its property page
+  {"result":"passed","checks":4}

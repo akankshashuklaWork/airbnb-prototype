@@ -12,7 +12,7 @@ import { BookingStatusPage } from "./booking/BookingStatusPage";
 import { MessagesPage } from "./messages/MessagesPage";
 import { NewConversation } from "./messages/NewConversation";
 import { GuestDashboard } from "./dashboard/GuestDashboard";
-import { ComingSoon } from "./pages/ComingSoon";
+import { SavedPage } from "./pages/SavedPage";
 import { TripsPage } from "./pages/TripsPage";
 import { DesignShowcase } from "./pages/DesignShowcase";
 import { Home } from "./pages/Home";
@@ -48,7 +48,7 @@ export default function App() {
                   <Route element={<ProtectedRoute />}>
                     <Route path="/account" element={<Account />} />
                     <Route path="/trips" element={                    <TripsPage />} />
-                    <Route path="/saved" element={<ComingSoon title="Saved" story="story US-06" />} />
+                    <Route path="/saved" element={<SavedPage />} />
                     <Route path="/messages" element={<MessagesPage />} />
                     <Route path="/messages/new" element={<NewConversation />} />
                     <Route path="/messages/:threadId" element={<MessagesPage />} />
