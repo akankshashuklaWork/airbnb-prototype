@@ -223,7 +223,7 @@ export function Account() {
         </form>
       ) : (
         <>
-          <dl className="mt-6 grid grid-cols-[10rem_1fr] gap-y-3 text-body">
+          <dl className="mt-6 grid grid-cols-[8rem_minmax(0,1fr)] gap-y-3 break-words text-body sm:grid-cols-[10rem_minmax(0,1fr)]">
             <dt className="text-ink-2">Name</dt>
             <dd>{profile.name}</dd>
             <dt className="text-ink-2">Email</dt>
