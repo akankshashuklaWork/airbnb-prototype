@@ -108,3 +108,29 @@ def test_cosine_and_fingerprint_basics():
     assert cosine([1], [1, 2]) == 0.0
     assert fingerprint("Find a house in Austin for 3 guests") == fingerprint("find a HOUSE in austin for three guests")
     assert fingerprint("Find a house in Austin for 3 guests") != fingerprint("Find a house in Austin for 4 guests")
+
+
+def test_settings_switch_defaults_off_and_reads_env(monkeypatch):
+    from app.config import load_settings
+    monkeypatch.delenv("SEMANTIC_CACHE", raising=False)
+    assert load_settings().semantic_cache is False
+    monkeypatch.setenv("SEMANTIC_CACHE", "1")
+    monkeypatch.setenv("SEMANTIC_THRESHOLD", "0.9")
+    s = load_settings()
+    assert s.semantic_cache is True and s.semantic_threshold == 0.9
+
+
+def test_build_llm_wraps_only_when_switched_on():
+    from app.agents.requirements import OllamaParser
+    from app.agents.run_parser import build_llm
+    from app.config import Settings
+
+    class Db:
+        def __getitem__(self, name):
+            return self
+
+        def create_index(self, *a, **k):
+            pass
+
+    assert isinstance(build_llm(Settings(), Db()), OllamaParser)
+    assert isinstance(build_llm(Settings(semantic_cache=True), Db()), CachedParser)
