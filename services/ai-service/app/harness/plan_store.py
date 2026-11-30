@@ -1,4 +1,3 @@
-"""Plans in Mongo `ai_plans` (database-design 6). Saving also puts the summary on the task, which is what the API shows."""
 from __future__ import annotations
 
 from typing import Any, Protocol
@@ -7,7 +6,7 @@ from .plan import summary
 
 
 class PlanConflict(Exception):
-    """Someone else saved this plan since it was read."""
+    pass
 
 
 class PlanStore(Protocol):
@@ -24,7 +23,6 @@ class MongoPlanStore:
         self.plans.create_index("trace_id")
 
     def save(self, plan: dict[str, Any]) -> None:
-        """Store the plan; `version` must be the one that was read (a new plan has 0). Raises PlanConflict if it moved."""
         from pymongo.errors import DuplicateKeyError
 
         stored = {**plan, "version": plan["version"] + 1}

@@ -26,7 +26,6 @@ export function Register({ role }: { role: Role }) {
   const [busy, setBusy] = useState(false);
   const [failedSubmits, setFailedSubmits] = useState(0);
 
-  // Move focus to the first invalid field once the errors are on screen (REQ-UI-10).
   useEffect(() => {
     if (failedSubmits) document.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
   }, [failedSubmits]);
@@ -51,7 +50,7 @@ export function Register({ role }: { role: Role }) {
         : { name: values.name.trim(), email, password: values.password };
     try {
       await post(role === "guest" ? "/guests/create" : "/hosts/create", body);
-      await login(email, values.password, role); // registering signs the person in; the redirect above then runs
+      await login(email, values.password, role);
     } catch (error) {
       if (error instanceof ApiError && error.code === "DUPLICATE_EMAIL") {
         setErrors({ email: "That email already has an account. Try logging in." });

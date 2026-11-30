@@ -24,7 +24,6 @@ export function Login() {
   const [serverError, setServerError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Once signed in (here or already), go back to the page that was asked for, else the role's home.
   if (session) return <Navigate to={from ?? homeFor(session.user.role)} replace />;
 
   const submit = async (event: FormEvent) => {
@@ -38,7 +37,7 @@ export function Login() {
     if (next.email || next.password) return;
     setBusy(true);
     try {
-      await login(email.trim(), password, role); // the redirect above takes over once the session exists
+      await login(email.trim(), password, role);
     } catch (error) {
       setServerError(error instanceof ApiError ? error : new ApiError(0, "UNKNOWN", "Something went wrong. Please try again."));
     } finally {

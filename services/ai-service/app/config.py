@@ -1,4 +1,3 @@
-"""Settings for ai-service (port 8007). Defaults match docker-compose; override with environment variables."""
 from __future__ import annotations
 
 import os
@@ -7,20 +6,20 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Settings:
-    jwt_secret: str = "change-me-dev-only"  # must equal user-service's JWT_SECRET (tokens are verified, never issued, here)
+    jwt_secret: str = "change-me-dev-only"
     kafka_bootstrap: str = "127.0.0.1:9092"
     mongo_url: str = "mongodb://127.0.0.1:27017"
     mongo_db: str = "rental_mongo"
     mongo_timeout_ms: int = 2000
-    ws_poll_seconds: float = 0.5  # how often a stream looks for newly recorded messages
+    ws_poll_seconds: float = 0.5
     ws_ping_seconds: float = 20.0
-    task_timeout_s: float = 60.0  # an unfinished task is closed as TIMED_OUT after this long (assumption G9)
-    fault_injection: bool = False  # AI_FAULT_INJECTION=1 lets a request carry `inject_fault` (benchmarks and drills only)
+    task_timeout_s: float = 60.0
+    fault_injection: bool = False
     property_service_url: str = "http://127.0.0.1:8002"
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen3:8b"
     parser_timeout_s: float = 8.0
-    explainer_timeout_s: float = 20.0  # the optional local model that rewrites the template explanation
+    explainer_timeout_s: float = 20.0
     ai_reviewer_token: str | None = None
 
 

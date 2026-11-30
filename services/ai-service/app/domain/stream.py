@@ -1,4 +1,3 @@
-"""Shapes stored messages for the API and the WebSocket (docs/api-specification.md 8 and 9.2)."""
 from __future__ import annotations
 
 from datetime import UTC, datetime
@@ -19,7 +18,6 @@ def when(item: dict[str, Any]) -> datetime:
 
 
 def wire(row: dict[str, Any]) -> dict[str, Any]:
-    """One stored message as the client sees it. `seq` is its stable id: a client can drop a seq it already has."""
     payload = row["payload"]
     return {"seq": row.get("seq"), "type": WIRE_TYPE.get(row["event_type"], "debate_message"), "trace_id": row["trace_id"],
             "task_id": row["task_id"], "topic": row["topic"], "event_type": row["event_type"],
@@ -32,13 +30,11 @@ def state_change(entry: dict[str, Any]) -> dict[str, Any]:
 
 
 def replay(task: dict[str, Any], rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Everything stored for the task, messages and state changes together, oldest first."""
     items = [(when(r), wire(r)) for r in rows] + [(when(h), state_change(h)) for h in task["state_history"]]
     return [item | {"replay": True} for _, item in sorted(items, key=lambda pair: pair[0])]
 
 
 def results_view(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """GET /ai/results: the chair's final result, the explanation if there is one, the guest's decision if there is one."""
     latest = {r["event_type"]: r["payload"] for r in rows}
     if "ai.results.final" not in latest:
         raise ApiError.conflict(ErrorCode.RESULT_NOT_READY, "The debate has not produced a result yet")

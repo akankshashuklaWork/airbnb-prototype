@@ -8,8 +8,6 @@ import { MAX_GUESTS, MAX_NIGHTS, summary, today, validate, type Search } from ".
 type Part = "where" | "in" | "out" | "guests";
 const NEXT: Record<Part, Part | null> = { where: "in", in: "out", out: "guests", guests: null };
 
-/** Desktop segmented search: Where, Check-in, Check-out, Guests, Search (ui-spec 9). Each part opens a small panel under
- *  it. Tab moves between the parts, Enter on a field moves to the next one, Esc closes the panel and gives focus back. */
 export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Search) => void }) {
   const [draft, setDraft] = useState(value);
   const [open, setOpen] = useState<Part | null>(null);
@@ -19,7 +17,7 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
   const panel = useRef<HTMLDivElement>(null);
   const s = summary(draft);
 
-  useEffect(() => setDraft(value), [value]); // the address changed (back button, new search elsewhere)
+  useEffect(() => setDraft(value), [value]);
   useEffect(() => {
     const p = panel.current;
     (p?.querySelector<HTMLElement>('[tabindex="0"]') ?? p?.querySelector<HTMLElement>("input, button"))?.focus();

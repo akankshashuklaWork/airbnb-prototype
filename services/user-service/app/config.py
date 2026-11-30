@@ -1,4 +1,3 @@
-"""Settings read from environment variables (see .env.example). Nothing secret is hard-coded except a dev-only default."""
 from __future__ import annotations
 
 import os
@@ -9,8 +8,8 @@ USER_DB_NAME = "user_db"
 
 @dataclass(frozen=True)
 class Settings:
-    jwt_secret: str = "change-me-dev-only"  # dev placeholder; real value comes from JWT_SECRET (ADR-011 limitation)
-    jwt_ttl_seconds: int = 3600  # tokens live 60 minutes (docs/api-specification.md 1)
+    jwt_secret: str = "change-me-dev-only"
+    jwt_ttl_seconds: int = 3600
     bcrypt_rounds: int = 12
     mysql_host: str = "127.0.0.1"
     mysql_port: int = 3307

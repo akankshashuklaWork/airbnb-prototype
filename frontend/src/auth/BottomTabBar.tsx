@@ -9,7 +9,6 @@ const TABS = [
   { to: "/account", text: "Profile", Icon: UserRound },
 ];
 
-/** Guests on phones: five tabs fixed to the bottom of the screen (ui-spec 9). Hosts use the account menu instead. */
 export function BottomTabBar() {
   const { session } = useAuth();
   if (session?.user.role !== "guest") return null;
