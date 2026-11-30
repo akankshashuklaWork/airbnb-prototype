@@ -1,4 +1,3 @@
-"""US-33 part 4 tests: GET /ai/results, GET /ai/tasks/{id}/messages and WS /ai/tasks/{id}/stream (REQ-AI-01, REQ-AI-14)."""
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
@@ -30,7 +29,7 @@ def make():
     client = TestClient(create_ai_app(publisher, FAST, store, lambda _r: None), raise_server_exceptions=False)
     r = client.post("/ai/requests", json={"request_text": TEXT}, headers={"Idempotency-Key": "stream-key-1", **bearer()})
     task_id = r.json()["data"]["task_id"]
-    store.rows[task_id]["state_history"] = [{"state": "WAITING", "at": "2026-11-24T11:00:00Z"}]  # before every message
+    store.rows[task_id]["state_history"] = [{"state": "WAITING", "at": "2026-11-24T11:00:00Z"}]
     return client, store, task_id
 
 
@@ -49,7 +48,6 @@ def url(task_id, tok=None):
     return f"/ai/tasks/{task_id}/stream?token={tok or token()}"
 
 
-# ------------------------------------------------------------------ results
 def test_results_are_409_until_the_chair_has_decided_then_carry_final_explanation_and_approval():
     client, store, tid = make()
     assert client.get(f"/ai/results/{tid}", headers=bearer()).json()["error"]["code"] == "RESULT_NOT_READY"
@@ -71,10 +69,9 @@ def test_results_and_messages_are_for_the_owner_only():
     assert client.get("/ai/tasks/task-nope/messages", headers=bearer()).status_code == 404
 
 
-# ------------------------------------------------------------------ messages
 def test_messages_come_back_in_time_order_not_recording_order_and_can_be_filtered_by_round():
     client, store, tid = make()
-    add(store, tid, 1, "debate.round.1.challenge", 5, challenge_id="c1")  # recorded first, sent later
+    add(store, tid, 1, "debate.round.1.challenge", 5, challenge_id="c1")
     add(store, tid, 2, "debate.round.0.opinion", 1, agent="matcher")
     add(store, tid, 3, "debate.round.2.vote", 9, agent="risk")
     body = client.get(f"/ai/tasks/{tid}/messages", headers=bearer()).json()["data"]
@@ -86,7 +83,6 @@ def test_messages_come_back_in_time_order_not_recording_order_and_can_be_filtere
     assert client.get(f"/ai/tasks/{tid}/messages?round=3", headers=bearer()).status_code == 422
 
 
-# ------------------------------------------------------------------ WebSocket
 def test_on_connect_everything_stored_is_replayed_in_time_order_marked_replay():
     client, store, tid = make()
     add(store, tid, 1, "debate.round.1.challenge", 5, challenge_id="c1")

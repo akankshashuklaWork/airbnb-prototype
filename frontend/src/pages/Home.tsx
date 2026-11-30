@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { ApiError, post } from "../lib/api";
 import { useToast } from "../ui/Toast";
-import { Button, EmptyState, ErrorState, FilterChip, PropertyCard, PropertyCardSkeleton } from "../ui";
+import { SlidersHorizontal } from "lucide-react";
+import { Button, CategoryTab, EmptyState, ErrorState, PropertyCard, PropertyCardSkeleton } from "../ui";
 import { DEFAULT_FILTERS, SEARCH_PAGE_SIZE, buildSearchRequest, readFilters, readPage, validateSearchFilters, writeSearchParams } from "../search/filterParams";
 import { FilterDrawer } from "../search/FilterDrawer";
 import { EMPTY, readSearch, type Search } from "../search/params";
@@ -167,20 +168,24 @@ export function Home() {
           aria-expanded={drawerOpen}
           onClick={openFilters}
         >
-          Filters{filterCount ? ` (${filterCount})` : ""}
+          <span className="inline-flex items-center gap-2">
+            <SlidersHorizontal className="size-4" aria-hidden="true" />
+            Filters{filterCount ? ` (${filterCount})` : ""}
+          </span>
         </Button>
       </div>
 
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="group" aria-label="Property categories">
-        <FilterChip pressed={!filters.propertyType} onPressedChange={() => changePropertyType("")}>All stays</FilterChip>
+      <div className="-mx-1 flex gap-4 overflow-x-auto border-b border-line px-1 sm:gap-6" role="group" aria-label="Property categories">
+        <CategoryTab category="all" pressed={!filters.propertyType} onPressedChange={() => changePropertyType("")}>All stays</CategoryTab>
         {(facetData?.property_types ?? []).map(({ type }) => (
-          <FilterChip
+          <CategoryTab
             key={type}
+            category={type}
             pressed={filters.propertyType === type}
             onPressedChange={(pressed) => changePropertyType(pressed ? type : "")}
           >
             {titleCase(type)}
-          </FilterChip>
+          </CategoryTab>
         ))}
       </div>
 
@@ -225,6 +230,7 @@ export function Home() {
                     rating={property.rating}
                     reviewCount={property.review_count}
                     availabilityText={formatAvailability(property.available_for_dates)}
+                    images={property.images}
                     imageUrl={property.images[0]?.url}
                     imageAlt={property.images[0]?.alt_text}
                     saved={savedOverrides[property.property_id] ?? property.saved ?? false}

@@ -1,8 +1,3 @@
-"""US-01 unit/contract tests: register, login, get (REQ-GW-01, REQ-USR-01/02/04, REQ-SEC-01).
-
-Runs against the in-memory repository, so it needs no Docker. The real-MySQL checks are separate (integration).
-Run from the repo root:  .venv/bin/python -m pytest services/user-service/tests -q
-"""
 from __future__ import annotations
 
 import time
@@ -20,7 +15,7 @@ from app.repository.base import RepositoryUnavailable  # noqa: E402
 from app.repository.memory import InMemoryUserRepository  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-SETTINGS = Settings(jwt_secret="unit-test-secret-0123456789-abcdefghij", bcrypt_rounds=4)  # low cost: tests only
+SETTINGS = Settings(jwt_secret="unit-test-secret-0123456789-abcdefghij", bcrypt_rounds=4)
 VALID = {"first_name": "Asha", "last_name": "Rao", "email": "Asha@Example.test", "password": "s3cret-pass"}
 RESPONSE_FIELDS = {
     "guest_id", "first_name", "last_name", "email", "phone", "location", "profile_photo_url", "preferences",
@@ -62,14 +57,13 @@ def token_for(client, **overrides):
     return guest["guest_id"], token
 
 
-# ------------------------------------------------------------------ create
 def test_create_returns_201_with_all_attributes_and_no_password(client):
     r = register(client, phone="+14085550100", location="San Jose, CA", preferences={"amenities": ["kitchen"]})
     assert r.status_code == 201
     data = r.json()["data"]
     assert set(data) == RESPONSE_FIELDS
     assert data["guest_id"].startswith("guest-")
-    assert data["email"] == "asha@example.test"  # stored lower-case
+    assert data["email"] == "asha@example.test"
     assert data["saved_properties_count"] == 0 and data["booking_count"] == 0
     assert data["preferences"] == {"amenities": ["kitchen"]}
     assert "password" not in r.text and "hash" not in r.text.lower()
@@ -126,14 +120,13 @@ def test_malformed_json_is_400(client):
     assert r.status_code == 400 and r.json()["error"]["code"] == "MALFORMED_JSON"
 
 
-# ------------------------------------------------------------------ login
 def test_login_returns_a_signed_token(client):
     register(client)
     r = login(client, email="ASHA@example.test")
     assert r.status_code == 200
     data = r.json()["data"]
     assert data["expires_in"] == 3600 and data["user"]["role"] == "guest" and data["user"]["id"].startswith("guest-")
-    assert data["token"].count(".") == 2  # header.payload.signature
+    assert data["token"].count(".") == 2
 
 
 def test_wrong_password_and_unknown_email_look_identical(client):
@@ -156,7 +149,6 @@ def test_a_guest_cannot_log_in_as_host(client):
     assert login(client, role="host").status_code == 401
 
 
-# ------------------------------------------------------------------ get + authorisation
 def test_get_own_profile(client):
     guest_id, token = token_for(client)
     r = client.post("/guests/get", json={"guest_id": guest_id}, headers=bearer(token))
@@ -207,7 +199,6 @@ def test_unknown_guest_is_404(client):
     assert r.status_code == 404 and r.json()["error"]["code"] == "GUEST_NOT_FOUND"
 
 
-# ------------------------------------------------------------------ operations
 def test_database_down_is_503_and_changes_nothing(app, client):
     def boom(*_a, **_k):
         raise RepositoryUnavailable("mysql is down")
@@ -224,28 +215,23 @@ def test_ready_reports_503_when_the_database_is_unreachable(app, client):
         raise RepositoryUnavailable("down")
 
     app.state.service.repo.ping = boom
-    # readiness checks were bound at startup, so rebuild the app the way production does
     broken = InMemoryUserRepository()
     broken.ping = boom
     assert TestClient(create_user_app(broken, SETTINGS)).get("/ready").status_code == 503
 
 
 def spec_routes(app):
-    """Routes as FastAPI publishes them. (The shared compare_routes helper does not see routers added with
-    include_router on FastAPI 0.162 — reported to the shared-library owner, see the PR description.)"""
     paths = app.openapi()["paths"]
     return {(m.upper(), path) for path, methods in paths.items() for m in methods} - {("GET", "/health"), ("GET", "/ready")}
 
 
 def test_no_route_is_outside_the_api_spec(app):
-    """Every route in docs/api-specification.md for this service exists, and nothing extra does."""
     expected = load_endpoints("user-service")
     actual = spec_routes(app)
     assert not actual - expected, f"routes not in the spec: {sorted(actual - expected)}"
     assert expected == actual, f"spec routes not implemented: {sorted(expected - actual)}"
 
 
-# ------------------------------------------------------------------ update (REQ-GW-01)
 def update(client, token, **body):
     return client.post("/guests/update", json=body, headers=bearer(token))
 
@@ -256,9 +242,9 @@ def test_update_changes_only_the_sent_fields(client):
     assert r.status_code == 200
     data = r.json()["data"]
     assert data["first_name"] == "Asha-Rani" and data["phone"] == "+14085550100"
-    assert data["last_name"] == "Rao" and data["location"] == "San Jose, CA"  # untouched
+    assert data["last_name"] == "Rao" and data["location"] == "San Jose, CA"
     again = client.post("/guests/get", json={"guest_id": guest_id}, headers=bearer(token)).json()["data"]
-    assert again["first_name"] == "Asha-Rani"  # persisted
+    assert again["first_name"] == "Asha-Rani"
 
 
 def test_update_with_explicit_null_clears_an_optional_field(client):
@@ -270,12 +256,12 @@ def test_update_with_explicit_null_clears_an_optional_field(client):
 @pytest.mark.parametrize(
     "body",
     [
-        {},  # nothing to change
-        {"first_name": None},  # required fields cannot be cleared
+        {},
+        {"first_name": None},
         {"first_name": ""},
         {"phone": "abc"},
-        {"email": "new@example.test"},  # email is not updatable
-        {"booking_count": 9},  # counters are system-maintained
+        {"email": "new@example.test"},
+        {"booking_count": 9},
     ],
 )
 def test_update_rejects_bad_or_forbidden_fields(client, body):
@@ -301,12 +287,11 @@ def test_update_needs_a_token(client):
     assert client.post("/guests/update", json={"guest_id": "guest-x", "first_name": "X"}).status_code == 401
 
 
-# ------------------------------------------------------------------ delete (REQ-GW-01)
 def test_delete_removes_the_profile_and_blocks_login(client):
     guest_id, token = token_for(client)
     r = client.post("/guests/delete", json={"guest_id": guest_id}, headers=bearer(token))
     assert r.status_code == 200 and r.json()["data"] == {"deleted": True}
-    assert login(client).status_code == 401  # subsequent login fails
+    assert login(client).status_code == 401
     gone = client.post("/guests/get", json={"guest_id": guest_id}, headers=bearer(token))
     assert gone.status_code == 404 and gone.json()["error"]["code"] == "GUEST_NOT_FOUND"
 
@@ -332,7 +317,6 @@ def test_delete_someone_elses_profile_is_403_and_changes_nothing(client):
     assert client.post("/guests/get", json={"guest_id": other_id}, headers=bearer(other_token)).status_code == 200
 
 
-# ------------------------------------------------------------------ search (host only)
 def search(client, token, **body):
     return client.post("/guests/search", json=body, headers=bearer(token))
 
@@ -358,8 +342,8 @@ def test_search_by_name_prefix_returns_public_fields_in_a_page(client, host_toke
 
 
 def test_search_matches_first_name_last_name_or_email_prefix(client, host_token, three_guests):
-    assert search(client, host_token, q="ra").json()["page"]["total"] == 2  # last name Rao (twice)
-    assert search(client, host_token, q="mei@").json()["page"]["total"] == 1  # email prefix
+    assert search(client, host_token, q="ra").json()["page"]["total"] == 2
+    assert search(client, host_token, q="mei@").json()["page"]["total"] == 1
     assert search(client, host_token, q="zzz").json()["page"]["total"] == 0
 
 

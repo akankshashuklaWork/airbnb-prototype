@@ -1,7 +1,3 @@
-"""US-34 part 2 tests: the plan (REQ-AI-16): gating, deviations recorded in changes[], and the Mongo store.
-
-The plan logic is pure and tested without Docker. The store checks run on real MongoDB and skip if it is not reachable.
-"""
 from __future__ import annotations
 
 import os
@@ -20,7 +16,6 @@ def at(n):
 
 
 def run_to(plan, last, partial_at=None):
-    """Start and finish steps 1..last in order."""
     for n in range(1, last + 1):
         P.start(plan, n, at(n))
         P.complete(plan, n, at(n), partial="2 of 3 agents" if n == partial_at else None)
@@ -40,7 +35,7 @@ def test_a_step_cannot_start_before_what_it_depends_on_is_done():
         P.start(plan, 3, at(0))
     assert e.value.waiting_on == [2]
     P.start(plan, 1, at(1))
-    assert P.ready_steps(plan) == []  # step 1 is running, step 2 still waits
+    assert P.ready_steps(plan) == []
     with pytest.raises(P.StepNotReady):
         P.start(plan, 2, at(2))
     P.complete(plan, 1, at(3))
@@ -81,7 +76,7 @@ def test_a_failed_step_is_retried_once_then_a_second_failure_stops_the_plan_safe
     assert plan["status"] == "STOPPED" and P.step(plan, 1)["status"] == "FAILED"
     assert [c["change"] for c in plan["changes"]] == ["RETRY", "SAFE_STOP"]
     assert plan["changes"][1]["reason"] == "parser crashed again"
-    assert P.ready_steps(plan) == []  # nothing after a safe stop
+    assert P.ready_steps(plan) == []
     with pytest.raises(P.StepNotReady):
         P.start(plan, 2, at(5))
 
@@ -126,7 +121,6 @@ def test_the_summary_is_what_the_task_api_shows():
         "step_id", "name", "agent", "input_ref", "expected_output", "status"}
 
 
-# ------------------------------------------------------------------ real MongoDB
 @pytest.fixture
 def mongo():
     from pymongo import MongoClient
@@ -172,4 +166,4 @@ def test_two_writers_cannot_both_save_from_the_same_version(mongo):
         store.save(theirs)
     assert store.get_by_trace(plan["trace_id"])["steps"][0]["started_at"] == P.iso(at(1))
     with pytest.raises(PlanConflict):
-        store.save(P.new_plan(task_id, plan["trace_id"]) | {"plan_id": plan["plan_id"]})  # a "new" plan with a taken id
+        store.save(P.new_plan(task_id, plan["trace_id"]) | {"plan_id": plan["plan_id"]})

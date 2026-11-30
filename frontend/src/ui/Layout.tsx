@@ -2,7 +2,6 @@ import { Home } from "lucide-react";
 import type { ReactNode } from "react";
 import { BRAND } from "../brand";
 
-/** First focusable element: lets keyboard users jump past the header (REQ-UI-10). */
 export function SkipLink() {
   return (
     <a
@@ -14,7 +13,6 @@ export function SkipLink() {
   );
 }
 
-/** Sticky header: brand, the search in the middle (large screens) or on its own row (small screens), and the links on the right. */
 export function Header({ children, search }: { children?: ReactNode; search?: ReactNode }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
@@ -26,11 +24,6 @@ export function Header({ children, search }: { children?: ReactNode; search?: Re
         {search && <div className="order-last w-full pb-3 lg:order-none lg:w-auto lg:pb-0">{search}</div>}
         <nav aria-label="Main" className="flex min-h-16 items-center lg:min-h-0">
           <ul className="flex items-center gap-4 text-small font-medium">
-            <li className="hidden xl:block">
-              <a href="/design" className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 hover:bg-surface-muted">
-                Design system
-              </a>
-            </li>
             {children}
           </ul>
         </nav>

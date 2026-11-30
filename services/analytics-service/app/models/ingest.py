@@ -1,4 +1,3 @@
-"""Request model for POST /events/ingest (docs/api-specification.md 7). Unknown fields are rejected."""
 from __future__ import annotations
 
 from typing import Annotated, Any
@@ -10,8 +9,6 @@ SessionId = Annotated[str, StringConstraints(min_length=1, max_length=64, patter
 
 
 class IngestRequest(StrictModel):
-    """Exactly one mode: client mode (event_type + payload + session_id) or envelope mode (envelope)."""
-
     event_type: str | None = Field(default=None, max_length=100)
     payload: dict[str, Any] | None = None
     session_id: SessionId | None = None

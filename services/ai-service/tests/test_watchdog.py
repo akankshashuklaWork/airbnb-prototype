@@ -1,4 +1,3 @@
-"""US-34 part 4 tests: whole-task TIMED_OUT and FAILED (REQ-AI-16/18). Every check runs on memory AND real MongoDB."""
 from __future__ import annotations
 
 import os
@@ -127,7 +126,7 @@ def test_sweeping_again_changes_nothing(rig):
 
 def test_a_task_that_moved_on_a_moment_ago_is_not_closed(rig):
     store, new_task, put, get, _ = rig
-    t = new_task("AWAITING_APPROVAL", 100)  # the chair finished between the check and the close
+    t = new_task("AWAITING_APPROVAL", 100)
     put(t)
     assert store.close(t["task_id"], "TIMED_OUT", NOW, "late", {}) is False and get(t)["state"] == "AWAITING_APPROVAL"
 

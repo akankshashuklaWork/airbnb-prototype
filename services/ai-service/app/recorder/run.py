@@ -1,10 +1,3 @@
-"""Run the recorder, from services/ai-service:
-
-    PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
-      ../../.venv/bin/python -m app.recorder.run
-
-Env: KAFKA_BOOTSTRAP, MONGO_URL, MONGO_DB. Ctrl+C stops it after the current message is stored and committed.
-"""
 from __future__ import annotations
 
 import signal
@@ -27,7 +20,6 @@ def main() -> None:
     store = MongoRecorderStore(MongoClient(settings.mongo_url, tz_aware=True)[settings.mongo_db])
     store.ensure_indexes()
     producer = ValidatingProducer(settings.kafka_bootstrap, SERVICE)
-    # Storing is idempotent by itself (unique idempotency_key), so no separate "already done" memory is needed.
     processor = MessageProcessor(
         group_id=GROUP, service_name=SERVICE, handler=Recorder(store).handle, dedupe=InMemoryIdempotencyStore(),
         dlq_publisher=lambda topic, envelope: producer.publish(topic, envelope, flush=True), record_after_success=False,

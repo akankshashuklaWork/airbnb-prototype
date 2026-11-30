@@ -1,4 +1,3 @@
-"""US-07 part 3 tests: GET /analytics/trace/{trace_id} (R-8.7). Fake store; real MongoDB is in test_trace_mongo.py."""
 from __future__ import annotations
 
 import pytest

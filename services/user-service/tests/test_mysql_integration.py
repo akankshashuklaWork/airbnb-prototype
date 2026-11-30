@@ -1,9 +1,3 @@
-"""US-01 integration tests against a REAL MySQL (docker compose up -d mysql; host port 3307).
-
-Skipped automatically when MySQL is not reachable. Each test uses unique emails/names (a per-run tag), so it does
-not depend on, or disturb, other rows. Run from the repo root:
-    .venv/bin/python -m pytest services/user-service/tests/test_mysql_integration.py -v
-"""
 from __future__ import annotations
 
 import uuid
@@ -116,7 +110,7 @@ def test_delete_blocks_login_frees_email_and_hides_from_get(client):
     login = client.post("/auth/login", json={"email": payload["email"], "password": payload["password"], "role": "guest"})
     assert login.status_code == 401
     assert client.post("/guests/get", json={"guest_id": guest["guest_id"]}, headers=auth(token)).status_code == 404
-    assert client.post("/guests/create", json=payload).status_code == 201  # the email is reusable
+    assert client.post("/guests/create", json=payload).status_code == 201
     again = client.post("/guests/delete", json={"guest_id": guest["guest_id"]}, headers=auth(token))
     assert again.status_code == 404
 
@@ -130,10 +124,10 @@ def test_search_prefix_filters_paging_and_wildcard_escaping(client):
     def search(**kw):
         return client.post("/guests/search", json=kw, headers=auth(host)).json()
 
-    assert search(q=TAG)["page"]["total"] >= 3  # first-name prefix is the tag
-    exact = search(q=TAG, location=f"{TAG}_")  # '_' must be literal, not "any one character"
+    assert search(q=TAG)["page"]["total"] >= 3
+    exact = search(q=TAG, location=f"{TAG}_")
     assert [g["location"] for g in exact["data"]] == [f"{TAG}_Town"]
-    assert search(q=TAG, location="%")["page"]["total"] == 0  # '%' must be literal too
+    assert search(q=TAG, location="%")["page"]["total"] == 0
     page = search(q=TAG, page=1, page_size=2)
     assert len(page["data"]) == 2 and page["page"]["total"] >= 3
     assert all(set(g) == {"guest_id", "first_name", "last_name", "location", "profile_photo_url"} for g in page["data"])
@@ -147,7 +141,6 @@ def test_unreachable_database_is_503_not_a_crash():
     assert client.get("/ready").status_code == 503
 
 
-# ------------------------------------------------------------------ hosts (US-02)
 def host_body(name="h"):
     return {"name": f"{TAG} {name}", "email": f"{name}-{uuid.uuid4().hex[:6]}@{TAG}.test", "password": "s3cret-pass"}
 
@@ -194,7 +187,7 @@ def test_a_failed_duplicate_host_leaves_no_orphan_rows_and_same_email_works_for_
     assert client.post("/hosts/create", json=payload).status_code == 201
     assert client.post("/hosts/create", json=payload).status_code == 409
     guest = {"first_name": "G", "last_name": "H", "email": payload["email"], "password": payload["password"]}
-    assert client.post("/guests/create", json=guest).status_code == 201  # same email, other role
+    assert client.post("/guests/create", json=guest).status_code == 201
     conn = repo._connect()
     try:
         with conn.cursor() as cur:

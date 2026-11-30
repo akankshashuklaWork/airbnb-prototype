@@ -1,15 +1,3 @@
-"""Search under increasing concurrency (REQ-PERF-01): POST /properties/search with 1, 5, 10, 25, 50, 100 virtual users.
-
-    .venv/bin/python tests/performance/seed_properties.py --count 2000          # the data set
-    (start property-service on :8002, see tests/performance/README.md)
-    .venv/bin/python tests/performance/search_load.py --out docs/evidence/perf/search
-
-Each virtual user is a thread with its own keep-alive connection and repeats a fixed mix of five different searches (city;
-city+price+type; city+dates+guests; two amenities+rating, cheapest first; everything, page 3), with no pause between
-requests (a closed loop). For every level it writes requests, errors, throughput and avg/p50/p95/p99/max latency to
-search_load.csv, the setup to search_load.json and two graphs (SVG). Latency is measured by the client, so it includes
-the client's own CPU: the load generator and the service run on the same machine.
-"""
 from __future__ import annotations
 
 import argparse
@@ -79,8 +67,6 @@ def run_level(base: str, users: int, seconds: float) -> dict:
 
 
 def per_workload(base: str, repeats: int = 40) -> list[dict]:
-    """One user, each of the five searches on its own: how long the client waits, and how much of that the service says
-    it spent on the database query (the `meta.took_ms` it returns)."""
     rows = []
     with httpx.Client(base_url=base, timeout=15) as client:
         for n, body in enumerate(workloads(), 1):

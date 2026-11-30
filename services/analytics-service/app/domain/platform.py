@@ -1,12 +1,3 @@
-"""Platform dashboard numbers (REQ-ANL-06) from the two Mongo logs. Pure functions, no database, easy to test.
-
-Definitions (also in docs/project-progress.md):
-- events_by_topic: event_log rows in the window, per topic (dead-letter topics included, so DLQ volume is visible).
-- throughput_per_min: event_log rows per minute, every minute of the window present (zero when quiet).
-- retry_count: step_log ATTEMPT_FAILED minus DLQ_TRANSIENT_EXHAUSTED (the last failed attempt is not retried).
-- rejected_envelopes: step_log REJECTED (ingest) + REJECTED_ENVELOPE (consumers).
-- avg_workflow_latency_ms: mean latency_ms over step_log rows that have one. This is per step, not end to end.
-"""
 from __future__ import annotations
 
 from collections import Counter
