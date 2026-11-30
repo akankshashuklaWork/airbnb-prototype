@@ -18,7 +18,7 @@
 | BR-05 | **Stay:** 1–30 nights; `check_in ≥ today`; `guest_count ≤ capacity`; checkout day is not occupied. |
 | BR-06 | **Review eligibility:** reservation is `CONFIRMED`, belongs to the guest, `check_out ≤ today`, and has no review yet. Host may respond once. |
 | BR-07 | **Host response metrics:** `response_time` = median minutes from a guest's booking request or first message to the host's first reply/decision; `response_rate` = % answered within 24 h. Stored values are seeded; the dashboards compute live values from events. |
-| BR-08 | **AI pool:** hard constraints = city, dates available, capacity, `ACTIVE`; price/rating/amenities are soft. Pool ≤ 40 properties, frozen as a snapshot per task. |
+| BR-08 | **AI pool:** hard constraints = city, dates available, capacity, `ACTIVE`, and (since 2026-11-30, ADR-009 "Pool constraints") the budget, required amenities and minimum rating the guest states; price and amenity fit remain score inputs among the listings that pass. Pool ≤ 40 properties, frozen as a snapshot per task. |
 | BR-09 | **AI actions:** agents may only read pool/features and publish to their own topics. Confirming a booking, changing availability, or sending a message requires a human action (approval row), never an agent. |
 | BR-10 | **Approval categories:** `APPROVED_AS_IS`, `EDITED`, `REJECTED` (+ reason category). A booking from an AI task requires `APPROVED_AS_IS`/`EDITED`. |
 | BR-11 | **Debate:** timeouts R0 15 s (quorum 2 of 3), R2 10 s, task 60 s; decision rule per ADR-009. |
