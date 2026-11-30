@@ -134,3 +134,11 @@ def test_build_llm_wraps_only_when_switched_on():
 
     assert isinstance(build_llm(Settings(), Db()), OllamaParser)
     assert isinstance(build_llm(Settings(semantic_cache=True), Db()), CachedParser)
+
+
+def test_parser_deadline_keeps_its_default_and_can_be_raised(monkeypatch):
+    from app.config import load_settings
+    monkeypatch.delenv("PARSER_DEADLINE_S", raising=False)
+    assert load_settings().parser_deadline_s == 20.0
+    monkeypatch.setenv("PARSER_DEADLINE_S", "200")
+    assert load_settings().parser_deadline_s == 200.0
