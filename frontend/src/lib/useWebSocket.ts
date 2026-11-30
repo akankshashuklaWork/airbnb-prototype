@@ -8,24 +8,16 @@ export function gatewayUrl(token: string): string {
 }
 
 interface Options {
-  /** Full ws:// URL including the token. `null` keeps the hook idle (signed out). */
   url: string | null;
-  /** Re-subscribed after every (re)connect: {"action":"subscribe","channel":…} (api-specification 9.1). */
   channels: string[];
   onMessage: (message: any) => void;
-  /** Called after a reconnect so the page can refetch state over REST and not miss pushes. */
   onReconnect?: () => void;
-  /** Injectable for tests. */
   socketFactory?: (url: string) => WebSocket;
 }
 
 const MIN_DELAY_MS = 1000;
 const MAX_DELAY_MS = 15000;
 
-/**
- * Live connection with reconnect and resubscribe (ui-spec 3). It never throws: if the gateway is down the state
- * becomes "unavailable" and the page keeps working through plain REST.
- */
 export function useWebSocket({ url, channels, onMessage, onReconnect, socketFactory }: Options): ConnectionState {
   const [state, setState] = useState<ConnectionState>("connecting");
   const handlers = useRef({ onMessage, onReconnect });
