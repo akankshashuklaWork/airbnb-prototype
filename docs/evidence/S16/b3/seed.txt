@@ -1,0 +1,6 @@
+$ python -m app.harness.benchmark_seed
+{"dataset_id": "us37-v1-274f1fca8c60f3d4", "mysql_port": 3317, "properties": 200, "property_features": 200}
+
+$ python -m app.harness.benchmark_seed --mysql-port 3307
+this database already holds 288 properties outside the benchmark pool; seed only the benchmark MySQL (evaluation/docker-compose.benchmark.yml)
+exit code 1
