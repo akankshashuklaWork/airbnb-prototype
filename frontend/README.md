@@ -87,3 +87,16 @@ With Vite running, `npm run e2e:activity` checks controlled desktop/mobile metri
 Booking pages show distinct signed-in guests viewing the property, including the current guest. Multiple tabs count once. The badge hides when Redis, the socket or fresh counts are unavailable; booking and availability updates remain usable. Counts cover the property, independent of dates. Hosts and anonymous visitors do not count; the future listing-detail page remains a follow-up.
 
 Run the gateway on port 8008 with `REDIS_URL` and matching JWT/origin settings. `npm run e2e:presence` checks desktop/mobile badge and outage behavior with controlled data; `EVIDENCE_DIR` optionally saves screenshots outside Git.
+
+## Real-stack audit of the dashboard and the inbox (US-46, US-48)
+
+The browser checks above use a mocked API. `e2e/real-stack-audit.e2e.mjs` loads the guest dashboard and the inbox in real Chrome against the REAL services and the real gateway, at 375, 768 and 1280 px, with axe-core (colour contrast included), an overflow check, failed-request and console checks, and a live-delivery check (the host sends through the real API while the guest has the conversation open). It found a defect every mocked test had missed (the dashboard's Messages request was rejected with HTTP 422).
+
+```bash
+make up && make topics && make services-up          # the whole stack, including the gateway
+.venv/bin/python scripts/seed_audit_data.py /tmp/audit/creds.json
+cd frontend && npm run dev                          # must be on port 5173: the gateway accepts only that origin
+BASE_URL=http://127.0.0.1:5173 CREDS=/tmp/audit/creds.json SHOTS=/tmp/audit/shots node e2e/real-stack-audit.e2e.mjs
+```
+
+Local only (the script refuses other hosts). The seed leaves its accounts and listings in the dev databases. A dev server started from a git worktree whose `node_modules` is a symlink cannot serve the font files (HTTP 403); the script ignores that, not the app's own failures.

@@ -52,7 +52,7 @@ function Dashboard({ guestId }: { guestId: string }) {
         <p className="text-small text-ink-2"><span className="font-semibold tabular-nums text-ink">{formatUsd(place.nightly_price)}</span> / night</p>
       </li>} />
     <PagedSection<Thread> title="Messages" description="Your latest conversations. Open a conversation to read and reply."
-      path="/threads/byUser" body={{ user_id: guestId }} empty="No conversations yet"
+      path="/threads/byUser" body={{ user_id: guestId }} empty="No conversations yet" latestOnly totalLabel="conversations"
       row={thread => <ThreadRow key={thread.thread_id} thread={thread} guestId={guestId} />}
       action={<Link className={LINK} to="/messages">Open inbox</Link>} />
     <PagedSection<Reservation> title="Reviews" description="Your reviews and host replies for past stays. Newest requests first."
@@ -73,8 +73,10 @@ function Panel({ title, description, children, action }: { title: string; descri
   </section>;
 }
 
-function PagedSection<T>({ title, description, path, body, empty, row, action, totalLabel = "total" }: {
-  title: string; description: string; path: string; body: { guest_id?: string; upcoming?: boolean; user_id?: string }; empty: string; row: (item: T) => ReactNode; action?: ReactNode; totalLabel?: string;
+// `latestOnly`: the endpoint pages itself (20 a page) and refuses a `page_size` field (POST /threads/byUser takes user_id and
+// page only, api-specification 5), so the section asks for page 1, shows the newest PAGE_SIZE rows and links to the full list.
+function PagedSection<T>({ title, description, path, body, empty, row, action, totalLabel = "total", latestOnly = false }: {
+  title: string; description: string; path: string; body: { guest_id?: string; upcoming?: boolean; user_id?: string }; empty: string; row: (item: T) => ReactNode; action?: ReactNode; totalLabel?: string; latestOnly?: boolean;
 }) {
   const [page, setPage] = useState(1);
   const [retry, setRetry] = useState(0);
@@ -84,18 +86,19 @@ function PagedSection<T>({ title, description, path, body, empty, row, action, t
   useEffect(() => {
     const controller = new AbortController();
     setResult(null); setError(null);
-    postWithDeadline<T[]>(path, { guest_id, upcoming, user_id, page, page_size: PAGE_SIZE }, { signal: controller.signal }).then(value => {
+    postWithDeadline<T[]>(path, latestOnly ? { user_id, page: 1 } : { guest_id, upcoming, user_id, page, page_size: PAGE_SIZE }, { signal: controller.signal }).then(value => {
       if (!controller.signal.aborted) setResult(value);
     }).catch(error => { if (!controller.signal.aborted) setError(problem(error)); });
     return () => controller.abort();
-  }, [path, guest_id, upcoming, user_id, page, retry]);
+  }, [path, guest_id, upcoming, user_id, page, retry, latestOnly]);
   const total = result?.page?.total ?? result?.data.length ?? 0;
   return <Panel title={title} description={description} action={action}>
     {error ? <ErrorState title={`Couldn’t load ${title.toLowerCase()}`} message={error.message} traceId={error.traceId} onRetry={() => setRetry(n => n + 1)} className="border-0 py-5 [&_button]:min-h-11 [&_code]:text-ink-2" /> : !result ?
       <div role="status" aria-label={`Loading ${title.toLowerCase()}`} className="space-y-3 py-3"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-1/2" /><span className="sr-only">Loading</span></div> : <>
-        {result.data.length ? <ul className="divide-y divide-line">{result.data.map(row)}</ul> : <p className="py-4 text-ink-2">{page > 1 ? "No more results on this page." : empty}</p>}
+        {result.data.length ? <ul className="divide-y divide-line">{(latestOnly ? result.data.slice(0, PAGE_SIZE) : result.data).map(row)}</ul> : <p className="py-4 text-ink-2">{page > 1 ? "No more results on this page." : empty}</p>}
       </>}
-    {(page > 1 || total > PAGE_SIZE) && <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+    {latestOnly && total > PAGE_SIZE && <p role="status" className="mt-4 border-t border-line pt-4 text-small tabular-nums text-ink-2">Showing the latest {PAGE_SIZE} of {total} {totalLabel}. Open the inbox for the rest.</p>}
+    {!latestOnly && (page > 1 || total > PAGE_SIZE) && <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
       <p role="status" className="text-small tabular-nums text-ink-2">Page {page}{result && ` · ${total} ${totalLabel}`}</p>
       <div className="flex gap-2"><Button variant="secondary" size="sm" className="min-h-11" disabled={page === 1 || !result} onClick={() => setPage(n => n - 1)}>Previous</Button><Button variant="secondary" size="sm" className="min-h-11" disabled={!result || page * PAGE_SIZE >= total} onClick={() => setPage(n => n + 1)}>Next</Button></div>
     </div>}

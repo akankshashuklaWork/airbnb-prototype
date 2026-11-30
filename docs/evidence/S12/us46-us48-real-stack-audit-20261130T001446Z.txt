@@ -1,0 +1,59 @@
+# US-46 (guest dashboard) and US-48 (inbox): audit on the REAL stack, 20261130T001446Z
+# Real Chrome (headless) against the real services and the real gateway: no mocked API, no mocked socket. Data seeded by scripts/seed_audit_data.py (host, guest, 4 listings, upcoming approved stay, pending request, past stay with review and host reply, saved listing, 2 conversations, 1 recommendation request).
+# Screenshots stay outside the repository. axe-core includes colour contrast.
+
+## BEFORE: main as served on port 5173 at the time (658e317; the frontend has not changed since), BASE_URL=http://127.0.0.1:5173 node e2e/real-stack-audit.e2e.mjs
+CHECK: dashboard @375: overflow 0px, axe 0 violation(s), 2 problem(s)
+FINDING: dashboard @375: HTTP 422 /threads/byUser
+FINDING: dashboard @375: console: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+CHECK: dashboard @768: overflow 0px, axe 0 violation(s), 2 problem(s)
+FINDING: dashboard @768: HTTP 422 /threads/byUser
+FINDING: dashboard @768: console: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+CHECK: dashboard @1280: overflow 0px, axe 0 violation(s), 2 problem(s)
+FINDING: dashboard @1280: HTTP 422 /threads/byUser
+FINDING: dashboard @1280: console: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+ok: inbox-guest @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @768: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-guest @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-host @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-host @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+6 finding(s)
+
+## AFTER: this branch
+ok: dashboard @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: dashboard @768: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: dashboard @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @768: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: inbox-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-guest @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-host @375: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: conversation-host @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: live-conversation-guest @1280: overflow 0px, axe 0 violation(s), 0 problem(s)
+ok: live-delivery: the host's message appeared in the open conversation after 189 ms, no reload
+0 finding(s)
+
+## frontend suite, type-check and build on this branch
+ Test Files  32 passed (32)
+      Tests  362 passed (362)
+tsc exit=0
+✓ built in 122ms
+
+## mocked-API browser scripts on this branch (the chart kit change touches the dashboards)
+# e2e/dashboard.e2e.mjs
+ok dashboard-desktop: no overflow or accessibility violations
+ok dashboard-tablet: no overflow or accessibility violations
+ok dashboard-mobile: no overflow or accessibility violations
+ok dashboard-empty-mobile: no overflow or accessibility violations
+ok dashboard-partial-error: no overflow or accessibility violations
+ok dashboard-review-error-mobile: no overflow or accessibility violations
+ok keyboard section links, independent pagination, persisted reviews/replies, local retry, host guard and zero runtime errors
+# e2e/activity.e2e.mjs
+ok guest-activity-desktop: controlled data; no overflow or accessibility violations
+ok host-activity-desktop: controlled data; no overflow or accessibility violations
+ok guest-activity-mobile: controlled data; no overflow or accessibility violations
+ok host-activity-mobile: controlled data; no overflow or accessibility violations
+ok guest-activity-error-mobile: controlled data; no overflow or accessibility violations
