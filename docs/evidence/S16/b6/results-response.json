@@ -1,0 +1,143 @@
+{
+  "data": {
+    "final": {
+      "task_id": "task-0334a524-79b4-4df9-a037-832b2809567d",
+      "recommended_property_id": "property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff",
+      "runner_up_property_id": "property-04759687-2f10-4f8d-a7c5-36f2cb5b4938",
+      "confidence": 0.455556,
+      "outcome": "CONSENSUS",
+      "rationale": [
+        "A strict majority (2 of 3 non-abstaining votes) selected property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff."
+      ],
+      "risks": [],
+      "dissent": [
+        {
+          "agent": "auditor",
+          "vote": "SWITCH",
+          "chosen_property_id": "property-04759687-2f10-4f8d-a7c5-36f2cb5b4938",
+          "reason": "Switched to property-04759687-2f10-4f8d-a7c5-36f2cb5b4938 because stored evidence supports a fairness objection."
+        },
+        {
+          "agent": "value",
+          "vote": "ABSTAIN",
+          "chosen_property_id": null,
+          "reason": "Abstained because confidence or stored decision evidence is insufficient."
+        }
+      ],
+      "vote_tally": {
+        "KEEP": 2,
+        "SWITCH": 1,
+        "ABSTAIN": 1,
+        "by_property": {
+          "property-04759687-2f10-4f8d-a7c5-36f2cb5b4938": 1,
+          "property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff": 2
+        }
+      },
+      "missing_agents": [],
+      "limitations": [],
+      "decision_rule_applied": "A strict majority (2 of 3 non-abstaining votes) selected property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff.",
+      "decision_inputs": {
+        "pool_id": "pool-task-0334a524-79b4-4df9-a037-832b2809567d",
+        "opinion_message_ids": {
+          "matcher": "debate.round.0.opinion-task-0334a524-79b4-4df9-a037-832b2809567d-matcher",
+          "risk": "debate.round.0.opinion-task-0334a524-79b4-4df9-a037-832b2809567d-risk",
+          "value": "debate.round.0.opinion-task-0334a524-79b4-4df9-a037-832b2809567d-value"
+        },
+        "challenge_message_ids": [
+          "debate.round.1.challenge-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-0f207c1d0ee8581ea09011a9229659a8",
+          "debate.round.1.challenge-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-13f6e2b1eddf503bab1b5fa054a8a154",
+          "debate.round.1.challenge-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-8cd8b491b5285b6da60ddc68812536f2",
+          "debate.round.1.challenge-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-96022401775152f5ac927083adfbed8b"
+        ],
+        "response_message_ids": [
+          "debate.round.2.response-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-0f207c1d0ee8581ea09011a9229659a8",
+          "debate.round.2.response-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-13f6e2b1eddf503bab1b5fa054a8a154",
+          "debate.round.2.response-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-8cd8b491b5285b6da60ddc68812536f2",
+          "debate.round.2.response-task-0334a524-79b4-4df9-a037-832b2809567d-challenge-96022401775152f5ac927083adfbed8b"
+        ],
+        "vote_message_ids": {
+          "auditor": "debate.round.2.vote-task-0334a524-79b4-4df9-a037-832b2809567d-auditor",
+          "matcher": "debate.round.2.vote-task-0334a524-79b4-4df9-a037-832b2809567d-matcher",
+          "risk": "debate.round.2.vote-task-0334a524-79b4-4df9-a037-832b2809567d-risk",
+          "value": "debate.round.2.vote-task-0334a524-79b4-4df9-a037-832b2809567d-value"
+        },
+        "available_property_ids": [
+          "property-04759687-2f10-4f8d-a7c5-36f2cb5b4938",
+          "property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff",
+          "property-be477173-964a-40d3-8365-202489ab4f83"
+        ],
+        "availability_checked": true
+      },
+      "plan_id": "plan-89c2dffc-4871-40f9-9d63-a230190f51c9",
+      "availability_verified_at": "2026-11-30T04:26:08.042Z",
+      "status": "AWAITING_APPROVAL"
+    },
+    "explanation": {
+      "task_id": "task-0334a524-79b4-4df9-a037-832b2809567d",
+      "explanation_text": "The recommended stay is \u201cB6 listing 3 in Quillmont Mtsuqt\u201d in Quillmont Mtsuqt. It costs $140 per night. That is within your budget of $150 per night. It sleeps up to 4 guests. It offers the amenities you asked for: wifi.\n\nThe debate: The matcher agent placed it number 2 of 3 with a score of 0.75. The value agent placed it number 1 of 3 with a score of 0.3. The risk agent placed it number 2 of 3 with a score of 1.0. The final votes were keep 2, switch 1 and abstain 1. A strict majority (2 of 3 non-abstaining votes) selected \u201cB6 listing 3 in Quillmont Mtsuqt\u201d. The auditor agent disagreed: Switched to \u201cB6 listing 1 in Quillmont Mtsuqt\u201d because stored evidence supports a fairness objection. The runner-up was \u201cB6 listing 1 in Quillmont Mtsuqt\u201d at $110 per night. The overall confidence is 0.455556 on a scale from 0 to 1.\n\nRemaining risks: The risk check flagged no remaining concerns for this stay.",
+      "evidence_facts": [
+        {
+          "fact": "The recommended stay is \u201cB6 listing 3 in Quillmont Mtsuqt\u201d in Quillmont Mtsuqt.",
+          "source_ref": "pool:pool-task-0334a524-79b4-4df9-a037-832b2809567d/property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff"
+        },
+        {
+          "fact": "It costs $140 per night.",
+          "source_ref": "pool:pool-task-0334a524-79b4-4df9-a037-832b2809567d/property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff/nightly_price"
+        },
+        {
+          "fact": "That is within your budget of $150 per night.",
+          "source_ref": "pool:pool-task-0334a524-79b4-4df9-a037-832b2809567d/requirements/max_price_per_night"
+        },
+        {
+          "fact": "It sleeps up to 4 guests.",
+          "source_ref": "pool:pool-task-0334a524-79b4-4df9-a037-832b2809567d/property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff/capacity"
+        },
+        {
+          "fact": "It offers the amenities you asked for: wifi.",
+          "source_ref": "pool:pool-task-0334a524-79b4-4df9-a037-832b2809567d/property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff/amenities"
+        },
+        {
+          "fact": "The matcher agent placed it number 2 of 3 with a score of 0.75.",
+          "source_ref": "message:debate.round.0.opinion-task-0334a524-79b4-4df9-a037-832b2809567d-matcher"
+        },
+        {
+          "fact": "The value agent placed it number 1 of 3 with a score of 0.3.",
+          "source_ref": "message:debate.round.0.opinion-task-0334a524-79b4-4df9-a037-832b2809567d-value"
+        },
+        {
+          "fact": "The risk agent placed it number 2 of 3 with a score of 1.0.",
+          "source_ref": "message:debate.round.0.opinion-task-0334a524-79b4-4df9-a037-832b2809567d-risk"
+        },
+        {
+          "fact": "The final votes were keep 2, switch 1 and abstain 1.",
+          "source_ref": "final:task-0334a524-79b4-4df9-a037-832b2809567d/vote_tally"
+        },
+        {
+          "fact": "A strict majority (2 of 3 non-abstaining votes) selected \u201cB6 listing 3 in Quillmont Mtsuqt\u201d.",
+          "source_ref": "final:task-0334a524-79b4-4df9-a037-832b2809567d/decision_rule_applied"
+        },
+        {
+          "fact": "The auditor agent disagreed: Switched to \u201cB6 listing 1 in Quillmont Mtsuqt\u201d because stored evidence supports a fairness objection.",
+          "source_ref": "final:task-0334a524-79b4-4df9-a037-832b2809567d/dissent"
+        },
+        {
+          "fact": "The runner-up was \u201cB6 listing 1 in Quillmont Mtsuqt\u201d at $110 per night.",
+          "source_ref": "pool:pool-task-0334a524-79b4-4df9-a037-832b2809567d/property-04759687-2f10-4f8d-a7c5-36f2cb5b4938"
+        },
+        {
+          "fact": "The overall confidence is 0.455556 on a scale from 0 to 1.",
+          "source_ref": "final:task-0334a524-79b4-4df9-a037-832b2809567d/confidence"
+        },
+        {
+          "fact": "The risk check flagged no remaining concerns for this stay.",
+          "source_ref": "final:task-0334a524-79b4-4df9-a037-832b2809567d/risks"
+        }
+      ],
+      "generated_by": {
+        "method": "template"
+      }
+    },
+    "approval": null
+  },
+  "trace_id": "trace-a492cd43-4b4c-41c9-ab29-7c7eece94dfe"
+}

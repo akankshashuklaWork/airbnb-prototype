@@ -1,0 +1,144 @@
+{
+  "data": {
+    "task_id": "task-0334a524-79b4-4df9-a037-832b2809567d",
+    "trace_id": "trace-509409c2-3307-4818-9c11-f488b36f7be5",
+    "state": "AWAITING_APPROVAL",
+    "state_history": [
+      {
+        "state": "WAITING",
+        "at": "2026-11-30T04:26:07.798Z"
+      },
+      {
+        "state": "PLANNING",
+        "at": "2026-11-30T04:26:07.844Z",
+        "reason": "request parsed"
+      },
+      {
+        "state": "IN_DEBATE",
+        "at": "2026-11-30T04:26:07.858Z",
+        "reason": "first opinion published"
+      },
+      {
+        "state": "AWAITING_APPROVAL",
+        "at": "2026-11-30T04:26:08.048Z",
+        "reason": "chair decided"
+      }
+    ],
+    "requirements": {
+      "city": "Quillmont Mtsuqt",
+      "check_in": "2027-05-18",
+      "check_out": "2027-05-21",
+      "nights": 3,
+      "guests": 2,
+      "max_price_per_night": 150.0,
+      "min_rating": null,
+      "required_amenities": [
+        "wifi"
+      ],
+      "property_types": [],
+      "soft_preferences": []
+    },
+    "plan": {
+      "plan_id": "plan-89c2dffc-4871-40f9-9d63-a230190f51c9",
+      "status": "COMPLETED",
+      "steps": [
+        {
+          "step_id": 1,
+          "name": "Read dates and requirements",
+          "agent": "parser",
+          "input_ref": "request text",
+          "expected_output": "structured requirements",
+          "status": "DONE"
+        },
+        {
+          "step_id": 2,
+          "name": "Retrieve available properties (pool snapshot)",
+          "agent": "parser",
+          "input_ref": "requirements",
+          "expected_output": "pool_id, 1+ properties",
+          "status": "DONE"
+        },
+        {
+          "step_id": 3,
+          "name": "Independent rankings",
+          "agent": "matcher+risk+value",
+          "input_ref": "pool",
+          "expected_output": "3 opinions (at least 2 required)",
+          "status": "DONE"
+        },
+        {
+          "step_id": 4,
+          "name": "Identify disagreements",
+          "agent": "chair",
+          "input_ref": "opinions",
+          "expected_output": "disagreement score, challenge list",
+          "status": "DONE"
+        },
+        {
+          "step_id": 5,
+          "name": "Challenges and responses and votes",
+          "agent": "chair+agents+auditor",
+          "input_ref": "challenges",
+          "expected_output": "votes, responses",
+          "status": "DONE"
+        },
+        {
+          "step_id": 6,
+          "name": "Verify availability again",
+          "agent": "chair",
+          "input_ref": "top choice",
+          "expected_output": "availability_verified_at",
+          "status": "DONE"
+        },
+        {
+          "step_id": 7,
+          "name": "Prepare recommendation for human approval",
+          "agent": "chair+explainer",
+          "input_ref": "tally",
+          "expected_output": "final result and explanation",
+          "status": "DONE"
+        }
+      ],
+      "changes": []
+    },
+    "warnings": [
+      "AI parsing was unavailable; deterministic rules were used."
+    ],
+    "agents": {
+      "parser": {
+        "status": "COMPLETED",
+        "published_at": "2026-11-30T04:26:07.844Z"
+      },
+      "matcher": {
+        "status": "COMPLETED",
+        "published_at": "2026-11-30T04:26:07.858Z",
+        "top1": "property-04759687-2f10-4f8d-a7c5-36f2cb5b4938",
+        "confidence": 0.75
+      },
+      "risk": {
+        "status": "COMPLETED",
+        "published_at": "2026-11-30T04:26:07.858Z",
+        "top1": "property-04759687-2f10-4f8d-a7c5-36f2cb5b4938",
+        "confidence": 1.0
+      },
+      "value": {
+        "status": "COMPLETED",
+        "published_at": "2026-11-30T04:26:07.858Z",
+        "top1": "property-bd53b1aa-3ac6-43e8-8918-405ff03ebbff",
+        "confidence": 0.3
+      },
+      "auditor": {
+        "status": "COMPLETED"
+      },
+      "chair": {
+        "status": "COMPLETED"
+      }
+    },
+    "round": 2,
+    "challenges_count": 4,
+    "votes_count": 4,
+    "missing_agents": [],
+    "result_available": true
+  },
+  "trace_id": "trace-a0eaf0f4-643d-4fa5-841d-6057c07dc8e2"
+}
