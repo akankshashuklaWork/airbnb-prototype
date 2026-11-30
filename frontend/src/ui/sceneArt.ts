@@ -8,12 +8,16 @@ export interface Tile {
   scene: Scene;
   label: string; // drawn on the tile; leave empty for none
   tall: boolean;
+  /** Overrides the height (the width is always 300), e.g. 225 for a 4:3 photo. */
+  height?: number;
+  /** Draws a small cottage in the foreground. */
+  house?: boolean;
   colors: readonly [string, string, string, string]; // sky top, sky bottom, back shape, front shape
 }
 
 export function sceneArt(tile: Tile): string {
   const W = 300;
-  const H = tile.tall ? 400 : 300;
+  const H = tile.height ?? (tile.tall ? 400 : 300);
   const [top, bottom, back, front] = tile.colors;
   const base = H - 20;
   let shapes = "";
@@ -58,6 +62,14 @@ ${[0, 70, 140, 210, 270].map((x, i) => `<polygon points="${x},${H} ${x + 36},${b
 <rect y="${base - 40}" width="300" height="80" fill="${front}"/>
 <path d="M20 ${base - 14} h70 M130 ${base + 4} h90" stroke="#fff" stroke-width="4" opacity=".6"/>`;
       break;
+  }
+  if (tile.house && tile.scene !== "city") {
+    const y = base - 48;
+    shapes += `<rect x="105" y="${y}" width="92" height="56" fill="#fff" stroke="#7c2d12" stroke-width="3"/>
+<polygon points="95,${y + 2} 151,${y - 36} 207,${y + 2}" fill="#7c2d12"/>
+<rect x="141" y="${y + 24}" width="20" height="32" fill="#7c2d12"/>
+<rect x="115" y="${y + 12}" width="18" height="16" fill="${top}" stroke="#7c2d12" stroke-width="2"/>
+<rect x="169" y="${y + 12}" width="18" height="16" fill="${top}" stroke="#7c2d12" stroke-width="2"/>`;
   }
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>

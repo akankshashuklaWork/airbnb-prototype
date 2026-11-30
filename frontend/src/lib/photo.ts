@@ -1,5 +1,6 @@
 /**
- * Original, locally generated placeholder "photos" (ui-spec 12): a deterministic SVG per seed (palette + simple house).
+ * Original, locally generated placeholder "photos" (ui-spec 12): a deterministic illustrated scene per seed (a landscape,
+ * usually with a cottage, in one of several palettes).
  * No downloaded images, no licences, works offline. Replace with the team's own photos later if desired.
  */
 function hash(seed: string): number {
@@ -11,32 +12,28 @@ function hash(seed: string): number {
   return h >>> 0;
 }
 
-const PALETTES: ReadonlyArray<readonly [string, string, string]> = [
-  ["#fde68a", "#f59e0b", "#7c2d12"],
-  ["#bae6fd", "#38bdf8", "#0c4a6e"],
-  ["#bbf7d0", "#4ade80", "#14532d"],
-  ["#fbcfe8", "#f472b6", "#831843"],
-  ["#ddd6fe", "#a78bfa", "#3b0764"],
-  ["#fed7aa", "#fb923c", "#7c2d12"],
-  ["#99f6e4", "#2dd4bf", "#134e4a"],
+import { sceneArt, type Scene, type Tile } from "../ui/sceneArt";
+
+const SCENES: Scene[] = ["hills", "coast", "forest", "dunes", "lake", "city"];
+const COLORS: Tile["colors"][] = [
+  ["#fbcfe8", "#fde68a", "#86efac", "#15803d"],
+  ["#bae6fd", "#fef3c7", "#38bdf8", "#f59e0b"],
+  ["#fef08a", "#bbf7d0", "#16a34a", "#14532d"],
+  ["#fecdd3", "#fed7aa", "#f97316", "#c2410c"],
+  ["#a5f3fc", "#ecfccb", "#64748b", "#0e7490"],
+  ["#c7d2fe", "#fbcfe8", "#6366f1", "#312e81"],
+  ["#ddd6fe", "#e9d5ff", "#7c3aed", "#3b0764"],
+  ["#99f6e4", "#fef9c3", "#0ea5e9", "#fbbf24"],
 ];
 
 export function generatedPhoto(seed: string, variant = 0): string {
   const h = hash(`${seed}:${variant}`);
-  const [sky, ground, ink] = PALETTES[h % PALETTES.length];
-  const roofY = 70 + (h % 20);
-  const wide = 110 + ((h >> 3) % 50);
-  const x = 200 - wide / 2;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-<rect width="400" height="300" fill="url(#g)"/>
-<circle cx="${60 + (h % 280)}" cy="55" r="22" fill="#ffffff" opacity="0.75"/>
-<rect y="215" width="400" height="85" fill="${ground}"/>
-<rect x="${x}" y="${roofY + 40}" width="${wide}" height="${215 - roofY - 40}" fill="#ffffff" stroke="${ink}" stroke-width="3"/>
-<polygon points="${x - 14},${roofY + 42} ${200},${roofY - 18} ${x + wide + 14},${roofY + 42}" fill="${ink}"/>
-<rect x="${192}" y="${175}" width="26" height="40" fill="${ink}" opacity="0.85"/>
-<rect x="${x + 14}" y="${roofY + 62}" width="28" height="28" fill="${sky}" stroke="${ink}" stroke-width="2"/>
-<rect x="${x + wide - 42}" y="${roofY + 62}" width="28" height="28" fill="${sky}" stroke="${ink}" stroke-width="2"/>
-</svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  return sceneArt({
+    scene: SCENES[h % SCENES.length],
+    label: "",
+    tall: false,
+    height: 225,
+    house: true,
+    colors: COLORS[(h >>> 4) % COLORS.length],
+  });
 }
