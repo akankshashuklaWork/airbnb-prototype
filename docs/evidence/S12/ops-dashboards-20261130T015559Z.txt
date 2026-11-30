@@ -1,0 +1,21 @@
+# Platform and AI dashboards, trace explorer, plan and trace ID on the task page, 20261130T015559Z
+## frontend: npx vitest run (all tests)
+ Test Files  33 passed (33)
+      Tests  368 passed (368)
+## frontend: the new tests alone (src/ops/ops.test.tsx)
+      Tests  9 passed (9)
+## frontend: npm run build
+built in 235ms
+## real browser on the real stack, three runs, TRACE_ID=trace-1d5bc087-0168-4f10-9128-ea3f5f7a0525 (a stored debate with 19 rows in event_log): node e2e/ops.e2e.mjs
+  PASS platform dashboard shows live numbers and consumer lag
+  PASS AI dashboard shows debate numbers
+  PASS trace explorer lists 19 recorded steps for a real debate
+  {"result":"passed","checks":3}
+  PASS platform dashboard shows live numbers and consumer lag
+  PASS AI dashboard shows debate numbers
+  PASS trace explorer lists 19 recorded steps for a real debate
+  {"result":"passed","checks":3}
+  PASS platform dashboard shows live numbers and consumer lag
+  PASS AI dashboard shows debate numbers
+  PASS trace explorer lists 19 recorded steps for a real debate
+  {"result":"passed","checks":3}

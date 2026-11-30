@@ -5,6 +5,7 @@ import { EmptyState, Skeleton } from "../ui";
 import { useAnnouncement } from "./announce";
 import { AgentRows, Requirements, Rounds, Verdict } from "./DebateView";
 import { STATE_TEXT } from "./labels";
+import { PlanPanel } from "./PlanPanel";
 
 export function TaskPage() {
   const { taskId } = useParams();
@@ -32,6 +33,7 @@ export function TaskPage() {
       {!debate.taskState && state !== "live" ? <Skeleton className="h-40 w-full" /> : (
         <>
           <Requirements requirements={debate.requirements} warnings={debate.warnings} />
+          {taskId && <PlanPanel taskId={taskId} />}
           <AgentRows agents={debate.agents} />
           <Rounds debate={debate} />
           <Verdict debate={debate} taskId={taskId} />

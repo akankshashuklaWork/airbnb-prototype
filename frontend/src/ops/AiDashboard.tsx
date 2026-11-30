@@ -3,6 +3,7 @@ import { useAuth } from "../auth/AuthContext";
 import { ApiError, get } from "../lib/api";
 import { EmptyState, ErrorState } from "../ui";
 import { BarChartCard, SegmentedBarCard } from "../ui/charts";
+import { OpsLayout } from "./OpsPages";
 
 export interface AiData {
   window_days: number;
@@ -136,10 +137,8 @@ export function AiDashboard() {
     && Object.values(data.approval_categories.decisions).every((n) => n === 0);
 
   return (
-    <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-3">
-        <h1 className="text-h1 font-semibold">AI dashboard</h1>
-        <p className="max-w-prose text-body text-ink-2">How the agents behaved in the debates, from the stored messages. Updates refresh while this page is visible.</p>
+    <OpsLayout title="AI debates" intro="How the agents behaved in the debates, from the stored messages: who published when, how much they disagreed, votes, dissent and guest decisions. Refreshes every five seconds while this page is visible.">
+      <div className="flex flex-col gap-8">
         <div className="flex flex-wrap items-center gap-3">
           <label htmlFor={periodId} className="text-small font-medium">Period</label>
           <select id={periodId} value={days} onChange={(event) => setDays(Number(event.target.value))} className="min-h-11 rounded-md border border-line-input bg-surface px-3 text-small">
@@ -147,13 +146,13 @@ export function AiDashboard() {
           </select>
           <span className="text-small text-ink-2">Counted back from now</span>
         </div>
-      </header>
 
-      {error ? <ErrorState headingLevel={2} title="AI numbers are unavailable" message={error.message} traceId={error.traceId} onRetry={reload} className="[&_code]:text-ink-2 [&_button]:min-h-11" />
-        : !data ? <p role="status">Loading AI numbers…</p>
-        : empty ? <EmptyState title="No debates recorded in this period" description={`Nothing was recorded in the last ${days === 1 ? "day" : `${days} days`}. Ask the assistant for a stay, or pick a longer period.`} />
-        : <Content data={data} />}
-    </div>
+        {error ? <ErrorState headingLevel={2} title="AI numbers are unavailable" message={error.message} traceId={error.traceId} onRetry={reload} className="[&_code]:text-ink-2 [&_button]:min-h-11" />
+          : !data ? <p role="status">Loading AI numbers…</p>
+          : empty ? <EmptyState title="No debates recorded in this period" description={`Nothing was recorded in the last ${days === 1 ? "day" : `${days} days`}. Ask the assistant for a stay, or pick a longer period.`} />
+          : <Content data={data} />}
+      </div>
+    </OpsLayout>
   );
 }
 

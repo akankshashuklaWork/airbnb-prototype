@@ -1,5 +1,5 @@
 /**
- * Checks the AI dashboard (/ops/ai) in real Chrome against the REAL analytics-service and its real MongoDB: the numbers on the page
+ * Checks the AI debates page (/ops/ai, inside the operations pages) in real Chrome against the REAL analytics-service and its real MongoDB: the numbers on the page
  * equal GET /analytics/ai fetched straight from the service, the period changes the request, the account menu reaches the page, axe-core
  * (WCAG A/AA plus best practice, colour contrast included) is clean at 375, 768 and 1280 px, nothing scrolls sideways, and the
  * controls are at least 44 px. One check uses a stand-in 503 on purpose to show the error state and the retry; it is labelled as such.
@@ -108,16 +108,18 @@ for (const role of ["host", "guest"]) {
   await context.close();
 }
 
-// 4. The account menu reaches the page (keyboard)
+// 4. The account menu reaches the operations pages (keyboard), and the AI tab opens this page
 {
   const { page, context } = await open("guest", "/", 1280);
   await page.getByRole("button", { name: "Account menu" }).waitFor({ timeout: 20000 });
   await page.getByRole("button", { name: "Account menu" }).focus();
   await page.keyboard.press("Enter");
-  await page.getByRole("link", { name: "AI dashboard" }).click();
+  await page.getByRole("link", { name: "Operations" }).click();
+  await page.waitForURL(/\/ops\/platform$/);
+  await page.getByRole("navigation", { name: "Operations" }).getByRole("link", { name: "AI debates" }).click();
   await page.waitForURL(/\/ops\/ai$/);
-  await page.getByRole("heading", { level: 1, name: "AI dashboard" }).waitFor();
-  console.log("ok: Account menu, AI dashboard opens /ops/ai");
+  await page.getByRole("heading", { level: 1, name: "AI debates" }).waitFor();
+  console.log("ok: Account menu, Operations, AI debates tab opens /ops/ai");
   await context.close();
 }
 
