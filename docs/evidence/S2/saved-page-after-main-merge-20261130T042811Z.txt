@@ -1,0 +1,13 @@
+Saved page after merging main into feature/saved-page (conflict: the unused ComingSoon placeholder, deleted by this PR and edited on main by the UI polish), 20261130T042811Z
+## frontend (this branch, after the merge)
+tsc: no errors
+ Test Files  38 passed (38)
+      Tests  419 passed (419)
+✓ built in 133ms
+## real browser on the real stack, Vite from this worktree on port 5178: BASE_URL=http://localhost:5178 node e2e/saved.e2e.mjs
+PASS saved page lists both saved stays
+PASS saved page has no accessibility violations or overflow
+PASS removing a stay unsaves it on the server
+PASS a saved stay opens its property page
+{"result":"passed","checks":4}
+NOT verified: a screen reader; widths other than the one the script uses.

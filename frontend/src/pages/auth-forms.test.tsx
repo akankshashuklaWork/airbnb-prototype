@@ -66,7 +66,7 @@ describe("Login", () => {
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
     expect(await screen.findByText("Email or password is incorrect")).toBeInTheDocument();
     expect(screen.getByText("Reference: trace-err")).toBeInTheDocument();
-    expect(screen.getByLabelText(/Password/)).toHaveValue("wrong"); // not cleared; not echoed anywhere else
+    expect(screen.getByLabelText(/Password/)).toHaveValue("wrong");
   });
 
   it("returns to the page the visitor first asked for", async () => {

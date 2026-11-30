@@ -1,8 +1,10 @@
 import { Heart, Plus } from "lucide-react";
 import { useState } from "react";
+import { generatedPhoto } from "../lib/photo";
 import {
   AGENT_SPECS,
   Button,
+  CategoryTab,
   EmptyState,
   ErrorState,
   FilterChip,
@@ -23,11 +25,19 @@ const SWATCHES: ReadonlyArray<{ name: string; token: string; hex: string; note: 
   { name: "Ink", token: "ink", hex: "#111827", note: "text 17.7:1" },
   { name: "Ink 2", token: "ink-2", hex: "#4B5563", note: "text 7.6:1" },
   { name: "Ink 3", token: "ink-3", hex: "#6B7280", note: "muted text 4.8:1" },
-  { name: "Accent", token: "accent", hex: "#0F766E", note: "5.5:1, white on it 5.5:1" },
-  { name: "Accent hover", token: "accent-hover", hex: "#115E59", note: "white on it 7.6:1" },
+  { name: "Accent", token: "accent", hex: "#C8102E", note: "5.9:1, white on it 5.9:1" },
+  { name: "Accent hover", token: "accent-hover", hex: "#A50E25", note: "white on it 7.8:1" },
   { name: "Input border", token: "line-input", hex: "#6B7280", note: "UI 4.8:1 (min 3:1)" },
   { name: "Focus ring", token: "focus", hex: "#1D4ED8", note: "6.7:1" },
 ];
+
+const CATEGORIES = ["apartment", "house", "cabin", "loft", "villa"] as const;
+
+// Demo photos for the card carousel: generated locally, no downloads.
+const DEMO_PHOTOS = ["property-demo-1", "property-demo-2", "property-demo-3"].map((id, i) => ({
+  url: generatedPhoto(id),
+  alt_text: `Demo photo ${i + 1} of 3`,
+}));
 
 const RESERVATION_ORDER = Object.keys(RESERVATION_SPECS) as ReservationStatus[];
 const AGENT_ORDER = Object.keys(AGENT_SPECS) as AgentStatus[];
@@ -52,6 +62,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export function DesignShowcase() {
   const [chips, setChips] = useState({ kitchen: true, parking: false, budget: false });
   const [saved, setSaved] = useState<Record<string, boolean>>({ "property-demo-1": true });
+  const [category, setCategory] = useState("cabin");
   const [email, setEmail] = useState("not-an-email");
   const [loading, setLoading] = useState(false);
 
@@ -144,6 +155,17 @@ export function DesignShowcase() {
         </div>
       </Section>
 
+      <Section id="categories" title="Category strip">
+        <div className="-mx-1 flex gap-4 overflow-x-auto border-b border-line px-1 sm:gap-6" role="group" aria-label="Example categories">
+          <CategoryTab category="all" pressed={category === ""} onPressedChange={() => setCategory("")}>All stays</CategoryTab>
+          {CATEGORIES.map((c) => (
+            <CategoryTab key={c} category={c} pressed={category === c} onPressedChange={(on) => setCategory(on ? c : "")}>
+              {c[0].toUpperCase() + c.slice(1)}
+            </CategoryTab>
+          ))}
+        </div>
+      </Section>
+
       <Section id="status" title="Status pills">
         <div className="flex flex-wrap gap-4">
           {RESERVATION_ORDER.map((s) => (
@@ -174,6 +196,7 @@ export function DesignShowcase() {
             <PropertyCard
               key={p.id}
               {...p}
+              images={p.id === "property-demo-1" ? DEMO_PHOTOS : undefined}
               href={`/property/${p.id}`}
               saved={!!saved[p.id]}
               onToggleSave={(id, next) => setSaved((s) => ({ ...s, [id]: next }))}

@@ -1,13 +1,11 @@
-/** The search the header builds. It lives in the page address (?city=&check_in=&check_out=&guests=), so a refresh, the back
- *  button and a shared link all keep it, and the property search can read the same names (services/property-service). */
 export interface Search {
   city: string;
-  checkIn: string; // yyyy-mm-dd or ""
+  checkIn: string;
   checkOut: string;
-  guests: number; // 0 = not chosen
+  guests: number;
 }
 
-export const MAX_NIGHTS = 30; // same limits as POST /properties/search
+export const MAX_NIGHTS = 30;
 export const MAX_GUESTS = 16;
 export const EMPTY: Search = { city: "", checkIn: "", checkOut: "", guests: 0 };
 
@@ -36,7 +34,6 @@ export function toQuery(s: Search): string {
   return q.toString();
 }
 
-/** The first problem the property search would refuse, in words, or null. */
 export function validate(s: Search, now = today()): string | null {
   if (s.city.trim().length > 80) return "The place name is too long (80 characters at most).";
   if (!s.checkIn !== !s.checkOut) return "Choose both a check-in and a check-out date, or neither.";

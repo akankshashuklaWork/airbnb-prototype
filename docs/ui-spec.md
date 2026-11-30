@@ -132,7 +132,7 @@ Each UI part is built **with** its slice, not afterwards: shell + auth (US-03) �
 |---|---|
 | Use general marketplace patterns: card grid, segmented search bar, filter chips + drawer, image gallery, sticky booking card | Use Airbnb's logo, wordmark or typeface, its signature brand colour, icons, photos, copy or any copied code |
 | **Project name: "Airbnb Prototype"** (team decision 2026-11-12; it matches the professor's assignment title "Airbnb Style Rental and Booking Platform"). It appears as **plain text only** — no Airbnb logo/wordmark styling — next to a simple original icon drawn by the team. Every page footer carries the unaffiliated disclaimer (7.1a) | Reproduce an Airbnb screen pixel-for-pixel or its exact text |
-| Own accent colour (deep teal, below), own icon set (**Lucide**, ISC licence), own copy | Present the project as affiliated with any real company |
+| Own accent colour (crimson red `#C8102E`, below; not Airbnb's lighter coral-pink), own icon set (**Lucide**, ISC licence), own copy | Present the project as affiliated with any real company |
 | Original imagery (12) | Download/scrape listing photos |
 
 **7.1a Required disclaimer** (footer of every page and in the README): *"Airbnb Prototype is an educational course project. It is not affiliated with, endorsed by, or sponsored by Airbnb, Inc."*
@@ -145,9 +145,9 @@ Each UI part is built **with** its slice, not afterwards: shell + auth (US-03) �
 | `text-primary` | `#111827` | 17.7 : 1 on white |
 | `text-secondary` | `#4B5563` | 7.6 : 1 |
 | `text-muted` | `#6B7280` | 4.8 : 1 (AA for normal text) |
-| `accent` | `#0F766E` (teal-700) | 5.5 : 1 on white; white text on it 5.5 : 1 |
-| `accent-hover` | `#115E59` | white text 7.6 : 1 |
-| `accent-soft` (chip/selected bg) | `#CCFBF1` | accent text on it 4.9 : 1 |
+| `accent` | `#C8102E` (crimson red; changed from teal on 2026-11-29 at the team's request) | 5.9 : 1 on white; white text on it 5.9 : 1 |
+| `accent-hover` | `#A50E25` | white text 7.8 : 1 |
+| `accent-soft` (chip/selected bg) | `#FFE4E6` | accent text on it 4.9 : 1 |
 | Status — success / warning / danger / info | `#166534`/`#DCFCE7`, `#92400E`/`#FEF3C7`, `#B91C1C`/`#FEE2E2`, `#1D4ED8`/`#DBEAFE` | text-on-bg 6.5 / 6.4 / 5.3 / 5.5 : 1 |
 | `border-subtle` (cards, dividers — decorative) | `#E5E7EB` | n/a |
 | `border-input` (form controls) | `#6B7280` | 4.8 : 1 — **must not use `#9CA3AF` (2.5 : 1 fails the 3 : 1 rule for UI components)** |

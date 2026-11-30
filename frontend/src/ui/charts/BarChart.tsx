@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChartCard, ChartTooltip, type ChartState } from "./ChartCard";
 import { CHROME, seriesColor } from "./palette";
-import { barPath, columnPath, formatNumber, niceTicks, tickFormatter } from "./scale";
+import { allWhole, barPath, columnPath, formatNumber, niceTicks, tickFormatter } from "./scale";
 
 export interface BarSeries {
   name: string;
@@ -30,7 +30,7 @@ export function BarChart({ categories, series, width, height = 220, valueFormat 
   const plotW = Math.max(width - M.left - M.right, 40);
   const plotH = height - M.top - M.bottom;
   const max = Math.max(0, ...series.flatMap((s) => s.values));
-  const ticks = niceTicks(max);
+  const ticks = niceTicks(max, 4, allWhole(series.flatMap((s) => s.values)));
   const top = ticks[ticks.length - 1];
   const fmtTick = tickFormatter(top);
   const band = plotW / Math.max(categories.length, 1);

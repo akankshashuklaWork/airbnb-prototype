@@ -1,0 +1,31 @@
+Operations pages after merging main into feature/ops-dashboards (PR #129): the AI debates tab shows the AI dashboard page from PR #138, 20261130T040455Z
+Real analytics service and MongoDB; Vite from this worktree on port 5177; fresh guest and host tokens from scripts/seed_audit_data.py (adds one run of local dev data).
+
+--- my page, in the ops layout: CREDS=/tmp/audit3/creds.json BASE_URL=http://localhost:5177 node e2e/ai-dashboard.e2e.mjs
+ok: ai-dashboard-host @375: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-host @768: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-host @1280: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-guest @375: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-guest @768: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-guest @1280: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: the page equals GET /analytics/ai from the service (challenges 103, 15 timeline rows, dissent 1, precision@10 null, recall@10 null)
+ok: choosing 30 days sent GET /analytics/ai?days=30 and the page showed the new window
+ok: Account menu, Operations, AI debates tab opens /ops/ai
+ok: ai-dashboard-error (stand-in 503) @375: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: error state shows the message and trace id, no stale numbers, and Try again loads the real data
+
+0 finding(s)
+
+--- the PR author's own check, unchanged: BASE_URL=http://localhost:5177 TRACE_ID=<a stored trace> node e2e/ops.e2e.mjs
+PASS platform dashboard shows live numbers and consumer lag
+PASS AI dashboard shows debate numbers
+PASS trace explorer lists 16 recorded steps for a real debate
+{"result":"passed","checks":3}
+
+--- frontend (this branch, after the merge)
+tsc: no errors
+ Test Files  34 passed (34)
+      Tests  382 passed (382)
+✓ built in 136ms
+
+NOT verified: a screen reader; the plan panel on the task page was rendered and axe-checked once (no violations, real plan with 7 steps) but is not part of either script; the long-running refresh in a real browser.

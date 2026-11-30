@@ -1,0 +1,231 @@
+{
+  "summary": {
+    "runner_ups_checked": 10,
+    "tasks_skipped_without_runner_up": 0,
+    "deltas_match": 10,
+    "recomputed_matches_stored": 10,
+    "runner_ups_with_a_flip": 6,
+    "flips_found": 8,
+    "flips_confirmed": 8,
+    "problems": 0
+  },
+  "reports": [
+    {
+      "task_id": "task-20904cef-d0e4-41be-a66c-9d53b32c5b7d",
+      "property_id": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc",
+      "status": "OUTSCORED",
+      "explanation_text": "property-9d653bc1-96a2-4ed0-a222-4509a03c0dcc ranked 2 of 4 with a combined score of 0.581; property-64b8001c-0963-4791-ab6f-163bbb0b9c87 scored 0.583. The largest gaps were unresponsive host for the risk agent (-0.067) and price fit for the matcher agent (-0.036). It would rank first if its nightly price were $125.00 instead of $130.00. It would also rank first if its unresponsive host risk signal were cleared.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [
+        {
+          "change": "nightly_price",
+          "factor": "nightly_price",
+          "needed_change": "lower the nightly price from $130.00 to $125.00",
+          "from": 130.0,
+          "to": 125.0,
+          "rank_after_change": 1,
+          "confirmed": true,
+          "rank_one_step_less": 2,
+          "smallest_step": true
+        },
+        {
+          "change": "risk_signal",
+          "factor": "unresponsive_host",
+          "needed_change": "clear the unresponsive host risk signal",
+          "from": {
+            "response_rate": 66.73,
+            "response_time": 297
+          },
+          "to": {
+            "response_rate": 80.0,
+            "response_time": 297
+          },
+          "signal": "unresponsive_host",
+          "rank_after_change": 1,
+          "confirmed": true
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task-87b989bf-3aa4-4ef4-9979-c4613ac90451",
+      "property_id": "property-fee1dcb5-dff2-4e76-8463-a4d5c00c8f1c",
+      "status": "OUTSCORED",
+      "explanation_text": "property-fee1dcb5-dff2-4e76-8463-a4d5c00c8f1c ranked 2 of 4 with a combined score of 0.612; property-db375d3f-bdce-400d-914f-4efab099e65e scored 0.647. The largest gaps were cleanliness complaints for the risk agent (-0.067) and amenity extras for the value agent (-0.050). It would rank first if its nightly price were $74.00 instead of $110.00.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [
+        {
+          "change": "nightly_price",
+          "factor": "nightly_price",
+          "needed_change": "lower the nightly price from $110.00 to $74.00",
+          "from": 110.0,
+          "to": 74.0,
+          "rank_after_change": 1,
+          "confirmed": true,
+          "rank_one_step_less": 2,
+          "smallest_step": true
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task-62a4b414-5689-4dc3-8129-3f4d985ed60a",
+      "property_id": "property-a02104a3-5708-4a8d-93bc-b85f7f9e1778",
+      "status": "OUTSCORED",
+      "explanation_text": "property-a02104a3-5708-4a8d-93bc-b85f7f9e1778 ranked 2 of 4 with a combined score of 0.564; property-156bbe51-4c8c-4961-b80b-f5d4d991cb6b scored 0.583. The largest gaps were repeated host cancellations for the risk agent (-0.067) and unresponsive host for the risk agent (-0.067). It would rank first if its nightly price were $104.00 instead of $130.00. It would also rank first if its unresponsive host risk signal were cleared.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [
+        {
+          "change": "nightly_price",
+          "factor": "nightly_price",
+          "needed_change": "lower the nightly price from $130.00 to $104.00",
+          "from": 130.0,
+          "to": 104.0,
+          "rank_after_change": 1,
+          "confirmed": true,
+          "rank_one_step_less": 2,
+          "smallest_step": true
+        },
+        {
+          "change": "risk_signal",
+          "factor": "unresponsive_host",
+          "needed_change": "clear the unresponsive host risk signal",
+          "from": {
+            "response_rate": 77.19,
+            "response_time": 30
+          },
+          "to": {
+            "response_rate": 80.0,
+            "response_time": 30
+          },
+          "signal": "unresponsive_host",
+          "rank_after_change": 1,
+          "confirmed": true
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task-79815677-32c3-4248-a1a3-378363138db3",
+      "property_id": "property-51ef4806-8a76-4ea3-82c5-f5d763513925",
+      "status": "OUTSCORED",
+      "explanation_text": "property-51ef4806-8a76-4ea3-82c5-f5d763513925 ranked 2 of 4 with a combined score of 0.593; property-4bcf211b-7f5f-408b-b613-250597e6295c scored 0.633. The largest gaps were cleanliness complaints for the risk agent (-0.067) and repeated host cancellations for the risk agent (-0.067). It would rank first if its cleanliness complaints risk signal were cleared.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [
+        {
+          "change": "risk_signal",
+          "factor": "cleanliness_complaints",
+          "needed_change": "clear the cleanliness complaints risk signal",
+          "from": {
+            "cleanliness_complaint_rate": 0.1976
+          },
+          "to": {
+            "cleanliness_complaint_rate": 0.099
+          },
+          "signal": "cleanliness_complaints",
+          "rank_after_change": 1,
+          "confirmed": true
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task-c8443b86-bdb6-46b4-a338-11a26a120b5e",
+      "property_id": "property-9d4b3bcd-febd-4af3-8cc3-b45033e32dce",
+      "status": "OUTSCORED",
+      "explanation_text": "property-9d4b3bcd-febd-4af3-8cc3-b45033e32dce ranked 2 of 4 with a combined score of 0.633; property-dff88ac6-e94f-4972-a32e-69cab92ccbe7 scored 0.683. The largest gaps were amenity extras for the value agent (-0.050). None of the single changes that were tested would make it rank first.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [],
+      "problems": []
+    },
+    {
+      "task_id": "task-d4b81db4-a22f-45ef-bac9-76ce5917d856",
+      "property_id": "property-5f8232c7-dc53-49f8-af4d-a34f9f6c7c7b",
+      "status": "OUTSCORED",
+      "explanation_text": "property-5f8232c7-dc53-49f8-af4d-a34f9f6c7c7b ranked 2 of 4 with a combined score of 0.583; property-2d293d0d-62b9-4d2d-989b-86e89d228ac8 scored 0.683. The largest gaps were amenity extras for the value agent (-0.100) and missing requested amenities for the risk agent (-0.017). None of the single changes that were tested would make it rank first.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [],
+      "problems": []
+    },
+    {
+      "task_id": "task-4a58d709-7740-448f-b59b-fe9d4451340e",
+      "property_id": "property-5ea81123-5bf1-4883-94ba-1c78a43564a3",
+      "status": "OUTSCORED",
+      "explanation_text": "property-5ea81123-5bf1-4883-94ba-1c78a43564a3 ranked 2 of 4 with a combined score of 0.567; property-bd3c78cc-a435-414e-923e-a6342e4be4f2 scored 0.617. The largest gaps were amenity extras for the value agent (-0.050). It would rank first if its unresponsive host risk signal were cleared.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [
+        {
+          "change": "risk_signal",
+          "factor": "unresponsive_host",
+          "needed_change": "clear the unresponsive host risk signal",
+          "from": {
+            "response_rate": 78.84,
+            "response_time": 933
+          },
+          "to": {
+            "response_rate": 80.0,
+            "response_time": 933
+          },
+          "signal": "unresponsive_host",
+          "rank_after_change": 1,
+          "confirmed": true
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task-769b7dbf-8566-42ae-9ced-de4ad844f8ca",
+      "property_id": "property-eccec851-6de6-48c5-8c3d-6eed8894b14d",
+      "status": "OUTSCORED",
+      "explanation_text": "property-eccec851-6de6-48c5-8c3d-6eed8894b14d ranked 2 of 4 with a combined score of 0.609; property-4fb74318-d7e6-48a8-926a-16857371849f scored 0.633. The largest gaps were unresponsive host for the risk agent (-0.083) and missing requested amenities for the risk agent (-0.017). It would rank first if its unresponsive host risk signal were cleared.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [
+        {
+          "change": "risk_signal",
+          "factor": "unresponsive_host",
+          "needed_change": "clear the unresponsive host risk signal",
+          "from": {
+            "response_rate": 69.19,
+            "response_time": 51
+          },
+          "to": {
+            "response_rate": 80.0,
+            "response_time": 51
+          },
+          "signal": "unresponsive_host",
+          "rank_after_change": 1,
+          "confirmed": true
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task-9710e2b2-6e23-4c27-a711-572796589eb2",
+      "property_id": "property-a86ec294-d9f8-4a44-afad-da375e6f1a3c",
+      "status": "OUTSCORED",
+      "explanation_text": "property-a86ec294-d9f8-4a44-afad-da375e6f1a3c ranked 2 of 4 with a combined score of 0.550; property-e23a389e-8641-42f0-84fd-73198eecd91b scored 0.633. The largest gaps were cleanliness complaints for the risk agent (-0.067) and repeated host cancellations for the risk agent (-0.067). None of the single changes that were tested would make it rank first.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [],
+      "problems": []
+    },
+    {
+      "task_id": "task-1472b264-c5db-4266-a53c-3d06e0578cf6",
+      "property_id": "property-a86ec294-d9f8-4a44-afad-da375e6f1a3c",
+      "status": "OUTSCORED",
+      "explanation_text": "property-a86ec294-d9f8-4a44-afad-da375e6f1a3c ranked 2 of 4 with a combined score of 0.550; property-e23a389e-8641-42f0-84fd-73198eecd91b scored 0.633. The largest gaps were cleanliness complaints for the risk agent (-0.067) and repeated host cancellations for the risk agent (-0.067). None of the single changes that were tested would make it rank first.",
+      "deltas_match": true,
+      "recomputed_matches_stored": true,
+      "flips": [],
+      "problems": []
+    }
+  ]
+}

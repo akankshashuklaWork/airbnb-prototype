@@ -1,9 +1,3 @@
-"""Run one agent process: Kafka -> MessageProcessor (dedupe, retry, dead letters) -> AgentRunner -> Kafka.
-
-    run_agent(agent, topics, deadline_s=15)   # blocks until SIGINT/SIGTERM
-
-Env: KAFKA_BOOTSTRAP, MONGO_URL, MONGO_DB, AI_FAULT_INJECTION. Each agent has its own consumer group `agent-<name>`.
-"""
 from __future__ import annotations
 
 import signal

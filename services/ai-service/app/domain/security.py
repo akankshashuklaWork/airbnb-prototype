@@ -1,4 +1,3 @@
-"""Verifies the bearer token issued by user-service (ADR-011: HS256, shared secret). Never issues tokens."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -11,8 +10,8 @@ from ..config import Settings
 
 @dataclass(frozen=True)
 class Caller:
-    sub: str  # "guest-<uuid>" | "host-<uuid>" | a service id
-    role: str  # "guest" | "host" | "service"
+    sub: str
+    role: str
 
 
 def decode_token(settings: Settings, token: str) -> Caller:

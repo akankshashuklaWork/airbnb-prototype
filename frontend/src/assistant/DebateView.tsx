@@ -1,9 +1,12 @@
+import { Gavel, Scale, ShieldAlert, Sparkles, Target, Wallet, FileSearch, type LucideIcon } from "lucide-react";
 import { StatusPill } from "../ui";
 import { AGENTS, normalizeMissingAgents, type Debate } from "../lib/debate";
 import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
 import { RecommendationDecision } from "./RecommendationDecision";
 
-const CARD = "rounded-lg border border-line bg-surface p-4";
+const CARD = "rounded-xl border border-line bg-surface p-4";
+// Decorative icon per agent; the agent name next to it carries the meaning.
+const AGENT_ICON: Record<string, LucideIcon> = { parser: FileSearch, matcher: Target, risk: ShieldAlert, value: Wallet, auditor: Scale, chair: Gavel };
 const H2 = "text-h3 font-semibold";
 
 export function Requirements({ requirements, warnings = [] }: { requirements: Debate["requirements"]; warnings?: string[] }) {
@@ -12,9 +15,9 @@ export function Requirements({ requirements, warnings = [] }: { requirements: De
     <section aria-labelledby="req-h">
       <h2 id="req-h" className={H2}>What we understood</h2>
       {warnings.length > 0 && (
-        <ul role="alert" className="mt-2 list-disc rounded-md border border-line bg-surface-muted p-3 pl-8 text-small text-ink">
-          {warnings.map((warning) => <li key={warning}>{warning}</li>)}
-        </ul>
+        <div role="alert" className="mt-2 rounded-md border border-line bg-surface-muted p-3 text-small text-ink">
+          <ul className="list-disc pl-5">{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>
+        </div>
       )}
       {chips.length === 0 ? (
         <p className="mt-2 text-small text-ink-2">Nothing yet.</p>
@@ -37,8 +40,11 @@ export function AgentRows({ agents }: { agents: Debate["agents"] }) {
       <h2 id="agents-h" className={H2}>The agents</h2>
       <ul className="mt-2 grid gap-2 sm:grid-cols-2">
         {AGENTS.map((a) => (
-          <li key={a} className="flex items-center justify-between gap-3 rounded-lg border border-line px-4 py-2">
-            <span className="text-body font-medium">{AGENT_TEXT[a]}</span>
+          <li key={a} className="flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3">
+            <span className="flex items-center gap-3 text-body font-medium">
+              {(() => { const Icon = AGENT_ICON[a] ?? Target; return <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"><Icon className="size-5" aria-hidden="true" /></span>; })()}
+              {AGENT_TEXT[a]}
+            </span>
             <StatusPill kind="agent" status={agents[a]} />
           </li>
         ))}
@@ -87,7 +93,7 @@ export function Rounds({ debate }: { debate: Debate }) {
         {votes.length === 0 ? <p className="mt-2 text-small text-ink-2">No votes yet.</p> : (
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {votes.map((v) => (
-              <li key={v.agent} className="rounded-lg border border-line px-4 py-2 text-small">
+              <li key={v.agent} className="rounded-xl border border-line px-4 py-3 text-small">
                 <p><span className="font-medium">{agentName(v.agent)}:</span> {VOTE_TEXT[v.vote] ?? v.vote}{v.chosen ? ` → ${v.chosen}` : ""}</p>
                 <p className="text-ink-2">{v.reason}</p>
               </li>
@@ -143,19 +149,19 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
   const auditorMissing = missingAgents.some(({ agent }) => agent === "auditor");
   const evidenceFacts: unknown[] = Array.isArray(explained?.evidence_facts) ? explained.evidence_facts : [];
   return (
-    <section aria-labelledby="verdict-h" className="rounded-lg border-2 border-accent p-5">
+    <section aria-labelledby="verdict-h" className="rounded-xl border-2 border-accent p-5 shadow-md sm:p-6">
       <h2 id="verdict-h" className="text-h2 font-semibold">The recommendation</h2>
       <p className="mt-1 text-small text-ink-2">{OUTCOME_TEXT[final.outcome] ?? "Decided"}</p>
       <p className="mt-3 text-h3">{final.recommended_property_id ? <>We recommend <span className="font-semibold">{final.recommended_property_id}</span></> : "No place to recommend"}
         <span className="text-body text-ink-2"> · {percent(final.confidence)} confident</span></p>
       {final.recommended_property_id && (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-md bg-accent-soft p-4">
-            <p className="text-caption font-medium text-ink-2">Recommended property</p>
+          <div className="rounded-xl bg-accent-soft p-4">
+            <p className="flex items-center gap-1.5 text-caption font-medium text-ink-2"><Sparkles className="size-4 text-accent" aria-hidden="true" />Recommended property</p>
             <p className="mt-1 font-semibold">{final.recommended_property_id}</p>
             <MatchScore debate={debate} propertyId={final.recommended_property_id} />
           </div>
-          <div className="rounded-md border border-line bg-surface-muted p-4">
+          <div className="rounded-xl border border-line bg-surface-muted p-4">
             <p className="text-caption font-medium text-ink-2">Alternative comparison</p>
             {final.runner_up_property_id ? (
               <>

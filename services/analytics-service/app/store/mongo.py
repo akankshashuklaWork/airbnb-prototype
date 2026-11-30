@@ -1,7 +1,3 @@
-"""MongoDB access: the step_log writer and the trace timeline reader (database-design: event_log, step_log).
-
-Written by this service: step_log. Written by the analytics logger (US-24): event_log. This service only reads that one.
-"""
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
@@ -9,7 +5,7 @@ from typing import Any, Protocol
 
 from ..config import Settings
 
-AiRows = tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any] | None]  # messages, decisions, newest eval run
+AiRows = tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any] | None]
 
 
 class TraceStore(Protocol):
@@ -18,10 +14,10 @@ class TraceStore(Protocol):
     def window(self, now: datetime, minutes: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]: ...
     def ai_window(self, now: datetime, days: int) -> AiRows: ...
     def dashboard_events(self, owner: str, role: str, property_ids: list[str], now: datetime) -> list[dict]: ...
+    def market_events(self, event_types: tuple[str, ...]) -> list[dict[str, Any]]: ...
 
 
 def to_datetime(value: Any) -> datetime:
-    """Accept a BSON date or an ISO-8601 string (event_log may hold either). Always returns an aware UTC datetime."""
     if isinstance(value, datetime):
         return value if value.tzinfo else value.replace(tzinfo=UTC)
     return datetime.fromisoformat(str(value).replace("Z", "+00:00")).astimezone(UTC)
@@ -32,7 +28,6 @@ def to_iso(value: Any) -> str:
 
 
 def merge_timeline(events: list[dict[str, Any]], steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """One ordered list. Payloads are left out on purpose: a trace shows what happened and when, not guest data."""
     rows = [
         {
             "source": "event_log", "timestamp": to_iso(e["timestamp"]), "event_type": e.get("event_type"),
@@ -60,12 +55,10 @@ class MongoStore:
     def connect(cls, settings: Settings) -> MongoStore:
         from pymongo import MongoClient
 
-        # Lazy: constructing the client does not connect, so importing/creating the app never needs a database.
         client = MongoClient(settings.mongo_url, serverSelectionTimeoutMS=settings.mongo_timeout_ms, tz_aware=True)
         return cls(client[settings.mongo_db])
 
     def write_step(self, record: dict[str, Any]) -> None:
-        # Stored as a real date so the 14-day TTL index on step_log.timestamp can expire it (it ignores strings).
         self.step_log.insert_one({**record, "timestamp": to_datetime(record["timestamp"])})
 
     def timeline(self, trace_id: str) -> list[dict[str, Any]]:
@@ -74,14 +67,12 @@ class MongoStore:
         return merge_timeline(events, steps)
 
     def window(self, now: datetime, minutes: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-        """Rows of the last `minutes`, only the fields the dashboard uses. Fine for a prototype; a pipeline would scale."""
         since = {"timestamp": {"$gte": now - timedelta(minutes=minutes)}}
         events = list(self.event_log.find(since, {"_id": 0, "topic": 1, "timestamp": 1}))
         steps = list(self.step_log.find(since, {"_id": 0, "status": 1, "latency_ms": 1, "timestamp": 1}))
         return events, steps
 
     def ai_window(self, now: datetime, days: int) -> AiRows:
-        """Debate messages and guest decisions of the last `days`, and the newest evaluation run (None if there is none)."""
         since = now - timedelta(days=days)
         db = self.event_log.database
         fields = {"_id": 0, "task_id": 1, "event_type": 1, "timestamp": 1, "producer": 1, "payload.agent": 1,
@@ -93,14 +84,8 @@ class MongoStore:
         return messages, approvals, run
 
     def dashboard_events(self, owner: str, role: str, property_ids: list[str], now: datetime) -> list[dict]:
-        """Read only analytics-owned event_log; retain old relationship anchors for in-window activity.
-
-        Timestamps may be BSON or ISO strings, so the domain checks the captured upper bound after reading.
-        Scope every query by account or current inventory, never by the display window alone.
-        """
         from pymongo import timeout
 
-        # Bound driver work too: the request deadline can stop awaiting its read-only worker thread.
         with timeout(3):
             clean = {"malformed": {"$ne": True}, "is_dlq": {"$ne": True}}
             if role == "host":
@@ -121,3 +106,11 @@ class MongoStore:
                                                                        "ai.results.final", "ai.results.approval"]}},
                                                {"_id": 0}))
             return rows
+
+    def market_events(self, event_types: tuple[str, ...]) -> list[dict[str, Any]]:
+        from pymongo import timeout
+
+        with timeout(3):
+            query = {"malformed": {"$ne": True}, "is_dlq": {"$ne": True}, "event_type": {"$in": list(event_types)}}
+            fields = {"_id": 0, "event_type": 1, "timestamp": 1, "payload": 1}
+            return list(self.event_log.find(query, fields))

@@ -1,4 +1,3 @@
-"""Guest routes. Handlers only parse the request, call the domain and shape the response (no SQL)."""
 from __future__ import annotations
 
 from typing import Annotated

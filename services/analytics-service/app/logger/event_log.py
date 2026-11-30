@@ -1,9 +1,3 @@
-"""US-24 part 1: persist every Kafka message, dead letters included, to Mongo `event_log` exactly once (REQ-ANL-03).
-
-The unique index (idempotency_key, topic) makes a redelivered message a no-op, so the consumer can be at-least-once
-(offset committed only after this write returns) and the log still holds one row per message. A message that is not a
-valid envelope is stored too, flagged `malformed`, under a key built from its position, so no message goes missing.
-"""
 from __future__ import annotations
 
 import json
@@ -19,7 +13,6 @@ _RAW_LIMIT = 10_000
 
 
 def ensure_indexes(event_log) -> None:
-    """Same indexes as databases/mongodb/001_init.js, so the logger also works against a database made without it."""
     event_log.create_index([("idempotency_key", 1), ("topic", 1)], unique=True)
     event_log.create_index([("trace_id", 1), ("timestamp", 1)])
     event_log.create_index([("topic", 1), ("timestamp", -1)])
@@ -55,8 +48,6 @@ def build_row(topic: str, partition: int, offset: int, value: Any, now: datetime
 
 
 class EventLogWriter:
-    """Plugs into platform_kit.ConsumerRunner as its `processor`: process(msg) returns only after the row is durable."""
-
     def __init__(self, event_log, *, clock=lambda: datetime.now(UTC)):
         self.event_log = event_log
         self.clock = clock
@@ -71,6 +62,5 @@ class EventLogWriter:
         except DuplicateKeyError:
             self.stats[DUPLICATE] += 1
             return DUPLICATE
-        # Any other error propagates: the runner then does NOT commit the offset and Kafka redelivers the message.
         self.stats[STORED] += 1
         return STORED

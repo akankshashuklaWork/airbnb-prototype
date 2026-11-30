@@ -1,0 +1,161 @@
+{
+  "run_id": "20261129T231356Z",
+  "request_text_city_is_generated": true,
+  "summary": {
+    "scenarios": 3,
+    "passed": 3
+  },
+  "scenarios": [
+    {
+      "scenario": "baseline",
+      "inject_fault": null,
+      "task_id": "task-d4ab3357-2631-44ee-bfd4-585c7ac15d86",
+      "trace_id": "trace-aa1a1632-a114-4b81-acbe-40378a798141",
+      "state": "AWAITING_APPROVAL",
+      "latency_seconds": 0.137,
+      "outcome": "CONSENSUS",
+      "recommended_property_id": "property-6e869901-6e81-4f0a-9c31-e1cd73faa8a4",
+      "confidence": 0.455556,
+      "missing_agents": [],
+      "limitations": [],
+      "harness_log": [],
+      "checks": {
+        "finished_awaiting_approval": true,
+        "within_60_seconds": true,
+        "no_missing_agents": true
+      },
+      "passed": true
+    },
+    {
+      "scenario": "invalid_matcher",
+      "inject_fault": "invalid:matcher",
+      "task_id": "task-d63c6677-481b-48dc-91c8-6fd3339266e4",
+      "trace_id": "trace-c6f3b03c-3872-442d-a0f3-44ee3de4a024",
+      "state": "AWAITING_APPROVAL",
+      "latency_seconds": 15.313,
+      "outcome": "PARTIAL",
+      "recommended_property_id": "property-6e869901-6e81-4f0a-9c31-e1cd73faa8a4",
+      "confidence": 0.433333,
+      "missing_agents": [
+        "matcher"
+      ],
+      "limitations": [
+        "No response or vote was received from matcher.",
+        "The recommendation is partial because these agents were missing: matcher."
+      ],
+      "harness_log": [
+        {
+          "event_type": "ai.requests.created",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.0.opinion",
+          "status": "INVALID_OUTPUT",
+          "error": "TASK_MISMATCH"
+        },
+        {
+          "event_type": "ai.requests.parsed",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.1.challenge",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.1.challenge",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.1.challenge",
+          "status": "PROCESSED",
+          "error": null
+        }
+      ],
+      "checks": {
+        "finished_awaiting_approval": true,
+        "within_60_seconds": true,
+        "missing_only_the_faulty_agent": true,
+        "outcome_partial": true,
+        "limitation_names_the_agent": true,
+        "harness_logged_the_fault": true,
+        "faulty_opinion_never_stored": true
+      },
+      "compared_with_baseline": {
+        "extra_latency_seconds": 15.176,
+        "same_recommendation": true,
+        "confidence_change": -0.022223
+      },
+      "passed": true
+    },
+    {
+      "scenario": "delayed_risk",
+      "inject_fault": "delay:risk:30",
+      "task_id": "task-6eb6c447-3ad1-400e-801d-42758aefb997",
+      "trace_id": "trace-96e7936c-e922-4108-9c7c-3f1a291aaf13",
+      "state": "AWAITING_APPROVAL",
+      "latency_seconds": 15.273,
+      "outcome": "PARTIAL",
+      "recommended_property_id": "property-6e869901-6e81-4f0a-9c31-e1cd73faa8a4",
+      "confidence": 0.2625,
+      "missing_agents": [
+        "risk"
+      ],
+      "limitations": [
+        "No response or vote was received from risk.",
+        "Safety was not assessed because the risk agent did not respond; check the host and the listing before booking.",
+        "The recommendation is partial because these agents were missing: risk."
+      ],
+      "harness_log": [
+        {
+          "event_type": "ai.requests.created",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.0.opinion",
+          "status": "LATE_DROPPED",
+          "error": "took longer than 15s"
+        },
+        {
+          "event_type": "ai.requests.parsed",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.1.challenge",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.1.challenge",
+          "status": "PROCESSED",
+          "error": null
+        },
+        {
+          "event_type": "debate.round.1.challenge",
+          "status": "PROCESSED",
+          "error": null
+        }
+      ],
+      "checks": {
+        "finished_awaiting_approval": true,
+        "within_60_seconds": true,
+        "missing_only_the_faulty_agent": true,
+        "outcome_partial": true,
+        "limitation_names_the_agent": true,
+        "harness_logged_the_fault": true,
+        "faulty_opinion_never_stored": true
+      },
+      "compared_with_baseline": {
+        "extra_latency_seconds": 15.136,
+        "same_recommendation": true,
+        "confidence_change": -0.193056
+      },
+      "passed": true
+    }
+  ]
+}

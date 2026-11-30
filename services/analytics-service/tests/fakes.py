@@ -1,4 +1,3 @@
-"""In-memory stand-in for the Mongo store, so the unit tests need no database."""
 from __future__ import annotations
 
 from typing import Any
@@ -25,6 +24,11 @@ class MemoryStore:
         if self.down:
             raise RuntimeError("mongo is down")
         return self.ai_messages, self.ai_approvals, self.ai_run
+
+    def market_events(self, event_types):
+        if self.down:
+            raise RuntimeError("mongo is down")
+        return [e for e in self.events if e.get("event_type") in event_types]
 
     def timeline(self, trace_id):
         if self.down:

@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 
 from app.agents.chair import ROUND_TWO_SECONDS, ChairAgent
+from app.agents.chair_store import validate_vote_for_challenge
 from app.harness import plan as plan_logic
 from app.harness.guard import ActionGuard
 from app.harness.plan_store import PlanConflict
@@ -68,6 +69,8 @@ class MemoryChairStore:
         if event_type == "debate.round.2.response":
             chair["responses"].setdefault(payload["challenge_id"], deepcopy(payload))
         else:
+            challenge = next(item for item in chair["challenges"] if item["to_agent"] == payload["agent"])
+            validate_vote_for_challenge(payload, challenge)
             chair["votes"].setdefault(payload["agent"], deepcopy(payload))
         return deepcopy(self.tasks[task_id])
 
@@ -503,3 +506,50 @@ def test_empty_pool_returns_no_match_without_waiting_for_agents():
     assert availability.calls == []
     assert plans.get_by_trace(TRACE)["status"] == "COMPLETED"
     publish(agent, store, _, outputs)
+
+
+def test_auditor_switch_to_an_ignored_property_is_counted_not_dropped():
+    agent, store, plans, evidence, availability, clock, ctx, pool_doc = rig()
+    agent.handle(parsed_event(pool_doc, clock.now), ctx)
+    for agent_name in ("matcher", "risk", "value"):
+        key, event = opinion_event(agent_name, clock.now)
+        evidence.add(TASK_ID, TRACE, key, event["event_type"], event["payload"])
+        challenges = agent.handle(event, ctx)
+    publish(agent, store, evidence, challenges)
+    state = store.get(TASK_ID)["chair"]
+    audit = next(item for item in state["challenges"] if item["to_agent"] == "auditor")
+    ignored = next(
+        property_id for property_id in sorted(PROPERTY_IDS)
+        if property_id not in {audit["subject_property_id"], audit.get("rival_property_id")}
+    )
+    final = []
+    for challenge in state["challenges"]:
+        agent_name = challenge["to_agent"]
+        switch = agent_name == "auditor"
+        response = Output("debate.round.2.response", {
+            "round": 2,
+            "challenge_id": challenge["challenge_id"],
+            "agent": agent_name,
+            "answer": "Stored evidence was reviewed.",
+            "evidence_refs": challenge["evidence_refs"],
+            "factors_considered": {},
+        })
+        vote = Output("debate.round.2.vote", {
+            "round": 2,
+            "agent": agent_name,
+            "vote": "SWITCH" if switch else "KEEP",
+            "chosen_property_id": ignored if switch else challenge["subject_property_id"],
+            "reason": "A fairness objection names an ignored property." if switch else "Keep the leader.",
+            "evidence_refs": challenge["evidence_refs"],
+        })
+        for output in (response, vote):
+            key = output_idempotency_key(TASK_ID, agent_name, output)
+            evidence.add(TASK_ID, TRACE, key, output.event_type, {"task_id": TASK_ID, **output.payload})
+            results = agent.handle(envelope(output.event_type, output.payload, key, clock.now), ctx)
+            if results:
+                final = results
+    payload = final[0].payload
+    assert payload["missing_agents"] == []
+    assert payload["vote_tally"]["SWITCH"] == 1
+    assert payload["vote_tally"]["by_property"][ignored] == 1
+    assert any(row["agent"] == "auditor" and row["chosen_property_id"] == ignored for row in payload["dissent"])

@@ -16,7 +16,10 @@ def validate_vote_for_challenge(payload: dict[str, Any], challenge: dict[str, An
         raise PermanentError("vote must be KEEP, SWITCH, or ABSTAIN")
     if vote == "KEEP" and choice != challenge.get("subject_property_id"):
         raise PermanentError("KEEP vote must name the challenged leader")
-    if vote == "SWITCH" and (
+    if vote == "SWITCH" and challenge.get("kind") == "AUDIT":
+        if not isinstance(choice, str) or not choice or choice == challenge.get("subject_property_id"):
+            raise PermanentError("audit SWITCH vote must name a property other than the challenged leader")
+    elif vote == "SWITCH" and (
         not challenge.get("rival_property_id") or choice != challenge.get("rival_property_id")
     ):
         raise PermanentError("SWITCH vote must name the challenged rival")

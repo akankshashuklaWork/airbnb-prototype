@@ -7,6 +7,7 @@ from app.agents.chair_decision import (
     build_challenges,
     compute_disagreement,
     consolidated_ranking,
+    final_decision,
     make_decision,
 )
 from platform_kit import PermanentError
@@ -223,18 +224,58 @@ def test_equal_safety_and_price_use_a_stable_deadlock_tiebreak():
     assert result["recommended_property_id"] == "p1"
 
 
-def test_missing_safety_evidence_is_not_assumed_safe():
+def test_missing_risk_agent_recommends_without_assuming_safety():
     opinions = {
-        "matcher": opinion("matcher", [("p1", 0.9)]),
-        "value": opinion("value", [("p1", 0.9)]),
+        "matcher": opinion("matcher", [("p1", 0.9), ("p2", 0.88)]),
+        "value": opinion("value", [("p1", 0.9), ("p2", 0.88)]),
     }
 
-    result = make_decision(opinions, {}, {"p1": 100}, {"p1"}, ["risk"])
+    result = final_decision(opinions, {}, {"p1": 120, "p2": 100}, {"p1", "p2"}, set(), set(), True)
+
+    assert result["outcome"] == "PARTIAL"
+    assert result["recommended_property_id"] == "p2"
+    assert result["runner_up_property_id"] == "p1"
+    assert result["missing_agents"] == ["risk"]
+    assert result["risks"] == []
+    assert result["decision_rule_applied"] == (
+        "The risk agent did not respond, so the written rule shortlisted candidates within 0.05 of the top score "
+        "and selected the lowest price without a safety check."
+    )
+    assert result["limitations"] == [
+        "No response or vote was received from risk.",
+        "Safety was not assessed because the risk agent did not respond; "
+        "check the host and the listing before booking.",
+        "The recommendation is partial because these agents were missing: risk.",
+    ]
+    assert 0 < result["confidence"] < 1
+
+
+def test_missing_risk_agent_breaks_a_price_tie_by_property_id():
+    opinions = {
+        "matcher": opinion("matcher", [("p2", 0.9), ("p1", 0.9)]),
+        "value": opinion("value", [("p2", 0.9), ("p1", 0.9)]),
+    }
+
+    result = final_decision(opinions, {}, {"p1": 100, "p2": 100}, {"p1", "p2"}, set(), set(), True)
+
+    assert result["recommended_property_id"] == "p1"
+    assert result["outcome"] == "PARTIAL"
+    assert "tied on price without a safety check" in result["decision_rule_applied"]
+
+
+def test_risk_agent_present_still_excludes_properties_without_safety_evidence():
+    opinions = {
+        "matcher": opinion("matcher", [("p1", 0.9), ("p2", 0.9)]),
+        "value": opinion("value", [("p1", 0.9), ("p2", 0.9)]),
+        "risk": opinion("risk", [("p2", 0.3)]),
+    }
+
+    result = make_decision(opinions, {}, {"p1": 100, "p2": 100}, {"p1", "p2"}, [])
 
     assert result["outcome"] == "NO_MATCH"
     assert result["recommended_property_id"] is None
-    assert result["missing_agents"] == ["risk"]
-    assert any("safety evidence" in item for item in result["limitations"])
+    assert "No shortlisted candidate had documented safety of at least 0.5." in result["limitations"]
+    assert not any("risk agent did not respond" in item for item in result["limitations"])
 
 
 def test_empty_pool_returns_a_valid_no_match_result():
