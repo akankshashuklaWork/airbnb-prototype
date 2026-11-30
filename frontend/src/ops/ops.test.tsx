@@ -105,6 +105,8 @@ it("finds a trace by its ID and lists every step in order", async () => {
   expect(rows[1]).toHaveTextContent("Kafka event");
   expect(rows[2]).toHaveTextContent("booking-worker");
   expect(rows[2]).toHaveTextContent("41.2 ms");
+  await userEvent.tab();
+  expect(screen.getByRole("region", { name: "Trace timeline table" })).toHaveFocus();
 });
 
 it("says when nothing was recorded for a trace", async () => {

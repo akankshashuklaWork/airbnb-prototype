@@ -16,7 +16,7 @@ import {
 type FormMode = Exclude<DecisionAction, "approve">;
 type UserFacingError = { message: string; traceId?: string };
 
-export function RecommendationDecision({ taskId, debate }: { taskId: string; debate: Debate }) {
+export function RecommendationDecision({ taskId, debate, onSubmitFocus }: { taskId: string; debate: Debate; onSubmitFocus: () => void }) {
   const [mode, setMode] = useState<FormMode | null>(null);
   const [editedText, setEditedText] = useState("");
   const [editReason, setEditReason] = useState("");
@@ -30,8 +30,22 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
   const [blocked, setBlocked] = useState(false);
   const submitting = useRef(false);
   const approvalReceived = useRef(Boolean(debate.approval));
+  const editButton = useRef<HTMLButtonElement>(null);
+  const rejectButton = useRef<HTMLButtonElement>(null);
+  const editedInput = useRef<HTMLTextAreaElement>(null);
+  const categoryInput = useRef<HTMLSelectElement>(null);
+  const rejectionInput = useRef<HTMLTextAreaElement>(null);
+  const canceledMode = useRef<FormMode | null>(null);
   const ready = debate.taskState === "AWAITING_APPROVAL";
   const final = debate.final;
+
+  useEffect(() => {
+    if (mode === "edit") editedInput.current?.focus();
+    else if (mode === "reject") categoryInput.current?.focus();
+    else if (canceledMode.current === "edit") editButton.current?.focus();
+    else if (canceledMode.current === "reject") rejectButton.current?.focus();
+    canceledMode.current = null;
+  }, [mode]);
 
   useEffect(() => {
     setMode(null);
@@ -63,6 +77,7 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
   const submit = async (next: DecisionAttempt) => {
     if (submitting.current) return;
     submitting.current = true;
+    onSubmitFocus();
     setBusy(true);
     setAttempt(next);
     setError(null);
@@ -100,6 +115,7 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
       const text = editedText.trim();
       if (!text) {
         setValidationError("Enter your edited recommendation.");
+        editedInput.current?.focus();
         return;
       }
       const note = editReason.trim();
@@ -113,10 +129,12 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
     const reason = rejectReason.trim();
     if (!reasonCategory) {
       setValidationError("Choose a reason category.");
+      categoryInput.current?.focus();
       return;
     }
     if (!reason) {
       setValidationError("Enter a reason for rejecting this recommendation.");
+      rejectionInput.current?.focus();
       return;
     }
     void submit({
@@ -137,6 +155,7 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
   };
 
   const cancelForm = () => {
+    canceledMode.current = mode;
     setMode(null);
     setValidationError(null);
     setError(null);
@@ -163,8 +182,8 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
       ) : ready && !blocked && !mode ? (
         <div className="mt-3 flex flex-wrap gap-3">
           <Button onClick={() => void submit({ action: "approve", key: crypto.randomUUID(), body: {} })}>Approve recommendation</Button>
-          <Button variant="secondary" onClick={() => chooseMode("edit")}>Edit recommendation</Button>
-          <Button variant="danger" onClick={() => chooseMode("reject")}>Reject recommendation</Button>
+          <Button ref={editButton} variant="secondary" onClick={() => chooseMode("edit")}>Edit recommendation</Button>
+          <Button ref={rejectButton} variant="danger" onClick={() => chooseMode("reject")}>Reject recommendation</Button>
         </div>
       ) : null}
       {!attempt && ready && !blocked && mode === "edit" && (
@@ -174,6 +193,7 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
             <label htmlFor="edited-recommendation" className="text-small font-medium">Your edited recommendation</label>
             <textarea
               id="edited-recommendation"
+              ref={editedInput}
               required
               maxLength={1000}
               value={editedText}
@@ -209,6 +229,7 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
             <label htmlFor="rejection-category" className="text-small font-medium">Reason category</label>
             <select
               id="rejection-category"
+              ref={categoryInput}
               required
               value={reasonCategory}
               aria-invalid={validationError && !reasonCategory ? true : undefined}
@@ -228,6 +249,7 @@ export function RecommendationDecision({ taskId, debate }: { taskId: string; deb
             <label htmlFor="rejection-reason" className="text-small font-medium">Tell us why you are rejecting this recommendation</label>
             <textarea
               id="rejection-reason"
+              ref={rejectionInput}
               required
               maxLength={500}
               value={rejectReason}

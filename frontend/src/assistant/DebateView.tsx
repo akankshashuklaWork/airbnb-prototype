@@ -1,4 +1,5 @@
 import { Gavel, Scale, ShieldAlert, Sparkles, Target, Wallet, FileSearch, type LucideIcon } from "lucide-react";
+import { useRef } from "react";
 import { StatusPill } from "../ui";
 import { AGENTS, normalizeMissingAgents, type Debate } from "../lib/debate";
 import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
@@ -141,6 +142,7 @@ function EvidenceFacts({ items }: { items: unknown[] }) {
 }
 
 export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string }) {
+  const heading = useRef<HTMLHeadingElement>(null);
   const { final, explained, approval, taskState } = debate;
   if (!final) return null;
   const auditorVote = debate.votes.find((vote) => vote.agent === "auditor");
@@ -151,7 +153,7 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
   const evidenceFacts: unknown[] = Array.isArray(explained?.evidence_facts) ? explained.evidence_facts : [];
   return (
     <section aria-labelledby="verdict-h" className="rounded-xl border-2 border-accent p-5 shadow-md sm:p-6">
-      <h2 id="verdict-h" className="text-h2 font-semibold">The recommendation</h2>
+      <h2 ref={heading} tabIndex={-1} id="verdict-h" className="text-h2 font-semibold">The recommendation</h2>
       <p className="mt-1 text-small text-ink-2">{OUTCOME_TEXT[final.outcome] ?? "Decided"}</p>
       <p className="mt-3 text-h3">{final.recommended_property_id ? <>We recommend <span className="font-semibold">{final.recommended_property_id}</span></> : "No place to recommend"}
         <span className="text-body text-ink-2"> · {percent(final.confidence)} confident</span></p>
@@ -204,7 +206,7 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
         </section>
       </div>
       {approval && <p className="mt-4 text-small font-medium">You {approval.decision === "REJECTED" ? "rejected this recommendation" : approval.decision === "EDITED" ? "approved it with changes" : "approved it"}.</p>}
-      {taskId && <RecommendationDecision taskId={taskId} debate={debate} />}
+      {taskId && <RecommendationDecision taskId={taskId} debate={debate} onSubmitFocus={() => heading.current?.focus()} />}
     </section>
   );
 }

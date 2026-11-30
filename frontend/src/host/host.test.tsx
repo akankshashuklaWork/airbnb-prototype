@@ -46,6 +46,17 @@ it("does not send a public search while signed out", () => {
   sessionStorage.clear(); server(routes()); mount(); expect(log.calls).toHaveLength(0);
 });
 
+it("keeps focus in context when opening and leaving a listing", async () => {
+  server(routes()); mount();
+  const button = await screen.findByRole("button", { name: "Manage listing: Garden studio" });
+  button.focus();
+  await userEvent.keyboard("{Enter}");
+  expect(screen.getByRole("heading", { name: "Garden studio", level: 1 })).toHaveFocus();
+  screen.getByRole("button", { name: "All listings" }).focus();
+  await userEvent.keyboard("{Enter}");
+  expect(screen.getByRole("heading", { name: "Your listings", level: 1 })).toHaveFocus();
+});
+
 it("shows an empty state and recovers from listing errors with a trace ID", async () => {
   let failed = true;
   server({ ...routes(), "/properties/search": () => failed ? fail(503, "UNAVAILABLE", "Listings unavailable") : ok([]) });

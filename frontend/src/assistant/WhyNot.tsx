@@ -179,7 +179,7 @@ export function WhyNot({ debate, taskId }: { debate: Debate; taskId: string }) {
               type="button"
               aria-pressed={selected === id}
               onClick={() => setSelected(id)}
-              className={`rounded-full border px-3 py-1.5 text-small break-all ${selected === id ? "border-accent bg-accent-soft font-medium" : "border-line"}`}
+              className={`min-h-11 rounded-full border px-3 py-1.5 text-small break-all ${selected === id ? "border-accent bg-accent-soft font-medium" : "border-line"}`}
             >
               Why not {id}?
             </button>

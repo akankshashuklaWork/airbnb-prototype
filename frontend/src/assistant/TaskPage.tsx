@@ -39,7 +39,7 @@ export function TaskPage() {
           <Verdict debate={debate} taskId={taskId} />
         </>
       )}
-      <p><Link className="text-small text-accent underline" to="/assistant">Ask something else</Link></p>
+      <p><Link className="inline-flex min-h-11 items-center text-small text-accent underline" to="/assistant">Ask something else</Link></p>
     </div>
   );
 }
