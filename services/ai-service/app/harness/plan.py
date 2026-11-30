@@ -1,10 +1,3 @@
-"""The plan (REQ-AI-16, architecture 5.1): seven steps, each started only when what it depends on is finished.
-
-A plan belongs to one task (`plan_id` <-> `trace_id`) and is never rewritten silently: every deviation from the original
-(a retry, a skipped step, a step finished with fewer agents than planned, a safe stop) is appended to `changes[]`, so the
-final trace shows the original plan plus what happened to it. Pure functions on a plain dict, so it is easy to test and
-easy to store.
-"""
 from __future__ import annotations
 
 import uuid
@@ -12,9 +5,8 @@ from datetime import datetime
 from typing import Any
 
 PENDING, RUNNING, DONE, SKIPPED, FAILED = "PENDING", "RUNNING", "DONE", "SKIPPED", "FAILED"
-SATISFIED = {DONE, SKIPPED}  # a step may start once everything it depends on is done or knowingly skipped
+SATISFIED = {DONE, SKIPPED}
 
-# step_id, name, agent, input, expected output, depends on, may be skipped after failing
 STEPS = [
     (1, "Read dates and requirements", "parser", "request text", "structured requirements", [], False),
     (2, "Retrieve available properties (pool snapshot)", "parser", "requirements", "pool_id, 1+ properties", [1], False),
@@ -53,7 +45,6 @@ def waiting_on(plan: dict[str, Any], step_id: int) -> list[int]:
 
 
 def ready_steps(plan: dict[str, Any]) -> list[int]:
-    """Steps that may start now. Nothing is ready once the plan has been stopped."""
     if plan["status"] != "ACTIVE":
         return []
     return [s["step_id"] for s in plan["steps"] if s["status"] == PENDING and not waiting_on(plan, s["step_id"])]
@@ -71,7 +62,6 @@ def start(plan: dict[str, Any], step_id: int, at: datetime) -> None:
 
 
 def complete(plan: dict[str, Any], step_id: int, at: datetime, partial: str | None = None) -> None:
-    """Finish a running step. `partial` says it finished with less than planned (e.g. 2 of 3 agents): a recorded change."""
     s = step(plan, step_id)
     if s["status"] != RUNNING:
         raise ValueError(f"step {step_id} is {s['status']}, not RUNNING")
@@ -83,7 +73,6 @@ def complete(plan: dict[str, Any], step_id: int, at: datetime, partial: str | No
 
 
 def fail(plan: dict[str, Any], step_id: int, error: str, at: datetime) -> str:
-    """A running step failed. Retry while retries are left, else skip it if it may be skipped, else stop safely."""
     s = step(plan, step_id)
     if s["status"] != RUNNING:
         raise ValueError(f"step {step_id} is {s['status']}, not RUNNING")
@@ -115,7 +104,6 @@ def skip(plan: dict[str, Any], step_id: int, reason: str, at: datetime) -> None:
 
 
 def summary(plan: dict[str, Any]) -> dict[str, Any]:
-    """The `plan` object GET /ai/tasks/{id} returns."""
     keys = ("step_id", "name", "agent", "input_ref", "expected_output", "status")
     return {"plan_id": plan["plan_id"], "status": plan["status"], "steps": [{k: s[k] for k in keys} for s in plan["steps"]],
             "changes": plan["changes"]}

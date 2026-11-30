@@ -1,4 +1,3 @@
-"""POST /ai/requests: create the task, publish ai.requests.created, answer the same way if the client retries."""
 from __future__ import annotations
 
 import hashlib
@@ -29,7 +28,6 @@ def iso(value: Any) -> str:
 
 
 def task_view(task: dict[str, Any]) -> dict[str, Any]:
-    """GET /ai/tasks/{id}. Fields later stories fill in (plan, agents, votes) show their starting values until then."""
     agents = {a: {"status": "WAITING", **task.get("agents", {}).get(a, {})} for a in AGENTS}
     return {
         "task_id": task["task_id"], "trace_id": task["trace_id"], "state": task["state"],
@@ -56,7 +54,7 @@ class RequestService:
         if task is None:
             try:
                 self.store.insert(task := self._new_task(guest_id, key, fp, body))
-            except DuplicateTask:  # a parallel request with the same key won the race: act on its task
+            except DuplicateTask:
                 task = self.store.find_by_key(guest_id, key)
         if task is None or task["request_fingerprint"] != fp:
             message = "This Idempotency-Key was used with a different request"
@@ -79,8 +77,6 @@ class RequestService:
         if task["published"]:
             self._step(task, "REPLAYED", started)
             return
-        # Not yet confirmed on the bus (first try, or an earlier try hit an outage). The envelope key is fixed per task,
-        # so a second publish after an unclear failure is dropped by consumers.
         payload = {"task_id": task["task_id"], "guest_id": task["guest_id"], "request_text": task["request_text"],
                    **task.get("options", {})}
         envelope = make_envelope(EVENT_TYPE, "ai_task", task["task_id"], payload, actor_id=task["guest_id"],

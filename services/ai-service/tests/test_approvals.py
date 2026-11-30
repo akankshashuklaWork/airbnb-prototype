@@ -1,4 +1,3 @@
-"""US-36 tests: POST /ai/tasks/{id}/approve and /reject (REQ-AI-15). Fakes for Kafka and Mongo."""
 from __future__ import annotations
 
 import pytest
