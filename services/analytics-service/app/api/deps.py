@@ -1,4 +1,3 @@
-"""Route dependencies: the service object, the optional caller identity and the request's trace id."""
 from __future__ import annotations
 
 from api_contract import ApiError, get_trace_id
@@ -13,7 +12,6 @@ def get_service(request: Request) -> IngestService:
 
 
 def get_optional_caller(request: Request) -> Caller | None:
-    """No token = an anonymous visitor. A token that is present but bad is a 401, never silently ignored."""
     header = request.headers.get("authorization")
     if header is None:
         return None

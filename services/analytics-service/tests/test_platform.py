@@ -1,4 +1,3 @@
-"""US-24 part 2 tests: GET /analytics/platform (REQ-ANL-06). Fakes here; real Kafka/Mongo in test_platform_real.py."""
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
@@ -51,7 +50,7 @@ def test_throughput_has_one_entry_per_minute_with_zeros_for_quiet_minutes():
 def test_a_retry_is_a_failed_attempt_that_was_not_the_last_one():
     steps = [st("ATTEMPT_FAILED")] * 5 + [st("DLQ_TRANSIENT_EXHAUSTED")] * 2
     assert summarize([], steps, NOW, 60)["retry_count"] == 3
-    assert summarize([], [st("DLQ_TRANSIENT_EXHAUSTED")], NOW, 60)["retry_count"] == 0  # never negative
+    assert summarize([], [st("DLQ_TRANSIENT_EXHAUSTED")], NOW, 60)["retry_count"] == 0
 
 
 def test_rejected_envelopes_count_ingest_and_consumer_rejections():

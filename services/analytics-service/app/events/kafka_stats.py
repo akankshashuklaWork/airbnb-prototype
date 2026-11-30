@@ -1,7 +1,3 @@
-"""Reads consumer lag and dead-letter volume straight from the broker (REQ-ANL-06, REQ-KAF-09).
-
-These two numbers must match Kafka itself, so they are read from Kafka, not rebuilt from the logs.
-"""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -11,7 +7,7 @@ from event_contracts import DLQ_SUFFIX
 
 
 class KafkaStats(Protocol):
-    def snapshot(self) -> dict[str, Any]: ...  # {"consumer_lag": [{group, topic, lag}], "dlq_count": int}
+    def snapshot(self) -> dict[str, Any]: ...
 
 
 class ConfluentKafkaStats:
@@ -22,24 +18,24 @@ class ConfluentKafkaStats:
         from confluent_kafka import Consumer, TopicPartition
         from confluent_kafka.admin import AdminClient
 
-        try:  # moved to the top-level package in newer confluent-kafka releases (requirements allow >= 2.5)
+        try:
             from confluent_kafka import ConsumerGroupTopicPartitions
         except ImportError:
             from confluent_kafka.admin import ConsumerGroupTopicPartitions
 
         admin = AdminClient({"bootstrap.servers": self.bootstrap})
         probe = Consumer({"bootstrap.servers": self.bootstrap, "group.id": "analytics-platform-probe",
-                          "enable.auto.commit": False})  # never commits, so it never shows up as a group with lag
+                          "enable.auto.commit": False})
         try:
             def end(topic: str, partition: int) -> int:
                 return probe.get_watermark_offsets(TopicPartition(topic, partition), timeout=self.timeout)[1]
 
             groups = [g.group_id for g in admin.list_consumer_groups().result(self.timeout).valid]
             lag: dict[tuple[str, str], int] = defaultdict(int)
-            for group in groups:  # the admin API takes one group per call
+            for group in groups:
                 future = admin.list_consumer_group_offsets([ConsumerGroupTopicPartitions(group)])[group]
                 for tp in future.result(self.timeout).topic_partitions:
-                    if tp.offset >= 0:  # no committed offset yet: nothing to measure
+                    if tp.offset >= 0:
                         lag[(group, tp.topic)] += max(0, end(tp.topic, tp.partition) - tp.offset)
             topics = probe.list_topics(timeout=self.timeout).topics
             dlq = sum(
