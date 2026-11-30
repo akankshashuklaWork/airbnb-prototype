@@ -75,7 +75,8 @@ Pass 2 (requests per second, p95 in ms):
   used `REDIS_TIMEOUT_SECONDS=0.25` for the cached service and had no fallbacks.
 
 Evidence: `docs/evidence/perf/jmeter-20261129/search-pass1` and `search-pass2` (`summary.csv`, `metadata.json`, graphs). The
-per-request files and the JMeter HTML dashboards (`jmeter -g results.jtl -o dashboard`, 3 MB each) stay on the machine that ran them.
+JMeter HTML dashboards for the 100-user runs of pass 2 are in `docs/evidence/perf/jmeter-20261129/dashboards/` (`jmeter -g results.jtl -o dashboard`);
+the other levels' dashboards and the per-request files stay on the machine that ran them.
 
 ## Booking requests through Kafka (PERF-02 in part)
 
