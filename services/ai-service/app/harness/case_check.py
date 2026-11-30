@@ -13,6 +13,19 @@ from .debate_check import Api, city_name, seed_features, task_rows, wait_for_sta
 
 DECIDED = ("outcome", "recommended_property_id", "runner_up_property_id", "decision_rule_applied", "missing_agents")
 DEADLOCK_LISTINGS = (("twin-a", 100, ["wifi", "kitchen"]), ("twin-b", 100, ["wifi", "kitchen"]), ("pricier", 140, ["wifi"]))
+SAFE_HOST = {"host_cancel_rate": 0.02, "cleanliness_complaint_rate": 0.01, "response_rate": 97.0, "response_time": 60}
+AUDITOR_SETUPS = {
+    "safer-rival": (
+        ("leader", 190, 4.6, 120, ["kitchen", "parking", "wifi"],
+         {"host_cancel_rate": 0.2, "cleanliness_complaint_rate": 0.2, "response_rate": 97.0, "response_time": 2000}),
+        ("rival", 150, 0.0, 0, ["parking", "pool", "wifi", "workspace"], SAFE_HOST),
+    ),
+    "no-safe-shortlist": (
+        ("leader", 170, 5.0, 20, ["kitchen", "pool", "wifi", "workspace"],
+         {"host_cancel_rate": 0.2, "cleanliness_complaint_rate": 0.3, "response_rate": 60.0, "response_time": 2000}),
+        ("rival", 130, 0.0, 0, ["kitchen", "parking", "wifi", "workspace"], SAFE_HOST),
+    ),
+}
 
 
 def without_auditor(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -136,6 +149,82 @@ def deadlock_run(database, args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def host_features(property_id: str, host: dict[str, Any]) -> dict[str, Any]:
+    return {"property_id": property_id, "host_id": f"host-b5-{property_id}", "host_stay_count": 30,
+            "cleanliness_review_count": 30, **host, "source": "b5-constructed", "updated_datetime": datetime.now(UTC)}
+
+
+def set_ratings(ratings: dict[str, tuple[float, int]]) -> None:
+    import os
+
+    import pymysql
+
+    connection = pymysql.connect(
+        host=os.getenv("MYSQL_HOST", "127.0.0.1"), port=int(os.getenv("MYSQL_PORT", "3307")), user="property_svc",
+        password=os.getenv("PROPERTY_DB_PASSWORD", "dev_property_pw"), database="property_db", connect_timeout=3,
+    )
+    try:
+        with connection.cursor() as cursor:
+            for property_id, (rating, reviews) in ratings.items():
+                if (rating, reviews) == (0, 0):
+                    continue
+                changed = cursor.execute(
+                    "UPDATE properties SET rating = %s, review_count = %s WHERE property_id = %s AND title LIKE %s",
+                    (rating, reviews, property_id, "B5 %"),
+                )
+                if changed != 1:
+                    raise RuntimeError(f"could not set the test rating on {property_id}")
+        connection.commit()
+    finally:
+        connection.close()
+
+
+def auditor_run(database, args: argparse.Namespace) -> dict[str, Any]:
+    import httpx
+
+    run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    check_in = date.today() + timedelta(days=args.days_ahead)
+    check_out = check_in + timedelta(days=3)
+    city = city_name(5)
+    text = (f"Looking for a place in {city} for 2 guests from {check_in.isoformat()} to "
+            f"{check_out.isoformat()} under $200 per night with wifi")
+    with httpx.Client(timeout=15.0) as client:
+        api = Api(client, args.user_url, args.property_url, args.ai_url)
+        host = api.person("host", {"name": f"B5 Host {run_id}"}, run_id)
+        guest = api.person("guest", {"first_name": "Auditor", "last_name": f"Check{run_id[-6:]}"}, run_id)
+        listings, ratings = {}, {}
+        for label, price, rating, reviews, amenities, host_risk in AUDITOR_SETUPS[args.setup]:
+            created = api.post(f"{api.property_url}/properties/create", {
+                "title": f"B5 {label} listing in {city}",
+                "description": "Listing created for an auditor case.",
+                "property_type": "APARTMENT",
+                "address_line": f"{price} Auditor Street",
+                "city": city,
+                "state": "CA",
+                "capacity": 4,
+                "bedrooms": 1,
+                "bathrooms": 1,
+                "nightly_price": price,
+                "cleaning_fee": 20,
+                "amenities": amenities,
+            }, token=host["token"], expect=201)
+            property_id = created["property_id"]
+            listings[label] = property_id
+            ratings[property_id] = (rating, reviews)
+            database["property_features"].update_one({"property_id": property_id},
+                                                     {"$set": host_features(property_id, host_risk)}, upsert=True)
+        set_ratings(ratings)
+        submitted = api.post(f"{api.ai_url}/ai/requests", {"request_text": text}, token=guest["token"],
+                             key=f"b5-{uuid.uuid4()}", expect=202)
+        [state] = wait_for_states(api, [guest], [submitted["task_id"]], args.timeout)
+    case = auditor_case(database, submitted["task_id"])
+    return {"run_id": run_id, "setup": args.setup, "request_text": text, "state": state, "listings": listings,
+            "listing_facts": {label: {"nightly_price": price, "rating": rating, "review_count": reviews,
+                                      "amenities": amenities, "host": host_risk}
+                              for label, price, rating, reviews, amenities, host_risk in AUDITOR_SETUPS[args.setup]},
+            **case}
+
+
 def main(argv: list[str] | None = None) -> int:
     from pymongo import MongoClient
 
@@ -147,12 +236,15 @@ def main(argv: list[str] | None = None) -> int:
     auditor = commands.add_parser("auditor")
     auditor.add_argument("task_id")
     deadlock = commands.add_parser("deadlock")
-    deadlock.add_argument("--timeout", type=float, default=90.0)
-    deadlock.add_argument("--days-ahead", type=int, default=180)
-    deadlock.add_argument("--user-url", default="http://127.0.0.1:8001")
-    deadlock.add_argument("--property-url", default="http://127.0.0.1:8002")
-    deadlock.add_argument("--ai-url", default="http://127.0.0.1:8007")
-    for command in (auditor, deadlock, commands.choices["scan"]):
+    constructed = commands.add_parser("auditor-run")
+    constructed.add_argument("setup", choices=sorted(AUDITOR_SETUPS))
+    for command in (deadlock, constructed):
+        command.add_argument("--timeout", type=float, default=90.0)
+        command.add_argument("--days-ahead", type=int, default=180)
+        command.add_argument("--user-url", default="http://127.0.0.1:8001")
+        command.add_argument("--property-url", default="http://127.0.0.1:8002")
+        command.add_argument("--ai-url", default="http://127.0.0.1:8007")
+    for command in (auditor, deadlock, constructed, commands.choices["scan"]):
         command.add_argument("--output")
     args = parser.parse_args(argv)
     settings = load_settings()
@@ -163,8 +255,10 @@ def main(argv: list[str] | None = None) -> int:
             result = scan(database)
         elif args.command == "auditor":
             result = auditor_case(database, args.task_id)
-        else:
+        elif args.command == "deadlock":
             result = deadlock_run(database, args)
+        else:
+            result = auditor_run(database, args)
     finally:
         client.close()
     text = json.dumps(result, indent=2, default=str)

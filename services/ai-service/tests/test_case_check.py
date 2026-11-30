@@ -88,3 +88,91 @@ def test_auditor_case_and_scan_on_real_mongo(database, debate):
     assert result["debates_checked"] == 1 and result["skipped"] == []
     with pytest.raises(ReplayError, match="was not found"):
         auditor_case(database, "task-missing")
+
+
+def setup_debate(name, n):
+    from app.harness.case_check import AUDITOR_SETUPS
+    from test_concurrent_debates import CHECK_IN, CHECK_OUT, candidate, feature
+
+    task_id, trace_id = f"task-b5-setup-{n}", f"trace-b5-setup-{n:08d}"
+    properties, features = [], {}
+    for label, price, rating, reviews, amenities, host in AUDITOR_SETUPS[name]:
+        property_id = f"prop-{name}-{label}"
+        properties.append(candidate(property_id, "Testville", price, rating, reviews, amenities))
+        features[property_id] = feature(property_id, cancel=host["host_cancel_rate"],
+                                        complaints=host["cleanliness_complaint_rate"], rate=host["response_rate"],
+                                        minutes=host["response_time"])
+    requirements = {"city": "Testville", "check_in": CHECK_IN, "check_out": CHECK_OUT, "nights": 3, "guests": 2,
+                    "max_price_per_night": 200, "min_rating": None, "required_amenities": ["wifi"],
+                    "property_types": [], "soft_preferences": []}
+    task = {"task_id": task_id, "trace_id": trace_id, "state": "PLANNING", "pool_id": f"pool-{task_id}", "options": {}}
+    pool = {"pool_id": f"pool-{task_id}", "task_id": task_id, "trace_id": trace_id,
+            "created_at": datetime.now(UTC).isoformat(), "requirements": requirements, "properties": properties}
+    return task, pool, features
+
+
+@pytest.mark.parametrize("name, outcome", [("safer-rival", "RESOLVED_BY_RULE"), ("no-safe-shortlist", "NO_MATCH")])
+def test_each_constructed_setup_makes_the_auditor_change_the_recommendation(name, outcome):
+    task, pool, features = setup_debate(name, 1 if name == "safer-rival" else 2)
+    world, _ = run_concurrent_debates([task], [pool], features)
+    rows = sorted(world.rows, key=lambda row: row["seq"])
+    votes = {row["payload"]["agent"]: row["payload"]["vote"] for row in rows
+             if row["event_type"] == "debate.round.2.vote"}
+    assert votes == {"matcher": "KEEP", "risk": "SWITCH", "value": "KEEP", "auditor": "SWITCH"}
+    with_auditor, no_auditor = replay_decision(pool, rows), replay_decision(pool, without_auditor(rows))
+    assert with_auditor["outcome"] == outcome and no_auditor["outcome"] == "CONSENSUS"
+    assert no_auditor["recommended_property_id"] == f"prop-{name}-leader"
+    expected = f"prop-{name}-rival" if outcome == "RESOLVED_BY_RULE" else None
+    assert with_auditor["recommended_property_id"] == expected
+
+
+def test_every_constructed_listing_meets_the_request_so_search_returns_it():
+    from app.harness.case_check import AUDITOR_SETUPS
+
+    for listings in AUDITOR_SETUPS.values():
+        assert all(price <= 200 and "wifi" in amenities for _, price, _, _, amenities, _ in listings)
+
+
+def test_host_features_keep_the_given_host_signals_and_name_their_source():
+    from app.harness.case_check import SAFE_HOST, host_features
+
+    document = host_features("property-1", SAFE_HOST)
+    assert {key: document[key] for key in SAFE_HOST} == SAFE_HOST
+    assert document["source"] == "b5-constructed" and document["host_id"] == "host-b5-property-1"
+    assert (document["host_stay_count"], document["cleanliness_review_count"]) == (30, 30)
+
+
+def test_set_ratings_skips_unrated_listings_and_fails_when_a_row_is_not_updated(monkeypatch):
+    import sys
+    import types
+
+    from app.harness.case_check import set_ratings
+
+    calls = []
+
+    class Cursor:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return False
+
+        def execute(self, sql, params):
+            calls.append(params)
+            return 0 if params[2] == "missing" else 1
+
+    class Connection:
+        def cursor(self):
+            return Cursor()
+
+        def commit(self):
+            calls.append("commit")
+
+        def close(self):
+            pass
+
+    monkeypatch.setitem(sys.modules, "pymysql", types.SimpleNamespace(connect=lambda **_: Connection()))
+    set_ratings({"rated": (4.6, 120), "new": (0.0, 0)})
+    assert calls == [(4.6, 120, "rated", "B5 %"), "commit"]
+    with pytest.raises(RuntimeError, match="missing"):
+        set_ratings({"missing": (5.0, 20)})
