@@ -34,6 +34,15 @@ class HttpPropertySearch:
             "page_size": MAX_POOL_SIZE,
             "sort": "rating_desc",
         }
+        # The guest's stated limits are hard constraints on the pool. Without them a listing over budget or missing a
+        # requested amenity could still be ranked first (D9 approval study). Each one is sent only when the guest
+        # stated it; property-service applies price <= max, ALL amenities, rating >= min.
+        if requirements.max_price_per_night is not None:
+            body["max_price"] = requirements.max_price_per_night
+        if requirements.required_amenities:
+            body["amenities"] = list(requirements.required_amenities)
+        if requirements.min_rating is not None:
+            body["min_rating"] = requirements.min_rating
         try:
             response = self.client.post("/properties/search", json=body)
         except httpx.TransportError as exc:

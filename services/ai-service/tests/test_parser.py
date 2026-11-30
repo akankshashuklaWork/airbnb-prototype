@@ -478,6 +478,35 @@ def test_property_search_requests_hard_constraints_and_caps_results():
     assert len(properties) == 40
 
 
+def test_property_search_sends_the_guests_budget_amenities_and_minimum_rating():
+    captured = {}
+
+    def respond(request):
+        captured.update(json.loads(request.content))
+        return httpx.Response(200, json={"data": [{"property_id": "property-1"}]})
+
+    client = httpx.Client(base_url="http://property", transport=httpx.MockTransport(respond))
+    requirements = Requirements(
+        city="San Jose", guests=2, max_price_per_night=250, min_rating=4.5, required_amenities=["parking", "kitchen"],
+    )
+    HttpPropertySearch("http://property", client=client).search(requirements)
+    assert captured["max_price"] == 250
+    assert captured["amenities"] == ["parking", "kitchen"]
+    assert captured["min_rating"] == 4.5
+
+
+def test_property_search_leaves_out_constraints_the_guest_did_not_state():
+    captured = {}
+
+    def respond(request):
+        captured.update(json.loads(request.content))
+        return httpx.Response(200, json={"data": []})
+
+    client = httpx.Client(base_url="http://property", transport=httpx.MockTransport(respond))
+    HttpPropertySearch("http://property", client=client).search(Requirements(city="Rome", guests=2))
+    assert not {"max_price", "amenities", "min_rating"} & captured.keys()
+
+
 def test_property_service_outage_is_retryable():
     client = httpx.Client(
         base_url="http://property",
