@@ -185,18 +185,18 @@ export function Account() {
   const raw = profile?.raw ?? {};
   const preferences = raw.preferences && typeof raw.preferences === "object" ? raw.preferences : {};
   return (
-    <section className="max-w-xl">
-      <h1 className="text-h2 font-semibold">Your account</h1>
+    <section className="max-w-2xl">
+      <h1 className="text-h1 font-semibold">Your account</h1>
       <p role="status" className="mt-2 text-small text-ink-2">{notice}</p>
       {saveError && <p role="alert" className="mt-2 rounded-md border border-danger p-3 text-small font-medium text-danger">{saveError.message}</p>}
       {!profile ? (
-        <div role="status" aria-label="Loading your account" className="mt-6 flex flex-col gap-3">
+        <div role="status" aria-label="Loading your account" className="mt-6 flex flex-col gap-3 rounded-xl border border-line p-6">
           <Skeleton className="h-5 w-2/3" />
           <Skeleton className="h-5 w-1/2" />
           <Skeleton className="h-5 w-1/3" />
         </div>
       ) : editing && draft ? (
-        <form aria-label="Edit profile" noValidate onSubmit={save} className="mt-6 space-y-4">
+        <form aria-label="Edit profile" noValidate onSubmit={save} className="mt-6 space-y-4 rounded-xl border border-line bg-surface p-6 shadow-sm">
           {role === "guest" ? <>
             <TextField name="first_name" autoFocus label="First name" required maxLength={80} value={draft.first_name} error={errors.first_name} onChange={e => set("first_name", e.target.value)} />
             <TextField name="last_name" label="Last name" required maxLength={80} value={draft.last_name} error={errors.last_name} onChange={e => set("last_name", e.target.value)} />
@@ -223,35 +223,31 @@ export function Account() {
         </form>
       ) : (
         <>
-          <dl className="mt-6 grid grid-cols-[8rem_minmax(0,1fr)] gap-y-3 break-words text-body sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <dt className="text-ink-2">Name</dt>
-            <dd>{profile.name}</dd>
-            <dt className="text-ink-2">Email</dt>
-            <dd>{profile.email}</dd>
-            <dt className="text-ink-2">Phone</dt>
-            <dd>{raw.phone || "Not set"}</dd>
-            {role === "guest" && <><dt className="text-ink-2">Location</dt><dd>{raw.location || "Not set"}</dd></>}
-            <dt className="text-ink-2">{role === "host" ? "Host since" : "Member since"}</dt>
-            <dd>{profile.since}</dd>
-            <dt className="text-ink-2">Account type</dt>
-            <dd>{role === "host" ? "Host" : "Guest"}</dd>
+          <div className="mt-6 flex items-center gap-4 rounded-xl border border-line bg-surface p-6 shadow-sm">
+            <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-full bg-accent text-h2 font-semibold text-white">{profile.name.trim().slice(0, 1).toUpperCase()}</span>
+            <div className="min-w-0"><p className="text-h3 font-semibold">{role === "host" ? "Host account" : "Guest account"}</p><p className="text-small text-ink-2">Your profile details and preferences.</p></div>
+          </div>
+          <dl className="mt-4 divide-y divide-line break-words rounded-xl border border-line bg-surface px-6 text-body shadow-sm [&>div]:grid [&>div]:grid-cols-[8rem_minmax(0,1fr)] [&>div]:gap-4 [&>div]:py-4 sm:[&>div]:grid-cols-[12rem_minmax(0,1fr)]">
+            <div><dt className="text-ink-2">Name</dt><dd>{profile.name}</dd></div>
+            <div><dt className="text-ink-2">Email</dt><dd>{profile.email}</dd></div>
+            <div><dt className="text-ink-2">Phone</dt><dd>{raw.phone || "Not set"}</dd></div>
+            {role === "guest" && <><div><dt className="text-ink-2">Location</dt><dd>{raw.location || "Not set"}</dd></div></>}
+            <div><dt className="text-ink-2">{role === "host" ? "Host since" : "Member since"}</dt><dd>{profile.since}</dd></div>
+            <div><dt className="text-ink-2">Account type</dt><dd>{role === "host" ? "Host" : "Guest"}</dd></div>
             {role === "guest" && <>
-              <dt className="text-ink-2">Preferred amenities</dt>
-              <dd>{Array.isArray(preferences.amenities) && preferences.amenities.length ? preferences.amenities.map(label).join(", ") : "None"}</dd>
-              <dt className="text-ink-2">Bookings</dt>
-              <dd>{raw.booking_count ?? 0}</dd>
-              <dt className="text-ink-2">Saved places</dt>
-              <dd>{raw.saved_properties_count ?? 0}</dd>
+              <div><dt className="text-ink-2">Preferred amenities</dt><dd>{Array.isArray(preferences.amenities) && preferences.amenities.length ? preferences.amenities.map(label).join(", ") : "None"}</dd></div>
+              <div><dt className="text-ink-2">Bookings</dt><dd>{raw.booking_count ?? 0}</dd></div>
+              <div><dt className="text-ink-2">Saved places</dt><dd>{raw.saved_properties_count ?? 0}</dd></div>
             </>}
-            {role === "host" && raw.verification_status && <><dt className="text-ink-2">Verification</dt><dd>{label(String(raw.verification_status).toLowerCase())}</dd></>}
+            {role === "host" && raw.verification_status && <><div><dt className="text-ink-2">Verification</dt><dd>{label(String(raw.verification_status).toLowerCase())}</dd></div></>}
           </dl>
-          <Button ref={editButton} className="mt-6" onClick={() => { setDraft(toDraft(profile.raw)); setErrors({}); setNotice(""); setSaveError(null); setEditing(true); }}>Edit profile</Button>
+          <Button ref={editButton} className="mr-3 mt-6" onClick={() => { setDraft(toDraft(profile.raw)); setErrors({}); setNotice(""); setSaveError(null); setEditing(true); }}>Edit profile</Button>
         </>
       )}
-      <Button variant="secondary" className="mt-8 block" onClick={logout}>
+      <Button variant="secondary" className="mt-6" onClick={logout}>
         Log out
       </Button>
-      {role === "guest" && profile && !editing && <section aria-labelledby="delete-account" className="mt-8 rounded-md border border-line p-4">
+      {role === "guest" && profile && !editing && <section aria-labelledby="delete-account" className="mt-8 rounded-xl border border-line p-6">
         <h2 id="delete-account" className="text-h3 font-semibold">Delete account</h2>
         <p className="mt-1 text-small text-ink-2">Your profile is removed and you are signed out. Past reservations stay on record for the hosts.</p>
         {confirmDelete ? <div className="mt-3 flex flex-wrap gap-3">
