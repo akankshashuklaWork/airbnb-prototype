@@ -2,6 +2,8 @@ export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from ".
 export { IconButton, type IconButtonProps } from "./IconButton";
 export { TextField, type TextFieldProps } from "./TextField";
 export { FilterChip, type FilterChipProps } from "./FilterChip";
+export { AmenityIcon, amenityIcon } from "./AmenityIcon";
+export { CategoryTab, categoryIcon, type CategoryTabProps } from "./CategoryTab";
 export {
   StatusPill,
   rejectionMessage,

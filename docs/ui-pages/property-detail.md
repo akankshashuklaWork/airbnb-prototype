@@ -52,3 +52,10 @@ One `h1`; sections are labelled by their headings. Status lines are `role="statu
 * **Sticky card, measured:** with a long listing at 1280 by 800 the card sticks at 112 px, is 674 px high, and "Request to book" ends at 761 px of the 800 px window. Windows much shorter than that are not tested.
 * **Size:** the pull request adds about 1400 lines of product code and tests, over the 400-line rule. It was not split after the fact.
 * **A finding outside this page:** axe reports `label-content-name-mismatch` (serious) on the desktop header search buttons such as `aria-label="Where: Anywhere"`, whose visible text is "Where Anywhere". That header is US-42 and appears on every page, home included. It is a WCAG 2.5.3 (label in name) problem and needs its own fix. The page-content scans in the run are clean.
+
+## 9 Marketplace-style polish (UI only, 2026-11-29)
+Presentation changes only: no change to routes, API calls, availability, save or booking logic.
+* **Amenity icons:** each row in "What this place offers" has a Lucide icon chosen from the amenity name (`ui/AmenityIcon.tsx`; Wifi, kitchen, parking, pool, air conditioning, heating, TV, laundry, gym, pets, workspace, bath; any other amenity gets a check mark). The icon is decorative (`aria-hidden`); the amenity name is unchanged text.
+* **"Show all photos":** a grid icon next to the label on the phone and desktop buttons. The accessible name is still "Show all photos".
+* **Booking card:** a slightly stronger shadow (`shadow-md`) so the sticky card reads as raised.
+* **Checked:** `tsc --noEmit` clean; the full frontend suite passes (362 tests, none edited); a real listing with the running backend at 1280, 768 and 375 px shows no horizontal scroll, two amenity rows with icons, and a 44 px "Show all photos" button on the phone. Not checked: a listing with several photos (the seeded listing has one, so the mosaic was not seen), axe in a browser for the new elements, a screen reader. No new screenshots are saved under `docs/evidence/`.
