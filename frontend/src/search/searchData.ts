@@ -23,6 +23,7 @@ export interface PropertySearchRow {
 }
 
 export interface SearchFacets {
+  cities?: { city: string; state: string; count: number }[];
   property_types: { type: string; count: number }[];
   amenities: string[];
   price: { min: number; max: number } | null;

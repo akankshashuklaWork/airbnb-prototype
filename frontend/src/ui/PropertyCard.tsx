@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { useState } from "react";
-import { generatedPhoto } from "../lib/photo";
+import { generatedPhoto, illustrationPhoto } from "../lib/photo";
 import { cn } from "../lib/cn";
 import { Price, Rating } from "./RatingPrice";
 
@@ -15,6 +15,8 @@ export interface PropertyCardProps {
   city: string;
   state: string;
   category: string;
+  /** The listing's property type (e.g. "CABIN"); picks a matching demo photo when the stay has none of its own. */
+  propertyType?: string;
   nightlyPrice: number;
   rating: number;
   reviewCount: number;
@@ -35,7 +37,8 @@ const ARROW_VISIBILITY =
   "opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 group-focus-within:!opacity-100 motion-reduce:transition-none";
 
 export function PropertyCard({ className, ...p }: PropertyCardProps) {
-  const fallbackPhoto = generatedPhoto(p.id);
+  const fallbackPhoto = generatedPhoto(p.id, 0, p.propertyType);
+  const drawing = illustrationPhoto(p.id);
   const photos: CardImage[] = p.images && p.images.length > 1 ? p.images : [];
   const [index, setIndex] = useState(0);
   const current = photos.length ? photos[Math.min(index, photos.length - 1)] : undefined;
@@ -51,7 +54,7 @@ export function PropertyCard({ className, ...p }: PropertyCardProps) {
           alt={alt}
           loading="lazy"
           onError={(event) => {
-            if (event.currentTarget.src !== fallbackPhoto) event.currentTarget.src = fallbackPhoto;
+            if (!event.currentTarget.src.startsWith("data:")) event.currentTarget.src = drawing;
           }}
           className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />

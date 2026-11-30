@@ -313,7 +313,7 @@ export function PropertyDetailPage() {
         </div>
       </div>
 
-      <PropertyGallery propertyId={property.property_id} title={property.title} images={property.images} />
+      <PropertyGallery propertyId={property.property_id} title={property.title} images={property.images} propertyType={property.property_type} />
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
         <div className="min-w-0 space-y-8">
