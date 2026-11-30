@@ -61,6 +61,10 @@ class Recorder:
             fields |= {"plan_id": payload["plan_id"], "missing_agents": missing,
                        "result_message_id": envelope["idempotency_key"]}
             fields |= {f"agents.{a}.status": "TIMED_OUT" for a in missing} | {"agents.chair.status": "COMPLETED"}
+        elif event_type == "ai.results.explained":
+            generated_by = payload.get("generated_by")
+            method = generated_by.get("method") if isinstance(generated_by, dict) else None
+            fields["agents.explainer"] = {"status": "COMPLETED", "published_at": iso(at), "method": method}
         maximum = {"round": ROUND_BY_EVENT[event_type]} if event_type in ROUND_BY_EVENT else None
         if fields or maximum:
             self.store.update_task(task_id, fields, maximum)

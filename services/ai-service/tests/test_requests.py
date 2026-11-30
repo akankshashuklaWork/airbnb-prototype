@@ -139,7 +139,7 @@ def test_the_owner_can_read_the_task_with_every_spec_field():
     r = client.get(f"/ai/tasks/{task_id}", headers=bearer())
     d = r.json()["data"]
     assert r.status_code == 200 and d["state"] == "WAITING" and d["task_id"] == task_id
-    assert set(d["agents"]) == {"parser", "matcher", "risk", "value", "auditor", "chair"}
+    assert set(d["agents"]) == {"parser", "matcher", "risk", "value", "auditor", "chair", "explainer"}
     assert {a["status"] for a in d["agents"].values()} == {"WAITING"}
     counts = (d["round"], d["challenges_count"], d["votes_count"], d["missing_agents"], d["result_available"])
     assert counts == (0, 0, 0, [], False)

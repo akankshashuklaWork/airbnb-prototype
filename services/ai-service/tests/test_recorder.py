@@ -74,7 +74,8 @@ def test_a_whole_debate_walks_the_task_forward_and_fills_in_what_the_api_shows(r
         ("debate.round.0.opinion", {"agent": "matcher"}),
         ("debate.round.0.opinion", {"agent": "risk"}), ("debate.round.1.challenge", {"challenge_id": "c1"}),
         ("debate.round.1.challenge", {"challenge_id": "c2"}), ("debate.round.2.vote", {"agent": "matcher"}),
-        ("ai.results.final", {"missing_agents": ["value"]}), ("ai.results.explained", {}),
+        ("ai.results.final", {"missing_agents": ["value"]}),
+        ("ai.results.explained", {"generated_by": {"method": "template"}}),
         ("ai.results.approval", {"decision": "APPROVED_AS_IS"}),
     ])
     t = task()
@@ -84,8 +85,18 @@ def test_a_whole_debate_walks_the_task_forward_and_fills_in_what_the_api_shows(r
     assert t["warnings"] == ["Please include a destination city."]
     assert t["agents"]["risk"]["status"] == "COMPLETED" and t["agents"]["value"]["status"] == "TIMED_OUT"
     assert t["agents"]["chair"]["status"] == "COMPLETED"
+    assert t["agents"]["explainer"] == {"status": "COMPLETED", "published_at": "2026-11-24T12:08:00.000Z",
+                                        "method": "template"}
     assert t["missing_agents"] == ["value"] and t["result_message_id"] and t["requirements"] is not None
     assert [m["seq"] for m in messages()] == list(range(1, 11))
+
+
+def test_the_explainer_status_records_the_method_and_tolerates_a_missing_one(rig):
+    rec, _, tid, task, _ = rig
+    feed(rec, tid, [("ai.results.explained", {"generated_by": {"method": "llm", "model": "qwen3:8b"}})])
+    assert task()["agents"]["explainer"]["status"] == "COMPLETED" and task()["agents"]["explainer"]["method"] == "llm"
+    rec.handle(env("ai.results.explained", tid, key="explained-again", minute=5, generated_by=None), Msg(5))
+    assert task()["agents"]["explainer"]["method"] is None
 
 
 def test_a_redelivered_message_changes_nothing(rig):
