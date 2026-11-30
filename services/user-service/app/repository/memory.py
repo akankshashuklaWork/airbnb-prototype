@@ -1,4 +1,3 @@
-"""In-memory repository for unit tests only. The lock makes the uniqueness check atomic, like the real UNIQUE KEY."""
 from __future__ import annotations
 
 import threading

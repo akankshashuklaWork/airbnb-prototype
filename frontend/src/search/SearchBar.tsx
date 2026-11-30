@@ -8,8 +8,6 @@ import { MAX_GUESTS, MAX_NIGHTS, summary, today, validate, type Search } from ".
 type Part = "where" | "in" | "out" | "guests";
 const NEXT: Record<Part, Part | null> = { where: "in", in: "out", out: "guests", guests: null };
 
-/** Desktop segmented search: Where, Check-in, Check-out, Guests, Search (ui-spec 9). Each part opens a small panel under
- *  it. Tab moves between the parts, Enter on a field moves to the next one, Esc closes the panel and gives focus back. */
 export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Search) => void }) {
   const [draft, setDraft] = useState(value);
   const [open, setOpen] = useState<Part | null>(null);
@@ -19,7 +17,7 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
   const panel = useRef<HTMLDivElement>(null);
   const s = summary(draft);
 
-  useEffect(() => setDraft(value), [value]); // the address changed (back button, new search elsewhere)
+  useEffect(() => setDraft(value), [value]);
   useEffect(() => {
     const p = panel.current;
     (p?.querySelector<HTMLElement>('[tabindex="0"]') ?? p?.querySelector<HTMLElement>("input, button"))?.focus();
@@ -50,7 +48,8 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
     <button
       type="button"
       ref={(el) => void (buttons.current[part] = el)}
-      aria-label={`${name}: ${text}`}
+      // No colon: the name must contain the visible text "Where Anywhere" as written, or axe reports label-content-name-mismatch.
+      aria-label={`${name} ${text}`}
       aria-haspopup="dialog"
       aria-expanded={open === part}
       aria-controls={open === part ? `search-${part === "in" || part === "out" ? "dates" : part}` : undefined}
@@ -61,6 +60,7 @@ export function SearchBar({ value, onSearch }: { value: Search; onSearch: (s: Se
       )}
     >
       <span className="text-caption font-semibold text-ink">{name}</span>
+      {" "}
       <span className={cn("max-w-24 truncate text-small xl:max-w-32", filled ? "text-ink" : "text-ink-3")}>{text}</span>
     </button>
   );

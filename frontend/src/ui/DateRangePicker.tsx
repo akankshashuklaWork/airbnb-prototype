@@ -9,7 +9,7 @@ const add = (iso: string, days: number) => fmt(new Date(parse(iso).getTime() + d
 const nights = (a: string, b: string) => Math.round((parse(b).getTime() - parse(a).getTime()) / DAY_MS);
 const addMonths = (iso: string, n: number) => {
   const d = parse(iso);
-  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n + 1, 0)).getUTCDate(); // 31 Jan + 1 month = 28/29 Feb
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n + 1, 0)).getUTCDate();
   return fmt(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, Math.min(d.getUTCDate(), last))));
 };
 const LONG = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -20,19 +20,15 @@ const WEEK = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 interface Props {
   start: string;
   end: string;
-  /** First date that can be chosen (yyyy-mm-dd). */
   min: string;
   maxNights?: number;
   onChange: (start: string, end: string) => void;
 }
 
-/** A month calendar for choosing check-in and check-out. First pick sets the start, a later date sets the end (an earlier
- *  one starts again). Arrow keys move by a day or a week, Home/End to the week's ends, Page Up/Down by a month (with Shift,
- *  a year), Enter or Space picks. Dates that cannot be chosen are disabled, with the reason in their name. */
 export function DateRangePicker({ start, end, min, maxNights = 30, onChange }: Props) {
   const [focus, setFocus] = useState(start || min);
   const grid = useRef<HTMLTableElement>(null);
-  const moved = useRef(false); // only take focus after the user has moved, not on first render
+  const moved = useRef(false);
 
   useEffect(() => {
     if (moved.current) grid.current?.querySelector<HTMLElement>('button[tabindex="0"]')?.focus();

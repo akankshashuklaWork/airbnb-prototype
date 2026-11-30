@@ -2,6 +2,9 @@ name: CI
 
 # S0 version: lint + unit tests on every PR, and a real-infrastructure job (MySQL, MongoDB, Redis, Kafka via Docker Compose)
 # that reruns the evidence scripts. Later stages add service image builds and the distributed-systems tests (Stage 13).
+# A pull request that changes only the UI (frontend, page briefs, evidence, a few progress documents; the exact list is in
+# scripts/ci_backend_changed.py) skips "Lint + unit tests" and "Integration". A job skipped by its `if` reports Success,
+# so both stay satisfied as required checks on main. Pushes to main always run everything.
 # Deployment is intentionally NOT part of this pipeline (Docker Compose + README is our deliverable).
 
 on:
@@ -17,10 +20,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Which parts changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.decide.outputs.backend }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # on a pull request HEAD is the merge of the branch into the base; HEAD^1 is the base
+      - id: decide
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "backend=true" | tee -a "$GITHUB_OUTPUT"   # a push to main is always checked in full
+          else
+            git diff --name-only HEAD^1 HEAD | tee changed-files.txt
+            python3 scripts/ci_backend_changed.py < changed-files.txt | tee -a "$GITHUB_OUTPUT"
+          fi
+
   lint-and-unit:
     name: Lint + unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,7 +100,8 @@ jobs:
     name: Integration (real MySQL, MongoDB, Redis, Kafka)
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: lint-and-unit
+    needs: [changes, lint-and-unit]
+    if: needs.changes.outputs.backend == 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -308,7 +308,7 @@ export function BookingCard({ property, selection, selectionError, onChange }: P
 
   return (
     <>
-      <aside aria-label="Booking" className="hidden self-start rounded-xl border border-line bg-surface p-5 shadow-sm lg:sticky lg:top-28 lg:block lg:p-6">
+      <aside aria-label="Booking" className="hidden self-start rounded-xl border border-line bg-surface p-5 shadow-md lg:sticky lg:top-28 lg:block lg:p-6">
         <BookingFields
           property={property}
           selection={selection}

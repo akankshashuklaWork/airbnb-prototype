@@ -1,4 +1,3 @@
-"""GET /analytics/platform: the platform dashboard numbers (REQ-ANL-06)."""
 from __future__ import annotations
 
 from typing import Annotated
@@ -27,7 +26,7 @@ def get_platform(
     except Exception as exc:
         raise ApiError.unavailable(ErrorCode.DATABASE_UNAVAILABLE, "Platform data store unavailable") from exc
     data = summarize(events, steps, now, minutes)
-    try:  # the broker numbers are all-or-nothing: null (never a made-up 0) when Kafka cannot be read
+    try:
         kafka = request.app.state.kafka_stats.snapshot()
         data |= {"consumer_lag": kafka["consumer_lag"], "dlq_count": kafka["dlq_count"], "kafka_available": True}
     except Exception:

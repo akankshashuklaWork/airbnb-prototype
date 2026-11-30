@@ -1,13 +1,3 @@
-"""Loads a repeatable synthetic dataset into property_db for the performance tests (REQ-PERF-01, REQ-PERF-05).
-
-    .venv/bin/python tests/performance/seed_properties.py --count 2000      # add (or top up to) 2000 listings
-    .venv/bin/python tests/performance/seed_properties.py --clean           # remove them again
-
-Listings are ACTIVE, belong to host `host-perf` and have ids `property-perf-NNNNN`. The generator is seeded, so the same
-count always gives the same data. About a third of the listings get one or two host blocks in the next 60 days (rows in
-availability_blocks and calendar_nights), so date searches have something to exclude. Env: MYSQL_HOST, MYSQL_PORT (3307),
-PROPERTY_DB_PASSWORD. This is not the evaluation data set of US-37.
-"""
 from __future__ import annotations
 
 import argparse
@@ -47,7 +37,7 @@ def seed(count: int) -> int:
             props.append((pid, HOST, f"Perf stay {i}", "synthetic listing for load tests", rnd.choice(TYPES), f"{i} Perf Way", city,
                           state, cap, max(0, cap // 2), 1.0, price, round(rnd.uniform(3.0, 5.0), 2)))
             amen += [(pid, a) for a in rnd.sample(AMENITIES, rnd.randint(0, 6))]
-            taken: set[date] = set()  # a night can be held only once (the primary key of calendar_nights)
+            taken: set[date] = set()
             if rnd.random() < 0.33:
                 for b in range(rnd.randint(1, 2)):
                     start = today + timedelta(days=rnd.randint(1, 55))
@@ -62,7 +52,7 @@ def seed(count: int) -> int:
         if have >= count:
             conn.close()
             return have
-        cur.execute("DELETE FROM properties WHERE host_id = %s", (HOST,))  # the generator is deterministic: start clean
+        cur.execute("DELETE FROM properties WHERE host_id = %s", (HOST,))
         cur.executemany("INSERT INTO properties (property_id, host_id, title, description, property_type, address_line, city,"
                         " state, capacity, bedrooms, bathrooms, nightly_price, rating) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", props)
         cur.executemany("INSERT INTO property_amenities (property_id, amenity) VALUES (%s,%s)", amen)
@@ -77,7 +67,7 @@ def seed(count: int) -> int:
 def clean() -> int:
     conn = connect()
     with conn.cursor() as cur:
-        cur.execute("DELETE FROM properties WHERE host_id = %s", (HOST,))  # amenities, images, blocks and nights cascade
+        cur.execute("DELETE FROM properties WHERE host_id = %s", (HOST,))
         n = cur.rowcount
     conn.commit()
     conn.close()

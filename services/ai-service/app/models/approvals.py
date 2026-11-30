@@ -1,4 +1,3 @@
-"""Request models for POST /ai/tasks/{id}/approve and /reject (docs/api-specification.md 8). Unknown fields are rejected."""
 from __future__ import annotations
 
 from typing import Annotated, Literal
@@ -12,8 +11,8 @@ ReasonCategory = Literal["WRONG_PROPERTY", "MISSED_CONSTRAINT", "SAFETY_CONCERN"
 
 
 class ApproveRequest(StrictModel):
-    edited_text: EditedText | None = None  # present = the guest edited the recommendation (decision EDITED)
-    note: Note | None = None  # the guest's reason for the edit
+    edited_text: EditedText | None = None
+    note: Note | None = None
 
 
 class RejectRequest(StrictModel):

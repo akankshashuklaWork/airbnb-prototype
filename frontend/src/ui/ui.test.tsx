@@ -5,6 +5,7 @@ import { DesignShowcase } from "../pages/DesignShowcase";
 import {
   AGENT_SPECS,
   Button,
+  CategoryTab,
   ErrorState,
   FilterChip,
   IconButton,
@@ -138,6 +139,32 @@ describe("PropertyCard", () => {
     expect(onToggle).toHaveBeenCalledWith("property-1", true);
   });
 
+  it("cycles through extra photos with labelled buttons and announces the position", async () => {
+    const images = [1, 2, 3].map((n) => ({ url: `https://images.example.test/${n}.jpg`, alt_text: `Photo ${n}` }));
+    render(<PropertyCard {...props} images={images} saved={false} onToggleSave={() => undefined} />);
+    const photo = () => screen.getByRole("img", { name: /^Photo \d$/ });
+    expect(photo()).toHaveAttribute("src", "https://images.example.test/1.jpg");
+    await userEvent.click(screen.getByRole("button", { name: "Next photo of Sunny 1BR" }));
+    expect(photo()).toHaveAttribute("src", "https://images.example.test/2.jpg");
+    expect(screen.getByRole("status")).toHaveTextContent("Photo 2 of 3");
+    await userEvent.click(screen.getByRole("button", { name: "Previous photo of Sunny 1BR" }));
+    await userEvent.click(screen.getByRole("button", { name: "Previous photo of Sunny 1BR" }));
+    expect(photo()).toHaveAttribute("src", "https://images.example.test/3.jpg");   // wraps from the first to the last
+    expect(screen.getByRole("status")).toHaveTextContent("Photo 3 of 3");
+  });
+
+  it("shows no photo buttons for a listing with one photo or none", () => {
+    const { rerender } = render(<PropertyCard {...props} images={[{ url: "https://images.example.test/1.jpg" }]} saved={false} onToggleSave={() => undefined} />);
+    expect(screen.queryByRole("button", { name: /photo of/i })).not.toBeInTheDocument();
+    rerender(<PropertyCard {...props} saved={false} onToggleSave={() => undefined} />);
+    expect(screen.queryByRole("button", { name: /photo of/i })).not.toBeInTheDocument();
+  });
+
+  it("keeps the unsaved heart readable over a bright photo (a 55% black circle, 35% measured 2.9:1 on real photos)", () => {
+    render(<PropertyCard {...props} saved={false} onToggleSave={() => undefined} />);
+    expect(screen.getByRole("button", { name: "Save Sunny 1BR" }).className).toContain("bg-black/55");
+  });
+
   it("offers removal when already saved", () => {
     render(<PropertyCard {...props} saved onToggleSave={() => undefined} />);
     expect(screen.getByRole("button", { name: "Remove Sunny 1BR from saved" })).toHaveAttribute("aria-pressed", "true");
@@ -188,5 +215,26 @@ describe("Design showcase page", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const results = await axe(container);
     expect(results.violations).toEqual([]); // on failure the diff lists each violated rule
+  });
+});
+
+describe("CategoryTab", () => {
+  it("is a toggle button named by its label, with a decorative icon, that reports the opposite state on click", async () => {
+    const onChange = vi.fn();
+    const { container, rerender } = render(<CategoryTab category="loft" pressed={false} onPressedChange={onChange}>Loft</CategoryTab>);
+    const tab = screen.getByRole("button", { name: "Loft" });
+    expect(tab).toHaveAttribute("aria-pressed", "false");
+    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    await userEvent.click(tab);
+    expect(onChange).toHaveBeenCalledWith(true);
+    rerender(<CategoryTab category="loft" pressed onPressedChange={onChange}>Loft</CategoryTab>);
+    expect(screen.getByRole("button", { name: "Loft" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Loft" }));
+    expect(onChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it("falls back to a house icon for a property type it does not know", () => {
+    const { container } = render(<CategoryTab category="yurt" pressed={false} onPressedChange={() => undefined}>Yurt</CategoryTab>);
+    expect(container.querySelector("svg")).toBeInTheDocument();
   });
 });

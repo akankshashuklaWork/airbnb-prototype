@@ -1,4 +1,3 @@
-"""Shared route dependencies: the service object and the caller's identity from the Bearer token."""
 from __future__ import annotations
 
 from api_contract import ApiError

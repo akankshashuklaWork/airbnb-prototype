@@ -7,7 +7,6 @@ import { Button } from "../ui";
 const MIN = 10;
 const MAX = 1000;
 
-/** Ask in your own words; the answer is a debate you can watch (the task page). */
 export function AssistantPage() {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);

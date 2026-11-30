@@ -1,8 +1,3 @@
-"""US-24 part 1 against REAL Kafka and REAL MongoDB (REQ-ANL-03). Skipped when either is not reachable.
-
-    docker compose up -d --wait kafka   and   MONGO_PORT=27018 docker compose up -d --wait mongo
-    make topics        (once)
-"""
 from __future__ import annotations
 
 import json
@@ -65,7 +60,7 @@ def test_every_message_lands_once_and_the_count_equals_what_the_broker_gained(st
     ensure_indexes(store.event_log)
     writer = EventLogWriter(store.event_log)
     runner = ConsumerRunner(BOOTSTRAP, f"it-logger-{run}", TOPICS, writer, auto_offset_reset="latest")
-    runner.wait_for_assignment()  # join first, so only this test's messages are read
+    runner.wait_for_assignment()
     before = end_offsets()
     producer = ValidatingProducer(BOOTSTRAP, "analytics-logger-test")
     sent = {"property.viewed": 4, "property.updated": 3, "booking.requested": 2}
