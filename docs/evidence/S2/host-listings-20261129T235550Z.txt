@@ -1,0 +1,27 @@
+# Host listing management (create, edit, delete, filter owned listings), 20261129T235550Z
+## frontend: npx vitest run (all tests)
+ Test Files  33 passed (33)
+      Tests  370 passed (370)
+## frontend: the new listing tests alone (src/host/listings.test.tsx)
+      Tests  11 passed (11)
+## frontend: npm run build (type check and production build)
+built in 389ms
+## real browser against the real stack (scripts/run_services.sh up, vite dev server, Chrome), three runs: BASE_URL=http://localhost:5173 node e2e/listings.e2e.mjs
+  PASS new listing form: no accessibility violations or overflow
+  PASS created listing is stored with the entered values
+  PASS listing details form: no accessibility violations or overflow
+  PASS edit saved only the changed fields with a new version
+  PASS deleted listing is gone from the host's list and from the public API
+  {"result":"passed","checks":5,"property_id":"property-bb1218c8-9170-4681-a165-c7a8d60aadbb"}
+  PASS new listing form: no accessibility violations or overflow
+  PASS created listing is stored with the entered values
+  PASS listing details form: no accessibility violations or overflow
+  PASS edit saved only the changed fields with a new version
+  PASS deleted listing is gone from the host's list and from the public API
+  {"result":"passed","checks":5,"property_id":"property-43413b33-8e61-4305-878b-50bd58af2519"}
+  PASS new listing form: no accessibility violations or overflow
+  PASS created listing is stored with the entered values
+  PASS listing details form: no accessibility violations or overflow
+  PASS edit saved only the changed fields with a new version
+  PASS deleted listing is gone from the host's list and from the public API
+  {"result":"passed","checks":5,"property_id":"property-7c81afaa-d78d-4de5-942a-46435060a52c"}
