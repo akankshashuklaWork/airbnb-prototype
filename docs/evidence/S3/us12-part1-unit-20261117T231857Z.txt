@@ -1,4 +1,4 @@
-# US-12 part 1 (search API: filters, sort, paging, host_id rule) — contract tests, in-memory repository
+# US-12 part 1 (search API: filters, sort, paging, host_id rule) - contract tests, in-memory repository
 # Run: 2026-11-17T23:18:57Z  base commit: c2faac6 (feature/s2-listings-mysql)  python: Python 3.12.15
 # Command: python -m pytest services/property-service/tests/test_search.py services/property-service/tests/test_listings.py -v
 
