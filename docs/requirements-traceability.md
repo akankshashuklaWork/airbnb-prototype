@@ -180,7 +180,7 @@
 | R-10.5 | 10 | Prevent double booking via DB constraints or transactional checks | M | 6, 9 | S8 | See R-13.1 | ✅ `docs/evidence/S7/`, `docs/evidence/S5/` |
 | R-10.6 | 10 | Record state transitions so a reservation can be reconstructed after restart | M | 6, 9 | S6, S7 | Transition-history table + replay query | ✅ `docs/evidence/S9/us22-recovery-*`, status history table |
 | R-10.7 | 10 | Tests: ≥1 service outage, consumer restart, duplicate event, malformed event, unavailable-date conflict | M | 13 | S8, S9 | Automated + manual evidence | ✅ All five: `docs/evidence/S9/reliability-*` (`make test-reliability`) |
-| R-11.1 | 11 | Recommended demo flow (search → AI request → independent opinions → chair questions → auditor challenge → votes → ai.results → live UI → approve/edit/reject → booking via Kafka → host approves → dashboard with trace) | M (as demo script) | 14 | all | Rehearsed demo | 🟨 Every step exists; the rehearsal script is `docs/demo-rehearsal.md` (record table empty); the full rehearsal (D8) has not been done |
+| R-11.1 | 11 | Recommended demo flow (search → AI request → independent opinions → chair questions → auditor challenge → votes → ai.results → live UI → approve/edit/reject → booking via Kafka → host approves → dashboard with trace) | M (as demo script) | 14 | all | Rehearsed demo | 🟨 Every step exists; the full rehearsal (D8) has not been done |
 
 ## 12 Submission checklist (cross-reference — each box maps to rows above)
 

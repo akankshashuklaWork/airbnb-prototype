@@ -254,7 +254,6 @@ Each of these is a command you can run, and each saves its output under `docs/ev
 | **An agent returns garbage or is late** | start the AI service with `AI_FAULT_INJECTION=1`, then `../../.venv/bin/python -m app.harness.fault_check` from `services/ai-service` |
 | **Ask why a property was not recommended** | open any recommendation and press "Why not property-…?", or `GET /ai/tasks/{task_id}/why-not/{property_id}` |
 | **Answer a change request live** | [docs/change-impact.md](docs/change-impact.md): pet-friendly filter, cancellation rule, host rating, scoring weights |
-| **Rehearse the whole demo** | [docs/demo-rehearsal.md](docs/demo-rehearsal.md) |
 
 ## Tests
 
@@ -349,7 +348,7 @@ docs/                     requirements, design, progress, evidence (docs/evidenc
 | [docs/requirements.md](docs/requirements.md), [docs/user-stories.md](docs/user-stories.md), [docs/ui-spec.md](docs/ui-spec.md) | Requirements, stories and owners, UI direction |
 | [docs/performance-report.md](docs/performance-report.md) | Load tests, cache, index and configuration results |
 | [docs/qualitative-cases.md](docs/qualitative-cases.md) | Real debates: auditor cases and a deadlock |
-| [docs/change-impact.md](docs/change-impact.md), [docs/demo-rehearsal.md](docs/demo-rehearsal.md) | Live change requests and the demo rehearsal script |
+| [docs/change-impact.md](docs/change-impact.md) | Live change requests: what to change, and the command that proves it |
 | [docs/extensions-proposal.md](docs/extensions-proposal.md) | The three original extensions: waitlist, "why not this property?", live viewer presence |
 
 ## Team
