@@ -105,7 +105,7 @@ def parsed_event(pool):
     )
 
 
-def run_direct(pool, features):
+def run_direct(pool, features, reflection=True):
     reader = FakeRiskDataReader(pool, features)
     property_ids = {item["property_id"] for item in pool["properties"]}
     context = Context(
@@ -113,7 +113,7 @@ def run_direct(pool, features):
         property_ids,
         ActionGuard("risk"),
     )
-    return RiskAgent(reader).handle(parsed_event(pool), context)
+    return RiskAgent(reader, reflection=reflection).handle(parsed_event(pool), context)
 
 
 @pytest.mark.parametrize(
@@ -290,6 +290,6 @@ def test_the_reflection_check_is_computed_and_notices_flags_that_do_not_match_th
     failed = flags_match_signals_check(bad)
     assert failed["passed"] is False and failed["name"] == "risk_flags_match_signal_status"
     pool = pool_with([property_item("property-1"), property_item("property-2", amenities=["kitchen"])])
-    [output] = run_direct(pool, [feature_item("property-1"), feature_item("property-2")])
-    assert output.payload["reflection"]["checks"] == [flags_match_signals_check(output.payload["ranking"])]
-    assert output.payload["reflection"]["action"] == "KEEP"
+    [output] = run_direct(pool, [feature_item("property-1"), feature_item("property-2")], reflection=False)
+    check = flags_match_signals_check(output.payload["ranking"])
+    assert output.payload["reflection"] == {"cycles": 0, "checks": [check], "action": "KEEP"}

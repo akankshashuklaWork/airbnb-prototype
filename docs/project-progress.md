@@ -1,6 +1,24 @@
 # Project Progress Tracker
 
-_Last updated: 2026-11-28 (US-04 messaging and US-15 part 1 merged) · Nothing below is marked complete without linked evidence._
+_Last updated: 2026-11-29 (final tasks from the 11/30 Team Work Guide) · Nothing below is marked complete without linked evidence._
+
+## Final tasks from the 11/30 Team Work Guide (owner D: Shrusti Shetty), 2026-11-29
+
+Status of the D tasks, updated after the pull requests below were merged (2026-11-30).
+
+| Task | What | Status | Evidence |
+|---|---|---|---|
+| D1 hand labels | Reviewer B labels: 10 ranked properties for each of the 50 benchmark requests, labeled by hand, committed on their own before any system run | Done (merged #159) | `evaluation/labels/reviewer_b.json` |
+| D1 second labeler and adjudication | Reviewer A (C1) labels from a second person, then adjudication and the agreement ceiling | Not started: needs a second labeler (not B, who built the matcher) | none yet |
+| D2 analytics endpoints | Verified that top, funnel and geo are merged (#128) with evidence | Done | `docs/evidence/S12/analytics-top-funnel-geo-*.txt` |
+| D3 US-21 double-booking proof | No separate PR: the proof is in the booking work #68, #69, #70, #72 (10 simultaneous approvals give exactly 1 CONFIRMED; 50 requests give 1 CONFIRMED and 49 REJECTED) | Done | `docs/evidence/S7/`, `docs/evidence/S5/` |
+| D4 contributions page | Owner and key pull requests per slice, from git history; each owner confirms their row | Done (merged #150) | `docs/contributions.md` |
+| D5 extensions | Removed the draft wording; real owner, pull requests and evidence for E1, E2, E3 (E2 UI panel noted as not built) | Done (merged #152) | `docs/extensions-proposal.md` |
+| D6 README | Current status, quick start with Ollama and the frontend, every service and port, where the core-challenge evidence is | Done (merged #151) | `README.md` |
+| D6 tracker | This section, plus the extension and core-challenge rows below brought up to date | Done (this change) | this file |
+| D7 repo cleanup | Removed `jmeter.log`, added `*.log` to `.gitignore`, replaced personal machine paths in the S10 browser results | Done (merged #148) | `.gitignore`, `docs/evidence/S10/browser-results.json` |
+| D8 demo rehearsal | Full flow, one failure case, one concurrent case, instructor change request | To do with the whole team on 2026-11-30 | none yet |
+| D9 human approval study | 35 recommendations decided in the app: 25 approved as is, 0 edited, 10 rejected. In the 19 checked against price and amenities first: 9 approved, 10 rejected. Finding: recommendations often ignore budget and requested amenities | Done (merged #146); one reviewer, one city, see its limitations | `docs/evidence/S15/d9-approval-study/` |
 
 ## Assigned-story integration check — 2026-11-29
 
@@ -13,6 +31,14 @@ This check supersedes older “not started” and dependency notes below for the
 - **US-08 after the chair merged (#111):** an isolated HTTP/Kafka/MongoDB/MySQL run generated a selected-property matcher score of 0.75 and chair confidence of 0.45; guest analytics correctly returned `avg_match_score: 0.75`. A separate run without risk inputs produced `NO_MATCH` and a null score. The positive run used explicitly controlled risk-input fixtures; production code generated the matcher scores, votes, final result and analytics value. This closes the selected-score integration check, while real-source risk feature aggregation remains upstream work. Reviewer check, 2026-11-29, on the merged tree with all agents as processes: one request gave a final `CONSENSUS` at confidence 0.55, and guest analytics returned `avg_match_score: 0.35`, equal to the matcher's score for the recommended property in that debate's stored opinion (the risk data was the synthetic seed). The author's 0.75 and 0.45 figures were not repeated.
 
 Individual recommendation-task history and anonymous viewer counting require additional contracts and are not part of the current story acceptance criteria.
+
+## US-52 accessibility and responsive checks — 2026-11-29
+
+The available UI checks are implemented on `feature/us52-accessibility-audit`, based on main `cd4b9ef` including saved stays, profile editing, listing forms, cancellation and operations pages. Requirements: UI-09, UI-10 and UI-12. Fixes preserve keyboard focus through validation and form transitions, keep focused controls clear of fixed navigation, correct heading order, and restore local waitlist API routing. Repeatable audit commands are in [the frontend README](../frontend/README.md#accessibility-audit-us-52).
+
+Verified: 424 frontend tests, TypeScript, production build and Ruff; the 72-case real-API page matrix and 24 form/operations journeys at 375/768/1280 px, with zero detected axe violations or page overflow. Saved stays were checked after #130 merged: 15 keyboard/persistence checks and 15 whole-page scans, including a controlled service-error response and real retry. Native keyboard checks cover skip links and period selectors. Raw logs and screenshots are retained outside Git at the owner's request.
+
+Follow-up: after #143 (agent versions), #144 (semantic cache) and #145 (reflection) merge, repeat the affected AI flows with the debate/recorder/event-logger workers running. Real waiting/empty states and controlled completed decisions are covered; a completed real AI pipeline and populated real trace history are still unverified. This is an automated and keyboard audit, not a screen-reader certification. Review and merge of this branch remain pending.
 
 ## Stage status
 
@@ -181,9 +207,9 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 
 | Extension | Owner | Status | Test | Evidence |
 |---|---|---|---|---|
-| E1 Waitlist with Auto-Offer | P1 | ⬜ | — | — |
+| E1 Waitlist with Auto-Offer | Akanksha Shukla | Done (US-10, #101, #107) | booking-service waitlist tests, real MySQL | `docs/evidence/E1/us10/` |
 | E2 "Why Not This Property?" | P4 | Done (US-32, backend and check script; no UI panel): `GET /ai/tasks/{task_id}/why-not/{property_id}` explains a property that was not recommended from the stored debate (factor deltas against the recommendation, filtered or unavailable reasons, listings the search left out) and finds the single change that would make it rank first by re-running the agents' scoring | `tests/test_why_not*.py`, `tests/test_property_lookup.py`; `python -m app.harness.why_not_check --limit 10` on stored debates: 10 of 10 runner-ups with deltas equal to the stored scores and recomputed scores equal to the stored ones, 8 of 8 flipping changes confirmed by an independent re-run (60 of 60 and 41 of 41 over every decided task) | `docs/evidence/E2/us32/` |
-| E3 Live Viewer Presence | P2 | ⬜ | — | — |
+| E3 Live Viewer Presence | Pragya Apurva | Done (US-17, #105, #114), in the realtime-gateway with Redis keys | presence tests and browser checks | `docs/evidence/S4/us17-*` |
 
 ## Mandatory core challenges (R-13.14b)
 
@@ -192,7 +218,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 | #1 Double-booking | P3 | ✅ ADR-003 | 🟨 pytest commands are in each evidence file | ✅ `docs/evidence/S7/` | 🟨 not re-run by a second person |
 | #2 Consumer recovery | P3 | ✅ ADR-004 | ✅ `make test-reliability` | ✅ `docs/evidence/S9/` | 🟨 not re-run by a second person |
 | #3 Three concurrent debates | P4 | Yes: ADR-005, every AI topic keyed by `trace_id` (`docs/kafka-event-contracts.md` 2.2) | Yes: `python -m app.harness.debate_check run --debates 3 --contamination` and `audit --recent 50` | Yes: `docs/evidence/S14/us31/` | Not yet re-run by a second person |
-| #4 Redis invalidation | P2 | ⬜ | ⬜ | ⬜ | ⬜ |
+| #4 Redis invalidation | P2 (Shrusti Shetty) | Yes: ADR-006, cache-aside with a namespace version per city, bumped after each committed change, plus the Kafka cache-invalidator worker as the safety net | Yes: `scripts/demo_cache.sh` (and `--redis-down`), `tests/performance/invalidator_latency.py` | Yes: `docs/evidence/S2/us15-part1-*`, `docs/evidence/S2/us15-part2-cache-invalidator-*`, `docs/evidence/perf/us16-noindex-invalidator-*` (real Kafka invalidation p50 191 ms, p95 196 ms) | Tests re-run on main: `docs/evidence/S2/us15-part1-rerun-on-main-*`, reviewer re-run `docs/evidence/S4/us16-noindex-rerun.txt` |
 | #5 Agent timeout | P5 | Yes: agent output deadlines in `AgentRunner` (15 s analysis agents, 10 s auditor), chair round deadlines (15 s and 10 s) with a quorum of 2, task timeout 60 s (`tests/failure-recovery/README.md`) | Yes: `AI_FAULT_INJECTION=1` then `python -m app.harness.fault_check` | Yes: `docs/evidence/S16/us39/` | Not yet re-run by a second person |
 
 ## Team-selected feature status (document completed ones with evidence)
@@ -204,8 +230,8 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 | 13.5 disagreement | Yes | ⬜ | — |
 | 13.6 explainable comparison | Yes | ⬜ | — |
 | 13.7 fairness tests | Yes | ⬜ | — |
-| 13.8 search-strategy experiment | Yes | 🟨 index comparison done (US-38); the cache comparison needs Redis | `docs/evidence/perf/index/` |
-| Extensions E1 / E2 / E3 | Yes (build, minimum depth) | ⬜ | — |
+| 13.8 search-strategy experiment | Yes | Done: index comparison (US-38) and cache, index and no-index comparison with JMeter and Locust (US-16) | `docs/evidence/perf/index/`, `docs/evidence/S4/` |
+| Extensions E1 / E2 / E3 | Yes (build, minimum depth) | Done (E2 has no UI panel) | see the extension table above |
 
 ## Open items
 
@@ -217,7 +243,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 
 **Pull requests:** none open. Merged 2026-11-27 after fresh green CI and a code review by P3: US-51 chart kit (#59, #60; #60 was retargeted to `main` first), US-06 saved properties (#62, #73), US-45 guest booking flow (#71, plus #83 for decline and cancel reasons) and US-47 host console (#74; both booking UI PRs got fixes pushed to their branches at the owner's request, and each has a page brief and evidence in the repo), US-25 request parser (#82), US-37 evaluation tooling (#81) and US-49 screen-reader announcements (#80; reviewed and fixed the same way), US-15 part 1 search cache (#86) and US-04 messaging (#87; both got fixes pushed to their branches at the owner's request, with evidence and a page brief added for messaging), and the documentation and tooling PRs #77, #78, #79, #84 and #85.
 
-**Not started, or only begun:** S11 reviews is implemented in this PR (US-05, #103); S4 is only the search cache (part 2, the invalidator worker, and the latency measurements are not done); the AI fairness and chair agents (S14) and the debate itself, and extensions E2 to E3. Live reservation status and availability (US-23) is done for the booking page, the status page and the host console; presence remains not started. US-10 waitlist offers (E1) are merged (#101); the repository SQL is tested against a real MySQL, the Kafka path from a cancellation to an offer is covered only by CI.
+**Not done yet:** the second labeler's set (D1 reviewer A) and the adjudication, so no benchmark precision, recall or human ceiling exists; the four real-system benchmark runs and the reflection on and off comparison over the 50 requests (one constructed case is saved in `docs/evidence/S16/b2/`); a measured before and after for a new agent version (the version switch itself is verified in `docs/evidence/S16/b1/`); the E2 comparison panel in the web app (the API exists); a screen-reader check of any page; the D8 demo rehearsal. The approval study (D9) has one reviewer and one city. The Kafka path from a cancellation to a waitlist offer (E1) is covered only by CI.
 
 **Needs a documentation fix:** none known.
 

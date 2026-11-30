@@ -1,4 +1,4 @@
-# US-51 part 2 — LineChart/LineChartCard, FunnelChart/FunnelCard, SegmentedBar/SegmentedBarCard (REQ-UI-06)
+# US-51 part 2 - LineChart/LineChartCard, FunnelChart/FunnelCard, SegmentedBar/SegmentedBarCard (REQ-UI-06)
 # Run: 2026-11-26T01:22:51Z  node v22.23.5  branch: feature/us51-charts-part2 (on top of US-51 part 1)
 # Command: npx vitest run src/ui/charts --reporter=verbose
 

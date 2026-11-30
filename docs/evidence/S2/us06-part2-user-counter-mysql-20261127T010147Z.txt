@@ -1,4 +1,4 @@
-# US-06 part 2 — user-counter worker keeps user_db.guests.saved_properties_count right from property.saved (REQ-USR-03)
+# US-06 part 2 - user-counter worker keeps user_db.guests.saved_properties_count right from property.saved (REQ-USR-03)
 # Run: 2026-11-27T01:01:47Z  MySQL: 8.0.46-0ubuntu0.24.04.5  schema: user_db/V001__init.sql as committed; user user_svc (DML only)
 # Environment: Linux test machine, native mysqld on 127.0.0.1:3307 (not docker compose; same schema and grants). No Kafka broker here:
 #   test_user_counter_with_real_kafka is SKIPPED in this run; CI's integration job runs it with RUN_INTEGRATION=1.

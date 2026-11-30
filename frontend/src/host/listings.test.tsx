@@ -76,10 +76,25 @@ it("blocks an incomplete form and sends nothing", async () => {
   server(routes());
   mount();
   await userEvent.click(await screen.findByRole("button", { name: "Add a listing" }));
+  expect(screen.getByLabelText("Title *")).toHaveFocus();
   await userEvent.click(screen.getByRole("button", { name: "Create listing" }));
   expect(screen.getAllByText("This field is required.").length).toBe(5);
   expect(screen.getByText("Enter a number.")).toBeInTheDocument();
   expect(calls("/properties/create")).toHaveLength(0);
+  expect(screen.getByLabelText("Title *")).toHaveFocus();
+  expect(screen.getByRole("heading", { level: 1, name: "New listing" })).toBeInTheDocument();
+});
+
+it("focuses the first invalid field in the displayed form order", async () => {
+  server(routes());
+  mount();
+  await openDetails();
+  await type("Latitude", "91");
+  await type("Longitude", "0");
+  await type("Nightly price (USD) *", "0");
+  await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  expect(screen.getByLabelText("Latitude")).toHaveFocus();
+  expect(calls("/properties/update")).toHaveLength(0);
 });
 
 it("validates numbers by their written form so prices like 19.99 pass", () => {
@@ -151,7 +166,9 @@ it("deletes only after confirmation and returns to a refreshed list", async () =
   await openDetails();
   await userEvent.click(screen.getByRole("button", { name: "Delete listing" }));
   expect(calls("/properties/delete")).toHaveLength(0);
+  expect(screen.getByRole("button", { name: "Keep listing" })).toHaveFocus();
   await userEvent.click(screen.getByRole("button", { name: "Keep listing" }));
+  expect(screen.getByRole("button", { name: "Delete listing" })).toHaveFocus();
   await userEvent.click(screen.getByRole("button", { name: "Delete listing" }));
   await userEvent.click(screen.getByRole("button", { name: "Yes, delete this listing" }));
   await waitFor(() => expect(calls("/properties/delete")).toEqual([{ path: "/properties/delete", body: { property_id: "prop-1" } }]));
@@ -184,4 +201,20 @@ it("has no accessibility violations on the editor", async () => {
   const { container } = mount();
   await userEvent.click(await screen.findByRole("button", { name: "Add a listing" }));
   expect((await axe(container)).violations).toEqual([]);
+});
+
+
+it("focuses the missing photo link or description without saving", async () => {
+  server(routes());
+  mount();
+  await openDetails();
+  await userEvent.click(screen.getByRole("button", { name: "Add a photo" }));
+  await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  expect(screen.getByLabelText("Photo 1 link")).toHaveFocus();
+  expect(screen.getByLabelText("Photo 1 link")).toHaveAttribute("aria-invalid", "true");
+  await type("Photo 1 link", "https://example.test/photo.jpg");
+  await userEvent.click(screen.getByRole("button", { name: "Save changes" }));
+  expect(screen.getByLabelText("Photo 1 description")).toHaveFocus();
+  expect(screen.getByLabelText("Photo 1 description")).toHaveAttribute("aria-invalid", "true");
+  expect(calls("/properties/update")).toHaveLength(0);
 });

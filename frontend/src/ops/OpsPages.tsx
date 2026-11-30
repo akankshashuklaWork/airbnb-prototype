@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { ApiError, get } from "../lib/api";
 import { Button, EmptyState, ErrorState, TextField } from "../ui";
@@ -97,7 +97,7 @@ export function PlatformDashboard() {
   return <OpsLayout title="Platform" intro="Kafka traffic, consumer lag, retries, dead letters and rejected envelopes, from the event and step logs. Refreshes every 5 seconds.">
     <Period options={[15, 60, 240, 1440]} value={minutes} onChange={setMinutes} unit="minutes" />
     {error && data && <p role="status" className="text-small text-ink-2">The latest refresh failed, so these are the last numbers loaded. It will try again shortly.</p>}
-    {error && !data ? <ErrorState message={error.message} traceId={error.traceId} onRetry={reload} />
+    {error && !data ? <ErrorState headingLevel={2} message={error.message} traceId={error.traceId} onRetry={reload} />
       : !data ? <p role="status">Loading platform numbers...</p>
       : <>
         <Tiles items={[
@@ -136,6 +136,7 @@ export function TraceExplorer() {
   const { traceId = "" } = useParams();
   const navigate = useNavigate();
   const [draft, setDraft] = useState(traceId);
+  const traceInput = useRef<HTMLInputElement>(null);
   const [invalid, setInvalid] = useState("");
   useEffect(() => setDraft(traceId), [traceId]);
   const valid = TRACE_PATTERN.test(traceId);
@@ -145,20 +146,20 @@ export function TraceExplorer() {
   function submit(event: FormEvent) {
     event.preventDefault();
     const value = draft.trim();
-    if (!TRACE_PATTERN.test(value)) { setInvalid("Enter a trace ID, for example trace-1234."); return; }
+    if (!TRACE_PATTERN.test(value)) { setInvalid("Enter a trace ID, for example trace-1234."); traceInput.current?.focus(); return; }
     setInvalid("");
     navigate(`/ops/trace/${encodeURIComponent(value)}`);
   }
   return <OpsLayout title="Trace explorer" intro="Every Kafka event and service step recorded for one trace ID, in time order. Use it to follow one booking or one recommendation from start to end.">
     <form role="search" aria-label="Find a trace" className="flex flex-wrap items-end gap-3" onSubmit={submit}>
-      <TextField label="Trace ID" value={draft} maxLength={64} error={invalid || undefined} onChange={event => { setDraft(event.target.value); setInvalid(""); }} />
+      <TextField ref={traceInput} label="Trace ID" value={draft} maxLength={64} error={invalid || undefined} onChange={event => { setDraft(event.target.value); setInvalid(""); }} />
       <Button type="submit">Show trace</Button>
     </form>
-    {!traceId ? <EmptyState title="Enter a trace ID" description="Trace IDs appear on recommendations, bookings and error messages." />
-      : !valid ? <EmptyState title="That is not a trace ID" description="Use letters, numbers, dashes or underscores." />
-      : error ? <ErrorState message={error.message} traceId={error.traceId} onRetry={reload} />
+    {!traceId ? <EmptyState headingLevel={2} title="Enter a trace ID" description="Trace IDs appear on recommendations, bookings and error messages." />
+      : !valid ? <EmptyState headingLevel={2} title="That is not a trace ID" description="Use letters, numbers, dashes or underscores." />
+      : error ? <ErrorState headingLevel={2} message={error.message} traceId={error.traceId} onRetry={reload} />
       : !data ? <p role="status">Loading trace...</p>
-      : data.count === 0 ? <EmptyState title="Nothing recorded for this trace" description="Check the ID, or wait a moment if the work just started." />
+      : data.count === 0 ? <EmptyState headingLevel={2} title="Nothing recorded for this trace" description="Check the ID, or wait a moment if the work just started." />
       : <section aria-labelledby="timeline-heading" className="space-y-3">
         <h2 id="timeline-heading" className="text-h2 font-semibold">{data.count} recorded {data.count === 1 ? "step" : "steps"}</h2>
         <div className="overflow-x-auto"><table className="w-full text-left text-small">

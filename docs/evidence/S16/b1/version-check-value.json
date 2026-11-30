@@ -1,0 +1,192 @@
+{
+  "run_id": "20261130T032302Z",
+  "agent": "value",
+  "request_text": "Looking for a place in Corvale Xjmcbi for 2 guests from 2027-04-28 to 2027-05-01 with wifi and kitchen",
+  "candidate_version": "value-v2-check-20261130t032302z",
+  "fixed_weights": {
+    "rating_price_ratio": 0.5,
+    "amenity_extras": 0.3,
+    "review_confidence": 0.2
+  },
+  "candidate_weights": {
+    "rating_price_ratio": 0.1,
+    "amenity_extras": 0.8,
+    "review_confidence": 0.1
+  },
+  "registry_at_start": [
+    {
+      "version_id": "value-v1",
+      "status": "ACTIVE",
+      "weights": {
+        "rating_price_ratio": 0.5,
+        "amenity_extras": 0.3,
+        "review_confidence": 0.2
+      }
+    }
+  ],
+  "listings": {
+    "cheap": {
+      "property_id": "property-50536c95-399c-4549-8f00-8b88ac734251",
+      "nightly_price": 80,
+      "amenities": [],
+      "rating": 4.8,
+      "review_count": 40,
+      "rating_source": "set directly in MySQL by this check"
+    },
+    "roomy": {
+      "property_id": "property-d6f9b1dc-14d4-4054-929b-dbc162c0d35e",
+      "nightly_price": 160,
+      "amenities": [
+        "wifi",
+        "kitchen",
+        "pool",
+        "gym"
+      ],
+      "rating": 4.2,
+      "review_count": 3,
+      "rating_source": "set directly in MySQL by this check"
+    }
+  },
+  "before": {
+    "task_id": "task-568d18e9-d89c-48ca-ac27-18b929137425",
+    "trace_id": "trace-e80905a6-7ea0-422f-895f-9a96d163d57c",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "value-v1",
+    "top1": "cheap",
+    "ranking": [
+      {
+        "listing": "cheap",
+        "score": 0.657778,
+        "factors": {
+          "rating_price_ratio": 0.48,
+          "amenity_extras": 0.0,
+          "review_confidence": 0.177778
+        }
+      },
+      {
+        "listing": "roomy",
+        "score": 0.585,
+        "factors": {
+          "rating_price_ratio": 0.21,
+          "amenity_extras": 0.3,
+          "review_confidence": 0.075
+        }
+      }
+    ],
+    "final_recommendation": "roomy"
+  },
+  "promote_answer": {
+    "version_id": "value-v2-check-20261130t032302z",
+    "status": "ACTIVE",
+    "previous_version_id": "value-v1"
+  },
+  "registry_after_promote": [
+    {
+      "version_id": "value-v1",
+      "status": "SUPERSEDED",
+      "weights": {
+        "rating_price_ratio": 0.5,
+        "amenity_extras": 0.3,
+        "review_confidence": 0.2
+      }
+    },
+    {
+      "version_id": "value-v2-check-20261130t032302z",
+      "status": "ACTIVE",
+      "weights": {
+        "rating_price_ratio": 0.1,
+        "amenity_extras": 0.8,
+        "review_confidence": 0.1
+      }
+    }
+  ],
+  "after_promote": {
+    "task_id": "task-ac27b4a1-ef11-4a2d-ab50-459624768943",
+    "trace_id": "trace-05158599-bcd1-47f0-81d0-5a42885a9fcf",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "value-v2-check-20261130t032302z",
+    "top1": "roomy",
+    "ranking": [
+      {
+        "listing": "roomy",
+        "score": 0.8795,
+        "factors": {
+          "rating_price_ratio": 0.042,
+          "amenity_extras": 0.8,
+          "review_confidence": 0.0375
+        }
+      },
+      {
+        "listing": "cheap",
+        "score": 0.184889,
+        "factors": {
+          "rating_price_ratio": 0.096,
+          "amenity_extras": 0.0,
+          "review_confidence": 0.088889
+        }
+      }
+    ],
+    "final_recommendation": "roomy"
+  },
+  "rollback_answer": {
+    "version_id": "value-v1",
+    "status": "ACTIVE"
+  },
+  "registry_after_rollback": [
+    {
+      "version_id": "value-v1",
+      "status": "ACTIVE",
+      "weights": {
+        "rating_price_ratio": 0.5,
+        "amenity_extras": 0.3,
+        "review_confidence": 0.2
+      }
+    },
+    {
+      "version_id": "value-v2-check-20261130t032302z",
+      "status": "ROLLED_BACK",
+      "weights": {
+        "rating_price_ratio": 0.1,
+        "amenity_extras": 0.8,
+        "review_confidence": 0.1
+      }
+    }
+  ],
+  "after_rollback": {
+    "task_id": "task-15deacd1-57f5-4200-9a81-0022a60aff20",
+    "trace_id": "trace-6f3e27ca-94af-4e22-a4c7-4eae73bf93e4",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "value-v1",
+    "top1": "cheap",
+    "ranking": [
+      {
+        "listing": "cheap",
+        "score": 0.657778,
+        "factors": {
+          "rating_price_ratio": 0.48,
+          "amenity_extras": 0.0,
+          "review_confidence": 0.177778
+        }
+      },
+      {
+        "listing": "roomy",
+        "score": 0.585,
+        "factors": {
+          "rating_price_ratio": 0.21,
+          "amenity_extras": 0.3,
+          "review_confidence": 0.075
+        }
+      }
+    ],
+    "final_recommendation": "roomy"
+  },
+  "checks": {
+    "before_used_fixed_version": true,
+    "promote_switched_the_recorded_version": true,
+    "promote_changed_the_top_choice": true,
+    "rollback_restored_the_recorded_version": true,
+    "rollback_restored_the_same_ranking": true,
+    "every_debate_finished": true
+  },
+  "passed": true
+}

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ApiError, post } from "../lib/api";
 import { Button, ErrorState, TextField, useToast } from "../ui";
 import { mutate } from "./data";
@@ -160,6 +160,12 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
   const [serverError, setServerError] = useState<ApiError | null>(null);
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const deleteButton = useRef<HTMLButtonElement>(null);
+  const wasConfirmingDelete = useRef(false);
+  useEffect(() => {
+    if (wasConfirmingDelete.current && !confirmDelete) deleteButton.current?.focus();
+    wasConfirmingDelete.current = confirmDelete;
+  }, [confirmDelete]);
   const [deleting, setDeleting] = useState(false);
   const formId = useId();
 
@@ -184,7 +190,16 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
     if (saving) return;
     const found = validate(draft);
     setErrors(found);
-    if (Object.values(found).some(Boolean)) return;
+    if (Object.values(found).some(Boolean)) {
+      const photo = draft.images.findIndex(image => !image.url.trim() || !image.alt_text.trim());
+      const targets = Object.keys(found).map(key => {
+        const name = key === "images" && photo >= 0
+          ? `photo-${photo}-${!draft.images[photo].url.trim() ? "url" : "description"}` : key;
+        return `[name="${name}"]`;
+      });
+      event.currentTarget.querySelector<HTMLElement>(targets.join(","))?.focus();
+      return;
+    }
     setSaving(true);
     setServerError(null);
     try {
@@ -228,22 +243,23 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
 
   const stale = serverError?.code === "STALE_VERSION";
   const field = (key: keyof Draft, title: string, extra: Record<string, unknown> = {}) => (
-    <TextField label={title} value={String(draft[key])} error={errors[key]} onChange={event => set(key, event.target.value as never)} {...extra} />
+    <TextField name={key} label={title} value={String(draft[key])} error={errors[key]} onChange={event => set(key, event.target.value as never)} {...extra} />
   );
+  const Heading = propertyId ? "h2" : "h1";
   const selectClass = "min-h-11 rounded-md border border-line-input bg-surface px-3 text-body text-ink";
 
   return <form aria-labelledby={`${formId}-title`} noValidate onSubmit={submit} className="max-w-3xl space-y-6">
-    <h2 id={`${formId}-title`} className="text-h2 font-semibold">{loaded ? "Listing details" : "New listing"}</h2>
+    <Heading id={`${formId}-title`} className="text-h2 font-semibold">{loaded ? "Listing details" : "New listing"}</Heading>
     {serverError && <div role="alert" className="rounded-md border border-danger p-4 text-small">
       <p className="font-medium text-danger">{stale ? "This listing was changed somewhere else. Reload it to see the latest version, then make your change again." : serverError.message}</p>
       {stale && <Button className="mt-3" variant="secondary" onClick={() => setReloadCount(count => count + 1)}>Reload listing</Button>}
     </div>}
     <fieldset className="grid gap-4 sm:grid-cols-2">
       <legend className="mb-2 text-h3 font-semibold">About the place</legend>
-      {field("title", "Title", { required: true, maxLength: 160, className: "sm:col-span-2" })}
+      {field("title", "Title", { autoFocus: !propertyId, required: true, maxLength: 160, className: "sm:col-span-2" })}
       <div className="flex flex-col gap-1.5 sm:col-span-2">
         <label htmlFor={`${formId}-description`} className="text-small font-medium text-ink">Description<span aria-hidden="true"> *</span></label>
-        <textarea id={`${formId}-description`} rows={4} maxLength={5000} required value={draft.description}
+        <textarea name="description" id={`${formId}-description`} rows={4} maxLength={5000} required value={draft.description}
           aria-invalid={errors.description ? true : undefined} aria-describedby={errors.description ? `${formId}-description-error` : undefined}
           onChange={event => set("description", event.target.value)}
           className={`rounded-md border bg-surface px-3 py-2 text-body text-ink ${errors.description ? "border-danger" : "border-line-input"}`} />
@@ -298,9 +314,11 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
       <legend className="mb-2 text-h3 font-semibold">Photos</legend>
       {draft.images.length === 0 && <p className="text-small text-ink-2">No photos yet.</p>}
       {draft.images.map((image, index) => <div key={index} className="grid gap-3 rounded-md border border-line p-3 sm:grid-cols-[1fr_1fr_auto]">
-        <TextField label={`Photo ${index + 1} link`} value={image.url} maxLength={500}
+        <TextField name={`photo-${index}-url`} label={`Photo ${index + 1} link`} value={image.url} maxLength={500}
+          error={errors.images && !image.url.trim() ? "Enter a photo link." : undefined}
           onChange={event => set("images", draft.images.map((item, i) => i === index ? { ...item, url: event.target.value } : item))} />
-        <TextField label={`Photo ${index + 1} description`} value={image.alt_text} maxLength={200}
+        <TextField name={`photo-${index}-description`} label={`Photo ${index + 1} description`} value={image.alt_text} maxLength={200}
+          error={errors.images && !image.alt_text.trim() ? "Describe this photo." : undefined}
           onChange={event => set("images", draft.images.map((item, i) => i === index ? { ...item, alt_text: event.target.value } : item))} />
         <Button className="self-end" variant="ghost" onClick={() => set("images", draft.images.filter((_, i) => i !== index))}>Remove photo {index + 1}</Button>
       </div>)}
@@ -316,8 +334,8 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
       <p className="mt-1 text-small text-ink-2">Guests will no longer find or book it. Past reservations and reviews stay on record.</p>
       {confirmDelete ? <div className="mt-3 flex flex-wrap gap-3">
         <Button variant="danger" loading={deleting} onClick={() => void remove()}>Yes, delete this listing</Button>
-        <Button variant="secondary" disabled={deleting} onClick={() => setConfirmDelete(false)}>Keep listing</Button>
-      </div> : <Button className="mt-3" variant="danger" disabled={saving} onClick={() => setConfirmDelete(true)}>Delete listing</Button>}
+        <Button autoFocus variant="secondary" disabled={deleting} onClick={() => setConfirmDelete(false)}>Keep listing</Button>
+      </div> : <Button ref={deleteButton} className="mt-3" variant="danger" disabled={saving} onClick={() => setConfirmDelete(true)}>Delete listing</Button>}
     </section>}
   </form>;
 }

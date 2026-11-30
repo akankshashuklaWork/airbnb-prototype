@@ -33,5 +33,8 @@ tmp/
 # local process ids and logs from scripts/run_services.sh
 .run/
 
+# tool logs (for example jmeter.log)
+*.log
+
 # demo passwords written by frontend/e2e/messaging.e2e.mjs into its output folder: never commit
 **/accounts.json

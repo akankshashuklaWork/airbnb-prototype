@@ -1,0 +1,146 @@
+{
+  "task_id": "task-94679d42-4302-492e-a443-b55f3443237a",
+  "trace_id": "trace-3a5a0148-9655-4eb6-ace8-b5e0d18c38c2",
+  "state": "AWAITING_APPROVAL",
+  "state_history": [
+    {
+      "state": "WAITING",
+      "at": "2026-11-30T08:25:30.825Z"
+    },
+    {
+      "state": "PLANNING",
+      "at": "2026-11-30T08:25:30.851Z",
+      "reason": "request parsed"
+    },
+    {
+      "state": "IN_DEBATE",
+      "at": "2026-11-30T08:25:30.858Z",
+      "reason": "first opinion published"
+    },
+    {
+      "state": "AWAITING_APPROVAL",
+      "at": "2026-11-30T08:25:31.008Z",
+      "reason": "chair decided"
+    }
+  ],
+  "requirements": {
+    "city": "Ostrava Mksflj",
+    "check_in": "2027-06-18",
+    "check_out": "2027-06-21",
+    "nights": 3,
+    "guests": 2,
+    "max_price_per_night": 150.0,
+    "min_rating": null,
+    "required_amenities": [
+      "wifi"
+    ],
+    "property_types": [],
+    "soft_preferences": []
+  },
+  "plan": {
+    "plan_id": "plan-f223325d-cf0c-403f-be59-00c1322ad97d",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_id": 1,
+        "name": "Read dates and requirements",
+        "agent": "parser",
+        "input_ref": "request text",
+        "expected_output": "structured requirements",
+        "status": "DONE"
+      },
+      {
+        "step_id": 2,
+        "name": "Retrieve available properties (pool snapshot)",
+        "agent": "parser",
+        "input_ref": "requirements",
+        "expected_output": "pool_id, 1+ properties",
+        "status": "DONE"
+      },
+      {
+        "step_id": 3,
+        "name": "Independent rankings",
+        "agent": "matcher+risk+value",
+        "input_ref": "pool",
+        "expected_output": "3 opinions (at least 2 required)",
+        "status": "DONE"
+      },
+      {
+        "step_id": 4,
+        "name": "Identify disagreements",
+        "agent": "chair",
+        "input_ref": "opinions",
+        "expected_output": "disagreement score, challenge list",
+        "status": "DONE"
+      },
+      {
+        "step_id": 5,
+        "name": "Challenges and responses and votes",
+        "agent": "chair+agents+auditor",
+        "input_ref": "challenges",
+        "expected_output": "votes, responses",
+        "status": "DONE"
+      },
+      {
+        "step_id": 6,
+        "name": "Verify availability again",
+        "agent": "chair",
+        "input_ref": "top choice",
+        "expected_output": "availability_verified_at",
+        "status": "DONE"
+      },
+      {
+        "step_id": 7,
+        "name": "Prepare recommendation for human approval",
+        "agent": "chair+explainer",
+        "input_ref": "tally",
+        "expected_output": "final result and explanation",
+        "status": "DONE"
+      }
+    ],
+    "changes": []
+  },
+  "warnings": [
+    "AI parsing was unavailable; deterministic rules were used."
+  ],
+  "agents": {
+    "parser": {
+      "status": "COMPLETED",
+      "published_at": "2026-11-30T08:25:30.851Z"
+    },
+    "matcher": {
+      "status": "COMPLETED",
+      "published_at": "2026-11-30T08:25:30.858Z",
+      "top1": "property-3a657265-77a3-4be6-9ad1-eb9406725f06",
+      "confidence": 0.75
+    },
+    "risk": {
+      "status": "COMPLETED",
+      "published_at": "2026-11-30T08:25:30.860Z",
+      "top1": "property-3a657265-77a3-4be6-9ad1-eb9406725f06",
+      "confidence": 1.0
+    },
+    "value": {
+      "status": "COMPLETED",
+      "published_at": "2026-11-30T08:25:30.858Z",
+      "top1": "property-85624459-7f0d-4c77-807d-9055dfc4bcee",
+      "confidence": 0.3
+    },
+    "auditor": {
+      "status": "COMPLETED"
+    },
+    "chair": {
+      "status": "COMPLETED"
+    },
+    "explainer": {
+      "status": "COMPLETED",
+      "published_at": "2026-11-30T08:25:31.015Z",
+      "method": "template"
+    }
+  },
+  "round": 2,
+  "challenges_count": 4,
+  "votes_count": 4,
+  "missing_agents": [],
+  "result_available": true
+}

@@ -5,6 +5,9 @@ name: CI
 # A pull request that changes only the UI (frontend, page briefs, evidence, a few progress documents; the exact list is in
 # scripts/ci_backend_changed.py) skips "Lint + unit tests" and "Integration". A job skipped by its `if` reports Success,
 # so both stay satisfied as required checks on main. Pushes to main always run everything.
+# Fail-safe: the two jobs are skipped ONLY when the change check succeeded and said UI-only. If that check fails or does
+# not run (a runner or billing problem), they run, because a skipped required check counts as passed and would otherwise
+# let a backend change merge with no tests.
 # Deployment is intentionally NOT part of this pipeline (Docker Compose + README is our deliverable).
 
 on:
@@ -44,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: changes
-    if: needs.changes.outputs.backend == 'true'
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.backend == 'true') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -101,7 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: [changes, lint-and-unit]
-    if: needs.changes.outputs.backend == 'true'
+    if: ${{ !cancelled() && needs.lint-and-unit.result != 'failure' && (needs.changes.result != 'success' || needs.changes.outputs.backend == 'true') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

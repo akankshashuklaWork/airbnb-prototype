@@ -1,7 +1,8 @@
 """ActionGuard (ADR-010): what an agent may do. Anything not on its list is refused, logged and the output is rejected.
 
-Actions: read_pool, read_features, read_availability, write_pool, write_plan, publish:<topic>. The three actions that
-could touch a guest or a booking are on NO list: the only way from an AI result to a booking is a human approval row.
+Actions: read_pool, read_features, read_versions, read_availability, write_pool, write_plan, publish:<topic>.
+The three actions that could touch a guest or a booking are on NO list: the only way from an AI result to a booking
+is a human approval row.
 """
 from __future__ import annotations
 
@@ -12,11 +13,11 @@ FORBIDDEN = {"confirm_booking", "change_availability", "send_message"}
 
 ALLOWED: dict[str, frozenset[str]] = {
     "parser": frozenset({"read_pool", "write_pool", "publish:ai.requests"}),
-    "matcher": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.0",
+    "matcher": frozenset({"read_pool", "read_features", "read_versions", "read_debate_messages", "publish:debate.round.0",
                           "publish:debate.round.2"}),
     "risk": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.0",
                        "publish:debate.round.2"}),
-    "value": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.0",
+    "value": frozenset({"read_pool", "read_features", "read_versions", "read_debate_messages", "publish:debate.round.0",
                         "publish:debate.round.2"}),
     "auditor": frozenset({"read_pool", "read_features", "read_debate_messages", "publish:debate.round.2"}),
     "chair": frozenset({"read_pool", "read_features", "read_debate_messages", "read_availability", "write_plan",

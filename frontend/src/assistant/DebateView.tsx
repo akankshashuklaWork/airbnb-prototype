@@ -189,11 +189,11 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
         ) : <p className="mt-1 text-small text-ink-2">{reviewInProgress ? "The auditor's review is in progress." : auditorMissing ? "No fairness result was reported because the auditor did not respond." : "No fairness result was reported for this recommendation."}</p>}
       </section>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
-        <section aria-labelledby="evidence-heading" className="rounded-md border border-line p-4">
+        <section aria-labelledby="evidence-heading" className="min-w-0 break-words rounded-md border border-line p-4">
           <h3 id="evidence-heading" className="text-small font-semibold">Measured evidence</h3>
           {explained ? <EvidenceFacts items={evidenceFacts} /> : <p className="mt-2 text-small text-ink-2">Evidence has not arrived yet.</p>}
         </section>
-        <section aria-labelledby="explanation-heading" className="rounded-md bg-surface-muted p-4">
+        <section aria-labelledby="explanation-heading" className="min-w-0 break-words rounded-md bg-surface-muted p-4">
           <h3 id="explanation-heading" className="text-small font-semibold">Generated explanation</h3>
           {explained?.explanation_text ? (
             <p className="mt-2 text-body">{explained.explanation_text}</p>

@@ -210,7 +210,8 @@ describe("property detail page", () => {
 
     const images = await screen.findAllByRole("img", { name: "Illustration of Garden cabin" });
     expect(images).toHaveLength(2);
-    images.forEach((image) => expect(image).toHaveAttribute("src", expect.stringContaining("data:image/svg+xml")));
+    // a cabin with no photos of its own gets a demo cabin photo (public/stays); other types fall back to the drawing
+    images.forEach((image) => expect(image).toHaveAttribute("src", expect.stringMatching(/^\/stays\/cabin-\d\.jpg$|^data:image\/svg\+xml/)));
   });
 
   it("shows a not-found state for a missing property", async () => {

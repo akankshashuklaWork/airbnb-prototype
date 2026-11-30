@@ -1,0 +1,42 @@
+{
+  "task_id": "task-94679d42-4302-492e-a443-b55f3443237a",
+  "trace_id": "trace-3a5a0148-9655-4eb6-ace8-b5e0d18c38c2",
+  "state": "WAITING",
+  "state_history": [
+    {
+      "state": "WAITING",
+      "at": "2026-11-30T08:25:30.825Z"
+    }
+  ],
+  "requirements": null,
+  "plan": null,
+  "warnings": [],
+  "agents": {
+    "parser": {
+      "status": "WAITING"
+    },
+    "matcher": {
+      "status": "WAITING"
+    },
+    "risk": {
+      "status": "WAITING"
+    },
+    "value": {
+      "status": "WAITING"
+    },
+    "auditor": {
+      "status": "WAITING"
+    },
+    "chair": {
+      "status": "WAITING"
+    },
+    "explainer": {
+      "status": "WAITING"
+    }
+  },
+  "round": 0,
+  "challenges_count": 0,
+  "votes_count": 0,
+  "missing_agents": [],
+  "result_available": false
+}

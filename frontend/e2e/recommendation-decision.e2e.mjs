@@ -65,6 +65,11 @@ async function open(browserContext, { failFirstApprove = false } = {}) {
   await page.routeWebSocket(/\/ws\?/, () => {});
   let socket;
   await page.routeWebSocket(/\/ai\/tasks\/.*\/stream/, (ws) => { socket = ws; for (const frame of debate()) ws.send(JSON.stringify(frame)); });
+  await page.route(/\/ai\/tasks\/[^/]+$/, route => route.fulfill({ contentType: "application/json", body: JSON.stringify({ data: {
+    trace_id: "trace-us52-controlled", state: "AWAITING_APPROVAL", plan: { plan_id: "plan-us52-controlled", status: "DONE", steps: [
+      { step_id: 1, name: "Find suitable stays", agent: "matcher", expected_output: "Ranked stays", status: "DONE" },
+    ] },
+  } }) }));
   let approveCalls = 0;
   await page.route(/\/ai\/tasks\/[^/]+\/(approve|reject)$/, async (route) => {
     const request = route.request();
@@ -83,6 +88,8 @@ for (const [label, width, height] of [["mobile", 375, 812], ["tablet", 768, 1024
   const { page, problems, posts, push } = await open(context, { failFirstApprove: label === "desktop" });
 
   await page.getByRole("heading", { name: "Your decision" }).waitFor();
+  await page.getByRole("heading", { name: "How the assistant planned this" }).waitFor();
+  await page.getByText("Find suitable stays", { exact: false }).waitFor();
   for (const name of ["Approve recommendation", "Edit recommendation", "Reject recommendation"]) await page.getByRole("button", { name }).waitFor();
   ok(`${label}: the decision card offers Approve, Edit and Reject`);
   await page.getByText("We picked the safer place.").waitFor();

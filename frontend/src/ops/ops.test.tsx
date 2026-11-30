@@ -95,6 +95,7 @@ it("finds a trace by its ID and lists every step in order", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Show trace" }));
   expect(screen.getByText("Enter a trace ID, for example trace-1234.")).toBeInTheDocument();
   expect(calls).toEqual([]);
+  expect(screen.getByLabelText("Trace ID")).toHaveFocus();
   await userEvent.clear(screen.getByLabelText("Trace ID"));
   await userEvent.type(screen.getByLabelText("Trace ID"), "trace-abc-123");
   await userEvent.click(screen.getByRole("button", { name: "Show trace" }));
@@ -109,7 +110,7 @@ it("finds a trace by its ID and lists every step in order", async () => {
 it("says when nothing was recorded for a trace", async () => {
   api({ "/analytics/trace/": () => ok({ trace_id: "trace-none", count: 0, timeline: [] }) });
   mount("/ops/trace/trace-none");
-  expect(await screen.findByText("Nothing recorded for this trace")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { level: 2, name: "Nothing recorded for this trace" })).toBeInTheDocument();
 });
 
 it("shows the plan steps and links the trace from the task page", async () => {

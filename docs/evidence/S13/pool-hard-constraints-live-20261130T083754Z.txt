@@ -1,0 +1,23 @@
+# Live check: the AI parser's pool respects the guest's budget, amenities and minimum rating
+# Run 2026-11-30T08:37:54Z on branch fix/ai-pool-budget-amenities. Real MySQL 8 (docker, port 3307) and a real property-service started from this branch on :8012.
+# Ollama was not running: the parser used its deterministic rules (it still reads budget, amenities and rating).
+# $ PROPERTY_SERVICE_URL=http://127.0.0.1:8012 python -m app.harness.pool_check
+
+seeded 5 listings in Livecheckville: A=$80 ['wifi', 'kitchen'], B=$95 ['wifi'], C=$120 ['wifi', 'kitchen'], D=$60 no amenities, E=$90 ['wifi', 'kitchen', 'parking']
+
+request: 'We are 2 guests visiting Livecheckville, under $100 per night with wifi and kitchen'
+parsed: city=Livecheckville guests=2 max_price=100.0 amenities=['wifi', 'kitchen']
+pool before the change (city + guests only): ['A', 'B', 'C', 'D', 'E']
+pool after the change (budget + amenities):  ['A', 'E']
+expected ['A', 'E']: PASS
+
+request: '2 guests in Livecheckville with wifi, a kitchen and parking, rating at least 4.5'
+parsed: min_rating=4.5 amenities=['wifi', 'kitchen', 'parking']
+pool: ['E']; expected ['E']: PASS
+
+no-match request: '2 guests in Livecheckville under $20 per night with wifi'
+pool_size=0 warnings=['No active properties matched the available location, date, and guest-count requirements together with your budget of $20 per night, required amenities (wifi). Try a higher budget, fewer required amenities or a lower minimum rating.']
+
+cleanup: deleted 5 listings
+
+RESULT: all checks passed

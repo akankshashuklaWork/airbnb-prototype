@@ -1,0 +1,163 @@
+{
+  "model": "qwen3:8b",
+  "embed_model": "nomic-embed-text",
+  "threshold": 0.85,
+  "store": "mongo",
+  "phases": {
+    "cold": {
+      "requests": 8,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "mean_ms_hit": null,
+      "mean_ms_miss": 22354.7
+    },
+    "repeated": {
+      "requests": 8,
+      "hits": 8,
+      "hit_rate": 1.0,
+      "mean_ms_hit": 157.0,
+      "mean_ms_miss": null
+    },
+    "reworded": {
+      "requests": 16,
+      "hits": 14,
+      "hit_rate": 0.875,
+      "mean_ms_hit": 134.5,
+      "mean_ms_miss": 13975.8
+    },
+    "changed_facts": {
+      "requests": 8,
+      "hits": 0,
+      "hit_rate": 0.0,
+      "mean_ms_hit": null,
+      "mean_ms_miss": 16140.5
+    }
+  },
+  "model_calls_without_cache": 40,
+  "model_calls_with_cache": 18,
+  "model_calls_avoided": 22,
+  "model_seconds_saved": 481.6,
+  "cache_errors": 0,
+  "similarity_pairs": [
+    {
+      "kind": "reworded",
+      "similarity": 0.966,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.962,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.973,
+      "same_facts": false
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.988,
+      "same_facts": false
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.979,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.981,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.955,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.972,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.984,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.935,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.979,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.965,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.978,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.985,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.974,
+      "same_facts": true
+    },
+    {
+      "kind": "reworded",
+      "similarity": 0.989,
+      "same_facts": true
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.855,
+      "same_facts": false
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.857,
+      "same_facts": false
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.923,
+      "same_facts": false
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.909,
+      "same_facts": false
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.864,
+      "same_facts": false
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.882,
+      "same_facts": false
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.902,
+      "same_facts": false
+    },
+    {
+      "kind": "changed_facts",
+      "similarity": 0.895,
+      "same_facts": false
+    }
+  ]
+}

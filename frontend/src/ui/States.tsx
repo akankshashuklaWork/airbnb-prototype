@@ -20,11 +20,12 @@ export function PropertyCardSkeleton() {
   );
 }
 
-export function EmptyState({ title, description, action, className }: { title: string; description?: string; action?: ReactNode; className?: string }) {
+export function EmptyState({ title, description, action, className, headingLevel = 3 }: { title: string; description?: string; action?: ReactNode; className?: string; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <section className={cn("flex flex-col items-center gap-3 rounded-lg border border-line px-6 py-12 text-center", className)}>
       <SearchX className="size-10 text-ink-3" aria-hidden="true" />
-      <h3 className="text-h3 font-semibold">{title}</h3>
+      <Heading className="text-h3 font-semibold">{title}</Heading>
       {description && <p className="max-w-md text-body text-ink-2">{description}</p>}
       {action}
     </section>
