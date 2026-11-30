@@ -35,7 +35,7 @@ def sql_for(where: str, order: str, hint: str) -> str:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description="Time the five search queries with and without the search indexes")
     ap.add_argument("--repeats", type=int, default=100)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()

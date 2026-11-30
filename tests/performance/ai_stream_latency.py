@@ -189,7 +189,7 @@ async def main(args) -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description="Measure how fast AI pipeline messages reach a WebSocket client")
     ap.add_argument("--api", default="http://127.0.0.1:8007")
     ap.add_argument("--debates", type=int, default=10)
     ap.add_argument("--events", type=int, default=100)

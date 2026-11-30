@@ -84,7 +84,7 @@ def one_run(case: str, messages: int) -> dict:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description="Compare one consumer with several consumers and consumer groups on the event logger writer")
     ap.add_argument("--messages", type=int, default=3000)
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--out", required=True)
