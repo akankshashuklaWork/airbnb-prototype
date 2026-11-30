@@ -6,6 +6,17 @@ from ..config import load_settings
 from ..harness.run import run_agent
 from .parser import HttpPropertySearch, MongoPoolStore, ParserAgent
 from .requirements import OllamaParser
+from .semantic_cache import CachedParser, MongoCacheStore, OllamaEmbedder
+
+
+def build_llm(settings, database):
+    llm = OllamaParser(settings.ollama_url, settings.ollama_model, timeout=settings.parser_timeout_s)
+    if not settings.semantic_cache:
+        return llm
+    store = MongoCacheStore(database)
+    store.ensure_indexes()
+    embedder = OllamaEmbedder(settings.ollama_url, settings.embed_model)
+    return CachedParser(llm, embedder, store, threshold=settings.semantic_threshold)
 
 
 def main() -> None:
@@ -18,7 +29,7 @@ def main() -> None:
         agent = ParserAgent(
             HttpPropertySearch(settings.property_service_url, timeout=settings.parser_timeout_s),
             pools,
-            OllamaParser(settings.ollama_url, settings.ollama_model, timeout=settings.parser_timeout_s),
+            build_llm(settings, database),
         )
         run_agent(agent, ["ai.requests"], deadline_s=20.0)
     finally:

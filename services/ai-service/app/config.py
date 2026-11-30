@@ -22,6 +22,9 @@ class Settings:
     parser_timeout_s: float = 8.0
     explainer_timeout_s: float = 20.0  # the optional local model that rewrites the template explanation
     ai_reviewer_token: str | None = None
+    semantic_cache: bool = False  # SEMANTIC_CACHE=1 reuses the parser model answer for repeated or reworded requests
+    embed_model: str = "nomic-embed-text"
+    semantic_threshold: float = 0.85
 
 
 def load_settings() -> Settings:
@@ -39,4 +42,7 @@ def load_settings() -> Settings:
         parser_timeout_s=float(os.getenv("PARSER_TIMEOUT_S", d.parser_timeout_s)),
         explainer_timeout_s=float(os.getenv("EXPLAINER_TIMEOUT_S", d.explainer_timeout_s)),
         ai_reviewer_token=os.getenv("AI_REVIEWER_TOKEN"),
+        semantic_cache=os.getenv("SEMANTIC_CACHE") == "1",
+        embed_model=os.getenv("EMBED_MODEL", d.embed_model),
+        semantic_threshold=float(os.getenv("SEMANTIC_THRESHOLD", d.semantic_threshold)),
     )
