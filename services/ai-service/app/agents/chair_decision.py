@@ -210,7 +210,8 @@ def make_decision(
             )
             rationale.append(decision_rule)
         else:
-            recommended, outcome, decision_rule, rule_limitations = _apply_written_rule(
+            rule = _apply_written_rule if "risk" in opinions else _apply_rule_without_safety
+            recommended, outcome, decision_rule, rule_limitations = rule(
                 ranked_available,
                 prices,
                 risk_scores,
@@ -415,12 +416,54 @@ def _apply_written_rule(
     )
 
 
+def _apply_rule_without_safety(
+    ranked_available: list[dict[str, Any]],
+    prices: dict[str, float],
+    risk_scores: dict[str, float],
+) -> tuple[str | None, str, str, list[str]]:
+    top_score = ranked_available[0]["avg_score"]
+    shortlist = [
+        row for row in ranked_available
+        if top_score - row["avg_score"] <= NEAR_TOP_SCORE_GAP
+    ]
+    ordered = sorted(shortlist, key=lambda row: (prices[row["property_id"]], row["property_id"]))
+    selected = ordered[0]
+    limitations = [
+        "Safety was not assessed because the risk agent did not respond; "
+        "check the host and the listing before booking.",
+    ]
+    tied = [row for row in ordered if prices[row["property_id"]] == prices[selected["property_id"]]]
+    if len(tied) > 1:
+        return (
+            selected["property_id"],
+            "DEADLOCK_FORCED",
+            "The risk agent did not respond and the written rule tied on price without a safety check, so the "
+            "lexicographically smallest property id was selected.",
+            limitations,
+        )
+    return (
+        selected["property_id"],
+        "RESOLVED_BY_RULE",
+        "The risk agent did not respond, so the written rule shortlisted candidates within 0.05 of the top score "
+        "and selected the lowest price without a safety check.",
+        limitations,
+    )
+
+
 def _runner_up(
     ranked_available: list[dict[str, Any]],
     recommended: str,
     risk_scores: dict[str, float],
     prices: dict[str, float],
 ) -> str | None:
+    if not risk_scores:
+        others = [row for row in ranked_available if row["property_id"] != recommended]
+        if not others:
+            return None
+        return min(
+            others,
+            key=lambda row: (-row["avg_score"], prices[row["property_id"]], row["property_id"]),
+        )["property_id"]
     eligible = [
         row for row in ranked_available
         if row["property_id"] != recommended
