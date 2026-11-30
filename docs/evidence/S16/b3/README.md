@@ -38,3 +38,7 @@ Since #165 the AI pool holds only properties that meet the guest's budget, requi
 ## What is left
 
 When Reviewer A's labels and the adjudication are committed: seed, start the stack, run `benchmark_run --output ../../evaluation/raw-runs --label reflection-on`, then `python -m evaluation.runner`, save the metrics table and the raw output, and explain every case where the debate does not beat the baseline.
+
+## Results
+
+The four configurations were run and scored on 2026-11-30 against a provisional, rule-based adjudication (D1's adjudication does not exist yet): `docs/evidence/S16/benchmark-provisional/README.md` has the metrics table, the human ceiling and every case where the debate does not beat the baseline.
