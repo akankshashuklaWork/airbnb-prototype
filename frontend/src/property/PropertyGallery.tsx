@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, LayoutGrid, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type TouchEvent } from "react";
-import { generatedPhoto } from "../lib/photo";
+import { generatedPhoto, illustrationPhoto } from "../lib/photo";
 
 interface GalleryImage {
   url: string;
@@ -12,6 +12,8 @@ interface Props {
   propertyId: string;
   title: string;
   images: GalleryImage[];
+  /** Picks a matching demo photo when the listing has none. */
+  propertyType?: string;
 }
 
 /** How much of the 4 by 2 desktop grid a tile takes, so that 1 to 5 photos always fill the whole width. */
@@ -24,9 +26,9 @@ function tileSpan(index: number, count: number): string {
   return "col-span-1 row-span-1";
 }
 
-export function PropertyGallery({ propertyId, title, images }: Props) {
+export function PropertyGallery({ propertyId, title, images, propertyType }: Props) {
   const pictures = images.length ? images.slice(0, 20) : [
-    { url: generatedPhoto(propertyId), alt_text: `Illustration of ${title}` },
+    { url: generatedPhoto(propertyId, 0, propertyType), alt_text: `Illustration of ${title}` },
   ];
   const headingId = useId();
   const dialog = useRef<HTMLDivElement>(null);
@@ -98,13 +100,14 @@ export function PropertyGallery({ propertyId, title, images }: Props) {
   };
 
   const photo = (image: GalleryImage, index: number, className: string) => {
-    const fallback = generatedPhoto(propertyId, index);
+    const fallback = generatedPhoto(propertyId, index, propertyType);
+    const drawing = illustrationPhoto(propertyId, index);
     return (
       <img
         src={image.url || fallback}
         alt={image.alt_text || `Photo ${index + 1} of ${title}`}
         onError={(event) => {
-          if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
+          if (!event.currentTarget.src.startsWith("data:")) event.currentTarget.src = drawing;
         }}
         loading={index === 0 ? "eager" : "lazy"}
         className={className}
@@ -200,11 +203,10 @@ export function PropertyGallery({ propertyId, title, images }: Props) {
               <X className="size-6" aria-hidden="true" />
             </button>
             <img
-              src={pictures[active].url || generatedPhoto(propertyId, active)}
+              src={pictures[active].url || generatedPhoto(propertyId, active, propertyType)}
               alt={pictures[active].alt_text || `Photo ${active + 1} of ${title}`}
               onError={(event) => {
-                const fallback = generatedPhoto(propertyId, active);
-                if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;
+                if (!event.currentTarget.src.startsWith("data:")) event.currentTarget.src = illustrationPhoto(propertyId, active);
               }}
               className="max-h-[78dvh] max-w-full rounded-lg object-contain"
             />
