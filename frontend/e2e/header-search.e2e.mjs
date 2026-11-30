@@ -1,12 +1,3 @@
-/**
- * Browser test of the header search (REQ-UI-02), desktop and phone, in the real Chrome installed on this machine.
- *
- *   cd frontend && npm run dev          (in one shell; the app on http://localhost:5173)
- *   cd frontend && npm run e2e          (in another; BASE_URL overrides the address, CHROME_PATH the browser)
- *
- * It fails (exit code 1) with the first thing that is wrong. Not part of CI: it needs a browser and a running dev server.
- * Playwright is used as a library (playwright-core), so no browser is downloaded.
- */
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 
@@ -29,7 +20,6 @@ const open = async (viewport, options = {}) => {
 };
 
 try {
-  // ---------------------------------------------------------------- desktop
   let page = await open({ width: 1280, height: 800 });
   const bar = page.getByRole("search", { name: "Search stays" });
   await check("desktop: the segmented bar is shown, the phone pill is not", async () => {
@@ -42,7 +32,7 @@ try {
     assert.match(await active(page), /^Check-in/);
     await page.keyboard.press("Enter");
     assert.ok(await page.getByRole("dialog", { name: "Dates" }).isVisible());
-    assert.match(await active(page), /\d{4}/); // a day button, named with its full date
+    assert.match(await active(page), /\d{4}/);
   });
   await check("desktop: two Enters pick check-in and check-out and move on to guests", async () => {
     await page.keyboard.press("ArrowDown");
@@ -81,7 +71,6 @@ try {
     assert.match(await dialog.locator("table button[disabled]").last().getAttribute("aria-label"), /more than 30 nights/);
   });
 
-  // ---------------------------------------------------------------- breakpoint
   for (const [width, bar_, pill] of [[1023, false, true], [1024, true, false]]) {
     await check(`${width} px: ${bar_ ? "segmented bar" : "phone pill"}, no sideways scrolling`, async () => {
       const p = await open({ width, height: 768 });
@@ -91,7 +80,6 @@ try {
     });
   }
 
-  // ---------------------------------------------------------------- phone
   page = await open({ width: 390, height: 844 }, { isMobile: true, hasTouch: true });
   await check("phone: one pill; tapping it opens a full-screen sheet with focus inside", async () => {
     await page.getByRole("button", { name: /Where to\?/ }).tap();
@@ -114,7 +102,7 @@ try {
     assert.equal(await page.getByRole("dialog").count(), 0);
   });
   await check("phone: Esc closes the sheet and returns focus to the pill; the touch targets are 44 px or more", async () => {
-    await page.getByRole("button", { name: /Where to\?/ }).tap(); // the pill, now showing the search
+    await page.getByRole("button", { name: /Where to\?/ }).tap();
     const heights = await page.getByRole("dialog").locator("input, button").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
     assert.ok(heights.every((h) => h >= 44), `a control is shorter than 44 px: ${heights}`);
     await page.keyboard.press("Escape");

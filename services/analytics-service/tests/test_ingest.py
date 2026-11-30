@@ -1,8 +1,3 @@
-"""US-07 part 1 tests: POST /events/ingest (REQ-ANL-01/02, REQ-OBS-01).
-
-A fake Kafka transport sits behind the real ValidatingProducer, so every published event passed the real contract.
-No Docker needed. Run from the repo root:  .venv/bin/python -m pytest services/analytics-service/tests -q
-"""
 from __future__ import annotations
 
 import json
@@ -26,12 +21,10 @@ from platform_kit.producer import ValidatingProducer  # noqa: E402
 
 SETTINGS = Settings(jwt_secret="unit-test-secret-0123456789-abcdefghij")
 VIEW = {"property_id": "property-0001", "host_id": "host-1", "city": "San Jose", "property_type": "LOFT", "source": "detail"}
-STEP_FIELDS = {"trace_id", "event_type", "service", "timestamp", "latency_ms", "status", "error"}  # REQ-OBS-01
+STEP_FIELDS = {"trace_id", "event_type", "service", "timestamp", "latency_ms", "status", "error"}
 
 
 class FakeKafka:
-    """Records what would have been sent. Proves the contract, not the broker."""
-
     def __init__(self):
         self.sent, self.fail = [], False
 
@@ -84,14 +77,13 @@ def rejected(steps):
     return [s for s in steps if s["event_type"] == "envelope.rejected"]
 
 
-# ------------------------------------------------------------------ client mode
 def test_anonymous_view_is_published_with_a_built_envelope(client, kafka):
     r = view(client)
     assert r.status_code == 202
     assert r.json()["data"] == {"published": True, "topic": "property.viewed", "trace_id": r.json()["trace_id"]}
     [(topic, env, key)] = kafka.sent
     assert (topic, key, env["actor_id"]) == ("property.viewed", "property-0001", "guest-anonymous")
-    assert env["trace_id"] == r.json()["trace_id"] == r.headers["X-Trace-Id"]  # one trace id from browser to broker
+    assert env["trace_id"] == r.json()["trace_id"] == r.headers["X-Trace-Id"]
     assert re.fullmatch(r"view-sess-1-property-0001-\d{12}", env["idempotency_key"])
     assert "viewer_id" not in env["payload"]
 
@@ -101,7 +93,7 @@ def test_a_signed_in_viewer_is_taken_from_the_token_never_from_the_body(client, 
     assert view(client, bearer("guest-me", "guest"), payload=spoof).status_code == 202
     env = kafka.sent[0][1]
     assert env["actor_id"] == "guest-me" and env["payload"]["viewer_id"] == "guest-me"
-    view(client, payload=spoof)  # anonymous: a claimed identity is dropped
+    view(client, payload=spoof)
     assert "viewer_id" not in kafka.sent[1][1]["payload"]
 
 
@@ -112,7 +104,7 @@ def test_same_session_property_and_minute_give_the_same_idempotency_key(kafka, s
     c = TestClient(app)
     view(c), view(c), view(c, session_id="other")
     keys = [e["idempotency_key"] for _, e, _ in kafka.sent]
-    assert keys[0] == keys[1] == "view-sess-1-property-0001-202611200930"  # the consumer dedupes on this
+    assert keys[0] == keys[1] == "view-sess-1-property-0001-202611200930"
     assert keys[2] != keys[0]
 
 
@@ -143,7 +135,6 @@ def test_the_request_must_pick_exactly_one_mode(client, kafka, body):
     assert client.post("/events/ingest", json=body).status_code == 422 and kafka.sent == []
 
 
-# ------------------------------------------------------------------ envelope mode
 def malformed():
     good = sample_envelope("property.viewed")
     without = lambda k: {a: b for a, b in good.items() if a != k}  # noqa: E731
@@ -161,7 +152,7 @@ def test_ten_malformed_envelopes_give_ten_422s_nothing_published_and_ten_counted
     results = [client.post("/events/ingest", json={"envelope": e}) for e in bodies]
     assert [r.status_code for r in results] == [422] * 10
     assert all(r.json()["error"]["code"] == "ENVELOPE_INVALID" for r in results)
-    assert kafka.sent == [] and len(rejected(steps)) == 10  # rejected_envelopes += 10
+    assert kafka.sent == [] and len(rejected(steps)) == 10
 
 
 def test_a_valid_view_envelope_is_published_as_given(client, kafka):
@@ -180,7 +171,6 @@ def test_a_valid_sensitive_envelope_needs_a_service_token(client, kafka, steps):
     assert ok.status_code == 202 and kafka.sent[0][0] == "booking.approved"
 
 
-# ------------------------------------------------------------------ tokens, broker, step log
 def test_a_bad_token_is_401_but_no_token_is_fine(client, kafka):
     assert view(client, {"Authorization": "Bearer junk"}).status_code == 401
     assert view(client, bearer("guest-1", "guest", secret="x" * 40)).status_code == 401

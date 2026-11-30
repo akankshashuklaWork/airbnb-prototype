@@ -1,8 +1,3 @@
-"""user-service (port 8001, owner M1). Run from this folder:
-
-    PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
-      ../../.venv/bin/uvicorn app.main:app --port 8001 --reload
-"""
 from __future__ import annotations
 
 from api_contract import ErrorCode, create_app, error_response
@@ -17,7 +12,7 @@ from .repository.mysql import MySQLUserRepository
 
 def create_user_app(repo: UserRepository | None = None, settings: Settings | None = None) -> FastAPI:
     settings = settings or load_settings()
-    repo = repo or MySQLUserRepository(settings)  # connects per request, so importing this module needs no database
+    repo = repo or MySQLUserRepository(settings)
     app = create_app("user-service", readiness_checks={"mysql": repo.ping})
     app.state.service = UserService(repo, settings)
 

@@ -3,7 +3,6 @@ import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import { EmptyState, Skeleton } from "../ui";
 import { homeFor, useAuth, type Role } from "./AuthContext";
 
-/** Private pages: signed-out visitors go to /login and come back after signing in. */
 export function ProtectedRoute({ children }: { children?: ReactNode }) {
   const { session, loading } = useAuth();
   const location = useLocation();
@@ -12,7 +11,6 @@ export function ProtectedRoute({ children }: { children?: ReactNode }) {
   return <>{children ?? <Outlet />}</>;
 }
 
-/** Pages for one role only. Must be placed inside ProtectedRoute. */
 export function RoleGuard({ role, children }: { role: Role; children?: ReactNode }) {
   const { session } = useAuth();
   if (session && session.user.role !== role) {

@@ -1,11 +1,3 @@
-"""Run the event logger, from services/analytics-service:
-
-    PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
-      ../../.venv/bin/python -m app.logger.run
-
-Env: KAFKA_BOOTSTRAP (127.0.0.1:9092), MONGO_URL, MONGO_DB.
-Ctrl+C stops it after the current message is stored and committed.
-"""
 from __future__ import annotations
 
 import signal

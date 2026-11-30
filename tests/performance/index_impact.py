@@ -1,13 +1,3 @@
-"""What the search indexes are worth (REQ-PERF-05): the same five search queries with and without `idx_prop_search`,
-`idx_prop_rating` and `idx_prop_host`, straight against MySQL (no service in between).
-
-    .venv/bin/python tests/performance/index_impact.py --out docs/evidence/perf/index
-
-"Without" means `IGNORE INDEX (...)` on the query: the table is not changed. For each query and each case it times
-`--repeats` runs (p50, p95) and saves MySQL's own `EXPLAIN ANALYZE` plan to index_explain.txt. The SQL is the shape the
-service builds (services/property-service/app/repository/mysql.py, `search`): status filter, the filters of the request,
-the sort, LIMIT 20. Env: MYSQL_HOST, MYSQL_PORT (3307), PROPERTY_DB_PASSWORD.
-"""
 from __future__ import annotations
 
 import argparse

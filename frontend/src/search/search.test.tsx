@@ -9,7 +9,7 @@ import { HeaderSearch } from "./HeaderSearch";
 import { SearchBar } from "./SearchBar";
 import { EMPTY, MAX_NIGHTS, readSearch, summary, toQuery, validate, type Search } from "./params";
 
-beforeEach(() => server({ "/properties/facets": () => ok({ cities: [] }) })); // these tests are not about suggestions
+beforeEach(() => server({ "/properties/facets": () => ok({ cities: [] }) }));
 const axe = configureAxe({ rules: { region: { enabled: false } } });
 const IN = "2099-01-10";
 const OUT = "2099-01-12";
@@ -46,8 +46,8 @@ describe("desktop SearchBar", () => {
     render(<SearchBar value={{ city: "Paris", checkIn: IN, checkOut: OUT, guests: 2 }} onSearch={() => {}} />);
     const form = screen.getByRole("search", { name: "Search stays" });
     for (const name of [/Where/, /Check-in/, /Check-out/, /Guests/]) expect(within(form).getByRole("button", { name })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Where: Paris/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Check-in: Jan 10/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Where Paris/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Check-in Jan 10/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute("type", "submit");
   });
 
@@ -63,11 +63,11 @@ describe("desktop SearchBar", () => {
     expect(input).toHaveFocus();
     await user.keyboard("Lisbon{Enter}");
     expect(screen.getByRole("dialog", { name: "Dates" })).toBeInTheDocument();
-    expect(document.activeElement).toHaveAttribute("aria-label", expect.stringMatching(/, \d{4}$|\d{4}$/)); // a day of the calendar
+    expect(document.activeElement).toHaveAttribute("aria-label", expect.stringMatching(/, \d{4}$|\d{4}$/));
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Check-in/ })).toHaveFocus();
-    expect(screen.getByRole("button", { name: /Where: Lisbon/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Where Lisbon/ })).toBeInTheDocument();
     await user.tab();
     expect(screen.getByRole("button", { name: /Check-out/ })).toHaveFocus();
   });
@@ -90,7 +90,7 @@ describe("desktop SearchBar", () => {
     expect(screen.getByText(/Now choose check-out/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /January 12, 2099/ }));
     expect(screen.getByRole("dialog", { name: "Guests" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Check-out: Jan 12" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Check-out Jan 12" })).toBeInTheDocument();
   });
 
   it("keeps guests between 1 and 16 with the stepper", async () => {
@@ -154,7 +154,7 @@ describe("compact search", () => {
     await user.click(screen.getByRole("button", { name: /Where to\?/ }));
     await user.tab({ shift: true });
     expect(screen.getByRole("button", { name: "Close search" })).toHaveFocus();
-    await user.tab({ shift: true }); // from the first control: wraps to the last one, not out of the sheet
+    await user.tab({ shift: true });
     expect(screen.getByRole("button", { name: "Search" })).toHaveFocus();
     await user.tab();
     expect(screen.getByRole("button", { name: "Close search" })).toHaveFocus();
@@ -201,8 +201,8 @@ describe("HeaderSearch", () => {
       </MemoryRouter>,
     );
     const bar = screen.getByRole("search", { name: "Search stays" });
-    expect(within(bar).getByRole("button", { name: /Where: Paris/ })).toBeInTheDocument();
-    expect(within(bar).getByRole("button", { name: /Guests: 3 guests/ })).toBeInTheDocument();
+    expect(within(bar).getByRole("button", { name: /Where Paris/ })).toBeInTheDocument();
+    expect(within(bar).getByRole("button", { name: /Guests 3 guests/ })).toBeInTheDocument();
     await user.click(within(bar).getByRole("button", { name: /Where/ }));
     await user.clear(screen.getByRole("combobox", { name: "Where" }));
     await user.keyboard("Rome");

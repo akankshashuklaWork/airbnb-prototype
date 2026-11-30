@@ -1,10 +1,3 @@
-"""ai-service (port 8007: AI request intake and task status). Run from this folder:
-
-    PYTHONPATH=../../shared/event-contracts/src:../../shared/platform/src:../../shared/api-contract/src \
-      ../../.venv/bin/uvicorn app.main:create_ai_app --factory --port 8007 --reload
-
-A factory (not a module-level `app`) so that importing this module never opens a Kafka or Mongo connection.
-"""
 from __future__ import annotations
 
 from api_contract import create_app
@@ -52,7 +45,7 @@ def create_ai_app(
             store.ensure_indexes()
             approvals.ensure_indexes()
             learning.ensure_indexes()
-        except Exception:  # Mongo not up yet: the first request will say so (503); indexes are retried at next start
+        except Exception:
             pass
     app = create_app("ai-service", readiness_checks={})
     app.state.settings, app.state.tasks, app.state.learning = settings, store, learning

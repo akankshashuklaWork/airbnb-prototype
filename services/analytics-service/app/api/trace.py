@@ -1,4 +1,3 @@
-"""GET /analytics/trace/{trace_id}: everything recorded for one trace, in time order (R-8.7)."""
 from __future__ import annotations
 
 from typing import Annotated

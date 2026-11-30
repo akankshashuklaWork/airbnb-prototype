@@ -1,7 +1,3 @@
-"""US-33 part 3 tests: the recorder stores every AI message and moves the task forward (REQ-AI-13).
-
-Every check runs on an in-memory store AND on real MongoDB (skipped if Mongo is not reachable), so the two cannot drift.
-"""
 from __future__ import annotations
 
 import os
@@ -89,7 +85,7 @@ def test_a_whole_debate_walks_the_task_forward_and_fills_in_what_the_api_shows(r
     assert t["agents"]["risk"]["status"] == "COMPLETED" and t["agents"]["value"]["status"] == "TIMED_OUT"
     assert t["agents"]["chair"]["status"] == "COMPLETED"
     assert t["missing_agents"] == ["value"] and t["result_message_id"] and t["requirements"] is not None
-    assert [m["seq"] for m in messages()] == list(range(1, 11))  # every message stored, numbered in order
+    assert [m["seq"] for m in messages()] == list(range(1, 11))
 
 
 def test_a_redelivered_message_changes_nothing(rig):
