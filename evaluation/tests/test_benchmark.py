@@ -247,3 +247,24 @@ def test_a_missed_top_choice_costs_the_same_whether_the_system_returned_20_prope
         if item["request_id"] == request_id
     }
     assert ranks["filter_count_baseline"] == ranks["single_agent_matching"] == 201
+
+
+def test_a_system_that_returns_fewer_than_ten_properties_is_scored_with_the_empty_places_as_misses():
+    pool, requests, reviewer_a, reviewer_b, adjudication, system_runs, _ = _inputs()
+    request_id = requests["requests"][0]["request_id"]
+    label = adjudication["requests"][request_id]
+    relevant, top_choice = label["relevant_property_ids"], label["top_choice_property_id"]
+    others = [item["property_id"] for item in pool["properties"] if item["property_id"] not in relevant]
+    system_runs["filter_count_baseline"]["rankings"][request_id] = [top_choice, others[0], others[1]]
+
+    result = evaluate(pool, requests, reviewer_a, reviewer_b, adjudication, system_runs, NOW)
+
+    row = next(item for item in result["request_metrics"]
+               if item["config"] == "filter_count_baseline" and item["request_id"] == request_id)
+    assert row["precision_at_10"] == 0.1
+    assert row["recall_at_10"] == 1 / len(relevant)
+    assert row["mean_rank_of_top_choice"] == 1
+
+    system_runs["filter_count_baseline"]["rankings"][request_id] = []
+    with pytest.raises(EvaluationError, match="between 1 and"):
+        evaluate(pool, requests, reviewer_a, reviewer_b, adjudication, system_runs, NOW)

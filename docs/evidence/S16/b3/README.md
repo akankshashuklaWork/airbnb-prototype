@@ -21,4 +21,20 @@ cd services/ai-service && python -m app.harness.benchmark_seed
 - `tests/test_benchmark_seed.py`: 6 tests. Seeding without the check for other properties made one fail.
 - `b3-tests.txt`: 581 ai-service tests against a real MongoDB with none skipped. `b3-ruff.txt`: `ruff check .` passes.
 
-The runs themselves come in part 2.
+# B3 part 2: running the 50 requests and scoring short lists
+
+`app.harness.benchmark_run` sends the 50 prompts through the live stack and writes the four configuration files and `run-log.json`; `evaluation/README.md`, "How the four configurations rank this pool", has the commands and what each configuration is. This change does not contain the runs or the metrics: the evaluation protocol requires both label files and the adjudication to be committed first, and every run to start after the adjudication. Reviewer A's labels and the adjudication do not exist yet.
+
+Since #165 the AI pool holds only properties that meet the guest's budget, required amenities and minimum rating. On this pool 33 of the 50 requests have fewer than ten such properties, and `evaluation/runner.py` refused every ranking shorter than ten, so it could not have scored the system on main. The runner now accepts 1 to 200 properties per ranking and counts the empty places as misses; the scoring itself was already hits divided by ten, and the rank of a top choice that is not returned was already the pool size plus one.
+
+## Checked on 2026-11-30 (UTC), one laptop, full local stack, main including #165
+
+- The parser's rules, on all 50 prompts with the stay appended, read the city, guests, budget, required amenities and dates exactly as the dataset's `constraints`, 50 of 50.
+- A trial run of all 50 requests (Ollama not running, reflection on) wrote the four files and the log to a folder outside the repository: 50 of 50 debates reached `AWAITING_APPROVAL` with `CONSENSUS`, none with a missing agent, 0 errors, and 50 of 50 replays of the stored decision matched it. Every pool held exactly the request's full matches from the pool file (1 to 27). Debate latency was 176 ms at the median and 379 ms at most. The four files passed the runner's own checks. The trial rankings are not kept, because they were made before the labels.
+- What the trial showed about the comparison: every pool property meets every filter, so the filter-count baseline is the search order, and all four configurations rank the same set. The auditor did not change a recommendation in any of the 50, and the matcher's reflection kept its ranking in all 50, because nothing over budget is left to remove.
+- `b3-tests.txt`: 600 ai-service tests against a real MongoDB with none skipped, including 14 in `tests/test_benchmark_seed.py` and `tests/test_benchmark_run.py`, and 13 evaluation tests, including one for short lists. Each of these deliberate breaks made a test fail: budget checked with `<` instead of `<=`, the chair's decision left off the top of the debate ranking, seeding without the check for other properties, and the runner's old rule of at least ten.
+- `b3-ruff.txt`: `ruff check .` passes.
+
+## What is left
+
+When Reviewer A's labels and the adjudication are committed: seed, start the stack, run `benchmark_run --output ../../evaluation/raw-runs --label reflection-on`, then `python -m evaluation.runner`, save the metrics table and the raw output, and explain every case where the debate does not beat the baseline.

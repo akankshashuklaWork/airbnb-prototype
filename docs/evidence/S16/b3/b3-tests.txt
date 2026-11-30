@@ -1,1 +1,2 @@
-581 passed, 1 warning in 4.63s
+ai-service: 600 passed, 1 warning in 4.91s
+evaluation: 13 passed in 0.06s

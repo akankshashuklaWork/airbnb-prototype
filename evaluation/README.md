@@ -42,7 +42,7 @@ Place one JSON file per configuration in `evaluation/raw-runs/`:
 }
 ```
 
-Each configuration must include all 50 request IDs. Each ranking must contain at least ten unique property IDs from the fixed pool, in ranked order. The supported configurations are `filter_count_baseline`, `single_agent_matching`, `full_debate_without_auditor`, and `full_debate_with_auditor`. The human ceiling is calculated from the independent labels.
+Each configuration must include all 50 request IDs. Each ranking must contain 1 to 200 unique property IDs from the fixed pool, in ranked order. A system may return fewer than ten: the AI pool holds only properties that meet the guest's budget, required amenities and minimum rating (#165), and some requests have fewer than ten such properties. The empty places count as misses, so precision@10 is still the number of relevant properties in the first ten divided by ten, and a top choice that is not returned gets the miss rank below. The supported configurations are `filter_count_baseline`, `single_agent_matching`, `full_debate_without_auditor`, and `full_debate_with_auditor`. The human ceiling is calculated from the independent labels.
 
 ## Run and outputs
 
@@ -60,14 +60,58 @@ MONGO_URL=mongodb://127.0.0.1:27017 MONGO_DB=rental_mongo python -m evaluation.r
 
 The script does not create labels, simulate system outputs, or claim benchmark results when required inputs are missing.
 
-## Open decision: how the four configurations rank THIS pool
+## How the four configurations rank this pool
 
-The runner accepts only the ids in `property_pool.json` (`P-0001` to `P-0200`). The real system searches property-service, which returns its own property ids, and the runner would reject them as unknown. Something has to connect the two before the two full-debate runs can be produced. Two options; neither is built yet:
+The pool is seeded into a MySQL of its own, and the 50 requests go through the full live system: user-service, the AI API, Kafka, the parser, property-service search, the matcher, value, risk and auditor agents and the chair. The dev MySQL is not used, because it holds other listings in the same five cities and search would mix them into the pools.
 
-1. **Seed the pool into property-service's MySQL** with these ids, so the real search, parser and agents see exactly this pool. This has to be a script that writes the tables directly: the create API cannot set `rating` or `review_count` (they come from reviews), and the "best-rated" requests depend on them.
-2. **Run the agents offline over an in-memory pool** loaded from `property_pool.json`, with no database. Simpler, but the run no longer goes through property-service.
+1. Start the benchmark MySQL (port 3317, its own volume, the same schema files as the dev MySQL):
 
-Decide before the full-debate runs. The labels stay valid either way, because they are written against these ids.
+   ```sh
+   docker compose -p rental-benchmark -f evaluation/docker-compose.benchmark.yml up -d
+   ```
+
+2. Seed it, from `services/ai-service`:
+
+   ```sh
+   python -m app.harness.benchmark_seed
+   ```
+
+   It writes the 200 properties with their `P-` ids, prices, capacities, ratings, review counts and amenities straight into `property_db` (the create API cannot set ratings), and a synthetic `property_features` document per property in MongoDB for the risk agent, derived from the property id as in `app.agents.seed_features`. It refuses a database that holds any other property, so it cannot write into the dev MySQL, and it never overwrites feature data that is not synthetic. Running it again changes nothing.
+
+3. Start the stack against it, with the search cache in a Redis database of its own:
+
+   ```sh
+   MYSQL_PORT=3317 REDIS_URL=redis://127.0.0.1:6380/5 scripts/run_services.sh up
+   ```
+
+4. Run the 50 requests, from `services/ai-service`:
+
+   ```sh
+   python -m app.harness.benchmark_run --output ../../evaluation/raw-runs --label reflection-on
+   ```
+
+   It refuses `evaluation/raw-runs` until `evaluation/labels/adjudication.json` exists. For trial runs give another folder. It writes one file per configuration in the format above and `run-log.json` with, per request, the text sent, `task_id`, `trace_id`, parser, pool size, latency, final outcome, each agent's version and reflection result, whether the replay of the stored decision matched, and whether the auditor changed the recommendation. It exits with 1 when any request failed.
+
+What each configuration is, for one request:
+
+| Configuration | Ranking |
+|---|---|
+| `filter_count_baseline` | the task's search pool, ordered by the number of filters each property meets (price within budget, each required amenity, minimum rating when asked), ties kept in search order (rating, highest first). No model. Since #165 the pool holds only properties that meet the budget, required amenities and minimum rating, so every property ties and this is the search order. |
+| `single_agent_matching` | the matcher's round 0 ranking (its top 10) |
+| `full_debate_with_auditor` | the chair's recommendation, its runner-up, then the chair's consolidated ranking of the three round 0 opinions |
+| `full_debate_without_auditor` | the same debate replayed through the chair's decision code with the auditor's challenge, response and vote removed (`app.harness.case_check.without_auditor`), then the same consolidated ranking |
+
+The configurations without the auditor and with it come from the same debate: the other agents never see the auditor's messages, so removing them changes only the chair's decision, and the comparison isolates the auditor.
+
+What the run adds to or cannot carry from the pool:
+
+- The prompts have no dates, and without dates the chair finds no property available, so every debate would end `NO_MATCH`. Every prompt is sent with the same stay appended, "The stay is from 2027-03-10 to 2027-03-13." The benchmark MySQL has no bookings, so every property is free on those nights and the labels stay valid. `run-log.json` records the exact text sent.
+- `neighborhood` and `outdoor_access` have no column in `property_db`. They are written into the title and description, which no agent reads, so the system cannot use them; the labels may.
+- `bedrooms` and `bathrooms` are not in the pool and are stored as 1; no agent reads them. `cleaning_fee` is 0.
+- `pet_friendly` is added to the amenity table of the benchmark MySQL only. The dev schema leaves it out on purpose for the R-13.12 change request.
+- Host and review risk signals do not exist for the pool, so the risk agent reads synthetic values; they are the same in every run.
+- Since #165 search returns only the properties that meet the guest's budget, required amenities and minimum rating, so all four configurations rank the same set and differ only in order, and 33 of the 50 requests have fewer than ten such properties in the pool (between 1 and 27 per request). The labels were made against the whole pool, so a labeled property over budget cannot be returned and counts as a miss.
+- When Ollama is not running the parser uses its rules. On these 50 prompts with the stay appended, the rules read the city, guests, budget, required amenities and dates exactly as the dataset's `constraints` in all 50.
 
 ## Not part of this change
 
