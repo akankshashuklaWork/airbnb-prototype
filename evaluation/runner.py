@@ -173,9 +173,9 @@ def _load_system_run(
         raise EvaluationError(f"{source_name} must provide a ranking for every benchmark request and no others")
     normalized = {}
     for request_id, ranking in rankings.items():
-        if not isinstance(ranking, list) or len(ranking) < TOP_K or len(ranking) > len(property_ids):
+        if not isinstance(ranking, list) or not 1 <= len(ranking) <= len(property_ids):
             raise EvaluationError(
-                f"{source_name} must rank between {TOP_K} and {len(property_ids)} properties for {request_id}"
+                f"{source_name} must rank between 1 and {len(property_ids)} properties for {request_id}"
             )
         if any(not isinstance(property_id, str) for property_id in ranking):
             raise EvaluationError(f"{source_name} has invalid property IDs for {request_id}")
