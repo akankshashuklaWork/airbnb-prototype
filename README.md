@@ -306,8 +306,11 @@ The full requirement-by-requirement status against the professor's brief, with t
 The benchmark is 200 fixed properties and 50 requests in five categories ([evaluation/](evaluation/)). The brief asks for two
 people to label the top ten for each request before the system is run.
 
-* **Exists:** the dataset, the runner, one reviewer's labels, a 50-request live run through all agents with reflection on and off (no recommendation changed), a measured before and after for a candidate scoring change, and the [qualitative cases](docs/qualitative-cases.md).
-* **Does not exist yet:** the second reviewer's labels and the adjudication. Without them there is **no precision@10, recall@10 or mean-rank result**, and we do not show a number we have not measured. The runs made so far were not kept as results because they were made before the labels.
+* **Exists:** the dataset, the runner, two label files, three 50-request live runs through all agents (reflection on, reflection off, and a candidate value-agent version), scored tables, and all seven [qualitative cases](docs/qualitative-cases.md). Everything is in [docs/evidence/S16/benchmark-provisional/](docs/evidence/S16/benchmark-provisional/).
+* **Provisional, not final:** the numbers are scored against labels that are **not two independent human passes**. Reviewer B's file does not record how it was made (the project tracker describes it as hand-labeled). Reviewer A's file says it started from an AI-generated draft that a team member reviewed and edited. The adjudication was made by a fixed rule (the properties both reviewers listed), not by a person, so the "human ceiling" is not a real agreement measure. Treat every number below as provisional.
+* **Does not exist yet:** an independent second labeler and a human adjudication. The runs have to be made again after them, and the tables replaced.
+
+Provisional result on the 50 requests (precision@10, recall@10, mean rank of the top choice): the filter-count baseline scores 0.306, 0.707 and 11.90; the full debate with the fairness auditor scores 0.288, 0.657 and 12.40. **The debate does not beat the baseline.** The evidence README diagnoses why: the chair averages the agents' scores and counts a property an agent did not list as 0, and the risk agent's synthetic host flags are a signal the labelers could not see. The auditor changed no recommendation in the 50, and reflection and the candidate value version changed no precision or recall.
 
 One more honest note: since the guest's limits became hard filters, every property in a pool meets every filter, so the filter-count
 baseline and the debate rank the same set. The comparison will say little about the debate until it is judged on suitability.
