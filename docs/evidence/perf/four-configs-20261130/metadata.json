@@ -1,0 +1,20 @@
+{
+  "when": "2026-11-30T08:24:20+00:00",
+  "users": 100,
+  "seconds": 300,
+  "rampup_s": 10,
+  "distinct_requests": 8,
+  "texts_in_rotation": 24,
+  "workload": "POST /ai/requests, poll until parser stage ends",
+  "machine": {
+    "platform": "macOS-15.8.1-x86_64-i386-64bit",
+    "python": "3.12.13",
+    "cpus": 16
+  },
+  "note": "Same plan, settings and machine in every invocation (task timeout 900 s, parser timeout 150 s, parser deadline 200 s, models warmed, recorder restarted before each configuration). BSKR (Redis on the property search) was tried as the other optimization first and is not part of the four-bar chart. The debate agents were running during all runs.",
+  "runs": {
+    "B": "first invocation",
+    "BS, BSK, BSKR": "second invocation",
+    "BSKO": "third invocation"
+  }
+}

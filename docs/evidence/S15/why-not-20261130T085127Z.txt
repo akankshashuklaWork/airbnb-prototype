@@ -1,0 +1,36 @@
+# E2 why-not panel: frontend checks, run 2026-11-30T08:51:27Z on branch feature/why-not-panel
+# $ npm test
+ Test Files  39 passed (39)
+      Tests  435 passed (435)
+# $ npm run build   (tsc --noEmit && vite build)
+✓ built in 148ms
+# $ BASE_URL=http://127.0.0.1:5173 node e2e/why-not.e2e.mjs ../docs/evidence/S15/why-not  (real Chrome headless, stand-in stream and why-not route)
+
+== mobile 375x812
+ok: mobile: the panel offers the runner-up and the other ranked property, not the recommendation
+ok: mobile: an outscored property shows its rank, the factors that differ and the change that would put it first
+ok: mobile: no horizontal page scroll
+ok: axe: no WCAG 2 A/AA violations in the page content on mobile outscored result (27 rules passed, 1 need a human look)
+ok: mobile: a property the search left out names the limit it did not meet
+ok: axe: no WCAG 2 A/AA violations in the page content on mobile excluded result (22 rules passed, 0 need a human look)
+ok: mobile: no console or page errors
+
+== tablet 768x1024
+ok: tablet: the panel offers the runner-up and the other ranked property, not the recommendation
+ok: tablet: an outscored property shows its rank, the factors that differ and the change that would put it first
+ok: tablet: no horizontal page scroll
+ok: axe: no WCAG 2 A/AA violations in the page content on tablet outscored result (26 rules passed, 0 need a human look)
+ok: tablet: a property the search left out names the limit it did not meet
+ok: axe: no WCAG 2 A/AA violations in the page content on tablet excluded result (22 rules passed, 0 need a human look)
+ok: tablet: no console or page errors
+
+== desktop 1280x800
+ok: desktop: the panel offers the runner-up and the other ranked property, not the recommendation
+ok: desktop: an outscored property shows its rank, the factors that differ and the change that would put it first
+ok: desktop: no horizontal page scroll
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop outscored result (27 rules passed, 0 need a human look)
+ok: desktop: a property the search left out names the limit it did not meet
+ok: axe: no WCAG 2 A/AA violations in the page content on desktop excluded result (23 rules passed, 0 need a human look)
+ok: desktop: no console or page errors
+
+21 checks passed; 0 shared-header finding(s) reported above

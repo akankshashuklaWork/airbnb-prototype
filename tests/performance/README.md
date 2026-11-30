@@ -222,14 +222,22 @@ Semantic cache benchmark (needs Ollama with the parser model and `nomic-embed-te
 OLLAMA_MODEL=qwen3:8b .venv/bin/python tests/performance/semantic_cache_bench.py --out "$HOME/perf-results/semantic-cache" --mongo
 ```
 
-Four-bar chart from the three result files:
+Four configurations of the AI request intake (B, B+S, B+S+K, B+S+K+Other) at 100 users, then the four-bar chart. Needs the stack and
+services up (`scripts/run_services.sh up`), Ollama with `qwen3:8b` and `nomic-embed-text`, 20,000 seeded listings, and Docker for the Kafka
+offset resets. It restarts the parser, the property service, the recorder and the watchdog for each configuration and restores them after:
 
 ```bash
-.venv/bin/python tests/performance/four_bar_chart.py --semantic <summary.json> --booking <booking_summary.csv> \
-  --search <search summary.csv> --users 25 --out four_bar.svg
+.venv/bin/python tests/performance/seed_properties.py --count 20000
+.venv/bin/python tests/performance/ai_intake_compare.py --users 100 --seconds 300 --out "$HOME/perf-results/four-configs"
+.venv/bin/python tests/performance/ai_intake_compare.py --clean     # removes the test guest's AI tasks and restores the services
+.venv/bin/python tests/performance/four_bar_chart.py --summary "$HOME/perf-results/four-configs/ai_intake_summary.csv" --out four_bar.svg
 ```
+
+Run it with the debate agents healthy (restart them after any heavy load) and expect about 30 minutes. Use `--only BS,BSK` to run some
+configurations. The runner raises the parser's model timeout (`PARSER_TIMEOUT_S`) and harness deadline (`PARSER_DEADLINE_S`) and the task
+timeout for every configuration; with the shipped defaults the model times out on a CPU and the semantic cache is never used.
 
 JMeter HTML dashboards come from any results file: `jmeter -g results.jtl -o <empty folder>`. The ones for the 2026-11-29 runs are
 in `docs/evidence/perf/jmeter-20261129/dashboards/` (search pass 2 at 100 users in each mode, and booking at 25 users; open a
-folder's `index.html`). The other levels are in each run's `summary.csv`. The raw `.jtl` files, JMeter logs and properties stay on
+folder's `index.html`; the four-configuration dashboards are under `docs/evidence/perf/four-configs-20261130/dashboards/`). The other levels are in each run's `summary.csv`. The raw `.jtl` files, JMeter logs and properties stay on
 the machine that ran them.

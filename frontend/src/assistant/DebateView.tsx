@@ -3,6 +3,7 @@ import { StatusPill } from "../ui";
 import { AGENTS, normalizeMissingAgents, type Debate } from "../lib/debate";
 import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
 import { RecommendationDecision } from "./RecommendationDecision";
+import { WhyNot } from "./WhyNot";
 
 const CARD = "rounded-xl border border-line bg-surface p-4";
 // Decorative icon per agent; the agent name next to it carries the meaning.
@@ -172,6 +173,7 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
           </div>
         </div>
       )}
+      {taskId && final.recommended_property_id && <WhyNot debate={debate} taskId={taskId} />}
       <List title="Why" items={final.rationale ?? []} />
       <List title="Risks" items={final.risks ?? []} />
       <List title="Dissent" items={(final.dissent ?? []).map((d: any) => (d?.agent ? `${agentName(d.agent)}${d.reason ? `: ${d.reason}` : " disagreed"}` : d))} />

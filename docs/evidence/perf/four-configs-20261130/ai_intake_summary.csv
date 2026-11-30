@@ -1,0 +1,6 @@
+config,label,users,parsers,semantic_cache,redis_search_cache,round_trips,successes,failures,span_s,success_per_s,all_per_s,avg_ms,p50_ms,p95_ms,p99_ms,model_calls_in_window
+B,Baseline,100,1,False,False,17,17,0,284.7,0.06,0.06,152178,155327,283668,283668,
+BS,SemanticCache,100,1,True,False,90,90,0,287.2,0.313,0.313,161964,194710,278424,279264,2
+BSK,ThreeConsumers,100,3,True,False,97,97,0,284.9,0.34,0.34,107437,78039,278290,280130,0
+BSKO,ThreeRecorders,100,3,True,False,57,57,0,282.3,0.202,0.202,137326,123497,279517,279797,2
+BSKR,RedisSearchCache,100,3,True,True,53,53,0,299.4,0.177,0.177,206069,201525,288915,289556,0
