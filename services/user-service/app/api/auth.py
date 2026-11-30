@@ -1,4 +1,3 @@
-"""POST /auth/login (ours, assumption G4)."""
 from __future__ import annotations
 
 from typing import Annotated
