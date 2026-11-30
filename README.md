@@ -341,7 +341,6 @@ docs/                     requirements, design, progress, evidence (docs/evidenc
 
 | Read | For |
 |---|---|
-| [docs/onboarding.md](docs/onboarding.md) | How to join, work and resume; the rules everyone follows |
 | [docs/project-progress.md](docs/project-progress.md) | What is done, with evidence, slice by slice |
 | [docs/requirements-traceability.md](docs/requirements-traceability.md) | Every requirement of the brief and its status |
 | [docs/contributions.md](docs/contributions.md) | Owner and pull requests for every slice |
@@ -361,5 +360,5 @@ Shrusti Shetty (listings, search, Redis cache). Who built which slice, with pull
 
 ## Rules of the road
 
-See [docs/onboarding.md](docs/onboarding.md): contracts are frozen; no feature is done without evidence; small pull requests from
+Contracts are frozen; no feature is done without evidence; small pull requests from
 feature branches; never commit secrets. This README states only what the saved evidence shows; where something is unmeasured, it says so.
