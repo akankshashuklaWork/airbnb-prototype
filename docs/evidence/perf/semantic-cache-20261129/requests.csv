@@ -1,0 +1,41 @@
+phase,result,latency_ms,text
+cold,miss,30792.4,Cheap apartment in San Jose for 2 guests from 2026-12-11 to 2026-12-14 under $150 a night with wifi
+cold,miss,19965.5,Quiet cabin in Seattle for 4 guests from 2026-12-20 to 2026-12-23 with parking
+cold,miss,11542.9,"Beach house in Miami for 6 guests from 2026-12-26 to 2026-12-30 with pool, min rating 4.5"
+cold,miss,23698.8,Modern loft in Austin for 2 guests from 2026-12-12 to 2026-12-15 with workspace and wifi
+cold,miss,30174.3,Family house in Denver for 5 guests from 2026-12-18 to 2026-12-22 with parking and kitchen
+cold,miss,36571.3,Cozy room in Portland for 1 guest from 2026-12-10 to 2026-12-12 under $90 a night
+cold,miss,15159.3,Villa in San Francisco for 8 guests from 2026-12-27 to 2026-12-31 with hot tub and parking
+cold,miss,10932.8,"Condo in Boston for 3 guests from 2026-12-15 to 2026-12-18 with gym, min rating 4"
+repeated,hit,421.3,Cheap apartment in San Jose for 2 guests from 2026-12-11 to 2026-12-14 under $150 a night with wifi
+repeated,hit,128.4,Quiet cabin in Seattle for 4 guests from 2026-12-20 to 2026-12-23 with parking
+repeated,hit,122.6,"Beach house in Miami for 6 guests from 2026-12-26 to 2026-12-30 with pool, min rating 4.5"
+repeated,hit,114.8,Modern loft in Austin for 2 guests from 2026-12-12 to 2026-12-15 with workspace and wifi
+repeated,hit,110.2,Family house in Denver for 5 guests from 2026-12-18 to 2026-12-22 with parking and kitchen
+repeated,hit,120.5,Cozy room in Portland for 1 guest from 2026-12-10 to 2026-12-12 under $90 a night
+repeated,hit,134.5,Villa in San Francisco for 8 guests from 2026-12-27 to 2026-12-31 with hot tub and parking
+repeated,hit,103.9,"Condo in Boston for 3 guests from 2026-12-15 to 2026-12-18 with gym, min rating 4"
+reworded,hit,158.0,An affordable apartment in San Jose for 2 guests from 2026-12-11 to 2026-12-14 under $150 a night with wifi
+reworded,hit,168.3,"Budget apartment in San Jose, 2 guests, from 2026-12-11 to 2026-12-14, under $150 a night, wifi"
+reworded,miss,18647.8,A peaceful cabin in Seattle for 4 guests from 2026-12-20 to 2026-12-23 with parking
+reworded,miss,9303.9,"Seattle cabin, quiet, for 4 guests from 2026-12-20 to 2026-12-23 with parking"
+reworded,hit,238.9,"Beachfront house in Miami for 6 guests from 2026-12-26 to 2026-12-30 with pool, min rating 4.5"
+reworded,hit,262.2,"House near the beach in Miami for 6 guests from 2026-12-26 to 2026-12-30 with pool, min rating 4.5"
+reworded,hit,124.1,Stylish loft in Austin for 2 guests from 2026-12-12 to 2026-12-15 with workspace and wifi
+reworded,hit,106.9,Contemporary loft in Austin for 2 guests from 2026-12-12 to 2026-12-15 with wifi and workspace
+reworded,hit,100.9,Spacious family house in Denver for 5 guests from 2026-12-18 to 2026-12-22 with kitchen and parking
+reworded,hit,97.6,Large house in Denver for 5 guests from 2026-12-18 to 2026-12-22 with parking and kitchen
+reworded,hit,101.3,Comfortable room in Portland for 1 guest from 2026-12-10 to 2026-12-12 under $90 a night
+reworded,hit,98.7,Simple room in Portland for 1 guest from 2026-12-10 to 2026-12-12 under $90 a night
+reworded,hit,107.0,Large villa in San Francisco for 8 guests from 2026-12-27 to 2026-12-31 with parking and hot tub
+reworded,hit,107.0,Luxury villa in San Francisco for 8 guests from 2026-12-27 to 2026-12-31 with hot tub and parking
+reworded,hit,104.7,"Modern condo in Boston for 3 guests from 2026-12-15 to 2026-12-18 with gym, min rating 4"
+reworded,hit,107.4,"Nice condo in Boston for 3 guests from 2026-12-15 to 2026-12-18 with gym, min rating 4"
+changed_facts,miss,21026.9,Cheap apartment in Chicago for 2 guests from 2026-12-11 to 2026-12-14 under $150 a night with wifi
+changed_facts,miss,18289.1,Quiet cabin in Phoenix for 4 guests from 2026-12-20 to 2026-12-23 with parking
+changed_facts,miss,9953.6,"Beach house in Tampa for 6 guests from 2026-12-26 to 2026-12-30 with pool, min rating 4.5"
+changed_facts,miss,18866.7,Modern loft in Dallas for 2 guests from 2026-12-12 to 2026-12-15 with workspace and wifi
+changed_facts,miss,18915.6,Family house in Reno for 5 guests from 2026-12-18 to 2026-12-22 with parking and kitchen
+changed_facts,miss,21841.3,Cozy room in Eugene for 1 guest from 2026-12-10 to 2026-12-12 under $90 a night
+changed_facts,miss,8890.4,Villa in Oakland for 8 guests from 2026-12-27 to 2026-12-31 with hot tub and parking
+changed_facts,miss,11340.2,"Condo in Salem for 3 guests from 2026-12-15 to 2026-12-18 with gym, min rating 4"

@@ -24,7 +24,7 @@ import httpx
 
 from .requirements import OllamaParser, Requirements, parse_rules
 
-DEFAULT_THRESHOLD = 0.85  # measured: paraphrases ~0.87, different requests ~0.45 (nomic-embed-text)
+DEFAULT_THRESHOLD = 0.85
 MAX_CANDIDATES = 50
 
 
