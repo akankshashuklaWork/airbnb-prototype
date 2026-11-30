@@ -1,0 +1,31 @@
+AI dashboard (/ops/ai), real-stack browser check, 20261130T024201Z
+Run from frontend/ with the repo's own Vite on port 5175 (a git worktree), against the REAL analytics-service (8006) and its real MongoDB.
+Accounts: a guest and a host created by scripts/seed_audit_data.py (adds one run of dev data to the local databases; fresh tokens).
+Command: CREDS=/tmp/audit2/creds.json BASE_URL=http://localhost:5175 SHOTS=<folder> node e2e/ai-dashboard.e2e.mjs
+
+--- first run, before the fixes (kept because it found two real defects) ---
+375 px: page overflowed sideways by 70 px; axe scrollable-region-focusable (serious). Cause: the screen-reader-only header text is absolutely positioned and escaped its scroll box, and the scroll box was not keyboard-focusable. Fixed with a positioned, focusable, named scroll region.
+A second run then reported axe landmark-unique (moderate): two regions had the same name. Fixed by naming the table region separately.
+
+--- final run (output of the script, unedited) ---
+ok: ai-dashboard-host @375: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-host @768: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-host @1280: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-guest @375: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-guest @768: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: ai-dashboard-guest @1280: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: the page equals GET /analytics/ai from the service (challenges 100, 15 timeline rows, dissent 1, precision@10 null, recall@10 null)
+ok: choosing 30 days sent GET /analytics/ai?days=30 and the page showed the new window
+ok: Account menu, AI dashboard opens /ops/ai
+ok: ai-dashboard-error (stand-in 503) @375: overflow 0px, axe 0 violation(s), 0 control(s) under 44 px, 0 problem(s)
+ok: error state shows the message and trace id, no stale numbers, and Try again loads the real data
+
+0 finding(s)
+
+--- unit tests, type-check and build (in this worktree) ---
+tsc: no errors
+ Test Files  33 passed (33)
+      Tests  373 passed (373)
+✓ built in 144ms
+
+NOT verified: a screen reader; the five-second refresh over a long time in a real browser (the unit test uses fake timers); precision@10 and recall@10 (the real service returns null because no evaluation run is stored, so the page shows 'No evaluation run recorded'); the stand-in 503 check forces the error state with a route stub, it is not a real outage. The numbers on the page come from real debates produced by the running agents, which the audit seed and earlier work created; they are not a measured benchmark.
