@@ -1,0 +1,83 @@
+{
+  "run_id": "20261130T035459Z",
+  "label": "reflection-off",
+  "request_text": "Looking for a place in Ostrava Lngdeh for 2 guests from 2027-05-08 to 2027-05-11 under $100 per night with wifi and kitchen",
+  "parsed_budget": 100.0,
+  "listings": {
+    "over-budget": {
+      "property_id": "property-86f9d7cd-fffd-49e0-a25c-b2ba59fe5798"
+    },
+    "within-budget": {
+      "property_id": "property-0ad6a408-d490-40c2-8dfd-f4fed99aa654"
+    },
+    "mid": {
+      "property_id": "property-7309094c-9d40-407c-8106-57a287caea0f"
+    }
+  },
+  "task_id": "task-08dd9acc-c59c-404a-aa9b-e3ff08076702",
+  "trace_id": "trace-c5c63d33-f7d6-4a31-bf3d-1e2739bd1c97",
+  "state": "AWAITING_APPROVAL",
+  "opinions": {
+    "matcher": {
+      "agent_version": "matcher-v1",
+      "top1": "over-budget",
+      "ranking": [
+        {
+          "listing": "over-budget",
+          "score": 0.691667
+        },
+        {
+          "listing": "mid",
+          "score": 0.55
+        },
+        {
+          "listing": "within-budget",
+          "score": 0.35
+        }
+      ],
+      "reflection": {
+        "cycles": 0,
+        "checks": [
+          {
+            "name": "weighted_factors_sum_to_score",
+            "passed": true,
+            "note": "The rounded contributions sum to each ranking score."
+          }
+        ],
+        "action": "KEEP",
+        "revision": null
+      }
+    },
+    "risk": {
+      "agent_version": "risk-v1",
+      "top1": "over-budget",
+      "ranking": [
+        {
+          "listing": "over-budget",
+          "score": 0.75
+        },
+        {
+          "listing": "within-budget",
+          "score": 0.6
+        },
+        {
+          "listing": "mid",
+          "score": 0.6
+        }
+      ],
+      "reflection": {
+        "cycles": 0,
+        "checks": [
+          {
+            "name": "risk_flags_match_signal_status",
+            "passed": true,
+            "note": "Every flag in the ranking is a signal whose status is FLAGGED, and no flagged signal is missing."
+          }
+        ],
+        "action": "KEEP",
+        "revision": null
+      }
+    }
+  },
+  "final_recommendation": "over-budget"
+}

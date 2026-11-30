@@ -8,6 +8,15 @@ from platform_kit import PermanentError
 
 from ..harness.runner import Context, Output
 from .evidence import DebateEvidenceReader
+from .reflection import (
+    SCORE_TOLERANCE,
+    Finding,
+    action_finding,
+    conflict_finding,
+    constraint_finding,
+    finding,
+    reflect,
+)
 from .round2 import respond_and_vote
 
 CANCELLATION_RATE_THRESHOLD = 0.10
@@ -31,8 +40,8 @@ class RiskAgent:
     name = "risk"
     input_events = frozenset({"ai.requests.parsed", "debate.round.1.challenge"})
 
-    def __init__(self, data: RiskDataReader, evidence: DebateEvidenceReader | None = None):
-        self.data, self.evidence = data, evidence
+    def __init__(self, data: RiskDataReader, evidence: DebateEvidenceReader | None = None, reflection: bool = True):
+        self.data, self.evidence, self.reflection = data, evidence, reflection
 
     def handle(self, envelope: dict[str, Any], ctx: Context) -> list[Output]:
         if envelope["event_type"] == "debate.round.1.challenge":
@@ -78,9 +87,14 @@ class RiskAgent:
                 "confidence": round(len(assessed) / SIGNAL_COUNT, 6),
             })
         ranking.sort(key=lambda item: (-item["score"], item["property_id"]))
-        ranking = ranking[:10]
+        if self.reflection:
+            ranking, reflection = reflect(ranking, lambda entries: risk_checks(entries, pool, ctx.pool_ids))
+            ranking = ranking[:10]
+        else:
+            ranking = ranking[:10]
+            check = flags_match_signals_check(ranking)
+            reflection = {"cycles": 0, "checks": [check], "action": "KEEP" if check["passed"] else "REJECT"}
         top = ranking[0]
-        check = flags_match_signals_check(ranking)
         if top["flags"]:
             top_reason = f"Flagged risk signals for {top['property_id']}: {', '.join(top['flags'])}."
         else:
@@ -98,12 +112,55 @@ class RiskAgent:
             "top1": top["property_id"],
             "reasons": [top_reason, coverage_reason],
             "confidence": top["confidence"],
-            "reflection": {
-                "cycles": 0,
-                "checks": [check],
-                "action": "KEEP" if check["passed"] else "REJECT",
-            },
+            "reflection": reflection,
         })]
+
+
+SIGNAL_NAMES = frozenset({
+    "repeated_host_cancellations", "cleanliness_complaints", "missing_requested_amenities", "unusual_nightly_price",
+    "unresponsive_host",
+})
+
+
+def _evidence_backed(entry: dict[str, Any]) -> bool:
+    signals = entry["signals"]
+    names = [signal["name"] for signal in signals]
+    if len(names) != SIGNAL_COUNT or set(names) != SIGNAL_NAMES:
+        return False
+    if any(not isinstance(signal.get("evidence"), str) or not signal["evidence"].strip() for signal in signals):
+        return False
+    assessed = [signal for signal in signals if signal["status"] in ("CLEAR", "FLAGGED")]
+    if not assessed or len(assessed) != sum(signal["status"] != "INSUFFICIENT_DATA" for signal in signals):
+        return False
+    expected = {signal["name"]: round((1.0 if signal["status"] == "CLEAR" else 0.0) / len(assessed), 6)
+                for signal in assessed}
+    return (
+        entry["factors"] == expected
+        and entry["confidence"] == round(len(assessed) / SIGNAL_COUNT, 6)
+        and abs(sum(entry["factors"].values()) - entry["score"]) <= SCORE_TOLERANCE
+    )
+
+
+def risk_checks(ranking: list[dict[str, Any]], pool: dict[str, Any], pool_ids: set[str]) -> list[Finding]:
+    unsupported = [entry["property_id"] for entry in ranking if not _evidence_backed(entry)]
+    mismatched = [
+        entry["property_id"] for entry in ranking
+        if entry["flags"] != [signal["name"] for signal in entry["signals"] if signal["status"] == "FLAGGED"]
+    ]
+    clear = [index for index, entry in enumerate(ranking) if not entry["flags"]]
+    flagged_above_clear = [entry["property_id"] for entry in ranking[:clear[0]]] if clear and clear[0] > 0 else []
+    risky = sorted(set(mismatched) | set(flagged_above_clear))
+    return [
+        constraint_finding(ranking, pool),
+        finding("evidence", unsupported,
+                "Every score comes from the assessed signals, and each signal has its evidence.",
+                "These scores are not backed by their signals"),
+        finding("risk", risky,
+                "Flags match the signal results and no flagged property ranks above one with no flags.",
+                "These properties have flags that do not match their signals or rank above a property with no flags"),
+        conflict_finding(ranking),
+        action_finding(ranking, pool_ids),
+    ]
 
 
 def _load_pool(envelope: dict[str, Any], ctx: Context, data: RiskDataReader) -> dict[str, Any]:

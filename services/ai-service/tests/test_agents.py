@@ -323,7 +323,10 @@ def test_the_reflection_check_is_computed_and_reports_a_ranking_whose_factors_do
     assert factors_sum_check(good)["passed"] is True
     failed = factors_sum_check(bad)
     assert failed["passed"] is False and failed["name"] == "weighted_factors_sum_to_score"
-    for agent_type in (MatcherAgent, ValueAgent):
-        output = run_direct(agent_type, pool_with([property_item("p1"), property_item("p2", price=80)]))[0].payload
-        assert output["reflection"]["checks"] == [factors_sum_check(output["ranking"])]
-        assert output["reflection"]["action"] == "KEEP"
+    pool = pool_with([property_item("p1"), property_item("p2", price=80)])
+    for make in (lambda reader: MatcherAgent(reader, reflection=False), ValueAgent):
+        agent = make(FakePoolReader(pool))
+        context = Context({"task_id": TASK_ID, "trace_id": TRACE_ID, "pool_id": POOL_ID, "state": "IN_DEBATE"},
+                          {"p1", "p2"}, ActionGuard(agent.name))
+        output = agent.handle(parsed_event(pool), context)[0].payload
+        assert output["reflection"] == {"cycles": 0, "checks": [factors_sum_check(output["ranking"])], "action": "KEEP"}
