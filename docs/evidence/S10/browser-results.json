@@ -15,37 +15,37 @@
   "captures": [
     {
       "name": "messages-desktop",
-      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-desktop.png",
+      "path": "messages-desktop.png",
       "axeViolations": 0,
       "overflow": false
     },
     {
       "name": "messages-mobile-conversation",
-      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-conversation.png",
+      "path": "messages-mobile-conversation.png",
       "axeViolations": 0,
       "overflow": false
     },
     {
       "name": "messages-mobile-inbox",
-      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-inbox.png",
+      "path": "messages-mobile-inbox.png",
       "axeViolations": 0,
       "overflow": false
     },
     {
       "name": "messages-mobile-empty",
-      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-empty.png",
+      "path": "messages-mobile-empty.png",
       "axeViolations": 0,
       "overflow": false
     },
     {
       "name": "messages-desktop-new",
-      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-desktop-new.png",
+      "path": "messages-desktop-new.png",
       "axeViolations": 0,
       "overflow": false
     },
     {
       "name": "messages-mobile-new",
-      "path": "/private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/out87/messages-mobile-new.png",
+      "path": "messages-mobile-new.png",
       "axeViolations": 0,
       "overflow": false
     }
