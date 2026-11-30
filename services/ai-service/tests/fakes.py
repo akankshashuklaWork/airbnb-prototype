@@ -1,4 +1,3 @@
-"""In-memory stand-ins so the unit tests need no Kafka or Mongo."""
 from __future__ import annotations
 
 import json
@@ -8,8 +7,6 @@ from app.store.tasks import DuplicateTask
 
 
 class FakeKafka:
-    """Records what would have been sent. Sits behind the real ValidatingProducer, so every event passed the contract."""
-
     def __init__(self):
         self.sent, self.fail = [], False
 
@@ -63,8 +60,6 @@ class MemoryTaskStore:
 
 
 class MemoryRecorderStore:
-    """Same behaviour as MongoRecorderStore; test_recorder.py runs every check on both."""
-
     def __init__(self, tasks=None):
         self.tasks = tasks or {}
         self.messages: list[dict[str, Any]] = []

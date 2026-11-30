@@ -16,18 +16,6 @@ export interface PlatformData {
   kafka_available: boolean;
 }
 
-export interface AiData {
-  window_days: number;
-  agent_timeline: { agent: string; event_type: string; n: number; median_seconds: number; max_seconds: number }[];
-  disagreement_size: { challenged_debates: number; avg_distinct_top1: number | null; avg_score: number | null };
-  challenge_count: number;
-  votes: { KEEP: number; SWITCH: number; ABSTAIN: number };
-  dissent_rate: number | null;
-  precision_at_10: number | null;
-  recall_at_10: number | null;
-  approval_categories: { decisions: Record<string, number>; rejection_reasons: Record<string, number> };
-}
-
 export interface TraceRow {
   source: "event_log" | "step_log";
   timestamp: string;
@@ -41,7 +29,6 @@ export interface TraceRow {
 }
 
 const number = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 2 });
-const percent = (value: number | null) => (value === null ? "Not available" : `${number(value * 100)}%`);
 const minuteTick = (value: string) => value.slice(11, 16);
 export const TRACE_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -71,7 +58,7 @@ function useAnalytics<T>(path: string | null, refreshMs: number) {
   return { data, error, reload: () => setRevision(value => value + 1) };
 }
 
-function OpsLayout({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
+export function OpsLayout({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   const tab = ({ isActive }: { isActive: boolean }) =>
     `inline-flex min-h-11 items-center rounded-md px-4 text-body ${isActive ? "bg-accent text-white" : "text-ink hover:bg-surface-muted"}`;
   return <section className="space-y-6">
@@ -140,47 +127,6 @@ export function PlatformDashboard() {
                 <td className="py-2 pr-4 break-all">{row.group}</td><td className="py-2 pr-4 break-all">{row.topic}</td><td className="py-2 text-right tabular-nums">{number(row.lag)}</td>
               </tr>)}</tbody>
             </table></div>}
-        </section>
-      </>}
-  </OpsLayout>;
-}
-
-export function AiDashboard() {
-  const [days, setDays] = useState(7);
-  const { data, error, reload } = useAnalytics<AiData>(`/analytics/ai?days=${days}`, 10000);
-  const timeline = data?.agent_timeline ?? [];
-  const decisions = data ? Object.keys(data.approval_categories.decisions) : [];
-  const reasons = data ? Object.keys(data.approval_categories.rejection_reasons) : [];
-  return <OpsLayout title="AI debates" intro="Agent publication timing, disagreement, challenges, votes, dissent, benchmark quality and human decisions, from the stored debates.">
-    <Period options={[1, 7, 30, 90]} value={days} onChange={setDays} unit="days" />
-    {error && data && <p role="status" className="text-small text-ink-2">The latest refresh failed, so these are the last numbers loaded. It will try again shortly.</p>}
-    {error && !data ? <ErrorState message={error.message} traceId={error.traceId} onRetry={reload} />
-      : !data ? <p role="status">Loading AI numbers...</p>
-      : <>
-        <Tiles items={[
-          { label: "Challenges", value: number(data.challenge_count) },
-          { label: "Debates with disagreement", value: number(data.disagreement_size.challenged_debates) },
-          { label: "Average disagreement score", value: data.disagreement_size.avg_score === null ? "No disagreements" : number(data.disagreement_size.avg_score) },
-          { label: "Dissent rate", value: percent(data.dissent_rate) },
-          { label: "Precision@10", value: data.precision_at_10 === null ? "No benchmark run" : number(data.precision_at_10) },
-          { label: "Recall@10", value: data.recall_at_10 === null ? "No benchmark run" : number(data.recall_at_10) },
-        ]} />
-        <h2 className="sr-only">Charts</h2>
-        <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
-          <BarChartCard title="Votes" description="Round-two votes cast by the agents." categoryLabel="Vote"
-            categories={["Keep", "Switch", "Abstain"]} series={[{ name: "Votes", values: [data.votes.KEEP, data.votes.SWITCH, data.votes.ABSTAIN] }]} />
-          <BarChartCard title="Human decisions" description="Guest decisions on recommendations." categoryLabel="Decision"
-            categories={decisions.map(item => item.replace(/_/g, " ").toLowerCase())} series={[{ name: "Decisions", values: decisions.map(item => data.approval_categories.decisions[item]) }]} />
-          <div className="min-w-0 lg:col-span-2">
-            <BarChartCard title="Agent publication timeline" description="Median seconds after the request at which each agent's message arrived." categoryLabel="Agent and message" horizontal
-              state={timeline.length ? "ready" : "empty"} emptyText="No debates in this window."
-              categories={timeline.map(row => `${row.agent} ${row.event_type}`)} series={[{ name: "Median seconds", values: timeline.map(row => row.median_seconds) }, { name: "Slowest seconds", values: timeline.map(row => row.max_seconds) }]} />
-          </div>
-        </div>
-        <section aria-labelledby="reasons-heading" className="space-y-2">
-          <h2 id="reasons-heading" className="text-h2 font-semibold">Rejection reasons</h2>
-          {reasons.length === 0 ? <p className="text-ink-2">No rejected recommendations in this window.</p>
-            : <ul className="list-disc pl-6">{reasons.map(reason => <li key={reason}>{reason === "null" ? "No category" : reason}: {data.approval_categories.rejection_reasons[reason]}</li>)}</ul>}
         </section>
       </>}
   </OpsLayout>;

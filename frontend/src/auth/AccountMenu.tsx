@@ -6,7 +6,6 @@ import { useAuth } from "./AuthContext";
 import { useUnseen } from "./Unseen";
 
 const ROW = "flex min-h-11 w-full items-center rounded-md px-3 text-left text-small hover:bg-surface-muted";
-// `phoneOnly` items are links the header shows by itself from the sm breakpoint up
 const GUEST = [
   { to: "/trips", text: "Trips" }, { to: "/saved", text: "Saved" }, { to: "/messages", text: "Messages" },
   { to: "/account", text: "Profile" }, { to: "/dashboard", text: "Dashboard" }, { to: "/ops/platform", text: "Operations" }, { to: "/assistant", text: "Assistant", phoneOnly: true },
@@ -16,8 +15,6 @@ const HOST = [
   { to: "/account", text: "Profile" }, { to: "/host", text: "Dashboard" }, { to: "/ops/platform", text: "Operations" },
 ];
 
-/** Avatar button with a menu of the signed-in user's pages (ui-spec 9). A dot on the button says a live update arrived.
- *  Plain disclosure: Tab walks the links, Esc closes and returns focus, a click elsewhere closes. */
 export function AccountMenu() {
   const { session, logout } = useAuth();
   const { unseen, markSeen } = useUnseen();

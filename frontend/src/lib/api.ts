@@ -1,5 +1,3 @@
-/** Thin client for the REST API (docs/api-specification.md 1). All routes are POST with a JSON body. */
-
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -22,7 +20,6 @@ export interface ApiResult<T> {
 
 interface Config {
   getToken: () => string | null;
-  /** Called on a 401 from any route except login, so the app can sign the user out. */
   onUnauthorized: (code: string) => void;
 }
 
@@ -35,7 +32,6 @@ export function configureApi(next: Config): void {
 type Options = { idempotencyKey?: string; signal?: AbortSignal };
 
 export const post = <T>(path: string, body: unknown = {}, options: Options = {}) => call<T>("POST", path, body, options);
-/** The AI and analytics services have a few plain GET routes (docs/api-specification.md 7 and 8). */
 export const get = <T>(path: string, options: Options = {}) => call<T>("GET", path, undefined, options);
 
 async function call<T>(method: "GET" | "POST", path: string, body: unknown, options: Options): Promise<ApiResult<T>> {
@@ -52,7 +48,7 @@ async function call<T>(method: "GET" | "POST", path: string, body: unknown, opti
     throw new ApiError(0, "NETWORK_ERROR", "Cannot reach the server. Check your connection and try again.");
   }
 
-  let payload: any = null; // the envelope is read field by field with optional chaining
+  let payload: any = null;
   try {
     payload = await response.json();
   } catch {

@@ -1,4 +1,3 @@
-"""ai_tasks storage (database-design 6). A Protocol so unit tests can use memory and real runs use MongoDB."""
 from __future__ import annotations
 
 from typing import Any, Protocol
@@ -7,7 +6,7 @@ from ..config import Settings
 
 
 class DuplicateTask(Exception):
-    """A task with this (guest_id, idempotency_key) already exists."""
+    pass
 
 
 class TaskStore(Protocol):
@@ -27,12 +26,10 @@ class MongoTaskStore:
     def connect(cls, settings: Settings) -> MongoTaskStore:
         from pymongo import MongoClient
 
-        # Lazy: creating the client does not connect, so building the app never needs a database.
         client = MongoClient(settings.mongo_url, serverSelectionTimeoutMS=settings.mongo_timeout_ms, tz_aware=True)
         return cls(client[settings.mongo_db])
 
     def ensure_indexes(self) -> None:
-        # Partial, because tasks created before this field existed have no idempotency_key at all.
         self.tasks.create_index(
             [("guest_id", 1), ("idempotency_key", 1)], unique=True, name="guest_idempotency_key",
             partialFilterExpression={"idempotency_key": {"$exists": True}},
@@ -56,7 +53,6 @@ class MongoTaskStore:
         self.tasks.update_one({"task_id": task_id}, {"$set": {"published": True}})
 
     def messages(self, task_id: str, round: int | None = None) -> list[dict[str, Any]]:
-        """Stored debate messages, oldest first by the time they were sent (Kafka does not order across topics)."""
         query = {"task_id": task_id} | ({} if round is None else {"round": round})
         return list(self.messages_col.find(query, {"_id": 0}).sort([("timestamp", 1), ("seq", 1)]))
 

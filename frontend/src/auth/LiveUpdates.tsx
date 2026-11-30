@@ -4,7 +4,6 @@ import { ConnectionBadge, useToast } from "../ui";
 import { useAuth } from "./AuthContext";
 import { useUnseen } from "./Unseen";
 
-/** Maps a few important pushes to a single friendly toast; everything else stays silent (ui-spec 14). */
 export function toastFor(message: any): { title: string; description?: string } | null {
   switch (message?.type) {
     case "booking.status": {
@@ -24,7 +23,6 @@ export function toastFor(message: any): { title: string; description?: string } 
   }
 }
 
-/** Opens the realtime gateway for the signed-in user. If US-23 is not running it degrades to a quiet badge. */
 export function LiveUpdates() {
   const { session } = useAuth();
   const toast = useToast();

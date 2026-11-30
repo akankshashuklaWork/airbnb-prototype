@@ -5,7 +5,8 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { AuthProvider } from "../auth/AuthContext";
 import { PlanPanel } from "../assistant/PlanPanel";
-import { AiDashboard, PlatformDashboard, TraceExplorer } from "./OpsPages";
+import { AiDashboard } from "./AiDashboard";
+import { PlatformDashboard, TraceExplorer } from "./OpsPages";
 
 const platform = {
   window_minutes: 60, events_by_topic: { "booking.requested": 4, "property.viewed": 6 },
@@ -71,9 +72,9 @@ it("says Kafka is unavailable instead of showing zero", async () => {
 it("shows the AI numbers and says when no benchmark run exists", async () => {
   api({ "/analytics/ai": () => ok(ai) });
   mount("/ops/ai");
-  expect(await screen.findByText("25%")).toBeInTheDocument();
-  expect(screen.getAllByText("No benchmark run")).toHaveLength(2);
-  expect(screen.getByText("WRONG_PROPERTY: 1")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Debate summary" })).toBeInTheDocument();
+  expect(screen.getByRole("region", { name: "Debate summary" })).toHaveTextContent("Dissent rate25%");
+  expect(screen.getAllByText("No evaluation run recorded")).toHaveLength(2);
   expect(calls[0]).toBe("/analytics/ai?days=7");
 });
 
@@ -83,7 +84,7 @@ it("reports an outage with retry", async () => {
   expect(await screen.findByText("AI data store unavailable")).toBeInTheDocument();
   api({ "/analytics/ai": () => ok(ai) });
   await userEvent.click(screen.getByRole("button", { name: "Try again" }));
-  expect(await screen.findByText("25%")).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Debate summary" })).toBeInTheDocument();
 });
 
 it("finds a trace by its ID and lists every step in order", async () => {
@@ -127,7 +128,7 @@ it("shows the plan steps and links the trace from the task page", async () => {
 it("has no accessibility violations on the three pages", async () => {
   for (const [path, routes, text] of [
     ["/ops/platform", { "/analytics/platform": () => ok(platform) }, "Rejected envelopes"],
-    ["/ops/ai", { "/analytics/ai": () => ok(ai) }, "25%"],
+    ["/ops/ai", { "/analytics/ai": () => ok(ai) }, "Debate summary"],
     ["/ops/trace/trace-abc-123", { "/analytics/trace/": () => ok(trace) }, "2 recorded steps"],
   ] as const) {
     api(routes as never);

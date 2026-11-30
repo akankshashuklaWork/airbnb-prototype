@@ -1,7 +1,3 @@
-"""WS /ai/tasks/{task_id}/stream?token=... : replay everything stored, then push what is recorded next (REQ-AI-14).
-
-New messages are found by polling the recorder's collection, so a message can never be missed between replay and live.
-"""
 from __future__ import annotations
 
 import asyncio
@@ -19,7 +15,7 @@ router = APIRouter(tags=["ai"])
 @router.websocket("/ai/tasks/{task_id}/stream")
 async def stream(websocket: WebSocket, task_id: str, token: str = ""):
     state, settings = websocket.app.state, websocket.app.state.settings
-    await websocket.accept()  # accepted first: a refusal before accept would reach a browser as a bare 1006
+    await websocket.accept()
     try:
         caller = decode_token(settings, token)
         if caller.role != "guest":
@@ -28,7 +24,7 @@ async def stream(websocket: WebSocket, task_id: str, token: str = ""):
         return await websocket.close(code=4401)
     try:
         task = await asyncio.to_thread(state.tasks.get, task_id)
-        if task is None or task["guest_id"] != caller.sub:  # another guest's task looks the same as an unknown one
+        if task is None or task["guest_id"] != caller.sub:
             return await websocket.close(code=4404)
         rows = await asyncio.to_thread(state.tasks.messages, task_id)
         for item in replay(task, rows):
@@ -36,7 +32,7 @@ async def stream(websocket: WebSocket, task_id: str, token: str = ""):
         last_seq = max((r["seq"] or 0 for r in rows), default=0)
         seen_states, last_ping = len(task["state_history"]), time.monotonic()
         while True:
-            try:  # also how a client disconnect is noticed
+            try:
                 await asyncio.wait_for(websocket.receive_text(), timeout=settings.ws_poll_seconds)
             except TimeoutError:
                 pass
@@ -52,6 +48,6 @@ async def stream(websocket: WebSocket, task_id: str, token: str = ""):
                 last_ping = time.monotonic()
     except WebSocketDisconnect:
         return
-    except Exception:  # the store failed: tell the client, then close, so it reconnects and replays
+    except Exception:
         await websocket.send_json({"type": "error", "message": "stream interrupted"})
         await websocket.close(code=1011)

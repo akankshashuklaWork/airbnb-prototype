@@ -3,12 +3,13 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import { homeFor, useAuth, type Role } from "../auth/AuthContext";
 import { ApiError } from "../lib/api";
 import { Button, TextField } from "../ui";
+import { AuthShell } from "./AuthShell";
 
 export function ServerError({ error }: { error: ApiError }) {
   return (
     <div role="alert" className="rounded-md border border-danger bg-danger-bg/40 p-3 text-small">
       <p className="font-medium text-danger">{error.message}</p>
-      {error.traceId && <p className="mt-1 text-caption text-ink-3">Reference: {error.traceId}</p>}
+      {error.traceId && <p className="mt-1 text-caption text-ink-2">Reference: {error.traceId}</p>}
     </div>
   );
 }
@@ -24,7 +25,6 @@ export function Login() {
   const [serverError, setServerError] = useState<ApiError | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Once signed in (here or already), go back to the page that was asked for, else the role's home.
   if (session) return <Navigate to={from ?? homeFor(session.user.role)} replace />;
 
   const submit = async (event: FormEvent) => {
@@ -38,7 +38,7 @@ export function Login() {
     if (next.email || next.password) return;
     setBusy(true);
     try {
-      await login(email.trim(), password, role); // the redirect above takes over once the session exists
+      await login(email.trim(), password, role);
     } catch (error) {
       setServerError(error instanceof ApiError ? error : new ApiError(0, "UNKNOWN", "Something went wrong. Please try again."));
     } finally {
@@ -47,15 +47,14 @@ export function Login() {
   };
 
   return (
-    <section className="mx-auto w-full max-w-md rounded-lg border border-line p-6 sm:p-8">
-      <h1 className="text-h2 font-semibold">Log in</h1>
+    <AuthShell title="Log in" subtitle="Welcome back. Choose your account type and sign in.">
       <form onSubmit={submit} noValidate className="mt-6 flex flex-col gap-4">
         <fieldset className="flex flex-col gap-2">
           <legend className="text-small font-medium">I am a</legend>
           <div className="flex gap-3">
             {(["guest", "host"] as const).map((value) => (
-              <label key={value} className="flex min-h-11 flex-1 cursor-pointer items-center gap-2 rounded-md border border-line-input px-3">
-                <input type="radio" name="role" value={value} checked={role === value} onChange={() => setRole(value)} />
+              <label key={value} className="flex min-h-11 flex-1 cursor-pointer items-center gap-2 rounded-xl border border-line-input px-3 transition-colors duration-150 has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:checked]:font-semibold">
+                <input type="radio" name="role" value={value} checked={role === value} onChange={() => setRole(value)} className="accent-accent" />
                 {value === "guest" ? "Guest" : "Host"}
               </label>
             ))}
@@ -74,6 +73,6 @@ export function Login() {
           Sign up as a {role}
         </Link>
       </p>
-    </section>
+    </AuthShell>
   );
 }

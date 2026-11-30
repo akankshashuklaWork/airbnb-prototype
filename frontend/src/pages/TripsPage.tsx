@@ -1,9 +1,11 @@
+import { CalendarDays, CircleCheck, Clock, Hourglass, Luggage, RefreshCw, TimerOff, Ban, Ticket, Users, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useAuth } from "../auth/AuthContext";
 import { ApiError, post } from "../lib/api";
 import { gatewayUrl, useWebSocket } from "../lib/useWebSocket";
+import { Button } from "../ui";
 
 type WaitlistEntry = {
   waitlist_id: string;
@@ -32,6 +34,27 @@ const statusLabels: Record<WaitlistEntry["status"], string> = {
   EXPIRED: "Offer expired",
   LEFT: "Left waitlist",
 };
+
+// Tone and icon per status. The label text is always shown too, so colour is never the only signal.
+const statusStyle: Record<WaitlistEntry["status"], { tone: string; Icon: LucideIcon }> = {
+  WAITING: { tone: "bg-info-bg text-info", Icon: Clock },
+  OFFERING: { tone: "bg-neutral-bg text-neutral", Icon: Hourglass },
+  OFFERED: { tone: "bg-accent-soft text-accent", Icon: Ticket },
+  ACCEPTED: { tone: "bg-success-bg text-success", Icon: CircleCheck },
+  RELEASING: { tone: "bg-neutral-bg text-neutral", Icon: Hourglass },
+  EXPIRED: { tone: "bg-neutral-bg text-neutral", Icon: TimerOff },
+  LEFT: { tone: "bg-neutral-bg text-neutral", Icon: Ban },
+};
+
+function WaitlistBadge({ status }: { status: WaitlistEntry["status"] }) {
+  const { tone, Icon } = statusStyle[status];
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-small font-medium ${tone}`}>
+      <Icon className="size-4" aria-hidden="true" />
+      {statusLabels[status]}
+    </span>
+  );
+}
 
 export function TripsPage() {
   const { session, loading: authLoading } = useAuth();
@@ -111,71 +134,81 @@ export function TripsPage() {
   }
 
   return (
-    <section aria-labelledby="trips-title" className="mx-auto w-full max-w-4xl px-4 py-8">
-      <header className="mb-6 flex items-center justify-between gap-4">
+    <section aria-labelledby="trips-title" className="mx-auto w-full max-w-4xl py-6 sm:py-8">
+      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 id="trips-title" className="text-heading-1">Trips and waitlists</h1>
-          <p className="mt-2 text-ink-2">Offers for cancelled dates appear here and are held for 15 minutes.</p>
+          <h1 id="trips-title" className="text-h1 font-semibold">Trips and waitlists</h1>
+          <p className="mt-2 text-body text-ink-2">Offers for cancelled dates appear here and are held for 15 minutes.</p>
+          <p className="mt-1 text-small text-ink-2">
+            Looking for your bookings?{" "}
+            <Link className="text-accent underline underline-offset-4" to="/dashboard">See your dashboard</Link>.
+          </p>
         </div>
-        <button type="button" className="text-button" onClick={() => void load()} disabled={refreshing}>
-          {refreshing ? "Refreshing..." : "Refresh"}
-        </button>
+        <Button type="button" variant="secondary" onClick={() => void load()} disabled={refreshing}>
+          <span className="inline-flex items-center gap-2">
+            <RefreshCw className={`size-4 ${refreshing ? "animate-spin motion-reduce:animate-none" : ""}`} aria-hidden="true" />
+            {refreshing ? "Refreshing..." : "Refresh"}
+          </span>
+        </Button>
       </header>
 
-      {pageError && <p role="alert" className="mb-4 text-danger">{pageError}</p>}
+      {pageError && <p role="alert" className="mb-4 rounded-xl border border-danger bg-danger-bg/40 p-4 text-small font-medium text-danger">{pageError}</p>}
 
       {entries.length === 0 ? (
-        <section aria-labelledby="waitlist-empty-title" className="rounded-xl border border-line p-6">
-          <h2 id="waitlist-empty-title" className="text-heading-2">No waitlists yet</h2>
-          <p className="mt-2 text-ink-2">When unavailable dates become available, you can join their waitlist from a property page.</p>
+        <section aria-labelledby="waitlist-empty-title" className="flex flex-col items-center gap-3 rounded-xl border border-line px-6 py-12 text-center shadow-sm">
+          <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent"><Luggage className="size-6" aria-hidden="true" /></span>
+          <h2 id="waitlist-empty-title" className="text-h3 font-semibold">No waitlists yet</h2>
+          <p className="max-w-md text-body text-ink-2">When unavailable dates become available, you can join their waitlist from a property page.</p>
+          <Link className="inline-flex min-h-11 items-center rounded-md bg-accent px-5 text-body font-medium text-white hover:bg-accent-hover" to="/">Explore stays</Link>
         </section>
       ) : (
         <ul className="space-y-4">
           {entries.map((entry) => (
-            <li key={entry.waitlist_id} className="rounded-xl border border-line bg-surface p-5">
+            <li key={entry.waitlist_id} className="rounded-xl border border-line bg-surface p-5 shadow-sm transition-shadow duration-150 hover:shadow-md sm:p-6">
               <article aria-labelledby={`waitlist-${entry.waitlist_id}`}>
-                <h2 id={`waitlist-${entry.waitlist_id}`} className="text-heading-2">
-                  <Link className="underline" to={`/property/${entry.property_id}`}>
-                    Property {entry.property_id}
-                  </Link>
-                </h2>
-                <dl className="mt-3 grid grid-cols-2 gap-3 text-small">
-                  <div><dt className="text-ink-3">Check-in</dt><dd>{entry.check_in}</dd></div>
-                  <div><dt className="text-ink-3">Check-out</dt><dd>{entry.check_out}</dd></div>
-                  <div><dt className="text-ink-3">Guests</dt><dd>{entry.guest_count}</dd></div>
-                  <div><dt className="text-ink-3">Status</dt><dd>{statusLabels[entry.status]}</dd></div>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <h2 id={`waitlist-${entry.waitlist_id}`} className="text-h3 font-semibold">
+                    <Link className="underline underline-offset-4" to={`/property/${entry.property_id}`}>
+                      Property {entry.property_id}
+                    </Link>
+                  </h2>
+                  <WaitlistBadge status={entry.status} />
+                </div>
+                <dl className="mt-4 grid grid-cols-2 gap-4 text-small sm:grid-cols-3">
+                  <div>
+                    <dt className="flex items-center gap-1.5 text-ink-3"><CalendarDays className="size-4" aria-hidden="true" />Check-in</dt>
+                    <dd className="mt-1 text-body font-medium">{entry.check_in}</dd>
+                  </div>
+                  <div>
+                    <dt className="flex items-center gap-1.5 text-ink-3"><CalendarDays className="size-4" aria-hidden="true" />Check-out</dt>
+                    <dd className="mt-1 text-body font-medium">{entry.check_out}</dd>
+                  </div>
+                  <div>
+                    <dt className="flex items-center gap-1.5 text-ink-3"><Users className="size-4" aria-hidden="true" />Guests</dt>
+                    <dd className="mt-1 text-body font-medium">{entry.guest_count}</dd>
+                  </div>
                 </dl>
                 {entry.status === "OFFERED" && (
-                  <p role="status" className="mt-3">
+                  <p role="status" className="mt-4 rounded-xl bg-accent-soft p-4 text-small text-ink">
                     Offer expires {entry.offer_expires_at ? new Date(entry.offer_expires_at).toLocaleString() : "soon"}.
                     Accepting starts a normal booking request and does not bypass host approval.
                   </p>
                 )}
                 {entry.status === "ACCEPTED" && entry.offer_reservation_id && (
-                  <p role="status" className="mt-3">
-                    Booking request submitted. <Link className="underline" to={`/trips/${entry.offer_reservation_id}`}>View booking status</Link>.
+                  <p role="status" className="mt-4 text-small text-ink-2">
+                    Booking request submitted. <Link className="text-accent underline underline-offset-4" to={`/trips/${entry.offer_reservation_id}`}>View booking status</Link>.
                   </p>
                 )}
                 <div className="mt-4 flex flex-wrap gap-3">
                   {entry.status === "OFFERED" && (
-                    <button
-                      type="button"
-                      className="rounded-md bg-primary px-4 py-2 text-white disabled:opacity-50"
-                      disabled={busyId === entry.waitlist_id}
-                      onClick={() => void accept(entry)}
-                    >
+                    <Button type="button" disabled={busyId === entry.waitlist_id} onClick={() => void accept(entry)}>
                       {busyId === entry.waitlist_id ? "Accepting..." : "Accept offer"}
-                    </button>
+                    </Button>
                   )}
                   {["WAITING", "OFFERING", "OFFERED", "RELEASING"].includes(entry.status) && (
-                    <button
-                      type="button"
-                      className="rounded-md border border-line px-4 py-2 disabled:opacity-50"
-                      disabled={busyId === entry.waitlist_id}
-                      onClick={() => void leave(entry)}
-                    >
+                    <Button type="button" variant="secondary" disabled={busyId === entry.waitlist_id} onClick={() => void leave(entry)}>
                       {busyId === entry.waitlist_id ? "Updating..." : "Leave waitlist"}
-                    </button>
+                    </Button>
                   )}
                 </div>
               </article>

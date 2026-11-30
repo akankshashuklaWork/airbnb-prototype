@@ -1,4 +1,3 @@
-"""Business rules for guests and login. No HTTP and no SQL here: easy to unit-test (R-3.4)."""
 from __future__ import annotations
 
 import uuid
@@ -18,7 +17,6 @@ class UserService:
     def __init__(self, repo: UserRepository, settings: Settings) -> None:
         self.repo = repo
         self.settings = settings
-        # Compared against when the email is unknown, so "no such user" and "wrong password" take similar time.
         self._dummy_hash = hash_password("not-a-real-password", settings.bcrypt_rounds)
 
     def register_guest(self, data: GuestCreate) -> Guest:
@@ -30,7 +28,7 @@ class UserService:
         )
         try:
             self.repo.create_guest(guest, hash_password(data.password, self.settings.bcrypt_rounds))
-        except DuplicateEmail as exc:  # the database UNIQUE KEY is the final judge, even under a race
+        except DuplicateEmail as exc:
             raise ApiError.conflict(ErrorCode.DUPLICATE_EMAIL, "An account with this email already exists") from exc
         return guest
 
@@ -38,7 +36,7 @@ class UserService:
         credential = self.repo.get_credential(role, email)
         stored = credential.password_hash if credential else self._dummy_hash
         if not verify_password(password, stored) or credential is None:
-            raise ApiError.unauthenticated("Email or password is incorrect")  # same message for both cases
+            raise ApiError.unauthenticated("Email or password is incorrect")
         return {
             "token": issue_token(self.settings, credential.user_id, role),
             "expires_in": self.settings.jwt_ttl_seconds,
@@ -79,7 +77,6 @@ class UserService:
             raise ApiError.not_found(ErrorCode.GUEST_NOT_FOUND, "No such guest", {"guest_id": guest_id})
         return guest.to_public() if actor.role == "host" else guest.to_response()
 
-    # ------------------------------------------------------------------ hosts (US-02)
     def register_host(self, data: HostCreate) -> Host:
         host = Host(
             host_id=f"host-{uuid.uuid4()}", name=data.name, email=data.email, phone=data.phone,

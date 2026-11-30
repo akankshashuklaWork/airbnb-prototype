@@ -1,7 +1,3 @@
-"""US-07 part 3 against a REAL MongoDB. Skipped when none is reachable.
-
-Start one:  MONGO_PORT=27018 docker compose up -d --wait mongo    then   MONGO_URL=mongodb://127.0.0.1:27018 pytest ...
-"""
 from __future__ import annotations
 
 import os

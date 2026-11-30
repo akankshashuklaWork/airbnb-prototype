@@ -56,9 +56,9 @@ describe("CityCombobox", () => {
     await user.keyboard("{ArrowDown}{ArrowDown}");
     expect(screen.getAllByRole("option")[1]).toHaveAttribute("aria-selected", "true");
     expect(box()).toHaveAttribute("aria-activedescendant", screen.getAllByRole("option")[1].id);
-    await user.keyboard("{ArrowDown}{ArrowDown}"); // 2 -> 0
+    await user.keyboard("{ArrowDown}{ArrowDown}");
     expect(screen.getAllByRole("option")[0]).toHaveAttribute("aria-selected", "true");
-    await user.keyboard("{ArrowUp}"); // wraps back to the last
+    await user.keyboard("{ArrowUp}");
     expect(screen.getAllByRole("option")[2]).toHaveAttribute("aria-selected", "true");
     await user.keyboard("{Enter}");
     expect(screen.getByTestId("city")).toHaveTextContent("Santa Cruz");
@@ -134,12 +134,12 @@ describe("in the search bars", () => {
     await waitFor(() => expect(options()).toHaveLength(3));
     await user.keyboard("{ArrowDown}{Enter}");
     expect(screen.getByRole("dialog", { name: "Dates" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Where: San Jose" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Where San Jose" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Where/ }));
     await waitFor(() => expect(options().length).toBeGreaterThan(0));
-    await user.keyboard("{Escape}"); // closes the list, the panel stays
+    await user.keyboard("{Escape}");
     expect(screen.getByRole("dialog", { name: "Where" })).toBeInTheDocument();
-    await user.keyboard("{Escape}"); // now the panel
+    await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 

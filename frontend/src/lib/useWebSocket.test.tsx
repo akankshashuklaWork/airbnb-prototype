@@ -38,7 +38,7 @@ describe("useWebSocket", () => {
       { action: "subscribe", channel: "property:2" },
     ]);
     act(() => FakeSocket.all[0].onmessage?.({ data: JSON.stringify({ type: "presence" }) }));
-    act(() => FakeSocket.all[0].onmessage?.({ data: "not json" })); // ignored, no crash
+    act(() => FakeSocket.all[0].onmessage?.({ data: "not json" }));
     expect(onMessage).toHaveBeenCalledTimes(1);
     expect(onMessage).toHaveBeenCalledWith({ type: "presence" });
   });
@@ -66,7 +66,7 @@ describe("useWebSocket", () => {
     act(() => vi.advanceTimersByTime(1000));
     act(() => FakeSocket.all[1].onclose?.());
     act(() => vi.advanceTimersByTime(1999));
-    expect(FakeSocket.all).toHaveLength(2); // second wait is 2 s (backoff doubled)
+    expect(FakeSocket.all).toHaveLength(2);
     act(() => vi.advanceTimersByTime(1));
     expect(FakeSocket.all).toHaveLength(3);
   });
@@ -78,6 +78,6 @@ describe("useWebSocket", () => {
     const live = renderHook(() => useWebSocket({ url: "ws://x", channels: [], onMessage: vi.fn(), socketFactory: factory }));
     live.unmount();
     act(() => vi.advanceTimersByTime(60000));
-    expect(FakeSocket.all).toHaveLength(1); // no reconnect after unmount
+    expect(FakeSocket.all).toHaveLength(1);
   });
 });

@@ -17,6 +17,8 @@ export interface Listing {
   cleaning_fee: number;
   status: string;
   instant_book?: boolean;
+  /** Returned by /properties/get; used only to show a photo beside the price. */
+  images?: { url: string; alt_text?: string }[];
 }
 export interface Price {
   nights: number;

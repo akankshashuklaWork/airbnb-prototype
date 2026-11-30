@@ -1,0 +1,204 @@
+{
+  "run_at": "2026-11-30T02:13:11.549Z",
+  "checks": [
+    {
+      "name": "desktop-request",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Add date\"]",
+            "button[aria-label=\"Check-out: Add date\"]",
+            "button[aria-label=\"Guests: Add guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop-request-example-filled",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Add date\"]",
+            "button[aria-label=\"Check-out: Add date\"]",
+            "button[aria-label=\"Guests: Add guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tablet-request",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "tablet-request-example-filled",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-request",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-request-example-filled",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "desktop-debate",
+      "horizontal_overflow": false,
+      "axe_main_violations": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "help": "ARIA role should be appropriate for the element",
+          "nodes": [
+            ".pl-8"
+          ]
+        },
+        {
+          "id": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "nodes": [
+            ".pl-8 > li"
+          ]
+        }
+      ],
+      "axe_whole_page_violations": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "help": "ARIA role should be appropriate for the element",
+          "nodes": [
+            ".pl-8"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Add date\"]",
+            "button[aria-label=\"Check-out: Add date\"]",
+            "button[aria-label=\"Guests: Add guests\"]"
+          ]
+        },
+        {
+          "id": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "nodes": [
+            ".pl-8 > li"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tablet-debate",
+      "horizontal_overflow": false,
+      "axe_main_violations": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "help": "ARIA role should be appropriate for the element",
+          "nodes": [
+            ".pl-8"
+          ]
+        },
+        {
+          "id": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "nodes": [
+            ".pl-8 > li"
+          ]
+        }
+      ],
+      "axe_whole_page_violations": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "help": "ARIA role should be appropriate for the element",
+          "nodes": [
+            ".pl-8"
+          ]
+        },
+        {
+          "id": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "nodes": [
+            ".pl-8 > li"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phone-debate",
+      "horizontal_overflow": false,
+      "axe_main_violations": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "help": "ARIA role should be appropriate for the element",
+          "nodes": [
+            ".pl-8"
+          ]
+        },
+        {
+          "id": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "nodes": [
+            ".pl-8 > li"
+          ]
+        }
+      ],
+      "axe_whole_page_violations": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "help": "ARIA role should be appropriate for the element",
+          "nodes": [
+            ".pl-8"
+          ]
+        },
+        {
+          "id": "listitem",
+          "impact": "serious",
+          "help": "<li> elements must be contained in a <ul> or <ol>",
+          "nodes": [
+            ".pl-8 > li"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "desktop: clicking the first example fills the box = true",
+    "tablet: clicking the first example fills the box = true",
+    "phone: clicking the first example fills the box = true",
+    "real task page: /assistant/task-5945442d-170e-4993-95f6-02fdf40b4deb",
+    "recommendation card appeared within 90 s = true",
+    "page text: Your request A recommendation is ready The debate has several new updates. What we understood AI parsing was unavailable; deterministic rules were used. city: San Jose nights: 2 guests: 2 required amenities: kitchen, parking property types: soft preferences: The agents Request reader Completed Matcher Completed Risk checker Completed Value analyst Completed Fairness auditor Completed Chair Complet"
+  ]
+}
