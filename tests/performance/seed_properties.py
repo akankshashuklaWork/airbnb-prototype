@@ -75,7 +75,7 @@ def clean() -> int:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser = argparse.ArgumentParser(description="Load a repeatable synthetic listing set into property_db for the performance tests")
     parser.add_argument("--count", type=int, default=2000)
     parser.add_argument("--clean", action="store_true")
     args = parser.parse_args()

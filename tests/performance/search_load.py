@@ -82,7 +82,7 @@ def per_workload(base: str, repeats: int = 40) -> list[dict]:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description="Run the property search at 1 to 100 virtual users and time each search alone")
     ap.add_argument("--base", default=BASE)
     ap.add_argument("--users", default="1,5,10,25,50,100")
     ap.add_argument("--seconds", type=float, default=15)
