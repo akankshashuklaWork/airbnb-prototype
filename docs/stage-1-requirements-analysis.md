@@ -239,7 +239,7 @@ Cross-cutting: M3 owns the Kafka/envelope library; M1 owns docker-compose; M5 ow
 | 9–10 | Fri–Sat 11/20–21 | S15 approval UI + debate visualization · S16 harness/reflection · thin messaging + reviews · dashboard panels · extensions start |
 | 11 | Sun 11/22 | Benchmark runs · ≥30 approval decisions (real humans) · Locust runs · failure drills with evidence · extensions finish |
 | 12 | Mon 11/23 | **Feature freeze at noon.** Evidence capture, API doc, contributions page; second understanding checkpoint |
-| 13 | Tue 11/24 | Rehearsal incl. live-change drill (R-13.12); slides; buffer |
+| 13 | Tue 11/24 | Live-change drill (R-13.12); slides; buffer |
 | 14 | Wed 11/25 | **Demo** |
 
 ## 15. Risk register
@@ -260,7 +260,7 @@ Cross-cutting: M3 owns the Kafka/envelope library; M1 owns docker-compose; M5 ow
 | RK12 | Evidence not reproducible | L | H | Every test has a script; outputs saved under `docs/evidence/`; never hand-edit numbers | Evidence checklist per slice |
 | RK13 | Local LLM latency/availability (50 requests × configs + demo) | M | M | Deterministic fallback parser; cache LLM outputs per request; run LLM only at parse/explain | Seconds per parse in pilot |
 | RK14 | Machine limits (Docker memory; teammates' laptops) | M | M | 16 GB Docker; lean images; shared stack option | `docker stats` Day 1–2 |
-| RK15 | Demo-day failure of live concurrency/failure scenes | M | H | One-command drill scripts; rehearsal Day 13; backup recordings (backup only — video alone is invalid per R-13.15) | Rehearsal failures |
+| RK15 | Demo-day failure of live concurrency/failure scenes | M | H | One-command drill scripts; backup recordings (backup only — video alone is invalid per R-13.15) | Live-scene failures |
 
 ## 16. High-risk components to prototype first (Days 2–4)
 

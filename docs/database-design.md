@@ -230,7 +230,7 @@ CREATE TABLE api_idempotency (
 INSERT INTO amenities(amenity) VALUES
  ('wifi'),('kitchen'),('parking'),('pool'),('air_conditioning'),('heating'),('washer'),('dryer'),
  ('workspace'),('gym'),('ev_charger'),('tv'),('hot_tub'),('bbq'),('balcony'),('fireplace');
--- NOTE: 'pet_friendly' is intentionally NOT seeded. It is our rehearsal for the live change request (R-13.12): add it without breaking anything.
+-- NOTE: 'pet_friendly' is intentionally NOT seeded. It is left out for the live change request (R-13.12): add it without breaking anything.
 ```
 
 **Search query (what `idx_prop_search` + `PRIMARY KEY (property_id, night)` serve):**

@@ -145,7 +145,7 @@ L2–L8 together save ≈ 8.3 days, which still leaves the must-build total arou
 | **W3 Integrate** | Thu 11/19 | **Milestone 1** | whole team | Live demo path: guest searches, requests, host approves, status pushes; labels complete; checkpoint #1 (each owner explains their slice) |
 | **W4 Depth + AI UI** | Fri 11/20 – Sat 11/21 | AI end-to-end in UI; messaging/reviews; dashboards | M4 US-30/29; M5 US-36/37; M1 US-04/05/07; M3 US-21/22/24 | Debate visible live with approval; dashboards show real data |
 | **W5 Evidence** | Sun 11/22 | Measure everything | M2 US-16; M3 US-21/22; M5 US-37 runs/US-38/39; extensions (C) if Tier A green | Raw CSV/logs/offsets saved in `docs/evidence/` |
-| **W6 Freeze + polish** | Mon 11/23 – Tue 11/24 | Feature freeze noon 11/23; docs; rehearsal (incl. live-change drill) | all | Demo checklist ticked; checkpoint #2 |
+| **W6 Freeze + polish** | Mon 11/23 – Tue 11/24 | Feature freeze noon 11/23; docs; live-change drill | all | Demo checklist ticked; checkpoint #2 |
 | **Demo** | Wed 11/25 | | | |
 
 **Integration conflict rules:** (1) contracts in `docs/` are frozen after Day 2 — change by PR + message to all; (2) each owner stubs what they depend on (availability stub, pool stub) until the real one lands; (3) shared libraries (`shared/platform`, `shared/event-contracts`) change only via PR reviewed by M3; (4) one `main`, short-lived `feature/<slice>-<topic>` branches, **small PRs (< 400 lines)**, no force-push to `main`; (5) migrations numbered by owner prefix to avoid collisions (`V010__` M1, `V020__` M2, `V030__` M3).
