@@ -1,0 +1,214 @@
+{
+  "run_at": "2026-11-30T01:48:19.654Z",
+  "checks": [
+    {
+      "name": "desktop-step1-review",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Dec 10\"]",
+            "button[aria-label=\"Check-out: Dec 13\"]",
+            "button[aria-label=\"Guests: 2 guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop-step2-message",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Dec 10\"]",
+            "button[aria-label=\"Check-out: Dec 13\"]",
+            "button[aria-label=\"Guests: 2 guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop-step3-confirm",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Dec 10\"]",
+            "button[aria-label=\"Check-out: Dec 13\"]",
+            "button[aria-label=\"Guests: 2 guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop-step3-error-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            "code"
+          ]
+        }
+      ],
+      "axe_whole_page_violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            "code"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Dec 10\"]",
+            "button[aria-label=\"Check-out: Dec 13\"]",
+            "button[aria-label=\"Guests: 2 guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "desktop-step3-saved-request-after-reload",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Dec 10\"]",
+            "button[aria-label=\"Check-out: Dec 13\"]",
+            "button[aria-label=\"Guests: 2 guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tablet-step1-review",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "tablet-step2-message",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "tablet-step3-confirm",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-step1-review",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-step2-message",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-step3-confirm",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-step3-error-simulated",
+      "horizontal_overflow": false,
+      "axe_main_violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            "code"
+          ]
+        }
+      ],
+      "axe_whole_page_violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            "code"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phone-step3-saved-request-after-reload",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "desktop-status-page",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            "button[aria-label=\"Where: Anywhere\"]",
+            "button[aria-label=\"Check-in: Add date\"]",
+            "button[aria-label=\"Check-out: Add date\"]",
+            "button[aria-label=\"Guests: Add guests\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tablet-status-page",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    },
+    {
+      "name": "phone-status-page",
+      "horizontal_overflow": false,
+      "axe_main_violations": [],
+      "axe_whole_page_violations": []
+    }
+  ],
+  "notes": [
+    "desktop: saved-request note visible after reload = true",
+    "phone: saved-request note visible after reload = true",
+    "real request status page: /trips/reservation-d0494232-d730-50ca-8710-fb96f9f3212d",
+    "status text: Requested Waiting for your host Your request has been sent. Your stay will be confirmed when the host approves it. Your trip Check-in Jan 12, 2027 Check-out Jan 14, 2027 Guests 2 Final price $120.00 × 2 nights $240.00 Cleaning fee $25.00 Service fee (10%) $24.00 Total (USD) $289.00 Reservation refer"
+  ]
+}

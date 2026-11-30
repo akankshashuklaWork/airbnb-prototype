@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Check, MapPin } from "lucide-react";
+import { Check, MapPin, Zap, ShieldCheck } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 import { useLive } from "../auth/useLive";
 import { ApiError } from "../lib/api";
+import { generatedPhoto } from "../lib/photo";
 import { Button, EmptyState, ErrorState, Skeleton, TextField } from "../ui";
 import { estimatePrice, formatDate, nightsBetween, readAttempt, saveAttempt, today, validateTrip, type Attempt, type BookingRequest, type Listing } from "./booking";
 import { PriceSummary } from "./PriceSummary";
@@ -107,8 +108,8 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
   const nights = nightsBetween(trip.check_in, trip.check_out);
   const price = listing && Number.isInteger(nights) && nights > 0 && nights <= 30 ? estimatePrice(nights, listing.nightly_price, listing.cleaning_fee) : null;
   return <section className="mx-auto max-w-5xl">
-    <nav aria-label="Booking progress" className="mb-8 border-b border-line pb-6">
-      <ol className="grid grid-cols-3 gap-3 text-small">{STEPS.map(({ label }, index) => <li key={label} aria-current={index === step ? "step" : undefined} className={`flex flex-col gap-2 sm:flex-row sm:items-center ${index === step ? "font-semibold text-accent" : "text-ink-2"}`}>
+    <nav aria-label="Booking progress" className="mb-8">
+      <ol className="grid grid-cols-3 gap-3 text-small">{STEPS.map(({ label }, index) => <li key={label} aria-current={index === step ? "step" : undefined} className={`flex flex-col gap-2 border-t-4 pt-3 sm:flex-row sm:items-center ${index <= step ? "border-accent" : "border-line"} ${index === step ? "font-semibold text-accent" : "text-ink-2"}`}>
         <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${index === step ? "bg-accent text-white" : "bg-surface-muted"}`}>{index < step ? <Check className="size-4" aria-label="Complete" /> : index + 1}</span>{label}
       </li>)}</ol>
     </nav>
@@ -132,25 +133,25 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
         {step === 1 && <form onSubmit={advance} className="space-y-6">
           <p className="text-ink-2">Share a little about your trip or when you plan to arrive. You can leave this blank.</p>
           <div><label className="text-small font-medium" htmlFor="guest-message">Message to your host (optional)</label>
-            <textarea id="guest-message" className="mt-2 min-h-40 w-full resize-y rounded-md border border-line-input bg-surface p-3 text-body" maxLength={1000} aria-describedby="message-limit" value={trip.guest_message ?? ""} onChange={e => setTrip({ ...trip, guest_message: e.target.value })} />
+            <textarea id="guest-message" className="mt-2 min-h-40 w-full resize-y rounded-lg border border-line-input bg-surface p-3 text-body" maxLength={1000} aria-describedby="message-limit" value={trip.guest_message ?? ""} onChange={e => setTrip({ ...trip, guest_message: e.target.value })} />
             <p id="message-limit" className="mt-1 text-small text-ink-2">{trip.guest_message?.length ?? 0} / 1,000 characters</p>
           </div>
           <div className="flex gap-3"><Button variant="secondary" onClick={() => setStep(0)}>Back</Button><Button type="submit">Continue</Button></div>
         </form>}
         {step === 2 && <div className="space-y-6">
-          <dl className="space-y-4"><div><dt className="text-small text-ink-2">Dates</dt><dd className="mt-1 font-medium">{formatDate(trip.check_in)} – {formatDate(trip.check_out)}</dd></div>
+          <dl className="divide-y divide-line rounded-xl border border-line px-5 [&>div]:py-4"><div><dt className="text-small text-ink-2">Dates</dt><dd className="mt-1 font-medium">{formatDate(trip.check_in)} – {formatDate(trip.check_out)}</dd></div>
             <div><dt className="text-small text-ink-2">Guests</dt><dd className="mt-1">{trip.guest_count}</dd></div>
             <div><dt className="text-small text-ink-2">Message to host</dt><dd className="mt-1 whitespace-pre-wrap break-words">{trip.guest_message?.trim() || "No message added"}</dd></div>
           </dl>
-          <p className="rounded-md bg-surface-muted p-4 text-small text-ink-2">{listing?.instant_book ? "This stay confirms right away if the dates are still free. It does not need host approval." : "Your stay is confirmed only after the host approves your request."}</p>
+          <p className="flex items-start gap-3 rounded-xl bg-surface-muted p-4 text-small text-ink-2">{listing?.instant_book ? <Zap className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" /> : <ShieldCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />}<span>{listing?.instant_book ? "This stay confirms right away if the dates are still free. It does not need host approval." : "Your stay is confirmed only after the host approves your request."}</span></p>
           {attempt && !sending && <p className="text-small text-ink-2">Your request is saved in this tab. Retry to check or finish sending it without creating another reservation.</p>}
           {error && <ErrorState title="Your request needs attention" message={error.message} traceId={error.traceId} />}
           <div className="flex flex-wrap gap-3">{!attempt && <Button variant="secondary" onClick={() => setStep(1)}>Back</Button>}
-            <Button loading={sending} onClick={submit}>{sending ? "Sending request…" : attempt ? "Retry request" : "Request to book"}</Button>
+            <Button size="lg" loading={sending} onClick={submit}>{sending ? "Sending request…" : attempt ? "Retry request" : "Request to book"}</Button>
           </div>
         </div>}
       </div>
-      <PriceSummary price={price} />
+      <PriceSummary price={price} photoUrl={listing?.images?.[0]?.url} fallbackPhotoUrl={generatedPhoto(propertyId)} />
     </div>
   </section>;
 }
