@@ -43,3 +43,23 @@ This is one constructed case, chosen to show a revision. It does not show how of
 - `b2-tests.txt`: 190 tests passed: the new `test_reflection.py` (24), and the agent, risk, harness, version, chair, concurrent debate and fault injection tests.
 - `b2-ruff.txt`: `ruff check .` over the whole repo.
 - The full ai-service suite: 566 passed and 1 failed. The failure, `test_requests_real.py::test_ten_parallel_requests_with_one_key_make_exactly_one_task_and_the_event_lands_on_the_broker`, also fails on main when the live stack is running. The test reads every message on the live `ai.requests` topic and expects a `guest_id` that the stack's parsed events do not carry.
+
+## On and off over the 50 benchmark requests
+
+Run on 2026-11-30 (UTC) on one laptop, full local stack on main including #165, benchmark MySQL from B3 (`evaluation/README.md`), Ollama not running so the parser used its rules. `benchmark_run` was run once with every agent started with `AI_REFLECTION=on` and once with `AI_REFLECTION=off`, and `reflection_compare` compared the two (`comparison-50.json`; the rankings themselves are not kept, because they were made before the labels).
+
+| | Reflection on | Reflection off |
+|---|---|---|
+| Debates finished, errors | 50 of 50, 0 | 50 of 50, 0 |
+| Matcher and risk reflection | KEEP in 50 of 50 each | not run (cycles 0) |
+| Outcomes | CONSENSUS 50 | CONSENSUS 50 |
+| Approval check (city, guests, budget, every required amenity) | 50 of 50 | 50 of 50 |
+| Latency median, 95th percentile, mean (ms) | 184, 322, 197.8 | 179.5, 343, 202.2 |
+| Requests whose recommendation changed | none | |
+| Requests whose ranking changed, in any of the four configurations | none | |
+
+Reflection did not change any result on this benchmark. Since #165 the parser asks property search only for properties within the guest's budget and with every required amenity, so the pool has nothing the checks would remove: the matcher's risk check looks for an over-budget property ranked above one within budget, and the constraint check for a property outside the city, guest count, type or minimum rating, which search already filters. The latency differences are a few milliseconds in one run of each and are not claimed as an effect. The case where reflection does act, an over-budget listing in the pool, is the constructed run above.
+
+Precision, recall and rank with reflection on and off need the adjudicated labels, which do not exist yet: once they are committed, both runs are made again (a run has to start after the adjudication) and scored with `python -m evaluation.runner --runs-dir FOLDER --output-dir RESULTS`.
+
+Tests: `tests/test_reflection_compare.py`, 5 tests. Each of these deliberate breaks made one fail: budget checked with `<`, a changed recommendation not reported, a run with mixed cycles accepted as on.
