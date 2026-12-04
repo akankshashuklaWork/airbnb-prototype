@@ -1,0 +1,15 @@
+{
+  "when": "2026-12-01T02:29:07+00:00",
+  "users": 100,
+  "seconds": 300,
+  "rampup_s": 10,
+  "distinct_requests": 8,
+  "texts_in_rotation": 24,
+  "workload": "POST /ai/requests, poll until parser stage ends",
+  "machine": {
+    "platform": "macOS-15.8.1-x86_64-i386-64bit",
+    "python": "3.12.13",
+    "cpus": 16
+  },
+  "note": "one laptop runs the load generator, services, Kafka, databases and Ollama; cache warmed once with each distinct request"
+}

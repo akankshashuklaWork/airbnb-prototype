@@ -240,6 +240,17 @@ window closes is not counted.
 Evidence: `docs/evidence/perf/four-configs-20261130/` (`ai_intake_summary.csv`, `metadata.json`, and the JMeter dashboards of the four
 configurations; the Redis try is in the summary only).
 
+### Why B+S+K+Other is slower (diagnosis, 2026-11-30)
+
+A rerun of B+S+K+Other with a monitor (`tests/performance/diag_monitor.py`) gave 57 finished again (0.21 per second). The
+recorders' Kafka lag stayed at 0 in every sample, so the recorders were never the limit; MongoDB was busy with polling but not
+saturated; stopping the debate agents did not help (30 finished). In the parser logs most messages take under a second, but
+about 16 per run take 30 to 151 s: a cache miss waits for the CPU-only model until the 150 s timeout these runs set, then falls
+back to the rules. With 3 parser consumers handling one message each, a few such misses hold the consumers for most of the
+window, and the hits queue behind them. This is a reading of the logs from single runs on a laptop that was on battery, not a
+proof. The next test is the fast-fallback configuration (BSKF: an 8 s parser timeout after the cache is warmed) against
+B+S+K, run on power with the lid open. Evidence and limits: `docs/evidence/perf/diagnosis-20261130/`.
+
 ## Model routing and cost: an estimate, not a measurement
 
 Routing was not built. This is arithmetic on the measurements above plus **one assumption we have not checked: a small model costs
