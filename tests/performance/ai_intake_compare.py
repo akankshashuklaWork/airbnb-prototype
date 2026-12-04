@@ -12,7 +12,9 @@ per parse; with the defaults every parse falls back to the rules and the semanti
   B            one parser consumer, no semantic cache, property search without Redis
   B+S          SEMANTIC_CACHE=1 on the parser
   B+S+K        three parser consumers in one Kafka consumer group (ai.requests has three partitions)
-  B+S+K+Other  three recorder consumers in one consumer group (the recorder writes task status and was the bottleneck)
+  B+S+K+Other  three recorder consumers in one consumer group (the recorder writes task status; its Kafka lag stayed at 0)
+  B+S+K+Fast   three parsers, and after the cache is warmed a parser timeout of 8 s, so a cache miss falls back to the
+               rules instead of holding a parser for up to 150 s (config id BSKF; not yet measured cleanly)
   B+S+K+Redis  tried as the "other" optimization first: Redis on the property search the pool lookup calls (no gain)
 Needs the stack up (make up, make topics, scripts/run_services.sh up), Ollama with the parser model and nomic-embed-text,
 and seeded listings (seed_properties.py). The semantic cache is warmed once with each distinct request before B+S.
@@ -54,6 +56,7 @@ CONFIGS = [
     ("BSK", "ThreeConsumers", {"semantic": True, "parsers": 3, "redis": False}),
     ("BSKR", "RedisSearchCache", {"semantic": True, "parsers": 3, "redis": True}),
     ("BSKO", "ThreeRecorders", {"semantic": True, "parsers": 3, "redis": False, "recorders": 3}),
+    ("BSKF", "FastFallback", {"semantic": True, "parsers": 3, "redis": False, "fast_fallback": True}),
 ]
 
 
@@ -154,6 +157,16 @@ def apply(cfg: dict, env: dict[str, str], out: Path) -> None:
     parser_env = child_env(env, PARSER_TIMEOUT_S="150", PARSER_DEADLINE_S="200",
                            **({"SEMANTIC_CACHE": "1"} if cfg["semantic"] else {}))
     pids = [start("agent-parser", "services/ai-service", ["-m", "app.agents.run_parser"], parser_env, out / f"parser-{i}.log")
+            for i in range(cfg["parsers"])]
+    (RUN / "agent-parser.pid").write_text(str(pids[0]))
+    time.sleep(6)
+
+
+def restart_parsers(cfg: dict, env: dict[str, str], out: Path, timeout: str, deadline: str) -> None:
+    stop("agent-parser")
+    time.sleep(1)
+    parser_env = child_env(env, PARSER_TIMEOUT_S=timeout, PARSER_DEADLINE_S=deadline, **({"SEMANTIC_CACHE": "1"} if cfg["semantic"] else {}))
+    pids = [start("agent-parser", "services/ai-service", ["-m", "app.agents.run_parser"], parser_env, out / f"parser-fast-{i}.log")
             for i in range(cfg["parsers"])]
     (RUN / "agent-parser.pid").write_text(str(pids[0]))
     time.sleep(6)
@@ -281,6 +294,8 @@ def main() -> None:
             db.semantic_cache.delete_many({})
             print(f"   warm-up: {warm_up(tok)} of {len(BASE)} distinct requests parsed", flush=True)
             warmed = True
+        if cfg.get("fast_fallback"):
+            restart_parsers(cfg, env, out, "8", "20")
         before = db.semantic_cache.count_documents({})
         name = f"{cid}_{label}_{a.users}users"
         jtl, dash = out / f"{name}.jtl", out / name

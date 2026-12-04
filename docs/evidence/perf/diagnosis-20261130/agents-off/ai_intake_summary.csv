@@ -1,0 +1,2 @@
+config,label,users,parsers,semantic_cache,redis_search_cache,round_trips,successes,failures,span_s,success_per_s,all_per_s,avg_ms,p50_ms,p95_ms,p99_ms,model_calls_in_window
+BSKO,ThreeRecorders,100,3,True,False,30,30,0,290.0,0.103,0.103,151178,162175,268086,289080,6
