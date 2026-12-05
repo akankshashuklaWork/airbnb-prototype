@@ -421,3 +421,26 @@ it("a refresh of the same query never renders an empty frame, but a different qu
   rerender({ page: 2 }); // another page: the old page's rows must not be shown for it
   expect(seen[0]).toBe(false);
 });
+
+it("lists pending requests across listings by name and opens the listing to decide", async () => {
+  server({
+    ...routes(),
+    "/bookings/byHost": () => paged([{ ...booking, property_id: "prop-1" }], 1),
+    "/properties/get": () => ok({ ...listing, host_id: "host-1", description: "A quiet studio.", property_type: "APARTMENT", country: "US", bedrooms: 1, bathrooms: 1, cleaning_fee: 20, rating: 0, review_count: 0, amenities: [], images: [], status: "ACTIVE", instant_book: false }),
+  });
+  mount();
+  const section = await screen.findByRole("region", { name: "Requests waiting for you" });
+  expect(await within(section).findByRole("heading", { name: "Garden studio", level: 3 })).toBeInTheDocument();
+  expect(within(section).getByText("1 request needs a decision")).toBeInTheDocument();
+  expect((await axe(section, { rules: { "color-contrast": { enabled: false } } })).violations).toEqual([]);
+  expect(log.calls.find(call => call.path === "/bookings/byHost")?.body).toEqual({ host_id: "host-1", status: ["PENDING"], page: 1, page_size: 5 });
+  await userEvent.click(within(section).getByRole("button", { name: /^Review request/ }));
+  expect(await screen.findByRole("heading", { name: "Garden studio", level: 1 })).toBeInTheDocument();
+  expect(await screen.findByText("Reservation res-1")).toBeInTheDocument();
+});
+
+it("says when no requests are waiting", async () => {
+  server({ ...routes(), "/bookings/byHost": () => paged([], 0) });
+  mount();
+  expect(await screen.findByText(/No requests are waiting/)).toBeInTheDocument();
+});

@@ -231,6 +231,29 @@ def test_by_guest_validates_its_input(client, over):
     assert post(client, "/bookings/byGuest", {"guest_id": GUEST, **over}).status_code == 422
 
 
+# ---------------------------------------------------------------------------------------------------------- byHost
+def test_a_host_lists_pending_requests_across_their_listings_oldest_first(client, repo):
+    add(repo, 3)
+    add(repo, 1, property_id="property-second")
+    add(repo, 2, status="CONFIRMED")
+    add(repo, 4, host_id=OTHER_HOST, property_id="property-other")
+    r = post(client, "/bookings/byHost", {"host_id": HOST, "status": ["PENDING"]}, (HOST, "host"))
+    assert r.status_code == 200
+    body = r.json()
+    assert [i["reservation_id"] for i in body["data"]] == ["reservation-0001", "reservation-0003"]
+    assert body["page"]["total"] == 2
+    assert body["data"][0]["property_id"] == "property-second" and body["data"][0]["trace_id"] == "trace-1"
+    every = post(client, "/bookings/byHost", {"host_id": HOST, "page_size": 2, "page": 2}, (HOST, "host")).json()
+    assert [i["reservation_id"] for i in every["data"]] == ["reservation-0003"] and every["page"]["total"] == 3
+
+
+def test_by_host_is_only_for_that_host(client, repo):
+    add(repo, 1)
+    assert post(client, "/bookings/byHost", {"host_id": HOST}, (OTHER_HOST, "host")).status_code == 403
+    assert post(client, "/bookings/byHost", {"host_id": HOST}, (GUEST, "guest")).status_code == 403
+    assert post(client, "/bookings/byHost", {"host_id": HOST, "status": ["NOPE"]}, (HOST, "host")).status_code == 422
+
+
 # ------------------------------------------------------------------------------------------------------ byProperty
 def test_the_owner_lists_a_propertys_reservations_by_stay_date(client, repo):
     for n in (3, 1, 2):

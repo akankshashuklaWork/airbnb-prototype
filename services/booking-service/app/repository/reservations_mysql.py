@@ -160,6 +160,13 @@ class MySQLReservationRepository:
             args.append(date_to)
         return self._page(where, args, "check_in, reservation_id", limit, offset)
 
+    def list_by_host(
+        self, host_id: str, statuses: list[str] | None, limit: int, offset: int
+    ) -> tuple[list[dict[str, Any]], int]:
+        where, args = ["host_id = %s"], [host_id]
+        self._add_statuses(where, args, statuses)
+        return self._page(where, args, "booking_datetime, reservation_id", limit, offset)
+
     @staticmethod
     def _add_statuses(where: list[str], args: list[Any], statuses: list[str] | None) -> None:
         if statuses:  # values are checked against the status enum by the request model; they still go in as parameters

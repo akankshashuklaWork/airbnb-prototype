@@ -20,6 +20,10 @@ class ReservationReader(Protocol):
         self, guest_id: str, statuses: list[str] | None, upcoming: bool | None, today: date, limit: int, offset: int
     ) -> tuple[list[dict[str, Any]], int]: ...
 
+    def list_by_host(
+        self, host_id: str, statuses: list[str] | None, limit: int, offset: int
+    ) -> tuple[list[dict[str, Any]], int]: ...
+
     def list_by_property(
         self,
         property_id: str,

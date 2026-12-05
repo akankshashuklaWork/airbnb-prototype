@@ -1,6 +1,6 @@
 # Host console: listings, reservations, availability calendar — page brief
 
-Story US-47 (host listing cards, reservation list, month calendar) · Requirements: UI-06, HW-03 (as listed for US-47 in `docs/user-stories.md`) · Calls `/properties/search` (own listings), `/bookings/byProperty`, `/bookings/approve|decline|cancel`, `/properties/availability` (QUERY, BLOCK, UNBLOCK).
+Story US-47 (host listing cards, reservation list, month calendar) · Requirements: UI-06, HW-03 (as listed for US-47 in `docs/user-stories.md`) · Calls `/properties/search` (own listings), `/bookings/byHost`, `/bookings/byProperty`, `/bookings/approve|decline|cancel`, `/properties/availability` (QUERY, BLOCK, UNBLOCK).
 
 **Provenance:** the author of the US-47 pull request kept this brief outside Git. This copy was written from the merged code on 2026-11-27 so the team can check it (ui-spec 10). It describes what the code does; the author should correct anything that is wrong. The calendar talks to property-service, not the booking API; its owner should review that part.
 
@@ -14,6 +14,7 @@ Let a signed-in host see their own listings, open one, handle its reservation re
 * Listings come from `/properties/search` with the host's own `host_id` (6 per page, paged). Each card has a "Manage listing" button named after the listing.
 * Reservations come from `/bookings/byProperty` with an optional `status[]` filter, `page` and `page_size` 10. The list shows dates, guest count, the saved total, the reservation id and a status pill.
 * **Total.** Shown only when the saved price has a numeric `total`. A request the worker rejected is saved with an empty price (`{}`), so its row shows no total instead of "$NaN".
+* **Requests waiting for you (2026-12-04).** Above the listing filters, `/bookings/byHost` with `status: ["PENDING"]`, 5 a page, oldest request first, lists every pending request across the host's listings: listing name (looked up with `/properties/get`, the id while it loads), dates, guests, total and guest message. "Review request" opens that listing's workspace on the Reservations tab, where approve and decline keep their idempotency and recovery rules; returning to the list reloads it. Empty: "No requests are waiting...".
 * **Decisions.** Approve sends `expected_row_version` from the list row; decline and cancel send an optional / required `reason`. Cancel cannot be confirmed without a reason (the API also answers `REASON_REQUIRED`).
 * **Retry safety.** Each decision gets an `Idempotency-Key`. The exact body and key are saved in `sessionStorage` before sending and reused after a timeout, a 5xx or a page reload ("Check ... result"). A definitive 4xx clears the record.
 * **409 conflicts** (`DATES_UNAVAILABLE`, `STALE_VERSION`, `INVALID_STATE_TRANSITION`) show a toast and refresh the list.
@@ -22,7 +23,7 @@ Let a signed-in host see their own listings, open one, handle its reservation re
 
 ## 4 Component hierarchy
 ```
-HostConsole:        section > h1 + grid(article card: title, place, capacity, nightly price, Manage listing) + Pagination | EmptyState | QueryError
+HostConsole:        section > h1 + PendingRequests(section > h2 + count + ul(li: h3 listing name, dates, guests, total, Review request) + Pagination) + grid(article card: title, place, capacity, nightly price, Manage listing) + Pagination | EmptyState | QueryError
 PropertyWorkspace:  section > Back("All listings") + h1 + nav(Reservations | Calendar, aria-current) + Reservations | AvailabilityCalendar
 Reservations:       section > h2 + status select + [decision form] + ul(li: dates, guests, total, id, pill, guest message, actions) + Pagination
 AvailabilityCalendar: month header (previous / next) + table "Nightly availability" of day buttons + selection summary + Block / Unblock buttons

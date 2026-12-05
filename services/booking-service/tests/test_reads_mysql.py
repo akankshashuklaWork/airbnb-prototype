@@ -175,6 +175,17 @@ def test_upcoming_and_review_prompt_use_the_stay_dates(mysql_repo, ids):
     assert finished[0]["review_prompt"] is True and upcoming[0]["review_prompt"] is False
 
 
+def test_by_host_lists_the_hosts_requests_oldest_first(mysql_repo, ids):
+    a, b = book(mysql_repo, ids, 30), book(mysql_repo, ids, 40)
+    host = (ids["host"], "host")
+    client = api(mysql_repo, ids)
+    listed = post(client, "/bookings/byHost", {"host_id": ids["host"]}, host).json()
+    assert [i["reservation_id"] for i in listed["data"]] == [a, b] and listed["page"]["total"] == 2
+    none = post(client, "/bookings/byHost", {"host_id": ids["host"], "status": ["CANCELLED"]}, host).json()
+    assert none["data"] == [] and none["page"]["total"] == 0
+    assert post(client, "/bookings/byHost", {"host_id": ids["host"]}, ("host-someone-else", "host")).status_code == 403
+
+
 def test_by_property_lists_for_the_owner_inside_a_date_window(mysql_repo, ids):
     a, b, c = book(mysql_repo, ids, 30), book(mysql_repo, ids, 40), book(mysql_repo, ids, 50)  # each 3 nights
     host = (ids["host"], "host")
