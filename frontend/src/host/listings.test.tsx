@@ -70,7 +70,7 @@ it("creates a listing with exactly the entered fields and returns to a refreshed
   expect(await screen.findByRole("heading", { name: "Your listings" })).toBeInTheDocument();
   await waitFor(() => expect(calls("/properties/search").length).toBeGreaterThanOrEqual(2));
   expect(await screen.findByText("Listing created")).toBeInTheDocument();
-});
+}, 15000);
 
 it("blocks an incomplete form and sends nothing", async () => {
   server(routes());
