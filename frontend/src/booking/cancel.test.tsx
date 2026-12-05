@@ -147,3 +147,17 @@ it("has no accessibility violations with the cancel form open", async () => {
   await userEvent.click(await screen.findByRole("button", { name: "Cancel request" }));
   expect((await axe(container)).violations).toEqual([]);
 });
+
+it("links the reservation's trace ID to the trace explorer", async () => {
+  server({ "/bookings/get": () => ok({ ...pending, trace_id: "trace-abc-123" }) });
+  open();
+  const link = await screen.findByRole("link", { name: "trace-abc-123" });
+  expect(link).toHaveAttribute("href", "/ops/trace/trace-abc-123");
+});
+
+it("shows no trace line when the reservation has no trace ID", async () => {
+  server({ "/bookings/get": () => ok(pending) });
+  open();
+  await screen.findByText("Reservation reference: reservation-1");
+  expect(screen.queryByText(/Trace ID/)).not.toBeInTheDocument();
+});

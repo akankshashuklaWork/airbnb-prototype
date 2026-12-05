@@ -1,0 +1,26 @@
+# Trace IDs on booking pages + step_log written to Mongo, checks run 2026-12-04 (macOS laptop, local stack)
+
+## Root cause of the empty Latency column
+Before the change, rental_mongo.step_log held 2 rows, both from analytics-service; the handoff trace trace-3035651c-f705-4c81-aea9-0f534d4ae4a0 had 20 event_log rows and 0 step_log rows. Only step_log rows carry latency_ms. platform_kit.StepLogger wrote to stdout only; the Mongo writer of ADR-013 had not been built.
+
+$ pytest tests/unit/test_steplog.py tests/unit/test_processor.py
+28 passed in 0.43s
+
+$ ruff check shared/platform tests/unit/test_steplog.py
+All checks passed!
+
+$ vitest run src/host src/booking
+ Test Files  5 passed (5)
+      Tests  101 passed (101)
+
+$ tsc --noEmit
+no type errors
+
+## Live check: StepLogger with STEP_LOG_MONGO=1 -> Mongo step_log -> GET /analytics/trace/{id}
+StepLogger('evidence-check').log(trace_id='trace-steplog-check-1796450999', event_type='booking.requested', status='PROCESSED', latency_ms=42.5)
+writer.flush() -> True, dropped 0
+GET /analytics/trace/trace-steplog-check-1796450999 ->
+{"data":{"trace_id":"trace-steplog-check-1796450999","count":1,"timeline":[{"source":"step_log","timestamp":"2026-12-05T06:10:00.272Z","event_type":"booking.requested","service":"evidence-check","status":"PROCESSED","latency_ms":42.5,"error":null}]},"trace_id":"trace-9f6a831f-7d6e-4c21-b9b9-3f801126d34b"}
+The check row was deleted afterwards.
+
+Not verified here: a real booking trace showing worker latencies. The running services were started before this change; they need make services-down && make services-up to pick up STEP_LOG_MONGO=1.

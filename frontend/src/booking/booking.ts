@@ -38,6 +38,7 @@ export interface Reservation extends BookingRequest {
   history: { to_status: string; reason: string | null }[];
   cancelled_by?: string | null;
   cancellation_reason?: string | null;
+  trace_id?: string;
 }
 export interface Attempt {
   key: string;

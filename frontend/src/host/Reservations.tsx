@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { actionInFlight, definitive, performAction, readPending, type Action, type Decision } from "./actions";
 import { ApiError } from "../lib/api";
@@ -8,7 +9,7 @@ import { money, onPropertyChanged, Pagination, QueryError, shortDate, useHostQue
 const PAGE_SIZE = 10;
 interface Reservation {
   reservation_id: string; guest_id: string; check_in: string; check_out: string; guest_count: number;
-  status: ReservationStatus; row_version: number; guest_message?: string;
+  status: ReservationStatus; row_version: number; guest_message?: string; trace_id?: string;
   price_breakdown?: { total?: number }; // empty ({}) for a request the worker rejected, so the total may be missing
 }
 const labels = { approve: "Approve request", decline: "Decline request", cancel: "Cancel reservation" };
@@ -82,6 +83,7 @@ export function Reservations({ propertyId }: { propertyId: string }) {
             <h3 className="font-semibold">{shortDate(r.check_in)} – {shortDate(r.check_out)}</h3>
             <p className="mt-1 text-small text-ink-2">{r.guest_count} {r.guest_count === 1 ? "guest" : "guests"}{typeof r.price_breakdown?.total === "number" && ` · ${money(r.price_breakdown.total)} total`}</p>
             <p className="mt-1 break-all text-caption text-ink-3">Reservation {r.reservation_id}</p>
+            {r.trace_id && <p className="break-all text-caption text-ink-3">Trace ID: <Link className="inline-flex min-h-11 max-w-full items-center text-accent underline" to={`/ops/trace/${encodeURIComponent(r.trace_id)}`}>{r.trace_id}</Link></p>}
           </div><StatusPill kind="reservation" status={r.status} /></div>
           {r.guest_message && <p className="max-w-prose break-words text-small text-ink-2">Guest message: {r.guest_message}</p>}
           {!decision && <div className="flex flex-wrap gap-3">{r.status === "PENDING" ? <>

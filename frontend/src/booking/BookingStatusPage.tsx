@@ -101,7 +101,10 @@ function ReservationView({ reservationId }: { reservationId: string }) {
     {reservation && session?.user.role === "guest" && (((reservation.status === "PENDING" || reservation.status === "CONFIRMED") && reservation.check_in > utcToday()) || readCancel(session.user.id, reservationId))
       && <GuestCancel reservation={reservation} guestId={session.user.id} onCancelled={() => setRetry(n => n + 1)} />}
     {reservation && (reservation.status === "CONFIRMED" || reservation.status === "CANCELLED") && reservation.check_out <= utcToday() && <ReviewPanel reservation={reservation} />}
-    <p className="my-6 break-all text-small text-ink-2">Reservation reference: {reservationId}</p>
+    <div className="my-6 space-y-1 break-all text-small text-ink-2">
+      <p>Reservation reference: {reservationId}</p>
+      {reservation?.trace_id && <p>Trace ID: <Link className="inline-flex min-h-11 max-w-full items-center text-accent underline" to={`/ops/trace/${encodeURIComponent(reservation.trace_id)}`}>{reservation.trace_id}</Link></p>}
+    </div>
     <div className="flex flex-wrap items-center gap-3">
       {!error && <Button variant="secondary" onClick={() => setRetry(n => n + 1)}>Refresh status</Button>}
       {reservation && <Button variant="secondary" onClick={anotherStay}>Plan another stay</Button>}

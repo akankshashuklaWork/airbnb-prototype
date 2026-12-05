@@ -26,12 +26,14 @@ BookingPage:      section > nav(3-step progress, aria-current) + h1 + listing su
   step 1:         form(TextField check-in, TextField check-out, TextField guests, Continue)
   step 2:         form(textarea message + counter, Back, Continue)
   step 3:         dl(dates, guests, message) + wording note + [saved-attempt note] + [ErrorState] + Back + Request/Retry
-BookingStatusPage: section > aria-live region(StatusPill + h1 + reason + sentence) + [ErrorState] + trip dl + [PriceBreakdown] + reference + Refresh / Plan another stay / Explore stays
+BookingStatusPage: section > aria-live region(StatusPill + h1 + reason + sentence) + [ErrorState] + trip dl + [PriceBreakdown] + reference + trace ID link + Refresh / Plan another stay / Explore stays
 ```
 
 ## 5 Responsive behaviour
 * < lg: one column, the price summary under the form. >= lg: form and a 22 rem price column. The progress bar keeps three columns and stacks icon over label on narrow screens.
 * Checked at 1280 px and 390 px (screenshots under `docs/evidence/S6/us45/`): no horizontal overflow.
+
+* **Trace ID (2026-12-04).** Under the reservation reference the status page shows the reservation's `trace_id` (returned by `/bookings/get`) as a link to `/ops/trace/<id>`, so a guest or the team can follow this booking in the trace explorer. No line is shown when the field is missing.
 
 ## 6 States
 * Loading: skeleton and "Loading your stay…" while the listing loads. Listing not ACTIVE: "This stay is unavailable". Listing load failure: error with retry and trace id.

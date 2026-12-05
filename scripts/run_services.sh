@@ -39,6 +39,7 @@ if [ -z "${MONGO_URL:-}" ]; then
     export MONGO_URL="mongodb://127.0.0.1:${MONGO_PORT:-27017}"
   fi
 fi
+export STEP_LOG_MONGO="${STEP_LOG_MONGO:-1}"
 export PYTHONPATH="$ROOT/shared/event-contracts/src:$ROOT/shared/platform/src:$ROOT/shared/api-contract/src"
 
 # name | folder | command (after the interpreter) | health URL ('-' = no HTTP port)
