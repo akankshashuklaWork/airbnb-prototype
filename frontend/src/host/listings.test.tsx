@@ -97,6 +97,21 @@ it("focuses the first invalid field in the displayed form order", async () => {
   expect(calls("/properties/update")).toHaveLength(0);
 });
 
+it("keeps coordinates in a closed optional section that opens when they need fixing", async () => {
+  server(routes());
+  mount();
+  await userEvent.click(await screen.findByRole("button", { name: "Add a listing" }));
+  const section = screen.getByText("Exact map position (optional)").closest("details")!;
+  expect(section).not.toHaveAttribute("open");
+  await userEvent.click(screen.getByText("Exact map position (optional)"));
+  await type("Latitude", "37.3");
+  await userEvent.click(screen.getByText("Exact map position (optional)"));
+  expect(section).not.toHaveAttribute("open");
+  await userEvent.click(screen.getByRole("button", { name: "Create listing" }));
+  expect(section).toHaveAttribute("open");
+  expect(screen.getByText("Enter both latitude and longitude, or neither.")).toBeInTheDocument();
+});
+
 it("validates numbers by their written form so prices like 19.99 pass", () => {
   const base = {
     title: "T", description: "D", property_type: "HOUSE", address_line: "A", city: "C", state: "S", postal_code: "",

@@ -1,0 +1,16 @@
+# Listing form: optional map position + city capitalisation, checks run 2026-12-04 (macOS laptop)
+
+$ property-service: pytest
+159 passed, 1 warning in 32.73s
+
+$ ruff check services/property-service
+All checks passed!
+
+$ frontend: vitest run src/host
+ Test Files  2 passed (2)
+      Tests  44 passed (44)
+
+$ frontend: tsc --noEmit
+no type errors
+
+Full frontend suite: 443/444 to 441/444 across three runs; the failing test changes between runs (listings create, saved unsave, presence) and 'creates a listing' also times out on unchanged main under the same load, so these are existing 5 s timeouts, not this change.

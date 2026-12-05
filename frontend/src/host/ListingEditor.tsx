@@ -162,6 +162,7 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [picking, setPicking] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const deleteButton = useRef<HTMLButtonElement>(null);
   const wasConfirmingDelete = useRef(false);
   useEffect(() => {
@@ -176,7 +177,7 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
     let active = true;
     setLoadError(null);
     post<ListingDetails>("/properties/get", { property_id: propertyId }).then(
-      result => { if (active) { setLoaded(result.data); setDraft(fromListing(result.data)); setServerError(null); } },
+      result => { if (active) { setLoaded(result.data); setDraft(fromListing(result.data)); setMapOpen(result.data.latitude !== null); setServerError(null); } },
       error => { if (active) setLoadError(error instanceof ApiError ? error : new ApiError(0, "UNKNOWN", "Could not load this listing.")); },
     );
     return () => { active = false; };
@@ -199,6 +200,11 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
           ? `photo-${photo}-${!draft.images[photo].url.trim() ? "url" : "description"}` : key;
         return `[name="${name}"]`;
       });
+      if (found.latitude || found.longitude) {
+        setMapOpen(true);
+        const details = event.currentTarget.querySelector("details");
+        if (details) details.open = true;
+      }
       event.currentTarget.querySelector<HTMLElement>(targets.join(","))?.focus();
       return;
     }
@@ -286,9 +292,15 @@ export function ListingEditor({ propertyId, onSaved, onCancel, onDeleted }: Edit
       {field("city", "City", { required: true, maxLength: 80 })}
       {field("state", "State", { required: true, maxLength: 40 })}
       {field("postal_code", "Postal code", { maxLength: 16 })}
-      <div className="hidden sm:block" />
-      {field("latitude", "Latitude", { inputMode: "decimal", hint: "Optional, from -90 to 90" })}
-      {field("longitude", "Longitude", { inputMode: "decimal", hint: "Optional, from -180 to 180" })}
+      <details className="sm:col-span-2" open={mapOpen || !!errors.latitude || !!errors.longitude}
+        onToggle={event => setMapOpen(event.currentTarget.open)}>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center text-small font-medium text-ink">Exact map position (optional)</summary>
+        <p className="mb-3 text-caption text-ink-2">Not needed to list your place. Guests find it by city and address; add coordinates only if you know them.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {field("latitude", "Latitude", { inputMode: "decimal", hint: "From -90 to 90" })}
+          {field("longitude", "Longitude", { inputMode: "decimal", hint: "From -180 to 180" })}
+        </div>
+      </details>
     </fieldset>
     <fieldset className="grid gap-4 sm:grid-cols-3">
       <legend className="mb-2 text-h3 font-semibold">Size and price</legend>
