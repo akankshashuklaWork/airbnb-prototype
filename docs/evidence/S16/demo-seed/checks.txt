@@ -1,0 +1,41 @@
+# Demo seed (scripts/seed_demo_data.py), run 2026-12-04 on the local stack (macOS laptop)
+
+## First run: .venv/bin/python scripts/seed_demo_data.py --creds ~/airbnb-prototype-demo-creds.json --retire-test-listings
+retired 436 test listings in 5 cities
+search cache not bumped (Error 61 connecting to 127.0.0.1:6379. Connection refused.); cached searches expire within 60 s
+6 hosts and 8 guests ready; credentials in ~/airbnb-prototype-demo-creds.json
+32 listings ready
+103 reviews written
+4 booking requests sent
+ratings applied: 32 of 32 listings
+(the Redis default port was then fixed to 6380, matching .env.example, and the namespaces were bumped by hand)
+
+## Second run with DEMO_PASSWORD and the wider TEST_TITLES list
+retired 25 test listings in 1 cities
+search cache namespaces bumped
+6 hosts and 8 guests ready; 32 listings ready; 0 reviews written; 4 booking requests sent; ratings applied: 32 of 32 listings
+
+## Third run through make seed-demo (DEMO_PASSWORD set): 0 reviews written, 32 of 32 ratings, nothing duplicated
+
+## Live searches after seeding (POST /properties/search on property-service :8002)
+San Jose, min_rating 4.5, amenities parking + kitchen (the brief's demo request):
+  total 5 [('Japantown condo with garage parking', 4.8), ('Rose Garden bungalow near the park', 4.75), ('Willow Glen family house with a shaded yard', 4.75), ('Santana Row condo with a pool', 4.67), ('Almaden Valley house with a pool', 4.5)]
+San Jose, HOUSE, amenity parking (reported as 0 results before):
+  total 4 [('Rose Garden bungalow near the park', 4.75), ('Willow Glen family house with a shaded yard', 4.75), ('Almaden Valley house with a pool', 4.5), ('Evergreen hillside house with valley views', 4.33)]
+Oracle City:
+  total 0 []
+
+## Active listings by city
+city	listings	avg_rating	rated_4_5_plus
+San Jose	10	4.45	5
+San Francisco	6	4.32	3
+Los Angeles	5	4.28	2
+San Diego	4	4.77	4
+Santa Cruz	4	4.31	2
+South Lake Tahoe	3	4.36	2
+
+## Demo booking requests
+status	n
+PENDING	4
+
+Not done: property_features for the risk agent are not seeded (the risk agent now treats missing features as INSUFFICIENT_DATA, PR #194). Not run on AWS.

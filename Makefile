@@ -47,6 +47,9 @@ test-reliability:    ## the five reliability tests (REQ-REL-03): outage, restart
 services-up:         ## start APIs, workers, realtime gateway and the AI debate workers in the background (needs make up + make topics)
 	PY="$(PY)" scripts/run_services.sh up
 
+seed-demo:           ## realistic demo data through the running services (hosts, guests, 32 listings, reviews, pending requests); CREDS=path outside the repo
+	$(PY) scripts/seed_demo_data.py --creds "$(or $(CREDS),$(HOME)/airbnb-prototype-demo-creds.json)" $(SEED_ARGS)
+
 services-down:       ## stop them gracefully
 	scripts/run_services.sh down
 
