@@ -33,6 +33,11 @@ class ByPropertyRequest(_Paged):
         return self
 
 
+class ByHostRequest(_Paged):
+    host_id: str = Field(min_length=3, max_length=64)
+    status: list[Status] | None = Field(default=None, max_length=6)
+
+
 class ByGuestRequest(_Paged):
     guest_id: str = Field(min_length=3, max_length=64)
     status: list[Status] | None = Field(default=None, max_length=6)

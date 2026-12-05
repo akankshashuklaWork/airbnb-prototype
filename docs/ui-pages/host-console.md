@@ -1,6 +1,6 @@
 # Host console: listings, reservations, availability calendar — page brief
 
-Story US-47 (host listing cards, reservation list, month calendar) · Requirements: UI-06, HW-03 (as listed for US-47 in `docs/user-stories.md`) · Calls `/properties/search` (own listings), `/bookings/byProperty`, `/bookings/approve|decline|cancel`, `/properties/availability` (QUERY, BLOCK, UNBLOCK).
+Story US-47 (host listing cards, reservation list, month calendar) · Requirements: UI-06, HW-03 (as listed for US-47 in `docs/user-stories.md`) · Calls `/properties/search` (own listings), `/bookings/byHost`, `/bookings/byProperty`, `/bookings/approve|decline|cancel`, `/properties/availability` (QUERY, BLOCK, UNBLOCK).
 
 **Provenance:** the author of the US-47 pull request kept this brief outside Git. This copy was written from the merged code on 2026-11-27 so the team can check it (ui-spec 10). It describes what the code does; the author should correct anything that is wrong. The calendar talks to property-service, not the booking API; its owner should review that part.
 
@@ -22,7 +22,7 @@ Let a signed-in host see their own listings, open one, handle its reservation re
 
 ## 4 Component hierarchy
 ```
-HostConsole:        section > h1 + grid(article card: title, place, capacity, nightly price, Manage listing) + Pagination | EmptyState | QueryError
+HostConsole:        section > h1 + PendingRequests(section > h2 + count + ul(li: h3 listing name, dates, guests, total, Review request) + Pagination) + grid(article card: title, place, capacity, nightly price, Manage listing) + Pagination | EmptyState | QueryError
 PropertyWorkspace:  section > Back("All listings") + h1 + nav(Reservations | Calendar, aria-current) + Reservations | AvailabilityCalendar
 Reservations:       section > h2 + status select + [decision form] + ul(li: dates, guests, total, id, pill, guest message, actions) + Pagination
 AvailabilityCalendar: month header (previous / next) + table "Nightly availability" of day buttons + selection summary + Block / Unblock buttons
@@ -35,6 +35,7 @@ Listing cards: 1 column on phones, 2 from `sm`, 3 from `lg`. Reservation rows wr
 * Loading: "Loading your listings…", "Loading reservations…", "Loading availability…". Empty: "No listings to show", "No reservations to show". Error: the server message with `trace_id` and a retry.
 * While a decision is open, the status filter, paging and other actions are disabled so the saved action cannot be changed under the host.
 * Busy buttons show a spinner and ignore a second click.
+* **Requests waiting for you (2026-12-04).** Above the listing filters, `/bookings/byHost` with `status: ["PENDING"]`, 5 a page, oldest request first, lists every pending request across the host's listings: listing name (looked up with `/properties/get`, the id while it loads), dates, guests, total and guest message. "Review request" opens that listing's workspace on the Reservations tab, where approve and decline keep their idempotency and recovery rules; returning to the list reloads it. Empty: "No requests are waiting...".
 * **Live (US-23).** With a listing open, the page listens on the host's `user:<id>` channel and the listing's `property:<id>` channel. A `booking.status` push for this listing (a new request, a cancellation) or an `availability.changed` push reloads the reservation list and the calendar without a page refresh; the rows already on screen stay until the new answer arrives (no flash of "Loading…"), while a different filter or page never shows the previous one's rows. After a reconnect it reloads too.
 
 ## 7 Accessibility notes

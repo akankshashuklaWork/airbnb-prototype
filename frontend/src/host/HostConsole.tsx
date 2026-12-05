@@ -2,7 +2,8 @@ import { ChevronLeft } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
-import { Button, EmptyState, TextField } from "../ui";
+import { Button, EmptyState, TextField, useToast } from "../ui";
+import { ApiError, post } from "../lib/api";
 import { cn } from "../lib/cn";
 import { generatedPhoto, illustrationPhoto } from "../lib/photo";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
@@ -12,6 +13,7 @@ import { money, Pagination, QueryError, useHostQuery } from "./data";
 import { PropertyReviews } from "../reviews/PropertyReviewsPage";
 import { HostActivity } from "../dashboard/ActivityAnalytics";
 import { ListingEditor, PROPERTY_TYPES, type ListingDetails } from "./ListingEditor";
+import { PendingRequests } from "./PendingRequests";
 
 const PAGE_SIZE = 6;
 interface Listing { property_id: string; title: string; city: string; state: string; nightly_price: number; capacity: number; status?: string; property_type?: string }
@@ -44,6 +46,21 @@ function HostListings({ hostId }: { hostId: string }) {
     setParams(Object.fromEntries(Object.entries(merged).filter(([, value]) => value !== "")));
   };
   const back = () => { returningToListings.current = true; setSelected(null); query.reload(); };
+  const toast = useToast();
+  const [opening, setOpening] = useState(false);
+  const review = async (propertyId: string) => {
+    if (opening) return;
+    setOpening(true);
+    try {
+      const { data } = await post<ListingDetails & { property_type: string }>("/properties/get", { property_id: propertyId });
+      setSelected({ property_id: data.property_id, title: data.title, city: data.city, state: data.state, nightly_price: data.nightly_price, capacity: data.capacity, status: data.status, property_type: data.property_type });
+    } catch (error) {
+      const failure = error instanceof ApiError ? error : new ApiError(0, "UNKNOWN", "Could not open this listing.");
+      toast.show({ title: "Could not open this listing", description: failure.message, tone: "error" });
+    } finally {
+      setOpening(false);
+    }
+  };
   if (creating) return <section className="space-y-6">
     <Button variant="ghost" onClick={() => setCreating(false)}><span className="inline-flex items-center gap-2"><ChevronLeft aria-hidden="true" className="size-4" />All listings</span></Button>
     <ListingEditor onCancel={() => setCreating(false)} onSaved={() => { setCreating(false); query.reload(); }} />
@@ -54,6 +71,7 @@ function HostListings({ hostId }: { hostId: string }) {
       <div><h1 ref={listingsHeading} tabIndex={-1} className="text-h1 font-semibold">Your listings</h1><p className="mt-2 text-ink-2">Manage reservations and available nights for each place.</p></div>
       <Button onClick={() => setCreating(true)}>Add a listing</Button>
     </div>
+    <PendingRequests hostId={hostId} onReview={propertyId => void review(propertyId)} />
     <form role="search" aria-label="Filter your listings" className="flex flex-wrap items-end gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm" onSubmit={event => { event.preventDefault(); update({ city: cityDraft.trim() }); }}>
       <TextField label="City" value={cityDraft} maxLength={80} onChange={event => setCityDraft(event.target.value)} />
       <div className="flex flex-col gap-1.5">

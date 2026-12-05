@@ -2,6 +2,7 @@
 
 * get        - the guest who made it, or the host who owns the property.
 * byGuest    - only the guest themselves.
+* byHost     - only that host, across all of their listings, oldest request first.
 * byProperty - only the owner of that property. The booking database knows a host only through reservations, so the
                owner of a property with no reservations yet is asked from property-service (the source of truth).
 """
@@ -16,7 +17,7 @@ from api_contract import ApiError, ErrorCode
 from platform_kit import PermanentError, TransientError
 
 from ..clients.review_client import ReviewReader
-from ..models.query import ByGuestRequest, ByPropertyRequest
+from ..models.query import ByGuestRequest, ByHostRequest, ByPropertyRequest
 from ..repository.reads import ReservationReader, format_history, format_reservation
 from .security import Claims
 from .worker import PropertyDirectory
@@ -59,6 +60,13 @@ class ReservationQueries:
             for item in candidates:
                 item["review_prompt"] = item["reservation_id"] not in reviewed
         return items, total
+
+    def by_host(self, claims: Claims, req: ByHostRequest) -> tuple[list[dict[str, Any]], int]:
+        if claims.role != "host" or claims.sub != req.host_id:
+            raise ApiError.forbidden("You can only list reservations for your own listings", ErrorCode.NOT_OWNER)
+        rows, total = self._repo.list_by_host(req.host_id, req.status, req.page_size, (req.page - 1) * req.page_size)
+        today = self._today()
+        return [self._summary(r, today) for r in rows], total
 
     def by_property(self, claims: Claims, req: ByPropertyRequest) -> tuple[list[dict[str, Any]], int]:
         if claims.role != "host":

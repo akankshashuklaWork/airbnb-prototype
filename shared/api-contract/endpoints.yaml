@@ -32,6 +32,7 @@ booking-service:
   - POST /bookings/approve
   - POST /bookings/decline
   - POST /bookings/cancel
+  - POST /bookings/byHost                  # ours (host request list)
   - POST /waitlist/join                    # ours (extension E1)
   - POST /waitlist/leave                   # ours (E1)
   - POST /waitlist/byGuest                 # ours (E1)

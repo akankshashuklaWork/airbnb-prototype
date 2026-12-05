@@ -155,7 +155,7 @@ def test_professor_endpoint_counts_are_preserved():
         "review-service": 4, "analytics-service": 6, "ai-service": 4,
     }
     ours_marker = {  # endpoints we added to each service (see endpoints.yaml)
-        "user-service": 1, "property-service": 2, "booking-service": 4, "messaging-service": 0,
+        "user-service": 1, "property-service": 2, "booking-service": 5, "messaging-service": 0,
         "review-service": 0, "analytics-service": 3, "ai-service": 8,
     }
     for service, n in professor.items():

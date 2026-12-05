@@ -115,6 +115,13 @@ class InMemoryReservationRepository:
         rows.sort(key=lambda r: (r["booking_datetime"], r["reservation_id"]), reverse=True)
         return rows[offset : offset + limit], len(rows)
 
+    def list_by_host(
+        self, host_id: str, statuses: list[str] | None, limit: int, offset: int
+    ) -> tuple[list[dict[str, Any]], int]:
+        rows = [r for r in self.rows.values() if r["host_id"] == host_id and (not statuses or r["status"] in statuses)]
+        rows.sort(key=lambda r: (r["booking_datetime"], r["reservation_id"]))
+        return rows[offset : offset + limit], len(rows)
+
     def list_by_property(
         self,
         property_id: str,

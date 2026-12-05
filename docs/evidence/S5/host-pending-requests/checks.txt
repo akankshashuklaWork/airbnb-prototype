@@ -1,0 +1,21 @@
+# Host 'Requests waiting for you' + POST /bookings/byHost, checks run 2026-12-04 (macOS laptop, local MySQL)
+
+$ booking-service: pytest tests/test_reads.py tests/test_reads_mysql.py (MySQL tests ran against the local booking_db)
+34 passed, 1 warning in 4.41s
+
+$ pytest tests/unit
+160 passed, 1 warning in 1.20s
+
+$ ruff check services/booking-service
+All checks passed!
+
+$ vitest run src/host (includes an axe scan of the new section)
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+
+$ tsc --noEmit
+no type errors
+
+Full booking-service suite on this branch: 281 passed, 11 failed, 8 skipped. All 11 are Kafka e2e / recovery tests (test_e2e, test_instant_book_e2e, test_approve_e2e, test_recovery) that do not touch the read endpoints. With the same live stack running, 4 of them also fail on unchanged main (tests/test_e2e.py + tests/test_instant_book_e2e.py: 4 failed, 6 passed), so they depend on the environment (the running booking-worker shares the topics), not on this change.
+
+Not verified here: the running booking-service was started before this change, so /bookings/byHost was not called through the live server.
