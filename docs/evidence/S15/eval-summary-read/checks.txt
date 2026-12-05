@@ -1,0 +1,23 @@
+AI dashboard precision@10 and recall@10 (2026-12-04, local stack)
+
+Symptom: AI dashboard showed "No evaluation run recorded".
+
+Cause 1: local rental_mongo.eval_runs had 0 documents.
+Fix: re-scored the committed raw runs and persisted them:
+  MONGO_URL=mongodb://127.0.0.1:27018 MONGO_DB=rental_mongo .venv/bin/python -m evaluation.runner --output-dir <scratch dir> --persist-mongo
+  Result: eval_runs 251 documents (250 per-request rows + 1 benchmark_summary).
+  Summary output identical to committed evaluation/results.
+  benchmark_summary row: precision_at_10 0.476, recall_at_10 0.797, dataset us37-v1-274f1fca8c60f3d4.
+
+Cause 2: the analytics reader took the newest eval_runs document by _id. Per-request rows are upserted, so the server
+assigns their ObjectId, while the summary is inserted with a client ObjectId. Inside the same second the two id sources
+do not sort in insert order, so the newest _id was a per-request row (R-050, precision 1, recall 1), not the summary.
+  summary _id 6b13af7e9fef65f1a871fe45, newest _id 6b13af7ea345636370159a01
+Fix: read only config "benchmark_summary", newest by generated_at then _id.
+
+Tests:
+  services/analytics-service/tests/test_ai_dashboard.py with the old reader: 1 failed (assert (1, 1) == (0.8, 0.7))
+  services/analytics-service/tests with the fix: 112 passed
+  Live read through MongoStore.ai_window: benchmark_summary 0.476 0.797
+
+Not verified: the running analytics-service was not restarted, so the live dashboard still uses the old reader until it is.

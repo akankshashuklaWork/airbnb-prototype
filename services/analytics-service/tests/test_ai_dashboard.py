@@ -200,7 +200,13 @@ def test_the_numbers_equal_what_mongos_own_aggregation_says(mongo):
         ]
     )
     mongo["eval_runs"].insert_many(
-        [{"precision_at_10": 0.1, "recall_at_10": 0.1}, {"precision_at_10": 0.8, "recall_at_10": 0.7}]
+        [
+            {"config": "benchmark_summary", "generated_at": "2026-11-01T00:00:00+00:00", "precision_at_10": 0.1,
+             "recall_at_10": 0.1},
+            {"config": "benchmark_summary", "generated_at": "2026-11-30T00:00:00+00:00", "precision_at_10": 0.8,
+             "recall_at_10": 0.7},
+            {"config": "full_debate_with_auditor", "request_id": "R-050", "precision_at_10": 1, "recall_at_10": 1},
+        ]
     )
     out = summarize_ai(*MongoStore(mongo).ai_window(now, 7), 7)
     challenges = mongo["debate_messages"].count_documents(
