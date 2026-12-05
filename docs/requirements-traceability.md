@@ -227,7 +227,7 @@
 | P-1 | **Python 3.12 + FastAPI for all services and workers** (FastAPI is required for the AI service by 7.4; using it everywhere is ours — one language for five beginners; replaces the earlier Node/Express idea) | Keep |
 | P-2 | React + TypeScript + Tailwind (React is "recommended or similar") | Keep |
 | P-3 | Docker + Docker Compose | Keep for MySQL, MongoDB, Redis and Kafka. The services run as processes from `scripts/run_services.sh`; the README quick start is the "deployment instructions" (R-2.B) |
-| P-3b | ~~Locust as the "JMeter or equivalent" load tool~~ **Changed 2026-11-29: Apache JMeter** (JDK 21 + JMeter 5.6.3 now installed; Locust runner kept as `--driver locust`) | Use JMeter for the load tests the brief names; say which tool produced each number in the performance report |
+| P-3b | ~~Locust as the "JMeter or equivalent" load tool~~ **Changed 2026-11-29: Apache JMeter** (JDK 21 + JMeter 5.6.3 now installed; Locust runner removed 2026-12-04) | Use JMeter for the load tests the brief names; say which tool produced each number in the performance report |
 | P-4 | Local single-node Kafka (KRaft) | Keep — default |
 | P-5 | Confluent Cloud on AWS | **Defer / optional** — not required; adds cost + credentials risk |
 | P-6 | GitHub Actions CI (lint, type-check, unit/integration, schema validation, build) | Keep a lean CI — good practice and supports R-13.13 reproducibility |

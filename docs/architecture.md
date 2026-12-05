@@ -289,7 +289,7 @@ Each service follows `app/{api,domain,repository,models,events}` — **model + d
 | Observability | `trace_id` on every log line/event; `step_log` per important step; `event_log` per Kafka message; `/analytics/trace/{trace_id}`; Kafka UI for raw records |
 | Security (lean) | JWT roles; ownership checks in services; service tokens for internal calls; CORS limited to the UI origin; no secrets in git |
 | Config | environment variables only; business constants (cancellation window, timeouts, weights) in one `config`/`rules` module per service |
-| Testing | unit (logic, validation, scoring, envelope), integration (real MySQL/Mongo/Redis/Kafka via Compose), distributed (concurrency, restart, duplicates, malformed, outage, timeout, 3-debates), performance (Locust). Every distributed test = one script under `tests/…` that prints evidence to `docs/evidence/` |
+| Testing | unit (logic, validation, scoring, envelope), integration (real MySQL/Mongo/Redis/Kafka via Compose), distributed (concurrency, restart, duplicates, malformed, outage, timeout, 3-debates), performance (Apache JMeter). Every distributed test = one script under `tests/…` that prints evidence to `docs/evidence/` |
 | Performance knobs | partitions=3; booking-worker instances 1 vs 3; Redis on/off; indexes on/off; documented in the performance report |
 
 ## 11. Integration milestones

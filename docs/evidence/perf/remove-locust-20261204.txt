@@ -1,0 +1,14 @@
+# Locust runner removed: checks run 2026-12-04 on a macOS laptop (no JDK installed)
+$ ruff check .
+All checks passed!
+
+$ pytest tests/unit/test_cache_compare.py tests/integration/test_jmeter_plan.py
+......................sssss                                              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_jmeter_plan.py:93: JMeter and a JDK are not installed
+SKIPPED [2] tests/integration/test_jmeter_plan.py:104: JMeter and a JDK are not installed
+SKIPPED [1] tests/integration/test_jmeter_plan.py:114: JMeter and a JDK are not installed
+SKIPPED [1] tests/integration/test_jmeter_plan.py:121: set RUN_INTEGRATION=1
+22 passed, 5 skipped in 0.11s
+
+The 4 JMeter plan tests skipped here (no JDK); CI's Integration job installs JDK + JMeter 5.6.3 and fails if they skip.

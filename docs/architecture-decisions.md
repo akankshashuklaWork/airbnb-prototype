@@ -94,7 +94,7 @@
 - **Trade-offs:** coarse invalidation (all searches in a city are invalidated when one listing changes) ⇒ lower hit ratio under heavy writes — *to measure* (hit ratio vs write rate is a good graph); orphaned keys wait for TTL.
 - **Failure modes:** crash between MySQL commit and `INCR` ⇒ stale until TTL (≤60 s) — mitigated by the `property-cache-invalidator` consumer repeating the `INCR` from `property.updated`; Redis down ⇒ BYPASS (correct, slower). **Per process:** the breaker that skips the cache for one TTL after a failed `INCR` lives in one property-service process; with more than one process, the others keep serving from Redis until the invalidator above repeats the `INCR`, so part 2 is what closes that window (with a single instance, as in the demo, it does not apply).
 - **Test:** miss → hit → update price → next search is MISS and shows the new price; concurrent update + read race test (100 iterations, assert never stale after update returns); Redis stopped ⇒ search still 200 with `BYPASS`.
-- **Measure:** latency p50/p95/p99 cached vs uncached, hit ratio, invalidation cost (time of `INCR` + next-miss penalty), error rate with Redis down. Locust scripts in `tests/performance/`.
+- **Measure:** latency p50/p95/p99 cached vs uncached, hit ratio, invalidation cost (time of `INCR` + next-miss penalty), error rate with Redis down. JMeter plans in `tests/performance/jmeter/`.
 
 ## ADR-007 — Database assignment
 
@@ -172,7 +172,7 @@ See [database-design.md 1](database-design.md). Key points: availability ledger 
 |---|---|---|
 | API gateway | none; UI calls services directly with CORS | One less moving part; not required |
 | Kafka UI | optional dev container | Screenshots of raw records/offsets for evidence |
-| Load tool | **Apache JMeter** (changed 2026-11-29; was Locust) | The team chose JMeter, which the brief names. JDK 21 and JMeter 5.6.3 are installed with Homebrew. The Locust runner stays as `--driver locust` for comparison. See `tests/performance/README.md` |
+| Load tool | **Apache JMeter** (changed 2026-11-29; was Locust) | The team chose JMeter, which the brief names. JDK 21 and JMeter 5.6.3 are installed with Homebrew. The Locust runner was removed on 2026-12-04; JMeter is the only load tool. See `tests/performance/README.md` |
 | IDs | `<prefix>-<uuid4>` strings | Matches professor's examples; no cross-service sequence |
 | Migrations | numbered SQL + tiny runner | Fewer concepts than Alembic for beginners |
 | Time | all UTC; DB `DATETIME(3)` | Consistent with envelope |

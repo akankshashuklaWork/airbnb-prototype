@@ -22,7 +22,6 @@ redis>=5.0
 pymongo>=4.8
 # the WebSocket stream (uvicorn needs a websocket library to serve one)
 websockets>=13
-# Locust search comparison and service-process CPU/RSS measurements
-locust>=2.32
+# service-process CPU/RSS measurements during JMeter load runs (tests/performance)
 psutil>=5.9
 -r services/realtime-gateway/requirements.txt
