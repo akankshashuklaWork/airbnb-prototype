@@ -1,0 +1,31 @@
+# Live run 20261205T051353Z: full stack (make up + services-up), request from the UI: 'A quiet place in San Jose for 2 guests, 2026-12-25 to 2026-12-27, under $180'
+# trace-3035651c-f705-4c81-aea9-0f534d4ae4a0 / task-2ae11d64-2541-44b1-b3a0-fcd15a799d22
+
+## DLQ end offsets (0 = nothing was dead-lettered since topics were created)
+ai.requests.dlq:0:0
+ai.results.dlq:0:0
+debate.round.0.dlq:0:0
+debate.round.1.dlq:0:0
+debate.round.2.dlq:0:0
+
+## agent step statuses for the trace
+  16 "status":"DUPLICATE_SKIPPED"
+  39 "status":"PROCESSED"
+  22 "status":"PUBLISHED"
+
+## risk agent lines for the trace
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"ai.requests.created","service":"agent-risk","timestamp":"2026-12-05T05:13:11.898Z","latency_ms":14.06,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"ai.requests.created-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.0.opinion","service":"agent-risk","timestamp":"2026-12-05T05:13:20.951Z","latency_ms":null,"status":"PUBLISHED","error":null,"agent":"risk"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"ai.requests.parsed","service":"agent-risk","timestamp":"2026-12-05T05:13:20.953Z","latency_ms":132.84,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"ai.requests.parsed-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.1.challenge","service":"agent-risk","timestamp":"2026-12-05T05:13:21.150Z","latency_ms":11.53,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"debate.round.1.challenge-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22-challenge-c8a456eda265574691e35a443e17d240"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.2.response","service":"agent-risk","timestamp":"2026-12-05T05:13:21.198Z","latency_ms":null,"status":"PUBLISHED","error":null,"agent":"risk"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.2.vote","service":"agent-risk","timestamp":"2026-12-05T05:13:21.215Z","latency_ms":null,"status":"PUBLISHED","error":null,"agent":"risk"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.1.challenge","service":"agent-risk","timestamp":"2026-12-05T05:13:21.216Z","latency_ms":55.55,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"debate.round.1.challenge-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22-challenge-16df9c8c74735c78aa7d52caf2073039"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.1.challenge","service":"agent-risk","timestamp":"2026-12-05T05:13:21.233Z","latency_ms":0.89,"status":"DUPLICATE_SKIPPED","error":null,"idempotency_key":"debate.round.1.challenge-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22-challenge-c8a456eda265574691e35a443e17d240"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.1.challenge","service":"agent-risk","timestamp":"2026-12-05T05:13:21.288Z","latency_ms":32.27,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"debate.round.1.challenge-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22-challenge-5d2d317eb03457629e3fc46299ddbbce"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.1.challenge","service":"agent-risk","timestamp":"2026-12-05T05:13:21.321Z","latency_ms":21.1,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"debate.round.1.challenge-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22-challenge-40c2cde36b8c500cb8308a58ed8f3a76"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.1.challenge","service":"agent-risk","timestamp":"2026-12-05T05:13:21.331Z","latency_ms":0.91,"status":"DUPLICATE_SKIPPED","error":null,"idempotency_key":"debate.round.1.challenge-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22-challenge-16df9c8c74735c78aa7d52caf2073039"}
+{"trace_id":"trace-3035651c-f705-4c81-aea9-0f534d4ae4a0","event_type":"debate.round.1.challenge","service":"agent-risk","timestamp":"2026-12-05T05:13:21.339Z","latency_ms":0.82,"status":"DUPLICATE_SKIPPED","error":null,"idempotency_key":"debate.round.1.challenge-task-2ae11d64-2541-44b1-b3a0-fcd15a799d22-challenge-5d2d317eb03457629e3fc46299ddbbce"}
+
+## votes as shown in the UI
+Matcher: Keep | Risk checker: Keep | Value analyst: Abstain (confidence 0.30 < 0.40) | Fairness auditor: Switch

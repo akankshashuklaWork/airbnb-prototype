@@ -285,7 +285,9 @@ def test_missing_risk_features_do_not_break_the_answer():
     partial = {key: value for key, value in features.items() if key != "p-close"}
     result = why_not(TASK, pool, rows, partial, "p-close")
     assert result["status"] == "OUTSCORED"
-    assert result["recomputed"]["available"] is False
+    assert result["recomputed"]["available"] is True
+    assert result["recomputed"]["matches_stored"] is False
+    assert {item["agent"] for item in result["recomputed"]["differences"]} == {"risk"}
     assert result["flipping_changes"] == []
     assert result["factor_deltas"]
 
