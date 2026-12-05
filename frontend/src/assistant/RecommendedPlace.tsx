@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useInRouterContext } from "react-router-dom";
 import { postWithDeadline } from "../booking/api";
 import { isPropertyDetail, propertyDetailHref } from "../property/detailData";
@@ -13,7 +13,21 @@ export const fetchPropertyTitle: TitleLookup = async (propertyId, signal) => {
 };
 
 export function PropertyTitleProvider({ children, lookup = fetchPropertyTitle }: { children: ReactNode; lookup?: TitleLookup }) {
-  return <TitleLookupContext.Provider value={lookup}>{children}</TitleLookupContext.Provider>;
+  const cached = useMemo<TitleLookup>(() => {
+    const seen = new Map<string, Promise<string | null>>();
+    return (propertyId) => {
+      let found = seen.get(propertyId);
+      if (!found) {
+        found = lookup(propertyId, new AbortController().signal).catch(() => {
+          seen.delete(propertyId);
+          return null;
+        });
+        seen.set(propertyId, found);
+      }
+      return found;
+    };
+  }, [lookup]);
+  return <TitleLookupContext.Provider value={cached}>{children}</TitleLookupContext.Provider>;
 }
 
 export function usePropertyTitle(propertyId: string | null | undefined): string | null {
@@ -34,6 +48,13 @@ export function usePropertyTitle(propertyId: string | null | undefined): string 
 export function PropertyName({ propertyId }: { propertyId: string }) {
   const title = usePropertyTitle(propertyId);
   return <>{title ?? propertyId}</>;
+}
+
+const PROPERTY_ID = /(property-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/;
+
+export function NamedText({ text }: { text: string }) {
+  const parts = text.split(PROPERTY_ID);
+  return <>{parts.map((part, i) => (i % 2 === 1 ? <PropertyName key={i} propertyId={part} /> : part))}</>;
 }
 
 function text(value: unknown): string {

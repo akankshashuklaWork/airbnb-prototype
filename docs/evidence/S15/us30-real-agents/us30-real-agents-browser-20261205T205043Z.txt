@@ -1,0 +1,58 @@
+# US-30 browser check on the REAL agents, 2026-12-05T20:50:44.090Z
+# app http://localhost:5173; agents: parser (qwen3:8b), matcher, value, risk, auditor, chair, explainer as running processes; no stand-in publisher
+
+=== desktop 1280 ===
+task_id: task-2c45991d-ff6e-4e6a-81c4-ca176271934b | trace_id: trace-1a53317f-3137-4faa-bc09-904fbab38c3e
+what the guest saw, seconds after asking:
+  1.4s  Waiting to start [0 opinions, 0 challenges, 0 votes]
+  8.9s  Reading your request Request reader has finished. [0 opinions, 0 challenges, 0 votes]
+  9.3s  Reading your request Matcher has finished. [3 opinions, 4 challenges, 4 votes]
+  9.6s  A recommendation is ready The debate has several new updates. [3 opinions, 4 challenges, 4 votes]
+FAIL verdict and approval buttons arrived (not just a spinner)
+agents: [
+  'Request reader Completed',
+  'Matcher Completed',
+  'Risk checker Completed',
+  'Value analyst Completed',
+  'Fairness auditor Completed',
+  'Chair Completed'
+]
+opinions: [
+  'Matcher Prefers property-ed510370-ca0e-4a56-8c0b-18ba9df3e124, 99% sure The ranking combines affordability, requested amenities, and rating using the documented matcher weights. City, date availability, and guest capacity are applied when the parser builds the candidate pool.',
+  'Risk checker Prefers property-429c73fc-1997-4cbf-be0b-0edd5e426df2, 40% sure No configured risk thresholds were triggered for property-429c73fc-1997-4cbf-be0b-0edd5e426df2. Risk evidence covers 2 of 5 signals for property-429c73fc-1997-4cbf-be0b-0edd5e426df2.',
+  'Value analyst Prefers property-ed510370-ca0e-4a56-8c0b-18ba9df3e124, 78% sure The value ranking balances rating relative to price, extra amenities, and review-count confidence. The score is the sum of the three weighted value contributions.'
+]
+challenges: [
+  'Disagreement · to Matcher · disagreement 50% Defend the consolidated leader property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 against the strongest available alternative property-429c73fc-1997-4cbf-be0b-0edd5e426df2, using only the cited pool evidence. About property-ed510370-ca0e-4a56-8c0b-18ba9df3e124, against property-429c73fc-1997-4cbf-be0b-0edd5e426df2 Matcher answered: Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 because the safety and score thresholds for switching were not both met.',
+  'Disagreement · to Risk checker · disagreement 50% Explain why your top choice property-429c73fc-1997-4cbf-be0b-0edd5e426df2 differs from the consolidated leader property-ed510370-ca0e-4a56-8c0b-18ba9df3e124, using only the cited pool evidence. About property-ed510370-ca0e-4a56-8c0b-18ba9df3e124, against property-429c73fc-1997-4cbf-be0b-0edd5e426df2 Risk checker answered: Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 because the safety and score thresholds for switching were not both met.',
+  'Disagreement · to Value analyst · disagreement 50% Defend the consolidated leader property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 against the strongest available alternative property-429c73fc-1997-4cbf-be0b-0edd5e426df2, using only the cited pool evidence. About property-ed510370-ca0e-4a56-8c0b-18ba9df3e124, against property-429c73fc-1997-4cbf-be0b-0edd5e426df2 Value analyst answered: Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 because the safety and score thresholds for switching were not both met.',
+  'Fairness check · to Fairness auditor · disagreement 50% Audit the leader and its strongest available alternative for unsupported risk penalties and safer near-tied options. About property-ed510370-ca0e-4a56-8c0b-18ba9df3e124, against property-429c73fc-1997-4cbf-be0b-0edd5e426df2 Fairness auditor answered: Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124; the evidence supports an acceptable fairness result.'
+]
+votes: [
+  'Matcher: Keep the leader → property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 because the safety and score thresholds for switching were not both met.',
+  'Risk checker: Keep the leader → property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 because the safety and score thresholds for switching were not both met.',
+  'Value analyst: Keep the leader → property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 because the safety and score thresholds for switching were not both met.',
+  'Fairness auditor: Keep the leader → property-ed510370-ca0e-4a56-8c0b-18ba9df3e124 Kept property-ed510370-ca0e-4a56-8c0b-18ba9df3e124; the evidence supports an acceptable fairness result.'
+]
+PASS each analysis agent's opinion is shown
+PASS at least one challenge is shown
+PASS votes are shown
+FAIL no raw codes or raw property ids on screen
+PASS no sideways overflow
+PASS after a refresh the debate is rebuilt (3 opinions, 4 challenges, 4 votes)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Approve recommendation' })
+
+    at /Users/ritchit/Desktop/Agentic AI Project /airbnb-prototype/airbnb-prototype-1/docs/evidence/S15/us30-real-agents-check.mjs:71:72 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Approve recommendation' })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.21.0

@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildDebate, type StreamMessage } from "../lib/debate";
-import { Verdict } from "./DebateView";
+import { Rounds, Verdict } from "./DebateView";
 import { PropertyTitleProvider, recommendedPlaceHref } from "./RecommendedPlace";
 
 let sequence = 0;
@@ -58,5 +58,36 @@ describe("after the guest approves a recommendation", () => {
 
   it("builds the property link without empty parameters", () => {
     expect(recommendedPlaceHref("p 1", { guests: "x" })).toBe("/property/p%201");
+  });
+});
+
+describe("debate rounds", () => {
+  const A = "property-ed510370-ca0e-4a56-8c0b-18ba9df3e124";
+  const B = "property-429c73fc-1997-4cbf-be0b-0edd5e426df2";
+  const names: Record<string, string> = { [A]: "Japantown condo with garage parking", [B]: "Willow Glen house" };
+
+  it("name each place in opinions, challenges, answers and votes, and look each one up once", async () => {
+    sequence = 0;
+    const debate = buildDebate([
+      msg("debate.round.0.opinion", { agent: "risk", top1: B, confidence: 0.4, reasons: [`No risk thresholds were triggered for ${B}.`] }),
+      msg("debate.round.1.challenge", { challenge_id: "c1", to_agent: "risk", kind: "DISAGREEMENT", subject_property_id: A, rival_property_id: B,
+        question: `Explain why your top choice ${B} differs from the leader ${A}.` }),
+      msg("debate.round.2.response", { challenge_id: "c1", agent: "risk", answer: `Kept ${A} because the thresholds were not met.` }),
+      msg("debate.round.2.vote", { agent: "risk", vote: "KEEP", chosen_property_id: A, reason: `Kept ${A}.` }),
+    ], []);
+    const asked: string[] = [];
+    const counted = async (id: string) => { asked.push(id); return names[id] ?? null; };
+    const { container } = render(<PropertyTitleProvider lookup={counted}><Rounds debate={debate} /></PropertyTitleProvider>);
+    expect(await screen.findByText(/Explain why your top choice Willow Glen house differs from the leader Japantown condo with garage parking\./)).toBeInTheDocument();
+    expect(screen.getByText(/Kept Japantown condo with garage parking because/)).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/property-[0-9a-f]{8}-/);
+    expect([...asked].sort()).toEqual([B, A].sort());
+  });
+
+  it("keep the id when no listing name is found", async () => {
+    sequence = 0;
+    const debate = buildDebate([msg("debate.round.0.opinion", { agent: "matcher", top1: A, confidence: 0.9, reasons: [] })], []);
+    render(<PropertyTitleProvider lookup={async () => null}><Rounds debate={debate} /></PropertyTitleProvider>);
+    expect(await screen.findByText(A)).toBeInTheDocument();
   });
 });
