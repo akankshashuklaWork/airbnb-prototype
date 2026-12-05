@@ -30,6 +30,7 @@ class Plan:
     fixed_weights: dict[str, float]
     candidate_weights: dict[str, float]
     listings: tuple[Listing, ...]
+    flips_top_choice: bool = True
 
 
 PLANS = {
@@ -37,15 +38,19 @@ PLANS = {
         matcher.DEFAULT_VERSION,
         matcher.WEIGHTS,
         {"price_fit": 0.8, "amenity_fit": 0.1, "rating_fit": 0.1},
-        (Listing("cheap", 80, ()), Listing("roomy", 160, ("wifi", "kitchen", "pool", "gym"))),
+        (Listing("cheap", 80, ("wifi", "kitchen")), Listing("roomy", 160, ("wifi", "kitchen", "pool", "gym"))),
+        flips_top_choice=False,
     ),
     "value": Plan(
         value.DEFAULT_VERSION,
         value.WEIGHTS,
         {"rating_price_ratio": 0.1, "amenity_extras": 0.8, "review_confidence": 0.1},
-        (Listing("cheap", 80, (), 4.8, 40), Listing("roomy", 160, ("wifi", "kitchen", "pool", "gym"), 4.2, 3)),
+        (Listing("cheap", 80, ("wifi", "kitchen"), 4.8, 40),
+         Listing("roomy", 160, ("wifi", "kitchen", "pool", "gym"), 4.2, 3)),
     ),
 }
+SAME_TOP_CHOICE = ("Every candidate in the pool meets the budget and every required amenity (#165), "
+                   "so a matcher weight change moves its scores but cannot reorder them.")
 NOT_MEASURED = {"status": "NOT_MEASURED", "reason": "Version switch check only; no benchmark labels exist yet."}
 RUNS = ("before", "after_promote", "after_rollback")
 
@@ -219,12 +224,20 @@ def run_command(database, args: argparse.Namespace) -> dict[str, Any]:
     report["checks"] = {
         "before_used_fixed_version": before["agent_version"] == plan.default_version,
         "promote_switched_the_recorded_version": promoted_run["agent_version"] == candidate_id,
-        "promote_changed_the_top_choice": promoted_run["top1"] is not None and promoted_run["top1"] != before["top1"],
+        "promote_changed_the_scores": bool(promoted_run["ranking"]) and promoted_run["ranking"] != before["ranking"],
+        "both_listings_ranked": all(len(run["ranking"]) == len(plan.listings)
+                                    for run in (before, promoted_run, restored_run)),
         "rollback_restored_the_recorded_version": restored_run["agent_version"] == plan.default_version,
         "rollback_restored_the_same_ranking": bool(before["ranking"]) and restored_run["ranking"] == before["ranking"],
         "every_debate_finished": all(run["state"] in ("AWAITING_APPROVAL", "COMPLETED")
                                      for run in (before, promoted_run, restored_run)),
     }
+    if plan.flips_top_choice:
+        report["checks"]["promote_changed_the_top_choice"] = (
+            promoted_run["top1"] is not None and promoted_run["top1"] != before["top1"])
+    else:
+        report["checks"]["promote_kept_the_top_choice"] = promoted_run["top1"] == before["top1"]
+        report["top_choice_note"] = SAME_TOP_CHOICE
     report["passed"] = all(report["checks"].values())
     return report
 

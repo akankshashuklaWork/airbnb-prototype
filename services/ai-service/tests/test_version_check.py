@@ -69,7 +69,7 @@ def test_it_reads_the_matcher_opinion_the_final_result_and_the_registry(database
 
 
 @pytest.mark.parametrize("agent", sorted(PLANS))
-def test_each_plan_flips_the_agent_top_choice_by_its_own_scoring(agent):
+def test_each_plan_changes_the_agent_scores_and_flips_the_top_choice_only_where_it_can(agent):
     from app.agents.matcher import MatcherAgent
     from app.agents.value import ValueAgent
     from test_agents import pool_with, property_item
@@ -84,4 +84,11 @@ def test_each_plan_flips_the_agent_top_choice_by_its_own_scoring(agent):
     ], {"max_price_per_night": None})
     before = opinion(agent_type, FakeVersionReader({agent: active(plan.default_version, agent, plan.fixed_weights)}), pool)
     after = opinion(agent_type, FakeVersionReader({agent: active(f"{agent}-v2", agent, plan.candidate_weights)}), pool)
-    assert before["top1"] != after["top1"]
+    assert before["ranking"] != after["ranking"]
+    assert (before["top1"] != after["top1"]) is plan.flips_top_choice
+
+
+def test_every_plan_listing_has_the_amenities_the_check_requests():
+    for plan in PLANS.values():
+        for listing in plan.listings:
+            assert {"wifi", "kitchen"} <= set(listing.amenities), listing

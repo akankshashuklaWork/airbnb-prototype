@@ -1,0 +1,165 @@
+{
+  "run_id": "20261205T214150Z",
+  "agent": "matcher",
+  "request_text": "Looking for a place in Corvale Hwpzdj for 2 guests from 2027-05-04 to 2027-05-07 with wifi and kitchen",
+  "candidate_version": "matcher-v2-check-20261205t214150z",
+  "fixed_weights": {
+    "price_fit": 0.35,
+    "amenity_fit": 0.4,
+    "rating_fit": 0.25
+  },
+  "candidate_weights": {
+    "price_fit": 0.8,
+    "amenity_fit": 0.1,
+    "rating_fit": 0.1
+  },
+  "registry_at_start": [
+    {
+      "version_id": "matcher-v1",
+      "status": "ACTIVE",
+      "weights": {
+        "price_fit": 0.35,
+        "amenity_fit": 0.4,
+        "rating_fit": 0.25
+      }
+    }
+  ],
+  "listings": {
+    "cheap": {
+      "property_id": "property-4045da76-9fd5-4998-809f-cae49e493e24",
+      "nightly_price": 80,
+      "amenities": [],
+      "rating": 0.0,
+      "review_count": 0,
+      "rating_source": "new listing, no reviews"
+    },
+    "roomy": {
+      "property_id": "property-5a952725-4788-4fc2-94d5-0502032b4c76",
+      "nightly_price": 160,
+      "amenities": [
+        "wifi",
+        "kitchen",
+        "pool",
+        "gym"
+      ],
+      "rating": 0.0,
+      "review_count": 0,
+      "rating_source": "new listing, no reviews"
+    }
+  },
+  "before": {
+    "task_id": "task-e7ec829b-ac2b-4078-bce2-4bb3b1e4dd01",
+    "trace_id": "trace-c9c49aa5-eeca-409f-ac66-264682cc718b",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "matcher-v1",
+    "top1": "roomy",
+    "ranking": [
+      {
+        "listing": "roomy",
+        "score": 0.75,
+        "factors": {
+          "price_fit": 0.35,
+          "amenity_fit": 0.4,
+          "rating_fit": 0.0
+        }
+      }
+    ],
+    "final_recommendation": "roomy"
+  },
+  "promote_answer": {
+    "version_id": "matcher-v2-check-20261205t214150z",
+    "status": "ACTIVE",
+    "previous_version_id": "matcher-v1"
+  },
+  "registry_after_promote": [
+    {
+      "version_id": "matcher-v1",
+      "status": "SUPERSEDED",
+      "weights": {
+        "price_fit": 0.35,
+        "amenity_fit": 0.4,
+        "rating_fit": 0.25
+      }
+    },
+    {
+      "version_id": "matcher-v2-check-20261205t214150z",
+      "status": "ACTIVE",
+      "weights": {
+        "price_fit": 0.8,
+        "amenity_fit": 0.1,
+        "rating_fit": 0.1
+      }
+    }
+  ],
+  "after_promote": {
+    "task_id": "task-d0c5e2ea-1a2c-4be0-b944-1a701688e595",
+    "trace_id": "trace-13e7a5ba-3897-44c7-94aa-33d46ba1ce49",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "matcher-v2-check-20261205t214150z",
+    "top1": "roomy",
+    "ranking": [
+      {
+        "listing": "roomy",
+        "score": 0.9,
+        "factors": {
+          "price_fit": 0.8,
+          "amenity_fit": 0.1,
+          "rating_fit": 0.0
+        }
+      }
+    ],
+    "final_recommendation": "roomy"
+  },
+  "rollback_answer": {
+    "version_id": "matcher-v1",
+    "status": "ACTIVE"
+  },
+  "registry_after_rollback": [
+    {
+      "version_id": "matcher-v1",
+      "status": "ACTIVE",
+      "weights": {
+        "price_fit": 0.35,
+        "amenity_fit": 0.4,
+        "rating_fit": 0.25
+      }
+    },
+    {
+      "version_id": "matcher-v2-check-20261205t214150z",
+      "status": "ROLLED_BACK",
+      "weights": {
+        "price_fit": 0.8,
+        "amenity_fit": 0.1,
+        "rating_fit": 0.1
+      }
+    }
+  ],
+  "after_rollback": {
+    "task_id": "task-3e4334c3-cb59-435d-a71f-b1a5caa65a8e",
+    "trace_id": "trace-f74b3cb5-535c-4ad2-b8d9-f3abe820bdc8",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "matcher-v1",
+    "top1": "roomy",
+    "ranking": [
+      {
+        "listing": "roomy",
+        "score": 0.75,
+        "factors": {
+          "price_fit": 0.35,
+          "amenity_fit": 0.4,
+          "rating_fit": 0.0
+        }
+      }
+    ],
+    "final_recommendation": "roomy"
+  },
+  "checks": {
+    "before_used_fixed_version": true,
+    "promote_switched_the_recorded_version": true,
+    "promote_changed_the_top_choice": false,
+    "rollback_restored_the_recorded_version": true,
+    "rollback_restored_the_same_ranking": true,
+    "every_debate_finished": true
+  },
+  "passed": false
+}
