@@ -1,0 +1,8 @@
+baseline | trace trace-8b369788-3680-404b-9c6f-72ec4f81b1c7 | plan shown: true | outcome: The agents agreed | "Did not answer in time" shown: false
+  agents: Request reader Completed ; Matcher Completed ; Risk checker Completed ; Value analyst Completed ; Fairness auditor Completed ; Chair Completed
+invalid_matcher | trace trace-9b3b4e83-fd62-4609-90d5-5d887d7d0098 | plan shown: true | outcome: A partial result: an agent was missing | "Did not answer in time" shown: true
+  agents: Request reader Completed ; Matcher Timed out ; Risk checker Completed ; Value analyst Completed ; Fairness auditor Completed ; Chair Completed
+  trace explorer shows INVALID_OUTPUT: 2026-12-05 21:35:42.541 Service step debate.round.0.opinion agent-matcher INVALID_OUTPUT TASK_MISMATCH 
+delayed_risk | trace trace-908a8243-1628-4d47-9084-1a7b3f359f5d | plan shown: true | outcome: A partial result: an agent was missing | "Did not answer in time" shown: true
+  agents: Request reader Completed ; Matcher Completed ; Risk checker Timed out ; Value analyst Completed ; Fairness auditor Completed ; Chair Completed
+  trace explorer shows LATE_DROPPED: 2026-12-05 21:36:38.360 Service step debate.round.0.opinion agent-risk LATE_DROPPED took longer than 15s 

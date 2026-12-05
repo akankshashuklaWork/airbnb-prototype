@@ -1,0 +1,225 @@
+{
+  "run_id": "20261205T214450Z",
+  "agent": "matcher",
+  "request_text": "Looking for a place in Corvale Dwzfgs for 2 guests from 2027-05-04 to 2027-05-07 with wifi and kitchen",
+  "candidate_version": "matcher-v2-check-20261205t214450z",
+  "fixed_weights": {
+    "price_fit": 0.35,
+    "amenity_fit": 0.4,
+    "rating_fit": 0.25
+  },
+  "candidate_weights": {
+    "price_fit": 0.8,
+    "amenity_fit": 0.1,
+    "rating_fit": 0.1
+  },
+  "registry_at_start": [
+    {
+      "version_id": "matcher-v1",
+      "status": "ACTIVE",
+      "weights": {
+        "price_fit": 0.35,
+        "amenity_fit": 0.4,
+        "rating_fit": 0.25
+      }
+    },
+    {
+      "version_id": "matcher-v2-check-20261205t214150z",
+      "status": "ROLLED_BACK",
+      "weights": {
+        "price_fit": 0.8,
+        "amenity_fit": 0.1,
+        "rating_fit": 0.1
+      }
+    }
+  ],
+  "listings": {
+    "cheap": {
+      "property_id": "property-4e41f406-e9ed-48b6-9a81-dd67215969a5",
+      "nightly_price": 80,
+      "amenities": [
+        "wifi",
+        "kitchen"
+      ],
+      "rating": 0.0,
+      "review_count": 0,
+      "rating_source": "new listing, no reviews"
+    },
+    "roomy": {
+      "property_id": "property-09e4648b-f2df-4c54-bbe5-7680cbf551ca",
+      "nightly_price": 160,
+      "amenities": [
+        "wifi",
+        "kitchen",
+        "pool",
+        "gym"
+      ],
+      "rating": 0.0,
+      "review_count": 0,
+      "rating_source": "new listing, no reviews"
+    }
+  },
+  "before": {
+    "task_id": "task-7da9b96f-a897-43ac-aacd-d210d5319b90",
+    "trace_id": "trace-c1bd3fc0-f723-43cb-ae68-cbc053499a9e",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "matcher-v1",
+    "top1": "cheap",
+    "ranking": [
+      {
+        "listing": "cheap",
+        "score": 0.75,
+        "factors": {
+          "price_fit": 0.35,
+          "amenity_fit": 0.4,
+          "rating_fit": 0.0
+        }
+      },
+      {
+        "listing": "roomy",
+        "score": 0.575,
+        "factors": {
+          "price_fit": 0.175,
+          "amenity_fit": 0.4,
+          "rating_fit": 0.0
+        }
+      }
+    ],
+    "final_recommendation": "cheap"
+  },
+  "promote_answer": {
+    "version_id": "matcher-v2-check-20261205t214450z",
+    "status": "ACTIVE",
+    "previous_version_id": "matcher-v1"
+  },
+  "registry_after_promote": [
+    {
+      "version_id": "matcher-v1",
+      "status": "SUPERSEDED",
+      "weights": {
+        "price_fit": 0.35,
+        "amenity_fit": 0.4,
+        "rating_fit": 0.25
+      }
+    },
+    {
+      "version_id": "matcher-v2-check-20261205t214150z",
+      "status": "ROLLED_BACK",
+      "weights": {
+        "price_fit": 0.8,
+        "amenity_fit": 0.1,
+        "rating_fit": 0.1
+      }
+    },
+    {
+      "version_id": "matcher-v2-check-20261205t214450z",
+      "status": "ACTIVE",
+      "weights": {
+        "price_fit": 0.8,
+        "amenity_fit": 0.1,
+        "rating_fit": 0.1
+      }
+    }
+  ],
+  "after_promote": {
+    "task_id": "task-44fe8bb6-7cb4-406b-84f9-de1aa4f07044",
+    "trace_id": "trace-0965a8c8-b1df-48a1-b718-c7eee0d0774d",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "matcher-v2-check-20261205t214450z",
+    "top1": "cheap",
+    "ranking": [
+      {
+        "listing": "cheap",
+        "score": 0.9,
+        "factors": {
+          "price_fit": 0.8,
+          "amenity_fit": 0.1,
+          "rating_fit": 0.0
+        }
+      },
+      {
+        "listing": "roomy",
+        "score": 0.5,
+        "factors": {
+          "price_fit": 0.4,
+          "amenity_fit": 0.1,
+          "rating_fit": 0.0
+        }
+      }
+    ],
+    "final_recommendation": "cheap"
+  },
+  "rollback_answer": {
+    "version_id": "matcher-v1",
+    "status": "ACTIVE"
+  },
+  "registry_after_rollback": [
+    {
+      "version_id": "matcher-v1",
+      "status": "ACTIVE",
+      "weights": {
+        "price_fit": 0.35,
+        "amenity_fit": 0.4,
+        "rating_fit": 0.25
+      }
+    },
+    {
+      "version_id": "matcher-v2-check-20261205t214150z",
+      "status": "ROLLED_BACK",
+      "weights": {
+        "price_fit": 0.8,
+        "amenity_fit": 0.1,
+        "rating_fit": 0.1
+      }
+    },
+    {
+      "version_id": "matcher-v2-check-20261205t214450z",
+      "status": "ROLLED_BACK",
+      "weights": {
+        "price_fit": 0.8,
+        "amenity_fit": 0.1,
+        "rating_fit": 0.1
+      }
+    }
+  ],
+  "after_rollback": {
+    "task_id": "task-c14d0465-2263-4b78-a228-c157af364cab",
+    "trace_id": "trace-5050e301-06b7-467e-a0b9-9b9f467c70ab",
+    "state": "AWAITING_APPROVAL",
+    "agent_version": "matcher-v1",
+    "top1": "cheap",
+    "ranking": [
+      {
+        "listing": "cheap",
+        "score": 0.75,
+        "factors": {
+          "price_fit": 0.35,
+          "amenity_fit": 0.4,
+          "rating_fit": 0.0
+        }
+      },
+      {
+        "listing": "roomy",
+        "score": 0.575,
+        "factors": {
+          "price_fit": 0.175,
+          "amenity_fit": 0.4,
+          "rating_fit": 0.0
+        }
+      }
+    ],
+    "final_recommendation": "cheap"
+  },
+  "checks": {
+    "before_used_fixed_version": true,
+    "promote_switched_the_recorded_version": true,
+    "promote_changed_the_scores": true,
+    "both_listings_ranked": true,
+    "rollback_restored_the_recorded_version": true,
+    "rollback_restored_the_same_ranking": true,
+    "every_debate_finished": true,
+    "promote_kept_the_top_choice": true
+  },
+  "top_choice_note": "Every candidate in the pool meets the budget and every required amenity (#165), so a matcher weight change moves its scores but cannot reorder them.",
+  "passed": true
+}
