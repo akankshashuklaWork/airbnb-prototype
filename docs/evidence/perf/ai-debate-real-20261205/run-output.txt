@@ -1,0 +1,50 @@
+{'debate': 0, 'trace_id': 'trace-2281992c-3a00-48cf-b019-d535495d6afc', 'first_opinion_s': 8.213, 'first_challenge_s': 8.302, 'verdict_s': 8.846, 'explanation_s': 28.891, 'finished': True}
+{'debate': 1, 'trace_id': 'trace-6cb3bf0c-db09-4253-8962-8d20a35670d4', 'first_opinion_s': 8.203, 'first_challenge_s': 8.281, 'verdict_s': 8.722, 'explanation_s': 28.762, 'finished': True}
+{'debate': 2, 'trace_id': 'trace-61aad74b-3998-48b6-9284-e48e1f177679', 'first_opinion_s': 8.189, 'first_challenge_s': 8.351, 'verdict_s': 9.221, 'explanation_s': 29.255, 'finished': True}
+{'debate': 3, 'trace_id': 'trace-ad02f425-5d0d-420a-b7a6-6c170a207af6', 'first_opinion_s': 8.121, 'first_challenge_s': 8.243, 'verdict_s': 8.778, 'explanation_s': 28.802, 'finished': True}
+{'debate': 4, 'trace_id': 'trace-e6dd78bb-68cc-46bf-94b0-c257ae7b8b17', 'first_opinion_s': 8.118, 'first_challenge_s': 8.24, 'verdict_s': 8.879, 'explanation_s': 28.902, 'finished': True}
+{'debate': 5, 'trace_id': 'trace-172a8ed1-15b4-451b-9bf9-86021353d316', 'first_opinion_s': 8.117, 'first_challenge_s': 8.226, 'verdict_s': 8.647, 'explanation_s': 28.669, 'finished': True}
+{'debate': 6, 'trace_id': 'trace-8d19c291-cb77-4bf0-96e1-b17d1818daa0', 'first_opinion_s': 8.137, 'first_challenge_s': 8.298, 'verdict_s': 8.895, 'explanation_s': 28.925, 'finished': True}
+{'debate': 7, 'trace_id': 'trace-b6f91c79-74ec-470c-8fc0-0205ce498344', 'first_opinion_s': 8.103, 'first_challenge_s': 8.218, 'verdict_s': 8.876, 'explanation_s': 28.9, 'finished': True}
+{'debate': 8, 'trace_id': 'trace-cfc5a240-e3c7-4bbf-a848-af47eeeacc76', 'first_opinion_s': 8.102, 'first_challenge_s': 8.214, 'verdict_s': 8.761, 'explanation_s': 28.784, 'finished': True}
+{'debate': 9, 'trace_id': 'trace-d49c61f5-dba0-41ff-9d25-d1b3143c7946', 'first_opinion_s': 8.121, 'first_challenge_s': 8.239, 'verdict_s': 8.878, 'explanation_s': 28.899, 'finished': True}
+{
+  "finished": 10,
+  "seconds_after_request": {
+    "first_opinion": {
+      "n": 10,
+      "median": 8.121,
+      "p95": 8.213,
+      "min": 8.102,
+      "max": 8.213
+    },
+    "first_challenge": {
+      "n": 10,
+      "median": 8.242,
+      "p95": 8.351,
+      "min": 8.214,
+      "max": 8.351
+    },
+    "verdict": {
+      "n": 10,
+      "median": 8.861,
+      "p95": 9.221,
+      "min": 8.647,
+      "max": 9.221
+    },
+    "explanation": {
+      "n": 10,
+      "median": 28.895,
+      "p95": 29.255,
+      "min": 28.669,
+      "max": 29.255
+    }
+  },
+  "websocket_delivery_ms_live_messages": {
+    "n": 180,
+    "median": 370.25,
+    "p95": 524.2,
+    "min": 16.2,
+    "max": 534.4
+  }
+}

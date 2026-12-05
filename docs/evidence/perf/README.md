@@ -21,6 +21,7 @@ Python scripts. Those results are kept as history; the numbers presented in the 
 | `four-bar-20261130.svg` | Four-configuration throughput chart (vector) | `four_bar_chart.py` |
 | `charts/` | PNG charts and JMeter statistics screenshots used in the slides | screenshots of the dashboards above |
 | `search/`, `index/`, `kafka/`, `ai/` | US-38 (2026-11-24): search load, index impact, Kafka consumer scaling, AI stream latency | `search_load.py`, `index_impact.py`, `consumer_scaling.py`, `ai_stream_latency.py` |
+| `ai-debate-real-20261205/` | 10 real debates: time to first opinion, challenge, verdict, explanation; WebSocket delivery of 180 live messages (PERF-03, R-9.3) | `ai_debate_real_timing.py` |
 
 ## charts/
 

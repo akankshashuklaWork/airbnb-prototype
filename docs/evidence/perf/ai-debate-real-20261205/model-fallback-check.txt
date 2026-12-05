@@ -1,0 +1,1 @@
+10 tasks; explainer: Counter({'template': 10}) ; parser warnings: Counter({('AI parsing was unavailable; deterministic rules were used.',): 10})

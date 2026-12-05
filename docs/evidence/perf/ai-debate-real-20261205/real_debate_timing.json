@@ -1,0 +1,54 @@
+{
+  "when": "2026-12-05T22:01:39Z",
+  "debates": 10,
+  "finished": 10,
+  "seconds_after_request": {
+    "first_opinion": {
+      "n": 10,
+      "median": 8.121,
+      "p95": 8.213,
+      "min": 8.102,
+      "max": 8.213
+    },
+    "first_challenge": {
+      "n": 10,
+      "median": 8.242,
+      "p95": 8.351,
+      "min": 8.214,
+      "max": 8.351
+    },
+    "verdict": {
+      "n": 10,
+      "median": 8.861,
+      "p95": 9.221,
+      "min": 8.647,
+      "max": 9.221
+    },
+    "explanation": {
+      "n": 10,
+      "median": 28.895,
+      "p95": 29.255,
+      "min": 28.669,
+      "max": 29.255
+    }
+  },
+  "websocket_delivery_ms_live_messages": {
+    "n": 180,
+    "median": 370.25,
+    "p95": 524.2,
+    "min": 16.2,
+    "max": 534.4
+  },
+  "replayed_messages_excluded": 10,
+  "machine": {
+    "platform": "macOS-15.8.1-x86_64-i386-64bit",
+    "python": "3.12.13",
+    "cpus": 16
+  },
+  "setup": {
+    "agents": "real agent processes from make services-up (parser qwen3:8b via Ollama, matcher, value, risk, auditor, chair, explainer)",
+    "semantic_cache": "off (service default)",
+    "stream": "the WebSocket endpoint polls MongoDB every ws_poll_seconds (default 0.5 s), so delivery includes that wait",
+    "sequential": "one debate at a time, 2.0 s apart, each with different dates and budget"
+  }
+}

@@ -168,8 +168,42 @@ then MongoDB, then the stream's poll, then the WebSocket to the client. Ten full
 100 single messages, publish to browser: **p50 270 ms, p95 486 ms, max 510 ms, min 12 ms.**
 
 The latencies spread evenly between 0 and 0.5 s: the stream looks for new messages every 0.5 s, so a message waits half of that on
-average. That poll is the floor of the delay. A real debate adds the agents' own thinking time on top; that is not measured. The
-"time to first update" requirement cannot be answered until agents exist.
+average. That poll is the floor of the delay. The real agents are measured in the next section.
+
+## AI debate on the real agents (PERF-03, 2026-12-05)
+
+`tests/performance/ai_debate_real_timing.py`: 10 real debates, one at a time, 2 s apart, each a dated San Jose request
+("A stay in San Jose for 2 guests from <date> to <date + 2>, under $<200 to 250> a night, with parking and a kitchen,
+rating 4.5+", dates a week apart). The script posts `/ai/requests`, listens on the task's WebSocket like the browser does,
+and reads each message's creation time from the envelope. Every agent ran as its own process (`make services-up`), with
+Ollama serving `qwen3:8b`, service defaults (`PARSER_TIMEOUT_S=8`, `EXPLAINER_TIMEOUT_S=20`, semantic cache off), on one
+laptop (Intel i9-9880H, 16 GB) that also ran Docker, Kafka, MySQL, MongoDB, Redis and the frontend.
+
+| Stage, seconds after the request (10 debates) | median | p95 | min | max |
+|---|---:|---:|---:|---:|
+| first agent opinion (first update) | 8.12 | 8.21 | 8.10 | 8.21 |
+| first challenge | 8.24 | 8.35 | 8.21 | 8.35 |
+| verdict (`ai.results.final`) | 8.86 | 9.22 | 8.65 | 9.22 |
+| plain-language explanation | 28.90 | 29.26 | 28.67 | 29.26 |
+
+WebSocket delivery, from a message's creation to its arrival at the client, over the 180 live messages of the 10 debates:
+**median 370 ms, p95 524 ms, max 534 ms, min 16 ms** (10 messages that arrived as replay on connect are left out).
+
+What the numbers say:
+- **The first update is the parser's deadline, not the debate.** In all 10 debates the model answered too late and the parser
+  used its rules ("AI parsing was unavailable"), so the first 8.1 s is the 8 s `PARSER_TIMEOUT_S` plus about 0.1 s. A 5-token
+  answer from `qwen3:8b` alone took 5.0 s on this laptop. `model-fallback-check.txt` records the fallback for all 10.
+- **The debate itself is fast**: from the first opinion to the verdict takes about 0.75 s (median), challenge and votes included.
+- **The explanation is the explainer's deadline**: all 10 used the template after the 20 s `EXPLAINER_TIMEOUT_S`, so it arrives
+  about 20 s after the verdict. The guest can approve before it arrives.
+- **WebSocket delivery is the 0.5 s poll** (`ws_poll_seconds`), as with the stand-in agents above: messages wait 0 to 0.5 s
+  for the next poll. Round 0 opinions wait longest (median 518 ms) because the first poll after a long quiet parse comes up to
+  0.5 s later; the explanation arrives alone and waits least (180 ms).
+- With the demo settings below (`PARSER_TIMEOUT_S=150`) the parser would use the model and the first update would take the model's
+  14 to 22 s instead; not measured here.
+
+Evidence: `docs/evidence/perf/ai-debate-real-20261205/` (`real_debate_timing.json`, `debate_stages.csv` with the 10 trace IDs,
+`websocket_delivery.csv`, `debate_stages.svg`, `model-fallback-check.txt`).
 
 ## Semantic cache for the parser's model call (US-38 follow-up)
 
@@ -265,9 +299,8 @@ one tenth of the large one per call.**
 The last row also assumes the small model parses these requests as well as the large one, which was not tested. A local model has no
 per-call price here, so these are relative units, not dollars.
 
-**One request through the real agents (2026-11-30, a single probe, not a benchmark).** After restarting the agents, one request produced the first
-agent opinions 8.7 s after the request, the first challenge at 23.8 s, the votes at 23.8 s and the final verdict at 24.8 s (the parser's model call is most of the
-first 8.7 s). The proper repeated measurement of these four times, with WebSocket delivery latency, is still to be done by the owner of the agents.
+**One request through the real agents (2026-11-30, a single probe).** Superseded by the 10-debate run in "AI debate on the real
+agents" above.
 
 ## Recovery (PERF-06): existing evidence, not re-measured
 
@@ -316,6 +349,7 @@ first 8.7 s). The proper repeated measurement of these four times, with WebSocke
 .venv/bin/python tests/performance/seed_properties.py --clean
 MONGO_URL=mongodb://127.0.0.1:27018 .venv/bin/python tests/performance/consumer_scaling.py --out docs/evidence/perf/kafka
 .venv/bin/python tests/performance/ai_stream_latency.py --out docs/evidence/perf/ai   # needs ai-service and the recorder running
+.venv/bin/python tests/performance/ai_debate_real_timing.py --out <folder>   # needs make services-up (all agents) and Ollama
 ```
 
 See `tests/performance/README.md` and the top of each script for the services each one needs.
