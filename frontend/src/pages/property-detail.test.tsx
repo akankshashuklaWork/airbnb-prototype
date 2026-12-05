@@ -471,3 +471,51 @@ describe("property detail page", () => {
     expect(await screen.findByRole("button", { name: "Save stay" })).toHaveAttribute("aria-pressed", "false");
   });
 });
+
+describe("listing view events", () => {
+  const views = () => log.calls.filter((call) => call.path === "/events/ingest");
+
+  it("records one property.viewed event with the listing's analytics fields", async () => {
+    renderDetail();
+    await screen.findByRole("heading", { name: "Garden cabin", level: 1 });
+    await waitFor(() => expect(views()).toHaveLength(1));
+    const [view] = views();
+    expect(view.body).toMatchObject({
+      event_type: "property.viewed",
+      payload: { property_id: "property-1", host_id: "host-1", city: "San Jose", property_type: "CABIN", source: "detail" },
+    });
+    expect(view.body.session_id).toMatch(/^[A-Za-z0-9_-]{1,64}$/);
+  });
+
+  it("keeps one session id across views and does not count the host viewing their own listing", async () => {
+    setSession("guest");
+    const first = renderDetail();
+    await waitFor(() => expect(views()).toHaveLength(1));
+    first.unmount();
+    renderDetail();
+    await waitFor(() => expect(views()).toHaveLength(2));
+    expect(views()[0].body.session_id).toBe(views()[1].body.session_id);
+
+    cleanupViews();
+    setSession("host");
+    renderDetail();
+    await screen.findByRole("heading", { name: "Garden cabin", level: 1 });
+    expect(views()).toHaveLength(0);
+  });
+
+  it("keeps the page working when the analytics service is down", async () => {
+    server({
+      "/properties/get": () => ok(property),
+      "/properties/availability": () => ok(available),
+      "/events/ingest": () => fail(503, "UNAVAILABLE", "Analytics is offline."),
+    });
+    renderDetail();
+    expect(await screen.findByRole("heading", { name: "Garden cabin", level: 1 })).toBeInTheDocument();
+    await waitFor(() => expect(views()).toHaveLength(1));
+    expect(screen.queryByText("Analytics is offline.")).not.toBeInTheDocument();
+  });
+
+  function cleanupViews() {
+    log.calls = log.calls.filter((call) => call.path !== "/events/ingest");
+  }
+});

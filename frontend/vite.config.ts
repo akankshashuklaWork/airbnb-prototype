@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
         "/bookings": BOOKING_API, "/waitlist": BOOKING_API, "/ai": { target: AI_API, ws: true }, "/threads": MESSAGING_API,
         "^/messages/(list|send)$": MESSAGING_API, "/ws": { target: GATEWAY_API, ws: true },
         "/reviews": REVIEW_API,
-        "/analytics": ANALYTICS_API,
+        "/analytics": ANALYTICS_API, "/events": ANALYTICS_API,
       },
     },
     test: {

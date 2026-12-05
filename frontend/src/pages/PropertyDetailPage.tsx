@@ -7,6 +7,7 @@ import { postWithDeadline } from "../booking/api";
 import { today, validateTrip, type BookingRequest } from "../booking/booking";
 import { ApiError, post } from "../lib/api";
 import { generatedPhoto } from "../lib/photo";
+import { recordView } from "../lib/views";
 import { AmenityIcon, Button, EmptyState, ErrorState, Rating, Skeleton } from "../ui";
 import { useToast } from "../ui/Toast";
 import { BookingCard } from "../property/BookingCard";
@@ -142,6 +143,11 @@ export function PropertyDetailPage() {
       controller.abort();
     };
   }, [propertyId, propertyRetry]);
+
+  const viewerId = session?.user.id;
+  useEffect(() => {
+    if (property) recordView(property, "detail", viewerId);
+  }, [property, viewerId]);
 
   useEffect(() => {
     if (!property || !session) {

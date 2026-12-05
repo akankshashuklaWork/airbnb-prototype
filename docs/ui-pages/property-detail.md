@@ -17,6 +17,7 @@ Let anyone, signed in or not, look at one stay in detail, check whether chosen n
 * **Host details only for signed-in users**, and only name, "Hosting since", "Verified host" and a photo. No contact fields are rendered. A signed-out visitor sees "Sign in to see host profile details."
 * **Saving needs a guest.** Visitor: toast "Log in to save stays". Host: "Guest account required". Guest: the page first looks for the stay in the guest's saved list (`/properties/saved`, 50 a page, at most 20 pages) so the heart shows "Saved" when it already is; if that lookup fails the heart stays "Save" and pressing it still works. The heart calls `/properties/save`, with a success or an error toast carrying the trace id.
 * **Share** uses the system share sheet where there is one, otherwise copies the address ("Link copied").
+* **View event (2026-12-04).** Once the listing has loaded, the page sends `POST /events/ingest` in client mode (`property.viewed`, `source: detail`, a `session_id` kept in `sessionStorage`), so the host funnel's "Views" and "Views to requests" have data. The host viewing their own listing is not counted. The call is fire-and-forget: a failure never shows on the page. analytics-service removes repeats from one session for the same listing within the same minute.
 * **No Airbnb photos or copy.** Missing or broken photos are replaced by a generated illustration.
 
 ## 4 Component hierarchy
