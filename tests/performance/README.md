@@ -17,11 +17,10 @@ and a digest of the answer in the results file, so the runner can prove every re
 Needs JMeter 5.6+ and a JDK 17 or newer. On macOS: `brew install jmeter openjdk@21`. `/usr/bin/java` on a Mac is
 only a stub; `cache_compare.py` looks for the Homebrew JDK itself, or set `JAVA_HOME`.
 
-`cache_compare.py` below drives JMeter by default (`--driver jmeter`; `--jmeter PATH` if it is not on `PATH`). It writes a
+`cache_compare.py` below drives JMeter (`--jmeter PATH` if it is not on `PATH`). It writes a
 properties file per run, starts `jmeter -n`, converts the results file (`*-results.jtl`) to the same per-request CSV, and
 keeps everything else the same: the preflight equality checks across modes, the dataset fingerprint, CPU and RSS of the
-service process, the summary, the graphs and the comparison. `--driver locust` runs the earlier Locust runner on the
-same bodies and checks; it is kept for comparison and is no longer the default.
+service process, the summary, the graphs and the comparison.
 
 Run the plan directly, or open it in the JMeter GUI to edit it:
 
@@ -30,17 +29,15 @@ jmeter -n -t tests/performance/jmeter/search_load.jmx -q run.properties -l resul
 jmeter -g results.jtl -o html-report        # JMeter's own HTML dashboard from a results file
 ```
 
-Differences from Locust to keep in mind when reading numbers: JMeter reports whole milliseconds (so sub-millisecond
-cached latencies show as 1 or 2 ms), it counts a request from the moment it starts sending, and a JMeter run spends
-a few seconds starting up outside the measured window. On the same
-data (the reviewer's JMeter run is in `docs/evidence/S4/us16-jmeter/`, the earlier Locust run in `docs/evidence/S4/us16/`) the two
-tools agreed on the shape (cached several times faster, no-index close to indexed) but not on exact figures, so do not
-mix them in one table.
+Keep in mind when reading numbers: JMeter reports whole milliseconds (so sub-millisecond cached latencies show as 1 or
+2 ms), it counts a request from the moment it starts sending, and a JMeter run spends a few seconds starting up outside
+the measured window. The US-16 JMeter results are in `docs/evidence/S4/us16-jmeter/`; `docs/evidence/S4/us16/` is an
+earlier run from before the JMeter plan existed, so do not mix its figures with the JMeter ones.
 `tests/integration/test_jmeter_plan.py` tests the plan and the validator against a local fake server (no database).
 
 ## Comparable search measurements (REQ-CACHE-04/05, REQ-PERF-01)
 
-`cache_compare.py` runs the five existing HTTP search patterns through JMeter (or Locust with `--driver locust`). Every user cycles through
+`cache_compare.py` runs the five existing HTTP search patterns through JMeter. Every user cycles through
 city; city/price/type; city/dates/guests; amenities/rating; and page 3 without a delay between requests.
 The check-in date is mandatory and fixed across modes. Completed request counts per pattern are saved
 because a time-bounded run can end partway through a cycle. Warm-up requests are outside the load sample.
@@ -58,15 +55,15 @@ python tests/performance/cache_compare.py \
 Replace the PID and use a future date. `--pid` identifies the service process, not the load generator.
 CPU is sampled with `psutil.Process.cpu_percent()` every 0.5 seconds; the initial meaningless sample
 is discarded. 100% means one logical CPU, so multithreaded processes may exceed it. Memory is resident
-set size in bytes. These samples cover the Locust subprocess lifetime, including startup/shutdown,
+set size in bytes. These samples cover the JMeter subprocess lifetime, including startup/shutdown,
 and only the specified process: they exclude child workers, MySQL, Redis, Docker overhead and the client.
 For multiple workers or remote/container-only services, collect those separately and do not present
 one worker as whole-system resource use. Missing/failed sampling remains unavailable, never zero.
 
 The runner saves per-request CSV (latency, status, cache, strategy, errors), per-process resource CSV,
-Locust logs, a summary CSV, latency/throughput SVG graphs and `metadata.json`. Summary latency includes
-failed requests and uses nearest-rank p50/p95/p99; throughput is completed requests divided by Locust's
-test interval, including ramp-up and draining. Hit ratio is valid HIT / (HIT + MISS); all-BYPASS means
+JMeter logs and results files, a summary CSV, latency/throughput SVG graphs and `metadata.json`. Summary latency includes
+failed requests and uses nearest-rank p50/p95/p99; throughput is completed requests divided by the
+JMeter test interval, including ramp-up and draining. Hit ratio is valid HIT / (HIT + MISS); all-BYPASS means
 unavailable, not 0%. Metadata includes machine, source revision/dirty state, exact bodies, endpoint,
 service configuration, actual workload counts and a SHA-256 fingerprint of every public ACTIVE search row.
 This fingerprint describes the public search dataset, not a database backup or hidden/inactive records.
@@ -95,7 +92,7 @@ Redis INCR timings. Missing capability or failed freshness validation is unavail
 Redis-down/recovery and direct Redis-operation timings require a separate isolated experiment.
 
 Unit checks: `python -m pytest -p no:cacheprovider tests/unit/test_cache_compare.py`.
-The underlying APIs are documented in [Locust event hooks](https://docs.locust.io/en/stable/extending-locust.html)
+The underlying APIs are documented in the [JMeter user manual](https://jmeter.apache.org/usermanual/)
 and [psutil process sampling](https://psutil.io/api/).
 
 ## Search under load (REQ-PERF-01)
@@ -115,7 +112,7 @@ five searches alone. Output: `search_load.csv`, `search_workloads.csv`, `search_
 
 Limits to keep in mind when reading the numbers: the load generator and the service share one machine; the service is one
 uvicorn worker; MySQL runs in Docker on the same machine; these measurements predate the US-15 cache implementation.
-This older script is a threaded load generator, not Locust. Its seed/cleanup commands mutate fixed
+This older script is a threaded Python load generator. Its seed/cleanup commands mutate fixed
 `host-perf` fixtures: use an isolated stack and never run cleanup against shared user inventory.
 
 ## What the search indexes are worth (REQ-PERF-05)

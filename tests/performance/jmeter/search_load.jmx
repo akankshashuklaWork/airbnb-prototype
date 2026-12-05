@@ -7,7 +7,7 @@
 
   Properties: host, port, threads, rampup (s), duration (s), timeout_ms, mode (uncached|noindex|cached),
   body1..body5 (the five JSON search bodies), validator (path to validate_search.groovy), sample_variables.
-  Every user loops over the five searches with no think time, as the earlier Locust runner did.
+  Every user loops over the five searches with no think time.
 -->
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
