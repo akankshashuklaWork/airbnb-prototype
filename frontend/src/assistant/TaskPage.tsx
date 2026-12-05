@@ -6,6 +6,7 @@ import { useAnnouncement } from "./announce";
 import { AgentRows, Requirements, Rounds, Verdict } from "./DebateView";
 import { STATE_TEXT } from "./labels";
 import { PlanPanel } from "./PlanPanel";
+import { PropertyTitleProvider } from "./RecommendedPlace";
 
 export function TaskPage() {
   const { taskId } = useParams();
@@ -36,7 +37,7 @@ export function TaskPage() {
           {taskId && <PlanPanel taskId={taskId} />}
           <AgentRows agents={debate.agents} />
           <Rounds debate={debate} />
-          <Verdict debate={debate} taskId={taskId} />
+          <PropertyTitleProvider><Verdict debate={debate} taskId={taskId} /></PropertyTitleProvider>
         </>
       )}
       <p><Link className="inline-flex min-h-11 items-center text-small text-accent underline" to="/assistant">Ask something else</Link></p>

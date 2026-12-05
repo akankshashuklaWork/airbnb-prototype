@@ -5,6 +5,7 @@ import { AGENTS, normalizeMissingAgents, type Debate } from "../lib/debate";
 import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
 import { RecommendationDecision } from "./RecommendationDecision";
 import { WhyNot } from "./WhyNot";
+import { ApprovedNextStep, PropertyName } from "./RecommendedPlace";
 
 const CARD = "rounded-xl border border-line bg-surface p-4";
 // Decorative icon per agent; the agent name next to it carries the meaning.
@@ -155,20 +156,20 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
     <section aria-labelledby="verdict-h" className="rounded-xl border-2 border-accent p-5 shadow-md sm:p-6">
       <h2 ref={heading} tabIndex={-1} id="verdict-h" className="text-h2 font-semibold">The recommendation</h2>
       <p className="mt-1 text-small text-ink-2">{OUTCOME_TEXT[final.outcome] ?? "Decided"}</p>
-      <p className="mt-3 text-h3">{final.recommended_property_id ? <>We recommend <span className="font-semibold">{final.recommended_property_id}</span></> : "No place to recommend"}
+      <p className="mt-3 text-h3">{final.recommended_property_id ? <>We recommend <span className="font-semibold"><PropertyName propertyId={final.recommended_property_id} /></span></> : "No place to recommend"}
         <span className="text-body text-ink-2"> · {percent(final.confidence)} confident</span></p>
       {final.recommended_property_id && (
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl bg-accent-soft p-4">
             <p className="flex items-center gap-1.5 text-caption font-medium text-ink-2"><Sparkles className="size-4 text-accent" aria-hidden="true" />Recommended property</p>
-            <p className="mt-1 font-semibold">{final.recommended_property_id}</p>
+            <p className="mt-1 font-semibold"><PropertyName propertyId={final.recommended_property_id} /></p>
             <MatchScore debate={debate} propertyId={final.recommended_property_id} />
           </div>
           <div className="rounded-xl border border-line bg-surface-muted p-4">
             <p className="text-caption font-medium text-ink-2">Alternative comparison</p>
             {final.runner_up_property_id ? (
               <>
-                <p className="mt-1 font-semibold">{final.runner_up_property_id}</p>
+                <p className="mt-1 font-semibold"><PropertyName propertyId={final.runner_up_property_id} /></p>
                 <MatchScore debate={debate} propertyId={final.runner_up_property_id} />
               </>
             ) : <p className="mt-1 text-small text-ink-2">No alternative property was reported.</p>}
@@ -206,6 +207,9 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
         </section>
       </div>
       {approval && <p className="mt-4 text-small font-medium">You {approval.decision === "REJECTED" ? "rejected this recommendation" : approval.decision === "EDITED" ? "approved it with changes" : "approved it"}.</p>}
+      {approval && approval.decision !== "REJECTED" && final.recommended_property_id && (
+        <ApprovedNextStep propertyId={final.recommended_property_id} requirements={debate.requirements} />
+      )}
       {taskId && <RecommendationDecision taskId={taskId} debate={debate} onSubmitFocus={() => heading.current?.focus()} />}
     </section>
   );
