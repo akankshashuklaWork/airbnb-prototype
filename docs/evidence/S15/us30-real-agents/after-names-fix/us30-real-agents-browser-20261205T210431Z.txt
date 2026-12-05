@@ -1,0 +1,95 @@
+# US-30 browser check on the REAL agents, 2026-12-05T21:04:32.233Z
+# request: A stay in San Jose for 2 guests from Jan 12, 2027 to Jan 14, 2027, under $250 a night, with parking and a kitchen, rating 4.5+
+# app http://localhost:5173; agents: parser (qwen3:8b), matcher, value, risk, auditor, chair, explainer as running processes; no stand-in publisher
+
+=== desktop 1280 ===
+task_id: task-c78d029e-215c-4648-bd3e-1687ff07a759 | trace_id: trace-fdcaf1b6-59e1-4d5b-812b-4716c13ae76e
+what the guest saw, seconds after asking:
+  1.8s  Waiting to start [0 opinions, 0 challenges, 0 votes]
+  9.6s  The agents are debating Risk checker has finished. [2 opinions, 0 challenges, 0 votes]
+  10.3s  The agents are debating The debate has several new updates. [3 opinions, 4 challenges, 1 votes]
+  10.6s  The agents are debating Value analyst has finished. 3 votes are in. [3 opinions, 4 challenges, 4 votes]
+  10.9s  The agents are debating Fairness auditor has finished. 4 votes are in. [3 opinions, 4 challenges, 4 votes]
+  11.3s  A recommendation is ready Chair has finished. The recommendation is ready. [3 opinions, 4 challenges, 4 votes]
+PASS verdict and approval buttons arrived (not just a spinner)
+agents: [
+  'Request reader Completed',
+  'Matcher Completed',
+  'Risk checker Completed',
+  'Value analyst Completed',
+  'Fairness auditor Completed',
+  'Chair Completed'
+]
+opinions: [
+  'Value analyst Prefers Japantown condo with garage parking, 82% sure The value ranking balances rating relative to price, extra amenities, and review-count confidence. The score is the sum of the three weighted value contributions.',
+  'Risk checker Prefers Rose Garden bungalow near the park, 40% sure No configured risk thresholds were triggered for Rose Garden bungalow near the park. Risk evidence covers 2 of 5 signals for Rose Garden bungalow near the park.',
+  'Matcher Prefers Japantown condo with garage parking, 99% sure The ranking combines affordability, requested amenities, and rating using the documented matcher weights. City, date availability, and guest capacity are applied when the parser builds the candidate pool.'
+]
+challenges: [
+  'Disagreement · to Matcher · disagreement 33% Defend the consolidated leader Japantown condo with garage parking against the strongest available alternative Willow Glen family house with a shaded yard, using only the cited pool evidence. About Japantown condo with garage parking, against Willow Glen family house with a shaded yard Matcher answered: Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Disagreement · to Risk checker · disagreement 33% Explain why your top choice Rose Garden bungalow near the park differs from the consolidated leader Japantown condo with garage parking, using only the cited pool evidence. About Japantown condo with garage parking, against Rose Garden bungalow near the park Risk checker answered: Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Disagreement · to Value analyst · disagreement 33% Defend the consolidated leader Japantown condo with garage parking against the strongest available alternative Willow Glen family house with a shaded yard, using only the cited pool evidence. About Japantown condo with garage parking, against Willow Glen family house with a shaded yard Value analyst answered: Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Fairness check · to Fairness auditor · disagreement 33% Audit the leader and its strongest available alternative for unsupported risk penalties and safer near-tied options. About Japantown condo with garage parking, against Willow Glen family house with a shaded yard Fairness auditor answered: Kept Japantown condo with garage parking; the evidence supports an acceptable fairness result.'
+]
+votes: [
+  'Matcher: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Risk checker: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Value analyst: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Fairness auditor: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking; the evidence supports an acceptable fairness result.'
+]
+PASS each analysis agent's opinion is shown
+PASS at least one challenge is shown
+PASS votes are shown
+PASS no raw codes or raw property ids on screen
+PASS no sideways overflow
+PASS after a refresh the debate is rebuilt (3 opinions, 4 challenges, 4 votes)
+after approve: /property/property-ed510370-ca0e-4a56-8c0b-18ba9df3e124?check_in=2027-01-12&check_out=2027-01-14&guests=2
+PASS approve leads to a booking link with dates and guests
+
+=== phone 390 ===
+task_id: task-34b4b55c-f899-4964-95df-0318c519dd45 | trace_id: trace-905a2967-8e70-41bf-a049-03382b45f303
+what the guest saw, seconds after asking:
+  1.9s  Waiting to start [0 opinions, 0 challenges, 0 votes]
+  9.1s  Reading your request Value analyst has finished. [1 opinions, 0 challenges, 0 votes]
+  9.5s  Reading your request Value analyst has finished. [3 opinions, 0 challenges, 0 votes]
+  9.8s  The agents are debating Risk checker has finished. [3 opinions, 0 challenges, 0 votes]
+  10.2s  The agents are debating The debate has several new updates. [3 opinions, 2 challenges, 1 votes]
+  10.6s  The agents are debating The debate has several new updates. [3 opinions, 2 challenges, 2 votes]
+  10.9s  The agents are debating 2 votes are in. [3 opinions, 2 challenges, 2 votes]
+  11.3s  The agents are debating Fairness auditor is working. A challenge was raised for Fairness auditor. [3 opinions, 4 challenges, 2 votes]
+  12.0s  The agents are debating Fairness auditor has finished. 4 votes are in. [3 opinions, 4 challenges, 4 votes]
+  14.4s  A recommendation is ready Chair has finished. The recommendation is ready. [3 opinions, 4 challenges, 4 votes]
+PASS verdict and approval buttons arrived (not just a spinner)
+agents: [
+  'Request reader Completed',
+  'Matcher Completed',
+  'Risk checker Completed',
+  'Value analyst Completed',
+  'Fairness auditor Completed',
+  'Chair Completed'
+]
+opinions: [
+  'Value analyst Prefers Japantown condo with garage parking, 82% sure The value ranking balances rating relative to price, extra amenities, and review-count confidence. The score is the sum of the three weighted value contributions.',
+  'Matcher Prefers Japantown condo with garage parking, 99% sure The ranking combines affordability, requested amenities, and rating using the documented matcher weights. City, date availability, and guest capacity are applied when the parser builds the candidate pool.',
+  'Risk checker Prefers Rose Garden bungalow near the park, 40% sure No configured risk thresholds were triggered for Rose Garden bungalow near the park. Risk evidence covers 2 of 5 signals for Rose Garden bungalow near the park.'
+]
+challenges: [
+  'Disagreement · to Matcher · disagreement 33% Defend the consolidated leader Japantown condo with garage parking against the strongest available alternative Willow Glen family house with a shaded yard, using only the cited pool evidence. About Japantown condo with garage parking, against Willow Glen family house with a shaded yard Matcher answered: Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Disagreement · to Risk checker · disagreement 33% Explain why your top choice Rose Garden bungalow near the park differs from the consolidated leader Japantown condo with garage parking, using only the cited pool evidence. About Japantown condo with garage parking, against Rose Garden bungalow near the park Risk checker answered: Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Disagreement · to Value analyst · disagreement 33% Defend the consolidated leader Japantown condo with garage parking against the strongest available alternative Willow Glen family house with a shaded yard, using only the cited pool evidence. About Japantown condo with garage parking, against Willow Glen family house with a shaded yard Value analyst answered: Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Fairness check · to Fairness auditor · disagreement 33% Audit the leader and its strongest available alternative for unsupported risk penalties and safer near-tied options. About Japantown condo with garage parking, against Willow Glen family house with a shaded yard Fairness auditor answered: Kept Japantown condo with garage parking; the evidence supports an acceptable fairness result.'
+]
+votes: [
+  'Matcher: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Risk checker: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Value analyst: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking because the safety and score thresholds for switching were not both met.',
+  'Fairness auditor: Keep the leader → Japantown condo with garage parking Kept Japantown condo with garage parking; the evidence supports an acceptable fairness result.'
+]
+PASS each analysis agent's opinion is shown
+PASS at least one challenge is shown
+PASS votes are shown
+FAIL no raw codes or raw property ids on screen
+PASS no sideways overflow
+PASS after a refresh the debate is rebuilt (3 opinions, 4 challenges, 4 votes)
+
+result: 1 check(s) failed

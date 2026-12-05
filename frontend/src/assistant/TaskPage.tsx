@@ -36,8 +36,10 @@ export function TaskPage() {
           <Requirements requirements={debate.requirements} warnings={debate.warnings} />
           {taskId && <PlanPanel taskId={taskId} />}
           <AgentRows agents={debate.agents} />
-          <Rounds debate={debate} />
-          <PropertyTitleProvider><Verdict debate={debate} taskId={taskId} /></PropertyTitleProvider>
+          <PropertyTitleProvider>
+            <Rounds debate={debate} />
+            <Verdict debate={debate} taskId={taskId} />
+          </PropertyTitleProvider>
         </>
       )}
       <p><Link className="inline-flex min-h-11 items-center text-small text-accent underline" to="/assistant">Ask something else</Link></p>

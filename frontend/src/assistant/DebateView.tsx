@@ -5,7 +5,7 @@ import { AGENTS, normalizeMissingAgents, type Debate } from "../lib/debate";
 import { AGENT_TEXT, OUTCOME_TEXT, VOTE_TEXT, agentName, percent, words } from "./labels";
 import { RecommendationDecision } from "./RecommendationDecision";
 import { WhyNot } from "./WhyNot";
-import { ApprovedNextStep, PropertyName } from "./RecommendedPlace";
+import { ApprovedNextStep, NamedText, PropertyName } from "./RecommendedPlace";
 
 const CARD = "rounded-xl border border-line bg-surface p-4";
 // Decorative icon per agent; the agent name next to it carries the meaning.
@@ -67,8 +67,8 @@ export function Rounds({ debate }: { debate: Debate }) {
             {opinions.map((o) => (
               <li key={o.agent} className={CARD}>
                 <p className="font-medium">{agentName(o.agent)}</p>
-                <p className="mt-1 text-small">Prefers <span className="font-medium">{o.top1}</span>, {percent(o.confidence)} sure</p>
-                {o.reasons.length > 0 && <ul className="mt-2 list-disc pl-5 text-small text-ink-2">{o.reasons.map((r, i) => <li key={i}>{words(r)}</li>)}</ul>}
+                <p className="mt-1 text-small">Prefers <span className="font-medium"><PropertyName propertyId={o.top1} /></span>, {percent(o.confidence)} sure</p>
+                {o.reasons.length > 0 && <ul className="mt-2 list-disc pl-5 text-small text-ink-2">{o.reasons.map((r, i) => <li key={i}><NamedText text={words(r)} /></li>)}</ul>}
               </li>
             ))}
           </ul>
@@ -81,10 +81,10 @@ export function Rounds({ debate }: { debate: Debate }) {
             {challenges.map((c) => (
               <li key={c.id} className={CARD}>
                 <p className="text-small text-ink-2">{c.kind === "AUDIT" ? "Fairness check" : "Disagreement"} · to {agentName(c.to)}{typeof c.score === "number" ? ` · disagreement ${percent(c.score)}` : ""}</p>
-                <p className="mt-1 font-medium">{c.question}</p>
-                <p className="mt-1 text-small text-ink-2">About {c.subject}{c.rival ? `, against ${c.rival}` : ""}</p>
+                <p className="mt-1 font-medium"><NamedText text={c.question} /></p>
+                <p className="mt-1 text-small text-ink-2">About <PropertyName propertyId={c.subject} />{c.rival && <>, against <PropertyName propertyId={c.rival} /></>}</p>
                 {responses.filter((r) => r.challengeId === c.id).map((r) => (
-                  <p key={r.agent} className="mt-2 border-l-2 border-line pl-3 text-small"><span className="font-medium">{agentName(r.agent)} answered:</span> {r.answer}</p>
+                  <p key={r.agent} className="mt-2 border-l-2 border-line pl-3 text-small"><span className="font-medium">{agentName(r.agent)} answered:</span> <NamedText text={r.answer} /></p>
                 ))}
               </li>
             ))}
@@ -97,8 +97,8 @@ export function Rounds({ debate }: { debate: Debate }) {
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {votes.map((v) => (
               <li key={v.agent} className="rounded-xl border border-line px-4 py-3 text-small">
-                <p><span className="font-medium">{agentName(v.agent)}:</span> {VOTE_TEXT[v.vote] ?? v.vote}{v.chosen ? ` → ${v.chosen}` : ""}</p>
-                <p className="text-ink-2">{v.reason}</p>
+                <p><span className="font-medium">{agentName(v.agent)}:</span> {VOTE_TEXT[v.vote] ?? v.vote}{v.chosen && <> → <PropertyName propertyId={v.chosen} /></>}</p>
+                <p className="text-ink-2"><NamedText text={v.reason} /></p>
               </li>
             ))}
           </ul>
@@ -110,7 +110,7 @@ export function Rounds({ debate }: { debate: Debate }) {
 
 function List({ title, items }: { title: string; items: unknown[] }) {
   return items.length === 0 ? null : (
-    <div className="mt-3"><p className="text-small font-medium">{title}</p><ul className="list-disc pl-5 text-small text-ink-2">{items.map((x, i) => <li key={i}>{words(x)}</li>)}</ul></div>
+    <div className="mt-3"><p className="text-small font-medium">{title}</p><ul className="list-disc pl-5 text-small text-ink-2">{items.map((x, i) => <li key={i}><NamedText text={words(x)} /></li>)}</ul></div>
   );
 }
 
@@ -187,8 +187,8 @@ export function Verdict({ debate, taskId }: { debate: Debate; taskId?: string })
         {auditorVote ? (
           <>
             <p className="mt-1 text-small">Auditor vote: {VOTE_TEXT[auditorVote.vote] ?? auditorVote.vote}</p>
-            {auditorVote.chosen && <p className="mt-1 text-small text-ink-2">Suggested property: {auditorVote.chosen}</p>}
-            {auditorVote.reason && <p className="mt-1 text-small text-ink-2">{auditorVote.reason}</p>}
+            {auditorVote.chosen && <p className="mt-1 text-small text-ink-2">Suggested property: <PropertyName propertyId={auditorVote.chosen} /></p>}
+            {auditorVote.reason && <p className="mt-1 text-small text-ink-2"><NamedText text={auditorVote.reason} /></p>}
             <p className="mt-2 text-caption text-ink-3">This is the auditor's recorded vote, not a guarantee of fairness.</p>
           </>
         ) : <p className="mt-1 text-small text-ink-2">{reviewInProgress ? "The auditor's review is in progress." : auditorMissing ? "No fairness result was reported because the auditor did not respond." : "No fairness result was reported for this recommendation."}</p>}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ApiError, get } from "../lib/api";
 import type { Debate } from "../lib/debate";
 import { agentName } from "./labels";
+import { PropertyName } from "./RecommendedPlace";
 
 /** Shape of GET /ai/tasks/{id}/why-not/{property_id} (docs/api-specification.md section 8). Only the parts the panel shows. */
 interface Change { needed_change?: string; new_rank?: number | null }
@@ -181,7 +182,7 @@ export function WhyNot({ debate, taskId }: { debate: Debate; taskId: string }) {
               onClick={() => setSelected(id)}
               className={`min-h-11 rounded-full border px-3 py-1.5 text-small break-all ${selected === id ? "border-accent bg-accent-soft font-medium" : "border-line"}`}
             >
-              Why not {id}?
+              Why not <PropertyName propertyId={id} />?
             </button>
           </li>
         ))}

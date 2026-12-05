@@ -1,0 +1,4 @@
+# npx vitest run src/assistant && npx tsc --noEmit
+ Test Files  4 passed (4)
+      Tests  48 passed (48)
+tsc: clean
