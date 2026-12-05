@@ -59,4 +59,4 @@ warmed, so a miss falls back to the rules in at most 8 s), at least twice each.
 
 Per run: `ai_intake_summary.csv`, `metadata.json`, `monitor.csv` (one row about every 15 s), `parser_messages.csv`
 (one row per message the parser finished), and the round trips JMeter recorded (`BSKO_ThreeRecorders_100users-roundtrips.jtl`; a dashboard can be
-built from it with `jmeter -g`). The full JMeter result files and the service logs stay on the machine that ran them.
+built from it with `jmeter -g`). The parser and recorder service logs of each run are committed here too (`parser-0..2.log`, `recorder-0..2.log`, JSON lines; force-added because `*.log` is ignored). The full JMeter result files stay on the machine that ran them.

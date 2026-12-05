@@ -28,7 +28,7 @@ recommendation debate. Demo **Mon 2026-11-30**. Team: P1, P2, P3, P4, P5 (owners
 ## Stack
 Python 3.12 + FastAPI (all backend) · React + TypeScript + Tailwind · MySQL 8 · MongoDB 7 · Redis 7 · Apache Kafka 3.8 (KRaft,
 single broker) · Docker Compose · local Qwen via Ollama (`qwen3:8b`, parsing/explanations only — scoring is deterministic) ·
-Locust for load tests.
+Apache JMeter 5.6.3 for load tests (`tests/performance/jmeter/`, evidence index `docs/evidence/perf/README.md`).
 
 ## Where things live
 `shared/event-contracts` (envelope, topics.yaml, payloads.yaml) · `shared/platform` (producer/consumer/retry/DLQ) ·

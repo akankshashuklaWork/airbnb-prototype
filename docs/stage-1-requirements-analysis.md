@@ -33,7 +33,7 @@ Turn the professor's brief into (a) an unambiguous scope, (b) a classified list 
 | Node | v26 | Fine for the React/Vite frontend |
 | Git / gh | installed | `gh auth login` by the user |
 | Ollama | installed; `qwen3:8b`, `qwen2:7b` present | Ready |
-| Java / JMeter | **neither installed** | Professor allows "JMeter or equivalent" → **Locust** (Python, no Java) |
+| Java / JMeter | **neither installed** | Professor allows "JMeter or equivalent" → **Locust** (Python, no Java). *Superseded 2026-11-29: JDK 21 + JMeter 5.6.3 installed and JMeter is the load tool; see `docs/evidence/perf/README.md`.* |
 
 The other four laptops are unverified: each needs Docker (16 GB allocated), Python 3.12, Node, Git, Ollama + `qwen3:8b`. A teammate with limited RAM can share one running stack or use a slimmer compose profile.
 

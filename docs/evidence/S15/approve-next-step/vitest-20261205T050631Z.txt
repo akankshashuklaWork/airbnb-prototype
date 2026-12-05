@@ -1,0 +1,49 @@
+# Approved recommendation: listing names + View/Book link. 20261205T050631Z
+ ✓ src/assistant/RecommendedPlace.test.tsx > after the guest approves a recommendation > shows the listing names instead of ids and links to the place with the understood dates 107ms
+ ✓ src/assistant/RecommendedPlace.test.tsx > after the guest approves a recommendation > asks the guest to choose dates when none were understood, and offers no link after a rejection 16ms
+ ✓ src/assistant/RecommendedPlace.test.tsx > after the guest approves a recommendation > builds the property link without empty parameters 0ms
+ ✓ src/assistant/WhyNot.test.tsx > which properties can be compared > lists the runner-up first, then the others the agents ranked, without the recommended one, at most five 5ms
+ ✓ src/assistant/WhyNot.test.tsx > which properties can be compared > works without a reported runner-up 1ms
+ ✓ src/assistant/WhyNot.test.tsx > which properties can be compared > is empty when only the recommendation was ranked 0ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > is absent without a task id and without alternatives 70ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows what was understood as chips, skipping empty and nested values 66ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows parser warnings so the guest can complete missing requirements 4ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > lists all six agents with a word for their state, not colour alone 19ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > asks the server for the chosen property and shows the measured numbers apart from the summary 73ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > says when no tested change would put the property first 36ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > shows candidate scores, the auditor result, evidence separately from explanation, and accessible actions 184ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > records approval with an idempotency key and shows the streamed confirmation 69ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows opinions, challenges with their answers, and votes in plain words 11ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > says nothing yet in each round before anything arrived 8ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows the verdict with its reasons, dissent and limits, and keeps the generated explanation apart from measured evidence 19ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > says so when there is nothing to recommend, and what the guest decided 12ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > shows which request limit a property did not meet 40ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > explains a missing result and lets the guest retry, keeping the trace id 44ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > says the property is unknown on a 404 and offers no retry 24ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > shows no raw codes anywhere and has no accessibility violations 182ms
+ ✓ src/assistant/assistant.test.tsx > pieces of the debate screen > turns whatever a list item is into words 1ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > is silent for the first screen and for nothing new 1ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > says one short sentence for each real change 1ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > turns a long replay into one sentence instead of reading everything aloud 0ms
+ ✓ src/assistant/assistant.test.tsx > what a screen reader hears (announcements) > names an agent that timed out or failed 0ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > replaces the result when another property is chosen and marks the chosen button 48ms
+ ✓ src/assistant/WhyNot.test.tsx > the why-not panel on the recommendation card > has no accessibility violations with a result open 134ms
+ ✓ src/assistant/assistant.test.tsx > request form > asks for a little more text before sending anything 70ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > requires a rejection category and written reason before submitting 167ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > submits edited text and includes an optional edit reason only when provided 110ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > keeps keyboard focus through opening and canceling Edit recommendation 25ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > keeps keyboard focus through opening and canceling Reject recommendation 28ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > focuses the missing edit when validation fails 34ms
+ ✓ src/assistant/assistant.test.tsx > request form > sends the question and goes to the live page of the new task 121ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > retries an uncertain submission with the exact same body and key 35ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > does not offer decisions for no-match results or tasks outside approval 9ms
+ ✓ src/assistant/RecommendationDecision.test.tsx > recommendation decision card > explains storage failure and sends no decision when safe retry cannot be saved 21ms
+ ✓ src/assistant/assistant.test.tsx > request form > shows the service's own message when it refuses, and lets the guest try again 111ms
+ ✓ src/assistant/assistant.test.tsx > live task page > starts with the agents waiting and fills in as the stream delivers, saying in words where things stand 145ms
+ ✓ src/assistant/assistant.test.tsx > live task page > announces a change through the page's single status line, and nowhere else 43ms
+ ✓ src/assistant/assistant.test.tsx > live task page > tells the guest when the connection drops, and that nothing will be missed 25ms
+ ✓ src/assistant/assistant.test.tsx > live task page > close code 4404 shows its own page 18ms
+ ✓ src/assistant/assistant.test.tsx > live task page > close code 4401 shows its own page 16ms
+ ✓ src/assistant/assistant.test.tsx > live task page > is for guests: a host gets the guest-only page and no connection is made 5ms
+ Test Files  4 passed (4)
+      Tests  46 passed (46)
