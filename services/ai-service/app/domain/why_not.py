@@ -641,7 +641,7 @@ def why_not(
                 "error": None,
                 "differences": differences,
             }
-            if result["status"] == "OUTSCORED":
+            if result["status"] == "OUTSCORED" and not differences:
                 tested = [price_change(pool, features, agents, property_id)]
                 tested.extend(amenity_changes(pool, features, agents, property_id))
                 tested.extend(risk_changes(pool, features, agents, property_id, recomputed.get("risk")))

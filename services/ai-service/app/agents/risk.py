@@ -64,7 +64,7 @@ class RiskAgent:
         price_median = median(prices)
         ranking = []
         for item, price in zip(properties, prices, strict=True):
-            feature = features[item["property_id"]]
+            feature = features.get(item["property_id"])
             signals = _evaluate_signals(item, feature, required_amenities, price, price_median)
             assessed = [signal for signal in signals if signal["status"] != "INSUFFICIENT_DATA"]
             if not assessed:
@@ -220,9 +220,6 @@ def _load_features(
         if property_id in features:
             raise PermanentError(f"duplicate risk features for property {property_id}")
         features[property_id] = document
-    missing = sorted(set(property_ids) - set(features))
-    if missing:
-        raise PermanentError(f"risk features are missing for properties: {', '.join(missing)}")
     property_hosts = {
         item["property_id"]: item.get("host_id")
         for item in properties
@@ -249,12 +246,21 @@ def _load_features(
 
 def _evaluate_signals(
     property_item: dict[str, Any],
-    feature: dict[str, Any],
+    feature: dict[str, Any] | None,
     required_amenities: set[str],
     price: float,
     price_median: float,
 ) -> list[dict[str, Any]]:
     property_id = property_item["property_id"]
+    amenities = _amenities(property_item.get("amenities"))
+    missing_amenities = sorted(required_amenities - amenities)
+    if feature is None:
+        no_history = "No host or review history is recorded for this property yet."
+        cancellation = _no_history_signal("repeated_host_cancellations", no_history)
+        cleanliness = _no_history_signal("cleanliness_complaints", no_history)
+        responsiveness = _no_history_signal("unresponsive_host", no_history)
+        return [cancellation, cleanliness, _amenity_signal(missing_amenities), _price_signal(price, price_median),
+                responsiveness]
     cancellation_rate = _number(feature["host_cancel_rate"], f"{property_id} host_cancel_rate", 0, 1)
     stay_count = _count(feature["host_stay_count"], f"{property_id} host_stay_count")
     cleanliness_rate = _number(
@@ -266,8 +272,6 @@ def _evaluate_signals(
     review_count = _count(feature["cleanliness_review_count"], f"{property_id} cleanliness_review_count")
     response_rate = _number(feature["response_rate"], f"{property_id} response_rate", 0, 100)
     response_time = _count(feature["response_time"], f"{property_id} response_time")
-    amenities = _amenities(property_item.get("amenities"))
-    missing_amenities = sorted(required_amenities - amenities)
     cancellation = _rate_signal(
         "repeated_host_cancellations",
         cancellation_rate,
@@ -286,18 +290,6 @@ def _evaluate_signals(
         "cleanliness reviews",
         "complaint rate",
     )
-    amenity_status = "FLAGGED" if missing_amenities else "CLEAR"
-    amenity_detail = (
-        f"Missing requested amenities: {', '.join(missing_amenities)}."
-        if missing_amenities
-        else "All requested amenities are present."
-    )
-    price_flagged = price < PRICE_LOW_MULTIPLIER * price_median or price > PRICE_HIGH_MULTIPLIER * price_median
-    price_detail = (
-        f"Nightly price {price:g} is outside 0.5x to 2x the eligible pool median {price_median:g}."
-        if price_flagged
-        else f"Nightly price {price:g} is within 0.5x to 2x the eligible pool median {price_median:g}."
-    )
     host_unresponsive = response_rate < MIN_RESPONSE_RATE or response_time > MAX_RESPONSE_TIME_MINUTES
     response_detail = (
         f"Host response rate is {response_rate:g}% and median response time is {response_time} minutes."
@@ -305,18 +297,8 @@ def _evaluate_signals(
     return [
         cancellation,
         cleanliness,
-        {
-            "name": "missing_requested_amenities",
-            "status": amenity_status,
-            "risk": 1.0 if missing_amenities else 0.0,
-            "evidence": amenity_detail,
-        },
-        {
-            "name": "unusual_nightly_price",
-            "status": "FLAGGED" if price_flagged else "CLEAR",
-            "risk": 1.0 if price_flagged else 0.0,
-            "evidence": price_detail,
-        },
+        _amenity_signal(missing_amenities),
+        _price_signal(price, price_median),
         {
             "name": "unresponsive_host",
             "status": "FLAGGED" if host_unresponsive else "CLEAR",
@@ -324,6 +306,31 @@ def _evaluate_signals(
             "evidence": response_detail,
         },
     ]
+
+
+def _no_history_signal(name: str, evidence: str) -> dict[str, Any]:
+    return {"name": name, "status": "INSUFFICIENT_DATA", "risk": None, "evidence": evidence}
+
+
+def _amenity_signal(missing_amenities: list[str]) -> dict[str, Any]:
+    return {
+        "name": "missing_requested_amenities",
+        "status": "FLAGGED" if missing_amenities else "CLEAR",
+        "risk": 1.0 if missing_amenities else 0.0,
+        "evidence": (f"Missing requested amenities: {', '.join(missing_amenities)}." if missing_amenities
+                     else "All requested amenities are present."),
+    }
+
+
+def _price_signal(price: float, price_median: float) -> dict[str, Any]:
+    flagged = price < PRICE_LOW_MULTIPLIER * price_median or price > PRICE_HIGH_MULTIPLIER * price_median
+    where = "outside" if flagged else "within"
+    return {
+        "name": "unusual_nightly_price",
+        "status": "FLAGGED" if flagged else "CLEAR",
+        "risk": 1.0 if flagged else 0.0,
+        "evidence": f"Nightly price {price:g} is {where} 0.5x to 2x the eligible pool median {price_median:g}.",
+    }
 
 
 def _rate_signal(
@@ -443,9 +450,6 @@ def _load_features(
         if property_id in features:
             raise PermanentError(f"duplicate risk features for property {property_id}")
         features[property_id] = document
-    missing = sorted(set(property_ids) - set(features))
-    if missing:
-        raise PermanentError(f"risk features are missing for properties: {', '.join(missing)}")
     property_hosts = {
         item["property_id"]: item.get("host_id")
         for item in properties
@@ -472,12 +476,21 @@ def _load_features(
 
 def _evaluate_signals(
     property_item: dict[str, Any],
-    feature: dict[str, Any],
+    feature: dict[str, Any] | None,
     required_amenities: set[str],
     price: float,
     price_median: float,
 ) -> list[dict[str, Any]]:
     property_id = property_item["property_id"]
+    amenities = _amenities(property_item.get("amenities"))
+    missing_amenities = sorted(required_amenities - amenities)
+    if feature is None:
+        no_history = "No host or review history is recorded for this property yet."
+        cancellation = _no_history_signal("repeated_host_cancellations", no_history)
+        cleanliness = _no_history_signal("cleanliness_complaints", no_history)
+        responsiveness = _no_history_signal("unresponsive_host", no_history)
+        return [cancellation, cleanliness, _amenity_signal(missing_amenities), _price_signal(price, price_median),
+                responsiveness]
     cancellation_rate = _number(feature["host_cancel_rate"], f"{property_id} host_cancel_rate", 0, 1)
     stay_count = _count(feature["host_stay_count"], f"{property_id} host_stay_count")
     cleanliness_rate = _number(
@@ -489,8 +502,6 @@ def _evaluate_signals(
     review_count = _count(feature["cleanliness_review_count"], f"{property_id} cleanliness_review_count")
     response_rate = _number(feature["response_rate"], f"{property_id} response_rate", 0, 100)
     response_time = _count(feature["response_time"], f"{property_id} response_time")
-    amenities = _amenities(property_item.get("amenities"))
-    missing_amenities = sorted(required_amenities - amenities)
     cancellation = _rate_signal(
         "repeated_host_cancellations",
         cancellation_rate,
@@ -509,18 +520,6 @@ def _evaluate_signals(
         "cleanliness reviews",
         "complaint rate",
     )
-    amenity_status = "FLAGGED" if missing_amenities else "CLEAR"
-    amenity_detail = (
-        f"Missing requested amenities: {', '.join(missing_amenities)}."
-        if missing_amenities
-        else "All requested amenities are present."
-    )
-    price_flagged = price < PRICE_LOW_MULTIPLIER * price_median or price > PRICE_HIGH_MULTIPLIER * price_median
-    price_detail = (
-        f"Nightly price {price:g} is outside 0.5x to 2x the eligible pool median {price_median:g}."
-        if price_flagged
-        else f"Nightly price {price:g} is within 0.5x to 2x the eligible pool median {price_median:g}."
-    )
     host_unresponsive = response_rate < MIN_RESPONSE_RATE or response_time > MAX_RESPONSE_TIME_MINUTES
     response_detail = (
         f"Host response rate is {response_rate:g}% and median response time is {response_time} minutes."
@@ -528,18 +527,8 @@ def _evaluate_signals(
     return [
         cancellation,
         cleanliness,
-        {
-            "name": "missing_requested_amenities",
-            "status": amenity_status,
-            "risk": 1.0 if missing_amenities else 0.0,
-            "evidence": amenity_detail,
-        },
-        {
-            "name": "unusual_nightly_price",
-            "status": "FLAGGED" if price_flagged else "CLEAR",
-            "risk": 1.0 if price_flagged else 0.0,
-            "evidence": price_detail,
-        },
+        _amenity_signal(missing_amenities),
+        _price_signal(price, price_median),
         {
             "name": "unresponsive_host",
             "status": "FLAGGED" if host_unresponsive else "CLEAR",
@@ -547,6 +536,31 @@ def _evaluate_signals(
             "evidence": response_detail,
         },
     ]
+
+
+def _no_history_signal(name: str, evidence: str) -> dict[str, Any]:
+    return {"name": name, "status": "INSUFFICIENT_DATA", "risk": None, "evidence": evidence}
+
+
+def _amenity_signal(missing_amenities: list[str]) -> dict[str, Any]:
+    return {
+        "name": "missing_requested_amenities",
+        "status": "FLAGGED" if missing_amenities else "CLEAR",
+        "risk": 1.0 if missing_amenities else 0.0,
+        "evidence": (f"Missing requested amenities: {', '.join(missing_amenities)}." if missing_amenities
+                     else "All requested amenities are present."),
+    }
+
+
+def _price_signal(price: float, price_median: float) -> dict[str, Any]:
+    flagged = price < PRICE_LOW_MULTIPLIER * price_median or price > PRICE_HIGH_MULTIPLIER * price_median
+    where = "outside" if flagged else "within"
+    return {
+        "name": "unusual_nightly_price",
+        "status": "FLAGGED" if flagged else "CLEAR",
+        "risk": 1.0 if flagged else 0.0,
+        "evidence": f"Nightly price {price:g} is {where} 0.5x to 2x the eligible pool median {price_median:g}.",
+    }
 
 
 def _rate_signal(

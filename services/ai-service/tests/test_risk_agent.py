@@ -231,7 +231,6 @@ def test_empty_pool_does_not_read_features_or_publish_an_opinion():
 @pytest.mark.parametrize(
     ("features", "error"),
     [
-        ([], "missing for properties"),
         ([feature_item(host_cancel_rate=float("nan"))], "host_cancel_rate"),
         ([feature_item(host_cancel_rate=True)], "host_cancel_rate"),
         ([feature_item(response_rate=101)], "response_rate"),
@@ -243,6 +242,25 @@ def test_missing_or_invalid_feature_data_fails_explicitly(features, error):
     pool = pool_with([property_item()])
     with pytest.raises(PermanentError, match=error):
         run_direct(pool, features)
+
+
+def test_a_property_with_no_feature_document_is_still_scored_from_amenities_and_price():
+    pool = pool_with([property_item(), property_item("property-2", amenities=["kitchen"])])
+    [output] = run_direct(pool, [feature_item()])
+    ranked = {item["property_id"]: item for item in output.payload["ranking"]}
+    new = ranked["property-2"]
+    statuses = {signal["name"]: signal["status"] for signal in new["signals"]}
+    assert statuses == {
+        "repeated_host_cancellations": "INSUFFICIENT_DATA",
+        "cleanliness_complaints": "INSUFFICIENT_DATA",
+        "missing_requested_amenities": "FLAGGED",
+        "unusual_nightly_price": "CLEAR",
+        "unresponsive_host": "INSUFFICIENT_DATA",
+    }
+    assert new["flags"] == ["missing_requested_amenities"]
+    assert new["confidence"] == 0.4
+    assert set(new["factors"]) == {"missing_requested_amenities", "unusual_nightly_price"}
+    assert ranked["property-1"]["confidence"] == 1
 
 
 def test_risk_agent_reads_the_feature_store_and_never_subscribes_to_peer_opinions():
