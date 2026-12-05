@@ -80,7 +80,8 @@ class MongoStore:
         messages = list(db["debate_messages"].find({"timestamp": {"$gte": since}}, fields))
         approvals = list(db["approvals"].find({"created_datetime": {"$gte": since}},
                                               {"_id": 0, "decision": 1, "fields.reason_category": 1}))
-        run = db["eval_runs"].find_one({}, {"_id": 0}, sort=[("_id", -1)])
+        run = db["eval_runs"].find_one({"config": "benchmark_summary"}, {"_id": 0},
+                                       sort=[("generated_at", -1), ("_id", -1)])
         return messages, approvals, run
 
     def dashboard_events(self, owner: str, role: str, property_ids: list[str], now: datetime) -> list[dict]:
