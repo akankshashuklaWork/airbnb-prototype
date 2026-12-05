@@ -444,3 +444,9 @@ it("a refresh of the same query never renders an empty frame, but a different qu
   rerender({ page: 2 }); // another page: the old page's rows must not be shown for it
   expect(seen[0]).toBe(false);
 });
+
+it("links each reservation's trace ID to the trace explorer", async () => {
+  server({ ...routes(), "/bookings/byProperty": () => ok([{ ...booking, trace_id: "trace-res-1" }]) });
+  mount(); await manage();
+  expect(screen.getByRole("link", { name: "trace-res-1" })).toHaveAttribute("href", "/ops/trace/trace-res-1");
+});

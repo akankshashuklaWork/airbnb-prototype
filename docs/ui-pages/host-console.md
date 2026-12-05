@@ -14,6 +14,7 @@ Let a signed-in host see their own listings, open one, handle its reservation re
 * Listings come from `/properties/search` with the host's own `host_id` (6 per page, paged). Each card has a "Manage listing" button named after the listing.
 * Reservations come from `/bookings/byProperty` with an optional `status[]` filter, `page` and `page_size` 10. The list shows dates, guest count, the saved total, the reservation id and a status pill.
 * **Total.** Shown only when the saved price has a numeric `total`. A request the worker rejected is saved with an empty price (`{}`), so its row shows no total instead of "$NaN".
+* **Trace ID (2026-12-04).** Each reservation row shows its `trace_id` as a link to `/ops/trace/<id>`.
 * **Decisions.** Approve sends `expected_row_version` from the list row; decline and cancel send an optional / required `reason`. Cancel cannot be confirmed without a reason (the API also answers `REASON_REQUIRED`).
 * **Retry safety.** Each decision gets an `Idempotency-Key`. The exact body and key are saved in `sessionStorage` before sending and reused after a timeout, a 5xx or a page reload ("Check ... result"). A definitive 4xx clears the record.
 * **409 conflicts** (`DATES_UNAVAILABLE`, `STALE_VERSION`, `INVALID_STATE_TRANSITION`) show a toast and refresh the list.
