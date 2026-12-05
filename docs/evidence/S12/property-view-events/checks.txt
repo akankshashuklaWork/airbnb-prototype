@@ -1,0 +1,14 @@
+# Property detail page records property.viewed, checks run 2026-12-04 (macOS laptop)
+
+$ vitest run src/pages/property-detail.test.tsx src/pages/property-presence.test.tsx
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+
+$ tsc --noEmit
+no type errors
+
+$ live analytics-service (local stack), the same client-mode body the page sends:
+curl -X POST http://127.0.0.1:8006/events/ingest -d '{"event_type":"property.viewed","payload":{"property_id":"prop-check","host_id":"host-check","city":"San Jose","property_type":"HOUSE","source":"detail"},"session_id":"evidence-check-1"}'
+{"data":{"published":true,"topic":"property.viewed","trace_id":"trace-c2b4a26f-eb37-4607-991b-47b23db80e2b"},"trace_id":"trace-c2b4a26f-eb37-4607-991b-47b23db80e2b"}
+
+Not verified here: the host dashboard ratio changing after a browser view (needs the Vite dev server restarted for the new /events proxy route).
