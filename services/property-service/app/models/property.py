@@ -33,6 +33,15 @@ def _dedupe(values: list[str] | None) -> list[str] | None:
     return None if values is None else sorted(set(values))
 
 
+def _tidy_city(value: str | None) -> str | None:
+    if value is None:
+        return None
+    value = " ".join(value.split())
+    if not value:
+        raise ValueError("city must not be blank")
+    return value.title() if value.isupper() or value.islower() else value
+
+
 class PropertyCreate(StrictModel):
     """Every field a host may set. Ranges come from the spec's common validation table (1.2)."""
 
@@ -58,6 +67,7 @@ class PropertyCreate(StrictModel):
 
     _bath = field_validator("bathrooms")(_check_bathrooms)
     _amen = field_validator("amenities")(_dedupe)
+    _city = field_validator("city")(_tidy_city)
 
     @field_validator("title", "description", "address_line", "city", "state", mode="before")
     @classmethod
@@ -96,6 +106,7 @@ class PropertyUpdate(StrictModel):
 
     _bath = field_validator("bathrooms")(_check_bathrooms)
     _amen = field_validator("amenities")(_dedupe)
+    _city = field_validator("city")(_tidy_city)
 
     @model_validator(mode="after")
     def _check_changes(self) -> PropertyUpdate:

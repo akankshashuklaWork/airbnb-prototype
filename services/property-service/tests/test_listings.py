@@ -101,6 +101,23 @@ def test_owner_updates_and_row_version_increases(client):
     assert data["title"] == "Sunny loft near downtown"  # untouched fields keep their value
 
 
+@pytest.mark.parametrize("typed, stored", [
+    ("SAN JOSE", "San Jose"), ("san  jose ", "San Jose"), ("San Jose", "San Jose"), ("McAllen", "McAllen"),
+])
+def test_city_typed_in_one_case_is_stored_capitalised(client, typed, stored):
+    created = create(client, city=typed)
+    assert created["city"] == stored
+    r = client.post("/properties/update", json={"property_id": created["property_id"], "city": typed.lower()},
+                    headers=token(HOST, "host"))
+    assert r.status_code == 200 and r.json()["data"]["city"] == stored.title()
+
+
+def test_update_rejects_a_blank_city(client):
+    pid = create(client)["property_id"]
+    r = client.post("/properties/update", json={"property_id": pid, "city": "   "}, headers=token(HOST, "host"))
+    assert r.status_code == 422
+
+
 @pytest.mark.parametrize("who, role, code", [(OTHER_HOST, "host", "NOT_OWNER"), (GUEST, "guest", "FORBIDDEN")])
 def test_only_the_owner_can_update_or_delete(client, who, role, code):
     pid = create(client)["property_id"]
