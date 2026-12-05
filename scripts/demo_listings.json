@@ -1,0 +1,854 @@
+[
+  {
+    "host": 0,
+    "city": "San Jose",
+    "kind": "HOUSE",
+    "title": "Willow Glen family house with a shaded yard",
+    "street": "1184 Lincoln Ave",
+    "guests": 6,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "price": 235,
+    "cleaning": 60,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "washer",
+      "dryer",
+      "bbq",
+      "air_conditioning"
+    ],
+    "about": "Three bedrooms on a quiet street, a short walk to the cafes on Lincoln Avenue. The yard has a grill and a table for eight.",
+    "ratings": [
+      5,
+      5,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 0,
+    "city": "San Jose",
+    "kind": "HOUSE",
+    "title": "Rose Garden bungalow near the park",
+    "street": "1420 Dana Ave",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "price": 189,
+    "cleaning": 45,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "heating",
+      "workspace"
+    ],
+    "about": "A bright two-bedroom bungalow two blocks from the Municipal Rose Garden, with a driveway for one car and a desk by the window.",
+    "ratings": [
+      5,
+      4,
+      5,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 0,
+    "city": "San Jose",
+    "kind": "APARTMENT",
+    "title": "Downtown apartment above SoFA district",
+    "street": "88 S 2nd St",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 142,
+    "cleaning": 35,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "air_conditioning",
+      "gym",
+      "workspace"
+    ],
+    "about": "One bedroom in a modern building with a gym, close to the light rail and the convention center.",
+    "ratings": [
+      4,
+      4,
+      5
+    ],
+    "instant": true
+  },
+  {
+    "host": 0,
+    "city": "San Jose",
+    "kind": "CONDO",
+    "title": "Japantown condo with garage parking",
+    "street": "615 N 6th St",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "price": 168,
+    "cleaning": 40,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "washer",
+      "dryer",
+      "balcony"
+    ],
+    "about": "Two-bedroom condo with a private balcony and one garage space. Japantown shops and restaurants are around the corner.",
+    "ratings": [
+      5,
+      5,
+      5,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 1,
+    "city": "San Jose",
+    "kind": "HOUSE",
+    "title": "Almaden Valley house with a pool",
+    "street": "6352 Camino Verde Dr",
+    "guests": 8,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "price": 320,
+    "cleaning": 80,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "pool",
+      "hot_tub",
+      "bbq",
+      "air_conditioning",
+      "ev_charger"
+    ],
+    "about": "A large house for families or groups, with a heated pool, a hot tub and an EV charger in the garage.",
+    "ratings": [
+      5,
+      4,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 1,
+    "city": "San Jose",
+    "kind": "ROOM",
+    "title": "Quiet private room near San Jose State",
+    "street": "455 E William St",
+    "guests": 1,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 64,
+    "cleaning": 15,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "heating",
+      "workspace"
+    ],
+    "about": "A private room with a desk in a shared house. Guests share the kitchen; the university is a ten-minute walk.",
+    "ratings": [
+      4,
+      3,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 1,
+    "city": "San Jose",
+    "kind": "LOFT",
+    "title": "Converted warehouse loft by Diridon Station",
+    "street": "240 Cahill St",
+    "guests": 3,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 175,
+    "cleaning": 40,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "air_conditioning",
+      "workspace",
+      "tv"
+    ],
+    "about": "Open-plan loft with tall windows and a work corner, next to Caltrain and the arena.",
+    "ratings": [
+      5,
+      4,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 1,
+    "city": "San Jose",
+    "kind": "HOUSE",
+    "title": "Evergreen hillside house with valley views",
+    "street": "3115 Aborn Rd",
+    "guests": 5,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "price": 210,
+    "cleaning": 55,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "fireplace",
+      "washer",
+      "dryer",
+      "balcony"
+    ],
+    "about": "A hillside house with a fireplace and a deck that looks over the valley. Parking for two cars.",
+    "ratings": [
+      4,
+      5,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 0,
+    "city": "San Francisco",
+    "kind": "APARTMENT",
+    "title": "Mission District flat near Dolores Park",
+    "street": "3542 18th St",
+    "guests": 3,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 210,
+    "cleaning": 50,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "heating",
+      "washer"
+    ],
+    "about": "A classic flat with high ceilings, one block from Dolores Park and the Valencia Street restaurants.",
+    "ratings": [
+      5,
+      5,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 2,
+    "city": "San Francisco",
+    "kind": "CONDO",
+    "title": "Hayes Valley condo with a roof deck",
+    "street": "455 Hayes St",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "price": 265,
+    "cleaning": 65,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "washer",
+      "dryer",
+      "workspace",
+      "balcony"
+    ],
+    "about": "Two bedrooms and a shared roof deck in the middle of Hayes Valley, close to the symphony and the opera.",
+    "ratings": [
+      5,
+      4,
+      5,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 2,
+    "city": "San Francisco",
+    "kind": "LOFT",
+    "title": "SoMa loft close to the ballpark",
+    "street": "720 Brannan St",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 230,
+    "cleaning": 55,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "air_conditioning",
+      "gym",
+      "tv"
+    ],
+    "about": "A modern loft with a building gym, a short walk to the ballpark and the Caltrain station.",
+    "ratings": [
+      4,
+      4,
+      3
+    ],
+    "instant": false
+  },
+  {
+    "host": 2,
+    "city": "San Francisco",
+    "kind": "HOUSE",
+    "title": "Outer Sunset house a block from the beach",
+    "street": "4350 Judah St",
+    "guests": 6,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "price": 285,
+    "cleaning": 70,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "fireplace",
+      "washer",
+      "dryer"
+    ],
+    "about": "Three bedrooms, a fireplace and a garage, one block from Ocean Beach and the N Judah line.",
+    "ratings": [
+      5,
+      5,
+      4,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 2,
+    "city": "San Francisco",
+    "kind": "ROOM",
+    "title": "Inner Richmond guest room near Golden Gate Park",
+    "street": "418 Clement St",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 95,
+    "cleaning": 20,
+    "amenities": [
+      "wifi",
+      "heating",
+      "workspace"
+    ],
+    "about": "A guest room with its own entrance, close to Golden Gate Park and the Clement Street bakeries.",
+    "ratings": [
+      4,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 0,
+    "city": "San Francisco",
+    "kind": "APARTMENT",
+    "title": "Nob Hill studio with cable car views",
+    "street": "1155 Jones St",
+    "guests": 2,
+    "bedrooms": 0,
+    "bathrooms": 1,
+    "price": 175,
+    "cleaning": 40,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "heating",
+      "tv"
+    ],
+    "about": "A compact studio on Nob Hill. The California Street cable car stops at the corner.",
+    "ratings": [
+      4,
+      5,
+      4
+    ],
+    "instant": true
+  },
+  {
+    "host": 3,
+    "city": "Santa Cruz",
+    "kind": "CABIN",
+    "title": "Redwood cabin in the Santa Cruz mountains",
+    "street": "2350 Branciforte Dr",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "price": 185,
+    "cleaning": 45,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "fireplace",
+      "hot_tub",
+      "bbq"
+    ],
+    "about": "A wooden cabin under the redwoods with a wood stove and a hot tub on the deck. Fifteen minutes to the beach.",
+    "ratings": [
+      5,
+      5,
+      5,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 3,
+    "city": "Santa Cruz",
+    "kind": "HOUSE",
+    "title": "Seabright beach house",
+    "street": "212 Seabright Ave",
+    "guests": 6,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "price": 295,
+    "cleaning": 75,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "washer",
+      "dryer",
+      "bbq",
+      "balcony"
+    ],
+    "about": "Three bedrooms, two blocks from Seabright Beach and the harbor, with an ocean-view balcony.",
+    "ratings": [
+      5,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 3,
+    "city": "Santa Cruz",
+    "kind": "APARTMENT",
+    "title": "West Cliff apartment near the surf spots",
+    "street": "1030 W Cliff Dr",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 160,
+    "cleaning": 40,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "heating"
+    ],
+    "about": "A one-bedroom apartment on West Cliff Drive, close to the lighthouse and Steamer Lane.",
+    "ratings": [
+      4,
+      5,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 3,
+    "city": "Santa Cruz",
+    "kind": "ROOM",
+    "title": "Garden room near downtown Santa Cruz",
+    "street": "315 Laurel St",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 85,
+    "cleaning": 20,
+    "amenities": [
+      "wifi",
+      "parking",
+      "workspace"
+    ],
+    "about": "A quiet room facing a vegetable garden, a short walk from Pacific Avenue.",
+    "ratings": [
+      4,
+      3
+    ],
+    "instant": false
+  },
+  {
+    "host": 4,
+    "city": "Los Angeles",
+    "kind": "APARTMENT",
+    "title": "Silver Lake apartment near the reservoir",
+    "street": "2306 Silver Lake Blvd",
+    "guests": 3,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 175,
+    "cleaning": 45,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "air_conditioning",
+      "washer",
+      "workspace"
+    ],
+    "about": "A sunny one-bedroom a few minutes from the reservoir walking path and Sunset Junction.",
+    "ratings": [
+      5,
+      4,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 4,
+    "city": "Los Angeles",
+    "kind": "HOUSE",
+    "title": "Venice canal house with bikes",
+    "street": "418 Howland Canal",
+    "guests": 5,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "price": 345,
+    "cleaning": 85,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "bbq",
+      "balcony",
+      "air_conditioning"
+    ],
+    "about": "A two-bedroom house on the Venice canals, with two bikes for the ride to the beach.",
+    "ratings": [
+      5,
+      5,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 4,
+    "city": "Los Angeles",
+    "kind": "LOFT",
+    "title": "Arts District loft with a skyline view",
+    "street": "950 E 3rd St",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 215,
+    "cleaning": 50,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "air_conditioning",
+      "gym",
+      "tv",
+      "workspace"
+    ],
+    "about": "A loft with exposed brick and a view of downtown, close to the Arts District galleries.",
+    "ratings": [
+      4,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 4,
+    "city": "Los Angeles",
+    "kind": "CONDO",
+    "title": "Pasadena condo near Old Town",
+    "street": "155 S Los Robles Ave",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "price": 190,
+    "cleaning": 50,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "pool",
+      "air_conditioning"
+    ],
+    "about": "Two bedrooms with a shared pool and garage parking, a short walk from Old Town Pasadena.",
+    "ratings": [
+      5,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 4,
+    "city": "Los Angeles",
+    "kind": "ROOM",
+    "title": "Koreatown room near the Metro",
+    "street": "3250 W 6th St",
+    "guests": 1,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 70,
+    "cleaning": 15,
+    "amenities": [
+      "wifi",
+      "air_conditioning",
+      "workspace"
+    ],
+    "about": "A small private room next to the Wilshire/Vermont Metro station.",
+    "ratings": [
+      3,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 5,
+    "city": "San Diego",
+    "kind": "HOUSE",
+    "title": "North Park craftsman house",
+    "street": "3825 Utah St",
+    "guests": 6,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "price": 255,
+    "cleaning": 65,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "washer",
+      "dryer",
+      "bbq"
+    ],
+    "about": "A 1920s craftsman house with a big front porch, near the North Park breweries and Balboa Park.",
+    "ratings": [
+      5,
+      5,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 5,
+    "city": "San Diego",
+    "kind": "APARTMENT",
+    "title": "Little Italy apartment by the waterfront",
+    "street": "1655 India St",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 185,
+    "cleaning": 45,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "air_conditioning",
+      "gym"
+    ],
+    "about": "A one-bedroom in Little Italy, a few blocks from the waterfront and the Saturday market.",
+    "ratings": [
+      4,
+      5,
+      5
+    ],
+    "instant": true
+  },
+  {
+    "host": 5,
+    "city": "San Diego",
+    "kind": "CONDO",
+    "title": "Pacific Beach condo steps from the sand",
+    "street": "4540 Ocean Blvd",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "price": 265,
+    "cleaning": 70,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "balcony",
+      "washer",
+      "dryer"
+    ],
+    "about": "Two bedrooms with an ocean-facing balcony and one parking space, a minute from the boardwalk.",
+    "ratings": [
+      5,
+      4,
+      5,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 5,
+    "city": "San Diego",
+    "kind": "VILLA",
+    "title": "La Jolla villa with a pool and sea views",
+    "street": "7820 Eads Ave",
+    "guests": 8,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "price": 520,
+    "cleaning": 120,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "pool",
+      "hot_tub",
+      "air_conditioning",
+      "bbq",
+      "fireplace"
+    ],
+    "about": "A four-bedroom villa above La Jolla Cove with a heated pool and a view of the sea.",
+    "ratings": [
+      5,
+      5,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 3,
+    "city": "South Lake Tahoe",
+    "kind": "CABIN",
+    "title": "Ski cabin near Heavenly",
+    "street": "3610 Saddle Rd",
+    "guests": 6,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "price": 275,
+    "cleaning": 75,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "fireplace",
+      "hot_tub",
+      "heating",
+      "washer"
+    ],
+    "about": "A three-bedroom cabin five minutes from the Heavenly gondola, with a hot tub and a boot dryer.",
+    "ratings": [
+      5,
+      5,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 5,
+    "city": "South Lake Tahoe",
+    "kind": "CABIN",
+    "title": "Lakeside cabin with a private dock",
+    "street": "2215 Lake Tahoe Blvd",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "price": 245,
+    "cleaning": 65,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "fireplace",
+      "bbq"
+    ],
+    "about": "A two-bedroom cabin on the lake with a small private dock and kayaks.",
+    "ratings": [
+      5,
+      4,
+      5
+    ],
+    "instant": false
+  },
+  {
+    "host": 3,
+    "city": "South Lake Tahoe",
+    "kind": "CONDO",
+    "title": "Stateline condo near the casinos",
+    "street": "4130 Lake Tahoe Blvd",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "price": 165,
+    "cleaning": 45,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "pool",
+      "heating"
+    ],
+    "about": "A two-bedroom condo with a seasonal pool, walking distance to Stateline and the lake.",
+    "ratings": [
+      4,
+      3,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 1,
+    "city": "San Jose",
+    "kind": "APARTMENT",
+    "title": "North San Jose apartment near the tech campuses",
+    "street": "3500 N 1st St",
+    "guests": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "price": 128,
+    "cleaning": 30,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "air_conditioning",
+      "workspace",
+      "gym"
+    ],
+    "about": "A quiet one-bedroom with a fast connection and a desk, close to the light rail and the airport.",
+    "ratings": [
+      4,
+      5,
+      4
+    ],
+    "instant": false
+  },
+  {
+    "host": 1,
+    "city": "San Jose",
+    "kind": "CONDO",
+    "title": "Santana Row condo with a pool",
+    "street": "377 Santana Row",
+    "guests": 4,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "price": 225,
+    "cleaning": 55,
+    "amenities": [
+      "wifi",
+      "kitchen",
+      "parking",
+      "pool",
+      "gym",
+      "air_conditioning"
+    ],
+    "about": "A two-bedroom condo above the shops of Santana Row, with a pool and a gym in the building.",
+    "ratings": [
+      5,
+      5,
+      4
+    ],
+    "instant": false
+  }
+]

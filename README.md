@@ -212,7 +212,13 @@ Then add data in one of two ways:
 # A few thousand synthetic listings across eight cities (writes straight into MySQL; remove again with --clean)
 .venv/bin/python tests/performance/seed_properties.py --count 2000
 
-# Or a small, realistic set for the dashboards: a host, a guest, four listings, an upcoming stay, a pending request,
+# Recommended for the demo: 6 hosts, 8 guests, 32 listings in six California cities with real reviews and ratings,
+# and 4 pending booking requests. Needs make services-up. Passwords go to ~/airbnb-prototype-demo-creds.json (mode 600).
+# Add SEED_ARGS=--retire-test-listings to soft-delete the "Oracle City" / "E2E loft" rows that test runs leave behind.
+# To run it again, set DEMO_PASSWORD to the password in that file; nothing is created twice.
+make seed-demo
+
+# Or a small set for the dashboards: a host, a guest, four listings, an upcoming stay, a pending request,
 # messages, a review and one assistant request (local development only; the rows stay in the dev databases)
 .venv/bin/python scripts/seed_audit_data.py /tmp/creds.json
 ```
