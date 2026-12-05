@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="white"/>
+<text x="360.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">Real debates: seconds from the request to each stage</text>
+<line x1="70" y1="360.0" x2="570" y2="360.0" stroke="#e5e7eb"/>
+<text x="62" y="364.0" text-anchor="end">0</text>
+<line x1="70" y1="298.0" x2="570" y2="298.0" stroke="#e5e7eb"/>
+<text x="62" y="302.0" text-anchor="end">6</text>
+<line x1="70" y1="236.0" x2="570" y2="236.0" stroke="#e5e7eb"/>
+<text x="62" y="240.0" text-anchor="end">13</text>
+<line x1="70" y1="174.0" x2="570" y2="174.0" stroke="#e5e7eb"/>
+<text x="62" y="178.0" text-anchor="end">19</text>
+<line x1="70" y1="112.0" x2="570" y2="112.0" stroke="#e5e7eb"/>
+<text x="62" y="116.0" text-anchor="end">26</text>
+<line x1="70" y1="50.0" x2="570" y2="50.0" stroke="#e5e7eb"/>
+<text x="62" y="54.0" text-anchor="end">32</text>
+<text x="70.0" y="380" text-anchor="middle">0</text>
+<text x="125.6" y="380" text-anchor="middle">1</text>
+<text x="181.1" y="380" text-anchor="middle">2</text>
+<text x="236.7" y="380" text-anchor="middle">3</text>
+<text x="292.2" y="380" text-anchor="middle">4</text>
+<text x="347.8" y="380" text-anchor="middle">5</text>
+<text x="403.3" y="380" text-anchor="middle">6</text>
+<text x="458.9" y="380" text-anchor="middle">7</text>
+<text x="514.4" y="380" text-anchor="middle">8</text>
+<text x="570.0" y="380" text-anchor="middle">9</text>
+<text x="320.0" y="406" text-anchor="middle">debate number</text>
+<text x="16" y="210.0" transform="rotate(-90 16 210.0)" text-anchor="middle">seconds after the request</text>
+<polyline points="70.0,280.9 125.6,281.0 181.1,281.1 236.7,281.8 292.2,281.8 347.8,281.8 403.3,281.6 458.9,281.9 514.4,282.0 570.0,281.8" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="70.0" cy="280.9" r="3.5" fill="#0f766e"/>
+<circle cx="125.6" cy="281.0" r="3.5" fill="#0f766e"/>
+<circle cx="181.1" cy="281.1" r="3.5" fill="#0f766e"/>
+<circle cx="236.7" cy="281.8" r="3.5" fill="#0f766e"/>
+<circle cx="292.2" cy="281.8" r="3.5" fill="#0f766e"/>
+<circle cx="347.8" cy="281.8" r="3.5" fill="#0f766e"/>
+<circle cx="403.3" cy="281.6" r="3.5" fill="#0f766e"/>
+<circle cx="458.9" cy="281.9" r="3.5" fill="#0f766e"/>
+<circle cx="514.4" cy="282.0" r="3.5" fill="#0f766e"/>
+<circle cx="570.0" cy="281.8" r="3.5" fill="#0f766e"/>
+<rect x="584" y="50" width="12" height="12" fill="#0f766e"/>
+<text x="602" y="61">first_opinion</text>
+<polyline points="70.0,280.0 125.6,280.2 181.1,279.6 236.7,280.6 292.2,280.6 347.8,280.8 403.3,280.1 458.9,280.8 514.4,280.9 570.0,280.6" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="70.0" cy="280.0" r="3.5" fill="#1d4ed8"/>
+<circle cx="125.6" cy="280.2" r="3.5" fill="#1d4ed8"/>
+<circle cx="181.1" cy="279.6" r="3.5" fill="#1d4ed8"/>
+<circle cx="236.7" cy="280.6" r="3.5" fill="#1d4ed8"/>
+<circle cx="292.2" cy="280.6" r="3.5" fill="#1d4ed8"/>
+<circle cx="347.8" cy="280.8" r="3.5" fill="#1d4ed8"/>
+<circle cx="403.3" cy="280.1" r="3.5" fill="#1d4ed8"/>
+<circle cx="458.9" cy="280.8" r="3.5" fill="#1d4ed8"/>
+<circle cx="514.4" cy="280.9" r="3.5" fill="#1d4ed8"/>
+<circle cx="570.0" cy="280.6" r="3.5" fill="#1d4ed8"/>
+<rect x="584" y="68" width="12" height="12" fill="#1d4ed8"/>
+<text x="602" y="79">first_challenge</text>
+<polyline points="70.0,274.8 125.6,276.0 181.1,271.2 236.7,275.4 292.2,274.5 347.8,276.7 403.3,274.3 458.9,274.5 514.4,275.6 570.0,274.5" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+<circle cx="70.0" cy="274.8" r="3.5" fill="#b91c1c"/>
+<circle cx="125.6" cy="276.0" r="3.5" fill="#b91c1c"/>
+<circle cx="181.1" cy="271.2" r="3.5" fill="#b91c1c"/>
+<circle cx="236.7" cy="275.4" r="3.5" fill="#b91c1c"/>
+<circle cx="292.2" cy="274.5" r="3.5" fill="#b91c1c"/>
+<circle cx="347.8" cy="276.7" r="3.5" fill="#b91c1c"/>
+<circle cx="403.3" cy="274.3" r="3.5" fill="#b91c1c"/>
+<circle cx="458.9" cy="274.5" r="3.5" fill="#b91c1c"/>
+<circle cx="514.4" cy="275.6" r="3.5" fill="#b91c1c"/>
+<circle cx="570.0" cy="274.5" r="3.5" fill="#b91c1c"/>
+<rect x="584" y="86" width="12" height="12" fill="#b91c1c"/>
+<text x="602" y="97">verdict</text>
+<polyline points="70.0,81.7 125.6,82.9 181.1,78.2 236.7,82.5 292.2,81.6 347.8,83.8 403.3,81.4 458.9,81.6 514.4,82.7 570.0,81.6" fill="none" stroke="#92400e" stroke-width="2.5"/>
+<circle cx="70.0" cy="81.7" r="3.5" fill="#92400e"/>
+<circle cx="125.6" cy="82.9" r="3.5" fill="#92400e"/>
+<circle cx="181.1" cy="78.2" r="3.5" fill="#92400e"/>
+<circle cx="236.7" cy="82.5" r="3.5" fill="#92400e"/>
+<circle cx="292.2" cy="81.6" r="3.5" fill="#92400e"/>
+<circle cx="347.8" cy="83.8" r="3.5" fill="#92400e"/>
+<circle cx="403.3" cy="81.4" r="3.5" fill="#92400e"/>
+<circle cx="458.9" cy="81.6" r="3.5" fill="#92400e"/>
+<circle cx="514.4" cy="82.7" r="3.5" fill="#92400e"/>
+<circle cx="570.0" cy="81.6" r="3.5" fill="#92400e"/>
+<rect x="584" y="104" width="12" height="12" fill="#92400e"/>
+<text x="602" y="115">explanation</text>
+</svg>
