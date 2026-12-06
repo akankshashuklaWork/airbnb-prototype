@@ -1,0 +1,4 @@
+tests/test_reflection.py::test_risk_reflection_drops_a_listing_of_another_type_for_a_house_request PASSED [100%]
+============================== 1 passed in 0.14s ===============================
+645 passed, 43 skipped, 1 warning in 73.04s (0:01:13)
+All checks passed!
