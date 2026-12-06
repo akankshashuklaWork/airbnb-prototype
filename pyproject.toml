@@ -16,6 +16,8 @@ markers = [
 [tool.ruff]
 line-length = 125
 target-version = "py312"
+# Scripts saved under docs/evidence are records of what was run for a piece of evidence, not product code: keep them as run.
+extend-exclude = ["docs/evidence"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

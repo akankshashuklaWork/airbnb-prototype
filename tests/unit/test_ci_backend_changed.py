@@ -29,6 +29,8 @@ def test_ui_only_changes_skip_the_backend_jobs(paths):
     [".github/workflows/ci.yml"], ["scripts/ci_backend_changed.py"], ["docker-compose.yml"], ["Makefile"], ["README.md"],
     ["frontend-tools/build.py"],                                                              # a prefix must end at a folder
     ["docs/evidence-notes.md"],
+    ["docs/evidence/S15/d9-approval-study-20261205/scripts/d9b_check.py"],                    # Python anywhere runs the checks
+    ["frontend/tools/gen.py"],
     [], [""], ["   "],                                                                        # nothing to look at: run everything
 ])
 def test_everything_else_runs_the_backend_jobs(paths):

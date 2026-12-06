@@ -1,0 +1,10 @@
+# main CI failed on 8f6a813 (ruff on docs/evidence scripts from #204); fix on branch fix/ci-evidence-scripts, 20261206T014544Z (UTC)
+
+# $ ruff check .   (before: main 8f6a813)
+Found 55 errors, all in docs/evidence/S15/d9-approval-study-20261205/scripts/ (d9b_check.py 23, d9b_results.py 8, d9b_submit.py 24)
+
+# $ ruff check .   (after)
+All checks passed!
+
+# $ pytest tests/unit -q
+168 passed, 1 warning in 0.36s
