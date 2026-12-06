@@ -19,10 +19,25 @@ The brief's own example request has no dates ("a two-night stay in San Jose for 
 | `live-before-main.json` | both requests through `main`: `NO_MATCH` for the brief's example; no city and no result for the short form |
 | `live-after-branch.json` | the same two requests with the change: both end `CONSENSUS` with a recommendation; warnings and limitations as above |
 | `probe.py` | the script that produced both files (run from `services/ai-service` with the stack up) |
+| `live-ollama-run1.json`, `live-ollama-run2.json` | five requests with Ollama running |
+| `browser-*.jpg` | browser screenshots |
 | `ai-service-tests.txt` | the new tests (`tests/test_dateless_requests.py`), the whole ai-service suite and ruff |
+
+## With Ollama running (qwen3:8b, parser deadline 8 s)
+
+Same stack with `ollama serve` and the model warmed first (`live-ollama-run1.json`, `live-ollama-run2.json`). Five requests: all five ended `CONSENSUS`, with city, dates, price and amenities as expected, and the same warnings for missing dates, the assumed year and a price without "per night". The model answered inside the deadline for 2 of the 5 (1.9 s and 3.4 s); the other 3 hit the 8 s deadline (parser step about 8.02 s) and used the rules, shown as "AI parsing was unavailable". So with the model on, a request often waits 8 s and then runs on the rules.
+
+## In the browser
+
+The brief's example typed into the assistant on `localhost:5173` (frontend identical to this branch), signed in as a throwaway local guest, Ollama on:
+
+- the task page shows "No stay dates were given, so availability is not checked. Add check-in and check-out dates before booking.", plan step 6 "Verify availability again" as Skipped, a recommendation with the limitation "Availability could not be rechecked because valid stay dates are missing.", and the generated explanation repeating that limitation (`browser-recommendation.jpg` shows the votes and the recommendation);
+- after Approve the page offers "View this place and choose dates"; on the property page "Request to book" stays disabled with "Choose your dates to check availability." (`browser-property-needs-dates.jpg`);
+- no errors in the browser console.
+
+Seen on that page and not changed here: empty "property types" and "soft preferences" labels; "No such host" on the property page, because the benchmark pool's hosts are not real accounts.
 
 ## Limits
 
-- Not tried with Ollama running; the model path keeps its own grounding rules and uses these rules for city, dates and price first.
 - A price without "per night" is still not applied; the guest is told.
 - Existing behaviour not changed here: a phrase such as "in need" can still be read as a city.
