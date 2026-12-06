@@ -63,6 +63,15 @@ def test_delayed_risk_scenario_passes_with_every_check():
     }
 
 
+def test_a_forced_deadlock_with_a_missing_agent_passes_the_outcome_check():
+    report = evaluate(
+        "delayed_risk", "delay:risk:30", "risk", task(16.5),
+        final(["risk"], outcome="DEADLOCK_FORCED", confidence=0.3), [], LOGGED, BASELINE,
+    )
+    assert report["checks"]["outcome_partial"] is True
+    assert report["passed"] is True
+
+
 def test_baseline_scenario_requires_no_missing_agents():
     good = evaluate("baseline", None, None, task(0.8), final([], outcome="CONSENSUS"), [], [], None)
     bad = evaluate("baseline", None, None, task(0.8), final(["risk"]), [], [], None)

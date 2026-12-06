@@ -1,0 +1,4 @@
+SKIPPED [1] tests/test_case_check.py:78: MongoDB not reachable: 127.0.0.1:27018: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 1.5s, Topology Description: <TopologyDescription id: 6b154ddd0b6df239756d5c34, topology_type: Unknown, servers: [<ServerDescription ('127.0.0.1', 27018) server_type: Unknown, rtt: None, error=AutoReconnect('127.0.0.1:27018: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+51 passed, 1 skipped in 3.66s
+647 passed, 43 skipped, 1 warning in 73.32s (0:01:13)
+All checks passed!

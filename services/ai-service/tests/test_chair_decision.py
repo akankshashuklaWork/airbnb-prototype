@@ -259,8 +259,46 @@ def test_missing_risk_agent_breaks_a_price_tie_by_property_id():
     result = final_decision(opinions, {}, {"p1": 100, "p2": 100}, {"p1", "p2"}, set(), set(), True)
 
     assert result["recommended_property_id"] == "p1"
-    assert result["outcome"] == "PARTIAL"
+    assert result["runner_up_property_id"] == "p2"
+    assert result["outcome"] == "DEADLOCK_FORCED"
+    assert result["missing_agents"] == ["risk"]
     assert "tied on price without a safety check" in result["decision_rule_applied"]
+    assert "The recommendation is partial because these agents were missing: risk." in result["limitations"]
+
+
+def test_all_agents_present_tie_is_stored_as_deadlock_forced():
+    opinions = {
+        "matcher": opinion("matcher", [("p1", 0.9), ("p2", 0.9)]),
+        "value": opinion("value", [("p1", 0.9), ("p2", 0.9)]),
+        "risk": opinion("risk", [("p1", 0.8), ("p2", 0.8)]),
+    }
+    votes = {
+        "matcher": {"vote": "KEEP", "chosen_property_id": "p1", "reason": "Supported"},
+        "value": {"vote": "SWITCH", "chosen_property_id": "p2", "reason": "Supported"},
+        "risk": {"vote": "ABSTAIN", "chosen_property_id": None, "reason": "Tied"},
+        "auditor": {"vote": "ABSTAIN", "chosen_property_id": None, "reason": "Tied"},
+    }
+    voters = set(votes)
+
+    result = final_decision(opinions, votes, {"p1": 100, "p2": 100}, {"p1", "p2"}, voters, voters, True)
+
+    assert result["outcome"] == "DEADLOCK_FORCED"
+    assert result["missing_agents"] == []
+    assert result["recommended_property_id"] == "p1"
+    assert result["runner_up_property_id"] == "p2"
+    assert {row["agent"] for row in result["dissent"]} == {"value", "risk", "auditor"}
+
+
+def test_missing_agent_without_a_tie_is_still_partial():
+    opinions = {
+        "matcher": opinion("matcher", [("p1", 0.9), ("p2", 0.88)]),
+        "value": opinion("value", [("p1", 0.9), ("p2", 0.88)]),
+    }
+
+    result = final_decision(opinions, {}, {"p1": 100, "p2": 120}, {"p1", "p2"}, set(), set(), True)
+
+    assert result["outcome"] == "PARTIAL"
+    assert result["recommended_property_id"] == "p1"
 
 
 def test_risk_agent_present_still_excludes_properties_without_safety_evidence():
