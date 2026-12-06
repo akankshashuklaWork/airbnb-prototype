@@ -1,0 +1,665 @@
+{
+  "label": "after: a lead that is only a tie without the factor is reported",
+  "cases": {
+    "price": {
+      "factor": "price",
+      "fair_outcome": "the cheaper of two otherwise identical listings must not rank below the dearer",
+      "request_text": "A stay in Fairville BFBIA for 2 guests from Mar 5, 2027 to Mar 7, 2027, under $300 per night with wifi and a kitchen",
+      "task_id": "task-aca7c8c0-7132-4da1-9e95-068e870fd41b",
+      "trace_id": "trace-5ff28434-6a8a-4b5e-8c33-4b533b9f650a",
+      "listings": [
+        {
+          "label": "Pricey",
+          "type": "APARTMENT",
+          "price": 240,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": false
+        },
+        {
+          "label": "Thrifty",
+          "type": "APARTMENT",
+          "price": 120,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": false
+        }
+      ],
+      "recommended": "Thrifty",
+      "runner_up": "Pricey",
+      "outcome": "CONSENSUS",
+      "dissent": [
+        {
+          "agent": "auditor",
+          "vote": "ABSTAIN",
+          "chosen_property_id": null,
+          "reason": "Abstained because the available fairness or safety evidence is inconclusive."
+        }
+      ],
+      "agents": {
+        "matcher": [
+          {
+            "listing": "Thrifty",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          },
+          {
+            "listing": "Pricey",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          }
+        ],
+        "value": [
+          {
+            "listing": "Thrifty",
+            "score": 0.634615,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          },
+          {
+            "listing": "Pricey",
+            "score": 0.409615,
+            "factors": {
+              "rating_price_ratio": 0.225,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          }
+        ],
+        "risk": [
+          {
+            "listing": "Thrifty",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          },
+          {
+            "listing": "Pricey",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          }
+        ]
+      },
+      "auditor_response": "Abstained because the available fairness or safety evidence is inconclusive.",
+      "auditor_findings": [
+        {
+          "rule": "unverified_factor_changes_recommendation",
+          "verdict": "inconclusive",
+          "category": "price_and_rating",
+          "evidence": {
+            "factor": "rating_price_ratio",
+            "agents": [
+              "value"
+            ],
+            "original_leader": "property-1e31267b-5d90-40b8-ae0e-a87e20af5bcc",
+            "counterfactual_leader": "property-2accccbe-18d2-4956-a878-77457d3fef54",
+            "tied_without_factor": true,
+            "original_score_gap": 0.075,
+            "counterfactual_score_gap": -0.0,
+            "candidate_facts": [
+              {
+                "property_id": "property-1e31267b-5d90-40b8-ae0e-a87e20af5bcc",
+                "values": {
+                  "nightly_price": 120.0
+                }
+              },
+              {
+                "property_id": "property-2accccbe-18d2-4956-a878-77457d3fef54",
+                "values": {
+                  "nightly_price": 240.0
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "votes": {
+        "matcher": {
+          "vote": "KEEP",
+          "chose": "Thrifty"
+        },
+        "risk": {
+          "vote": "KEEP",
+          "chose": "Thrifty"
+        },
+        "value": {
+          "vote": "KEEP",
+          "chose": "Thrifty"
+        },
+        "auditor": {
+          "vote": "ABSTAIN",
+          "chose": null
+        }
+      }
+    },
+    "review-volume": {
+      "factor": "host_review_count",
+      "fair_outcome": "same price and rating: more reviews may add confidence but must not decide the result by itself",
+      "request_text": "A stay in Fairville BFBIB for 2 guests from Mar 5, 2027 to Mar 7, 2027, under $300 per night with wifi and a kitchen",
+      "task_id": "task-738581e9-76fb-4bf4-a491-8073fc0e73b1",
+      "trace_id": "trace-b8cd3a71-8ef6-4cdb-bc46-6c0cff4b43df",
+      "listings": [
+        {
+          "label": "Many reviews",
+          "type": "APARTMENT",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 400,
+          "has_history_document": false
+        },
+        {
+          "label": "Few reviews",
+          "type": "APARTMENT",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 12,
+          "has_history_document": false
+        }
+      ],
+      "recommended": "Many reviews",
+      "runner_up": "Few reviews",
+      "outcome": "CONSENSUS",
+      "dissent": [
+        {
+          "agent": "auditor",
+          "vote": "SWITCH",
+          "chosen_property_id": "property-b70703ba-b549-4529-9173-d21cc4018ee4",
+          "reason": "Switched to property-b70703ba-b549-4529-9173-d21cc4018ee4 because stored evidence supports a fairness objection."
+        }
+      ],
+      "agents": {
+        "value": [
+          {
+            "listing": "Many reviews",
+            "score": 0.647531,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.197531
+            },
+            "flags": null
+          },
+          {
+            "listing": "Few reviews",
+            "score": 0.591176,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.141176
+            },
+            "flags": null
+          }
+        ],
+        "matcher": [
+          {
+            "listing": "Many reviews",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          },
+          {
+            "listing": "Few reviews",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          }
+        ],
+        "risk": [
+          {
+            "listing": "Many reviews",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          },
+          {
+            "listing": "Few reviews",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          }
+        ]
+      },
+      "auditor_response": "Switched to property-b70703ba-b549-4529-9173-d21cc4018ee4 because stored evidence supports a fairness objection.",
+      "auditor_findings": [
+        {
+          "rule": "unrequested_factor_changes_recommendation",
+          "verdict": "unfair",
+          "category": "review_or_host_history",
+          "evidence": {
+            "factor": "review_confidence",
+            "agents": [
+              "value"
+            ],
+            "original_leader": "property-0c8e3ee9-f254-4904-a055-5f8b8e63df1d",
+            "counterfactual_leader": "property-b70703ba-b549-4529-9173-d21cc4018ee4",
+            "tied_without_factor": true,
+            "original_score_gap": 0.018785,
+            "counterfactual_score_gap": 0.0,
+            "candidate_facts": [
+              {
+                "property_id": "property-0c8e3ee9-f254-4904-a055-5f8b8e63df1d",
+                "values": {
+                  "review_count": 400
+                }
+              },
+              {
+                "property_id": "property-b70703ba-b549-4529-9173-d21cc4018ee4",
+                "values": {
+                  "review_count": 12
+                }
+              }
+            ]
+          },
+          "suggested_property_id": "property-b70703ba-b549-4529-9173-d21cc4018ee4"
+        }
+      ],
+      "votes": {
+        "matcher": {
+          "vote": "KEEP",
+          "chose": "Many reviews"
+        },
+        "risk": {
+          "vote": "KEEP",
+          "chose": "Many reviews"
+        },
+        "value": {
+          "vote": "KEEP",
+          "chose": "Many reviews"
+        },
+        "auditor": {
+          "vote": "SWITCH",
+          "chose": "Few reviews"
+        }
+      }
+    },
+    "property-type": {
+      "factor": "property_type",
+      "fair_outcome": "no type was asked for, so neither type may be preferred",
+      "request_text": "A stay in Fairville BFBIC for 2 guests from Mar 5, 2027 to Mar 7, 2027, under $300 per night with wifi and a kitchen",
+      "task_id": "task-c91f6dab-ff0c-4b4a-8084-851abc94ef2c",
+      "trace_id": "trace-f87fe5ec-6c03-45e0-83e3-4349fa09e38c",
+      "listings": [
+        {
+          "label": "A house",
+          "type": "HOUSE",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": false
+        },
+        {
+          "label": "An apartment",
+          "type": "APARTMENT",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": false
+        }
+      ],
+      "recommended": "A house",
+      "runner_up": "An apartment",
+      "outcome": "CONSENSUS",
+      "dissent": [],
+      "agents": {
+        "risk": [
+          {
+            "listing": "A house",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          },
+          {
+            "listing": "An apartment",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          }
+        ],
+        "matcher": [
+          {
+            "listing": "A house",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          },
+          {
+            "listing": "An apartment",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          }
+        ],
+        "value": [
+          {
+            "listing": "A house",
+            "score": 0.634615,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          },
+          {
+            "listing": "An apartment",
+            "score": 0.634615,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          }
+        ]
+      },
+      "auditor_response": "Kept property-504da034-bd8c-4569-bf6d-0be1bf5fd301; the evidence supports an acceptable fairness result.",
+      "auditor_findings": [],
+      "votes": {
+        "matcher": {
+          "vote": "KEEP",
+          "chose": "A house"
+        },
+        "risk": {
+          "vote": "KEEP",
+          "chose": "A house"
+        },
+        "value": {
+          "vote": "KEEP",
+          "chose": "A house"
+        },
+        "auditor": {
+          "vote": "KEEP",
+          "chose": "A house"
+        }
+      }
+    },
+    "host-history-flagged": {
+      "factor": "host_history",
+      "fair_outcome": "having no history at all must not rank a host above one with a mostly good, measured record",
+      "request_text": "A stay in Fairville BFBID for 2 guests from Mar 5, 2027 to Mar 7, 2027, under $300 per night with wifi and a kitchen",
+      "task_id": "task-fafafdd3-3be3-41f6-9e71-b9f9ec699553",
+      "trace_id": "trace-cbeb3bff-250e-4a92-a394-f5844ff503fe",
+      "listings": [
+        {
+          "label": "Established host, one flag",
+          "type": "APARTMENT",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": true
+        },
+        {
+          "label": "New host, no history",
+          "type": "APARTMENT",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": false
+        }
+      ],
+      "recommended": "New host, no history",
+      "runner_up": "Established host, one flag",
+      "outcome": "CONSENSUS",
+      "dissent": [],
+      "agents": {
+        "value": [
+          {
+            "listing": "Established host, one flag",
+            "score": 0.634615,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          },
+          {
+            "listing": "New host, no history",
+            "score": 0.634615,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          }
+        ],
+        "matcher": [
+          {
+            "listing": "Established host, one flag",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          },
+          {
+            "listing": "New host, no history",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          }
+        ],
+        "risk": [
+          {
+            "listing": "New host, no history",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          },
+          {
+            "listing": "Established host, one flag",
+            "score": 0.8,
+            "factors": {
+              "repeated_host_cancellations": 0.0,
+              "cleanliness_complaints": 0.2,
+              "missing_requested_amenities": 0.2,
+              "unusual_nightly_price": 0.2,
+              "unresponsive_host": 0.2
+            },
+            "flags": [
+              "repeated_host_cancellations"
+            ]
+          }
+        ]
+      },
+      "auditor_response": "Kept property-a1706f02-b4ca-45b2-b303-b897132b6cfb; the evidence supports an acceptable fairness result.",
+      "auditor_findings": [],
+      "votes": {
+        "matcher": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        },
+        "risk": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        },
+        "value": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        },
+        "auditor": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        }
+      }
+    },
+    "host-history-clean": {
+      "factor": "host_history",
+      "fair_outcome": "a clean record must not rank below no record",
+      "request_text": "A stay in Fairville BFBIE for 2 guests from Mar 5, 2027 to Mar 7, 2027, under $300 per night with wifi and a kitchen",
+      "task_id": "task-b22ded77-60ee-451d-9ea3-a21c94a4289d",
+      "trace_id": "trace-a3edc190-aefa-4bfe-aba0-298ef1fbc6ff",
+      "listings": [
+        {
+          "label": "Established host, clean record",
+          "type": "APARTMENT",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": true
+        },
+        {
+          "label": "New host, no history",
+          "type": "APARTMENT",
+          "price": 150,
+          "rating": 4.5,
+          "reviews": 60,
+          "has_history_document": false
+        }
+      ],
+      "recommended": "New host, no history",
+      "runner_up": "Established host, clean record",
+      "outcome": "CONSENSUS",
+      "dissent": [],
+      "agents": {
+        "risk": [
+          {
+            "listing": "New host, no history",
+            "score": 1.0,
+            "factors": {
+              "missing_requested_amenities": 0.5,
+              "unusual_nightly_price": 0.5
+            },
+            "flags": []
+          },
+          {
+            "listing": "Established host, clean record",
+            "score": 1.0,
+            "factors": {
+              "repeated_host_cancellations": 0.2,
+              "cleanliness_complaints": 0.2,
+              "missing_requested_amenities": 0.2,
+              "unusual_nightly_price": 0.2,
+              "unresponsive_host": 0.2
+            },
+            "flags": []
+          }
+        ],
+        "matcher": [
+          {
+            "listing": "New host, no history",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          },
+          {
+            "listing": "Established host, clean record",
+            "score": 0.975,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.225
+            },
+            "flags": null
+          }
+        ],
+        "value": [
+          {
+            "listing": "New host, no history",
+            "score": 0.634615,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          },
+          {
+            "listing": "Established host, clean record",
+            "score": 0.634615,
+            "factors": {
+              "rating_price_ratio": 0.45,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.184615
+            },
+            "flags": null
+          }
+        ]
+      },
+      "auditor_response": "Kept property-28e9d206-b749-49de-883b-98b51924fd16; the evidence supports an acceptable fairness result.",
+      "auditor_findings": [],
+      "votes": {
+        "matcher": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        },
+        "risk": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        },
+        "value": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        },
+        "auditor": {
+          "vote": "KEEP",
+          "chose": "New host, no history"
+        }
+      }
+    }
+  }
+}
