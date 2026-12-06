@@ -1,0 +1,7762 @@
+{
+  "schema_version": 1,
+  "dataset_id": "us37-v1-274f1fca8c60f3d4",
+  "generated_at": "2026-12-06T20:45:56.803584+00:00",
+  "labelers": {
+    "reviewer_a": {
+      "labeler_id": "reviewer-a",
+      "labeled_at": "2026-11-30T10:31:03+00:00"
+    },
+    "reviewer_b": {
+      "labeler_id": "shrusti",
+      "labeled_at": "2026-11-30T06:06:04+00:00"
+    },
+    "adjudicator": {
+      "adjudicator_id": "shrusti",
+      "adjudicated_at": "2026-11-30T16:52:21+00:00"
+    }
+  },
+  "system_run_started_at": {
+    "filter_count_baseline": "2026-12-06T20:43:47+00:00",
+    "single_agent_matching": "2026-12-06T20:43:47+00:00",
+    "full_debate_without_auditor": "2026-12-06T20:43:47+00:00",
+    "full_debate_with_auditor": "2026-12-06T20:43:47+00:00"
+  },
+  "disagreements": [
+    {
+      "request_id": "R-001",
+      "selection_property_ids": [
+        "P-0006",
+        "P-0016",
+        "P-0021",
+        "P-0036",
+        "P-0041",
+        "P-0046",
+        "P-0056",
+        "P-0061",
+        "P-0066",
+        "P-0096",
+        "P-0116",
+        "P-0196"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 2,
+          "reviewer_a": "P-0001",
+          "reviewer_b": "P-0196"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0101",
+          "reviewer_b": "P-0046"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0056",
+          "reviewer_b": "P-0001"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0036",
+          "reviewer_b": "P-0101"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0116",
+          "reviewer_b": "P-0021"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0081",
+          "reviewer_b": "P-0041"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0016",
+          "reviewer_b": "P-0081"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0096",
+          "reviewer_b": "P-0066"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0006",
+          "reviewer_b": "P-0061"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-002",
+      "selection_property_ids": [
+        "P-0009",
+        "P-0019",
+        "P-0039",
+        "P-0049",
+        "P-0059",
+        "P-0074",
+        "P-0094",
+        "P-0099",
+        "P-0104",
+        "P-0144"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0004"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0009"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0169",
+          "reviewer_b": "P-0029"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0039"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0074"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0029",
+          "reviewer_b": "P-0104"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0144",
+          "reviewer_b": "P-0059"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0094",
+          "reviewer_b": "P-0169"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0099",
+          "reviewer_b": "P-0069"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-003",
+      "selection_property_ids": [
+        "P-0027",
+        "P-0032",
+        "P-0037",
+        "P-0087",
+        "P-0127",
+        "P-0142",
+        "P-0187",
+        "P-0192"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 4,
+          "reviewer_a": "P-0192",
+          "reviewer_b": "P-0002"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0007"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0012"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0012",
+          "reviewer_b": "P-0027"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0187",
+          "reviewer_b": "P-0032"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0142",
+          "reviewer_b": "P-0037"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0002",
+          "reviewer_b": "P-0087"
+        }
+      ],
+      "rank_disagreement_count": 7
+    },
+    {
+      "request_id": "R-004",
+      "selection_property_ids": [
+        "P-0020",
+        "P-0030",
+        "P-0035",
+        "P-0040",
+        "P-0060",
+        "P-0075",
+        "P-0095",
+        "P-0120",
+        "P-0175",
+        "P-0200"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0100",
+          "reviewer_b": "P-0015"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0075",
+          "reviewer_b": "P-0145"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0045"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0045",
+          "reviewer_b": "P-0040"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0145",
+          "reviewer_b": "P-0020"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0015",
+          "reviewer_b": "P-0120"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0095",
+          "reviewer_b": "P-0030"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0090",
+          "reviewer_b": "P-0035"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0175",
+          "reviewer_b": "P-0100"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0060",
+          "reviewer_b": "P-0090"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-005",
+      "selection_property_ids": [
+        "P-0013",
+        "P-0023",
+        "P-0038",
+        "P-0053",
+        "P-0068",
+        "P-0073",
+        "P-0088",
+        "P-0108",
+        "P-0138",
+        "P-0163"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0068",
+          "reviewer_b": "P-0008"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0163",
+          "reviewer_b": "P-0063"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0008",
+          "reviewer_b": "P-0088"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0083",
+          "reviewer_b": "P-0073"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0108",
+          "reviewer_b": "P-0138"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0123",
+          "reviewer_b": "P-0013"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0063",
+          "reviewer_b": "P-0118"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0123"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0038"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0083"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-006",
+      "selection_property_ids": [
+        "P-0007",
+        "P-0012",
+        "P-0017",
+        "P-0022",
+        "P-0067",
+        "P-0107",
+        "P-0142",
+        "P-0152",
+        "P-0167",
+        "P-0192"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0197",
+          "reviewer_b": "P-0012"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0002",
+          "reviewer_b": "P-0037"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0102",
+          "reviewer_b": "P-0002"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0017",
+          "reviewer_b": "P-0102"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0152",
+          "reviewer_b": "P-0197"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0022"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0167"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0107",
+          "reviewer_b": "P-0127"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0037",
+          "reviewer_b": "P-0142"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0192",
+          "reviewer_b": "P-0067"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-007",
+      "selection_property_ids": [
+        "P-0020",
+        "P-0030",
+        "P-0040",
+        "P-0075",
+        "P-0085",
+        "P-0140",
+        "P-0145",
+        "P-0200"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0080"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0080",
+          "reviewer_b": "P-0095"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0040",
+          "reviewer_b": "P-0195"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0100",
+          "reviewer_b": "P-0020"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0185",
+          "reviewer_b": "P-0140"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0195",
+          "reviewer_b": "P-0030"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0145",
+          "reviewer_b": "P-0100"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0095",
+          "reviewer_b": "P-0185"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0075",
+          "reviewer_b": "P-0085"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-008",
+      "selection_property_ids": [
+        "P-0013",
+        "P-0023",
+        "P-0028",
+        "P-0033",
+        "P-0053",
+        "P-0088",
+        "P-0093",
+        "P-0108",
+        "P-0118",
+        "P-0133",
+        "P-0143",
+        "P-0148",
+        "P-0193",
+        "P-0198"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0168",
+          "reviewer_b": "P-0058"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0128",
+          "reviewer_b": "P-0013"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0093",
+          "reviewer_b": "P-0033"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0198",
+          "reviewer_b": "P-0088"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0108"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0133"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0143",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0148"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0193",
+          "reviewer_b": "P-0168"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0028",
+          "reviewer_b": "P-0128"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-009",
+      "selection_property_ids": [
+        "P-0001",
+        "P-0016",
+        "P-0041",
+        "P-0046",
+        "P-0053",
+        "P-0056",
+        "P-0061",
+        "P-0071",
+        "P-0076",
+        "P-0091",
+        "P-0101",
+        "P-0106",
+        "P-0111",
+        "P-0131",
+        "P-0136",
+        "P-0151",
+        "P-0166",
+        "P-0171",
+        "P-0181",
+        "P-0186"
+      ],
+      "selection_count": 20,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0016",
+          "reviewer_b": "P-0056"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0001",
+          "reviewer_b": "P-0171"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0101",
+          "reviewer_b": "P-0111"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0151",
+          "reviewer_b": "P-0076"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0046",
+          "reviewer_b": "P-0106"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0136",
+          "reviewer_b": "P-0186"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0091",
+          "reviewer_b": "P-0166"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0181",
+          "reviewer_b": "P-0061"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0071",
+          "reviewer_b": "P-0041"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0131"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-010",
+      "selection_property_ids": [
+        "P-0029",
+        "P-0049",
+        "P-0054",
+        "P-0059",
+        "P-0094",
+        "P-0099",
+        "P-0104",
+        "P-0129",
+        "P-0144",
+        "P-0149",
+        "P-0169",
+        "P-0189"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0054"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0099"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0059"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0169",
+          "reviewer_b": "P-0019"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0069"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0189"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0104",
+          "reviewer_b": "P-0129"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0029",
+          "reviewer_b": "P-0109"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0144",
+          "reviewer_b": "P-0149"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0094",
+          "reviewer_b": "P-0004"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-011",
+      "selection_property_ids": [
+        "P-0003",
+        "P-0008",
+        "P-0013",
+        "P-0023",
+        "P-0033",
+        "P-0103",
+        "P-0113",
+        "P-0148",
+        "P-0153",
+        "P-0188"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0003",
+          "reviewer_b": "P-0058"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0118"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0073",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0103",
+          "reviewer_b": "P-0113"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0073"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0008",
+          "reviewer_b": "P-0153"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0013"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0148",
+          "reviewer_b": "P-0188"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0033"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-012",
+      "selection_property_ids": [
+        "P-0011",
+        "P-0026",
+        "P-0041",
+        "P-0061",
+        "P-0066",
+        "P-0071",
+        "P-0106",
+        "P-0111",
+        "P-0126",
+        "P-0141",
+        "P-0146",
+        "P-0181",
+        "P-0186",
+        "P-0191"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0051",
+          "reviewer_b": "P-0171"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0066",
+          "reviewer_b": "P-0011"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0131",
+          "reviewer_b": "P-0071"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0141",
+          "reviewer_b": "P-0051"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0126",
+          "reviewer_b": "P-0146"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0181",
+          "reviewer_b": "P-0106"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0061",
+          "reviewer_b": "P-0186"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0111",
+          "reviewer_b": "P-0041"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0171",
+          "reviewer_b": "P-0131"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0026",
+          "reviewer_b": "P-0191"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-013",
+      "selection_property_ids": [
+        "P-0004",
+        "P-0009",
+        "P-0029",
+        "P-0034",
+        "P-0039",
+        "P-0054",
+        "P-0059",
+        "P-0064",
+        "P-0074",
+        "P-0099",
+        "P-0134",
+        "P-0149",
+        "P-0154",
+        "P-0174",
+        "P-0189",
+        "P-0199"
+      ],
+      "selection_count": 16,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0149",
+          "reviewer_b": "P-0019"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0034",
+          "reviewer_b": "P-0079"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0199",
+          "reviewer_b": "P-0039"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0059",
+          "reviewer_b": "P-0174"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0009",
+          "reviewer_b": "P-0154"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0099"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0064",
+          "reviewer_b": "P-0189"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0029",
+          "reviewer_b": "P-0054"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0079",
+          "reviewer_b": "P-0074"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0134"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-014",
+      "selection_property_ids": [
+        "P-0032",
+        "P-0037",
+        "P-0067",
+        "P-0072",
+        "P-0082",
+        "P-0087",
+        "P-0102",
+        "P-0112",
+        "P-0117",
+        "P-0147",
+        "P-0152",
+        "P-0172"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0092",
+          "reviewer_b": "P-0017"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0172",
+          "reviewer_b": "P-0112"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0082",
+          "reviewer_b": "P-0092"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0017",
+          "reviewer_b": "P-0117"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0032"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0152",
+          "reviewer_b": "P-0147"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0037",
+          "reviewer_b": "P-0127"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0072",
+          "reviewer_b": "P-0107"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0107",
+          "reviewer_b": "P-0087"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0102"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-015",
+      "selection_property_ids": [
+        "P-0015",
+        "P-0040",
+        "P-0045",
+        "P-0055",
+        "P-0065",
+        "P-0070",
+        "P-0075",
+        "P-0080",
+        "P-0095",
+        "P-0110",
+        "P-0145",
+        "P-0150",
+        "P-0170",
+        "P-0185",
+        "P-0190",
+        "P-0200"
+      ],
+      "selection_count": 16,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0100"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0080",
+          "reviewer_b": "P-0195"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0045",
+          "reviewer_b": "P-0055"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0185",
+          "reviewer_b": "P-0095"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0040",
+          "reviewer_b": "P-0190"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0100",
+          "reviewer_b": "P-0070"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0195",
+          "reviewer_b": "P-0110"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0145",
+          "reviewer_b": "P-0150"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0015",
+          "reviewer_b": "P-0170"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0075",
+          "reviewer_b": "P-0065"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-016",
+      "selection_property_ids": [
+        "P-0004",
+        "P-0014",
+        "P-0019",
+        "P-0024",
+        "P-0049",
+        "P-0054",
+        "P-0059",
+        "P-0064",
+        "P-0074",
+        "P-0094",
+        "P-0119",
+        "P-0134",
+        "P-0169",
+        "P-0179",
+        "P-0189",
+        "P-0194"
+      ],
+      "selection_count": 16,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0024",
+          "reviewer_b": "P-0074"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0179",
+          "reviewer_b": "P-0134"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0064",
+          "reviewer_b": "P-0054"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0194"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0119"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0059"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0189",
+          "reviewer_b": "P-0019"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0109"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0094",
+          "reviewer_b": "P-0014"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0169",
+          "reviewer_b": "P-0069"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-017",
+      "selection_property_ids": [
+        "P-0002",
+        "P-0007",
+        "P-0017",
+        "P-0032",
+        "P-0067",
+        "P-0082",
+        "P-0102",
+        "P-0117",
+        "P-0127",
+        "P-0132",
+        "P-0147",
+        "P-0182",
+        "P-0187",
+        "P-0192"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0072"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0102",
+          "reviewer_b": "P-0032"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0037",
+          "reviewer_b": "P-0017"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0117"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0037"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0182",
+          "reviewer_b": "P-0132"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0187",
+          "reviewer_b": "P-0002"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0072",
+          "reviewer_b": "P-0147"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0192",
+          "reviewer_b": "P-0082"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-018",
+      "selection_property_ids": [
+        "P-0010",
+        "P-0015",
+        "P-0035",
+        "P-0045",
+        "P-0060",
+        "P-0065",
+        "P-0070",
+        "P-0075",
+        "P-0095",
+        "P-0100",
+        "P-0115",
+        "P-0170",
+        "P-0190",
+        "P-0200"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0010",
+          "reviewer_b": "P-0035"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0095",
+          "reviewer_b": "P-0115"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0075",
+          "reviewer_b": "P-0190"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0060",
+          "reviewer_b": "P-0070"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0005",
+          "reviewer_b": "P-0015"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0170",
+          "reviewer_b": "P-0090"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0100",
+          "reviewer_b": "P-0065"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0090",
+          "reviewer_b": "P-0005"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0045"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-019",
+      "selection_property_ids": [
+        "P-0018",
+        "P-0023",
+        "P-0028",
+        "P-0088",
+        "P-0093",
+        "P-0094",
+        "P-0109",
+        "P-0113",
+        "P-0153",
+        "P-0168"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0153"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0073",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0073"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0118"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0003",
+          "reviewer_b": "P-0058"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0093",
+          "reviewer_b": "P-0018"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0028",
+          "reviewer_b": "P-0088"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0113",
+          "reviewer_b": "P-0168"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0003"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0094",
+          "reviewer_b": "P-0023"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-020",
+      "selection_property_ids": [
+        "P-0016",
+        "P-0066",
+        "P-0081",
+        "P-0086",
+        "P-0091",
+        "P-0096",
+        "P-0111",
+        "P-0131",
+        "P-0146",
+        "P-0186",
+        "P-0191",
+        "P-0196"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0081",
+          "reviewer_b": "P-0131"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0116",
+          "reviewer_b": "P-0111"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0056",
+          "reviewer_b": "P-0191"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0146",
+          "reviewer_b": "P-0016"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0186",
+          "reviewer_b": "P-0116"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0066",
+          "reviewer_b": "P-0096"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0076",
+          "reviewer_b": "P-0056"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0196",
+          "reviewer_b": "P-0076"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0091",
+          "reviewer_b": "P-0086"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-021",
+      "selection_property_ids": [
+        "P-0005",
+        "P-0010",
+        "P-0015",
+        "P-0030",
+        "P-0040",
+        "P-0050",
+        "P-0075",
+        "P-0080",
+        "P-0100",
+        "P-0110",
+        "P-0125",
+        "P-0140",
+        "P-0150",
+        "P-0155",
+        "P-0160",
+        "P-0200"
+      ],
+      "selection_count": 16,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0015"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0160",
+          "reviewer_b": "P-0085"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0045",
+          "reviewer_b": "P-0075"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0085",
+          "reviewer_b": "P-0050"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0140",
+          "reviewer_b": "P-0045"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0005",
+          "reviewer_b": "P-0040"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0030",
+          "reviewer_b": "P-0125"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0080",
+          "reviewer_b": "P-0100"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0010",
+          "reviewer_b": "P-0150"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0110",
+          "reviewer_b": "P-0155"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-022",
+      "selection_property_ids": [
+        "P-0008",
+        "P-0023",
+        "P-0063",
+        "P-0093",
+        "P-0118",
+        "P-0123",
+        "P-0128",
+        "P-0148",
+        "P-0173",
+        "P-0193"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0168",
+          "reviewer_b": "P-0078"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0168"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0008",
+          "reviewer_b": "P-0118"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0123",
+          "reviewer_b": "P-0093"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0063",
+          "reviewer_b": "P-0148"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0173"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0088"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0088",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0128",
+          "reviewer_b": "P-0058"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0078",
+          "reviewer_b": "P-0193"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-023",
+      "selection_property_ids": [
+        "P-0016",
+        "P-0031",
+        "P-0041",
+        "P-0056",
+        "P-0066",
+        "P-0071",
+        "P-0091",
+        "P-0096",
+        "P-0111",
+        "P-0161",
+        "P-0181",
+        "P-0196"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 3,
+          "reviewer_a": "P-0161",
+          "reviewer_b": "P-0066"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0041",
+          "reviewer_b": "P-0096"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0056",
+          "reviewer_b": "P-0131"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0196",
+          "reviewer_b": "P-0091"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0131",
+          "reviewer_b": "P-0071"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0181",
+          "reviewer_b": "P-0016"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0111",
+          "reviewer_b": "P-0031"
+        }
+      ],
+      "rank_disagreement_count": 7
+    },
+    {
+      "request_id": "R-024",
+      "selection_property_ids": [
+        "P-0019",
+        "P-0034",
+        "P-0049",
+        "P-0064",
+        "P-0069",
+        "P-0074",
+        "P-0099",
+        "P-0109",
+        "P-0114",
+        "P-0139",
+        "P-0144",
+        "P-0154",
+        "P-0169",
+        "P-0179",
+        "P-0189",
+        "P-0199"
+      ],
+      "selection_count": 16,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0034"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0144"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0154",
+          "reviewer_b": "P-0169"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0064",
+          "reviewer_b": "P-0199"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0189",
+          "reviewer_b": "P-0174"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0074",
+          "reviewer_b": "P-0114"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0099"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0139"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0174",
+          "reviewer_b": "P-0179"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-025",
+      "selection_property_ids": [
+        "P-0002",
+        "P-0007",
+        "P-0037",
+        "P-0092",
+        "P-0107",
+        "P-0127",
+        "P-0137",
+        "P-0157",
+        "P-0177",
+        "P-0182"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0017",
+          "reviewer_b": "P-0067"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0187"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0002",
+          "reviewer_b": "P-0017"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0102",
+          "reviewer_b": "P-0012"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0037",
+          "reviewer_b": "P-0102"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0177"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0137"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0012",
+          "reviewer_b": "P-0107"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0182",
+          "reviewer_b": "P-0157"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0187",
+          "reviewer_b": "P-0092"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-026",
+      "selection_property_ids": [
+        "P-0016",
+        "P-0041",
+        "P-0056",
+        "P-0101",
+        "P-0146",
+        "P-0161",
+        "P-0176",
+        "P-0186"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0176",
+          "reviewer_b": "P-0081"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0081",
+          "reviewer_b": "P-0096"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0101",
+          "reviewer_b": "P-0016"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0056",
+          "reviewer_b": "P-0151"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0096",
+          "reviewer_b": "P-0051"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0051",
+          "reviewer_b": "P-0186"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0151",
+          "reviewer_b": "P-0161"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0146",
+          "reviewer_b": "P-0046"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0046",
+          "reviewer_b": "P-0041"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-027",
+      "selection_property_ids": [
+        "P-0004",
+        "P-0029",
+        "P-0034",
+        "P-0094",
+        "P-0099",
+        "P-0104",
+        "P-0144",
+        "P-0154",
+        "P-0164",
+        "P-0189"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0164"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0034"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0069"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0094",
+          "reviewer_b": "P-0049"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0169",
+          "reviewer_b": "P-0019"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0109"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0029",
+          "reviewer_b": "P-0154"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0144",
+          "reviewer_b": "P-0169"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0104"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0099",
+          "reviewer_b": "P-0189"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-028",
+      "selection_property_ids": [
+        "P-0007",
+        "P-0017",
+        "P-0022",
+        "P-0057",
+        "P-0067",
+        "P-0072",
+        "P-0087",
+        "P-0102",
+        "P-0127",
+        "P-0157",
+        "P-0167",
+        "P-0172"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0017",
+          "reviewer_b": "P-0022"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0192",
+          "reviewer_b": "P-0197"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0107"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0102",
+          "reviewer_b": "P-0012"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0192"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0107",
+          "reviewer_b": "P-0157"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0012",
+          "reviewer_b": "P-0172"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0087"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0072",
+          "reviewer_b": "P-0057"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0197",
+          "reviewer_b": "P-0167"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-029",
+      "selection_property_ids": [
+        "P-0005",
+        "P-0010",
+        "P-0090",
+        "P-0095",
+        "P-0105",
+        "P-0200"
+      ],
+      "selection_count": 6,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0010",
+          "reviewer_b": "P-0075"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0075",
+          "reviewer_b": "P-0045"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0135",
+          "reviewer_b": "P-0055"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0145",
+          "reviewer_b": "P-0090"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0095",
+          "reviewer_b": "P-0105"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0055",
+          "reviewer_b": "P-0145"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0160"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0160",
+          "reviewer_b": "P-0135"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0045",
+          "reviewer_b": "P-0005"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-030",
+      "selection_property_ids": [
+        "P-0008",
+        "P-0013",
+        "P-0023",
+        "P-0033",
+        "P-0063",
+        "P-0068",
+        "P-0073",
+        "P-0093",
+        "P-0118",
+        "P-0123",
+        "P-0128",
+        "P-0148",
+        "P-0158",
+        "P-0183"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0168",
+          "reviewer_b": "P-0108"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0008",
+          "reviewer_b": "P-0073"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0108",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0123",
+          "reviewer_b": "P-0128"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0063",
+          "reviewer_b": "P-0148"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0013"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0183"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0068"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0158",
+          "reviewer_b": "P-0168"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0033",
+          "reviewer_b": "P-0093"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-031",
+      "selection_property_ids": [
+        "P-0007",
+        "P-0012",
+        "P-0017",
+        "P-0032",
+        "P-0052",
+        "P-0107",
+        "P-0172",
+        "P-0197"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0197",
+          "reviewer_b": "P-0052"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0102",
+          "reviewer_b": "P-0172"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0017",
+          "reviewer_b": "P-0067"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0012"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0027"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0107",
+          "reviewer_b": "P-0102"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0192",
+          "reviewer_b": "P-0127"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0027",
+          "reviewer_b": "P-0167"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0192"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0167",
+          "reviewer_b": "P-0032"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-032",
+      "selection_property_ids": [
+        "P-0035",
+        "P-0040",
+        "P-0045",
+        "P-0060",
+        "P-0080",
+        "P-0135",
+        "P-0145",
+        "P-0175",
+        "P-0195",
+        "P-0200"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0080",
+          "reviewer_b": "P-0015"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0040",
+          "reviewer_b": "P-0055"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0195",
+          "reviewer_b": "P-0095"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0095",
+          "reviewer_b": "P-0140"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0015",
+          "reviewer_b": "P-0020"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0135",
+          "reviewer_b": "P-0045"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0140",
+          "reviewer_b": "P-0060"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0055",
+          "reviewer_b": "P-0145"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0020",
+          "reviewer_b": "P-0200"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0035",
+          "reviewer_b": "P-0175"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-033",
+      "selection_property_ids": [
+        "P-0018",
+        "P-0023",
+        "P-0058",
+        "P-0083",
+        "P-0093",
+        "P-0133",
+        "P-0143",
+        "P-0198"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0138",
+          "reviewer_b": "P-0093"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0103",
+          "reviewer_b": "P-0118"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0083",
+          "reviewer_b": "P-0003"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0138"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0003",
+          "reviewer_b": "P-0103"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0163"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0133",
+          "reviewer_b": "P-0143"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0018"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0163",
+          "reviewer_b": "P-0198"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-034",
+      "selection_property_ids": [
+        "P-0011",
+        "P-0016",
+        "P-0019",
+        "P-0041",
+        "P-0053",
+        "P-0071",
+        "P-0081",
+        "P-0091",
+        "P-0109",
+        "P-0111",
+        "P-0116",
+        "P-0146",
+        "P-0151",
+        "P-0176"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0101",
+          "reviewer_b": "P-0041"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0151",
+          "reviewer_b": "P-0081"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0091",
+          "reviewer_b": "P-0101"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0071",
+          "reviewer_b": "P-0146"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0016",
+          "reviewer_b": "P-0176"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0116"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0111"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0011"
+        }
+      ],
+      "rank_disagreement_count": 8
+    },
+    {
+      "request_id": "R-035",
+      "selection_property_ids": [
+        "P-0019",
+        "P-0059",
+        "P-0094",
+        "P-0109",
+        "P-0139",
+        "P-0144",
+        "P-0154",
+        "P-0164",
+        "P-0179",
+        "P-0189"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0169"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0049"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0004"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0094",
+          "reviewer_b": "P-0029"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0169",
+          "reviewer_b": "P-0069"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0154"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0144",
+          "reviewer_b": "P-0189"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0029",
+          "reviewer_b": "P-0179"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0059"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0139",
+          "reviewer_b": "P-0164"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-036",
+      "selection_property_ids": [
+        "P-0003",
+        "P-0023",
+        "P-0058",
+        "P-0063",
+        "P-0073",
+        "P-0103",
+        "P-0123",
+        "P-0128",
+        "P-0138",
+        "P-0143"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0138"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0003",
+          "reviewer_b": "P-0128"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0168"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0008",
+          "reviewer_b": "P-0118"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0008"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0063",
+          "reviewer_b": "P-0103"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0123",
+          "reviewer_b": "P-0073"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0168",
+          "reviewer_b": "P-0143"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-037",
+      "selection_property_ids": [
+        "P-0006",
+        "P-0051",
+        "P-0056",
+        "P-0066",
+        "P-0076",
+        "P-0086",
+        "P-0101",
+        "P-0121",
+        "P-0146",
+        "P-0161"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0081",
+          "reviewer_b": "P-0121"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0151",
+          "reviewer_b": "P-0086"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0051",
+          "reviewer_b": "P-0101"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0116",
+          "reviewer_b": "P-0096"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0096",
+          "reviewer_b": "P-0081"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0146",
+          "reviewer_b": "P-0116"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0066",
+          "reviewer_b": "P-0151"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0076",
+          "reviewer_b": "P-0056"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0161",
+          "reviewer_b": "P-0196"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0196",
+          "reviewer_b": "P-0006"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-038",
+      "selection_property_ids": [
+        "P-0004",
+        "P-0069",
+        "P-0074",
+        "P-0094",
+        "P-0099",
+        "P-0129",
+        "P-0139",
+        "P-0199"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0149",
+          "reviewer_b": "P-0069"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0034",
+          "reviewer_b": "P-0064"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0199",
+          "reviewer_b": "P-0034"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0064",
+          "reviewer_b": "P-0099"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0029",
+          "reviewer_b": "P-0094"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0079",
+          "reviewer_b": "P-0149"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0079"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0074",
+          "reviewer_b": "P-0029"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0129",
+          "reviewer_b": "P-0139"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-039",
+      "selection_property_ids": [
+        "P-0007",
+        "P-0082",
+        "P-0087",
+        "P-0092",
+        "P-0107",
+        "P-0182"
+      ],
+      "selection_count": 6,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0172",
+          "reviewer_b": "P-0087"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0082",
+          "reviewer_b": "P-0167"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0017",
+          "reviewer_b": "P-0072"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0017"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0072",
+          "reviewer_b": "P-0172"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0107",
+          "reviewer_b": "P-0067"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0127"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0167",
+          "reviewer_b": "P-0182"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0092",
+          "reviewer_b": "P-0007"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-040",
+      "selection_property_ids": [
+        "P-0005",
+        "P-0015",
+        "P-0045",
+        "P-0055",
+        "P-0080",
+        "P-0090",
+        "P-0100",
+        "P-0115",
+        "P-0145",
+        "P-0175",
+        "P-0185",
+        "P-0200"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0005"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0080",
+          "reviewer_b": "P-0195"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0045",
+          "reviewer_b": "P-0135"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0185",
+          "reviewer_b": "P-0090"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0040",
+          "reviewer_b": "P-0055"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0100",
+          "reviewer_b": "P-0040"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0195",
+          "reviewer_b": "P-0015"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0145",
+          "reviewer_b": "P-0190"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0135",
+          "reviewer_b": "P-0175"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0190",
+          "reviewer_b": "P-0115"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-041",
+      "selection_property_ids": [
+        "P-0044",
+        "P-0049",
+        "P-0059",
+        "P-0064",
+        "P-0104",
+        "P-0109",
+        "P-0149",
+        "P-0159",
+        "P-0169",
+        "P-0179"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0179"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0064"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0059",
+          "reviewer_b": "P-0159"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0149"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0169",
+          "reviewer_b": "P-0029"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0069"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0104",
+          "reviewer_b": "P-0019"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0144"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0029",
+          "reviewer_b": "P-0044"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0144",
+          "reviewer_b": "P-0004"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-042",
+      "selection_property_ids": [
+        "P-0002",
+        "P-0012",
+        "P-0027",
+        "P-0042",
+        "P-0047",
+        "P-0072",
+        "P-0082",
+        "P-0102",
+        "P-0107",
+        "P-0127",
+        "P-0142",
+        "P-0192"
+      ],
+      "selection_count": 12,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0197"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0082"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0002"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0012",
+          "reviewer_b": "P-0142"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0102",
+          "reviewer_b": "P-0067"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0072",
+          "reviewer_b": "P-0047"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0192",
+          "reviewer_b": "P-0027"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0107",
+          "reviewer_b": "P-0007"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0197",
+          "reviewer_b": "P-0042"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-043",
+      "selection_property_ids": [
+        "P-0025",
+        "P-0035",
+        "P-0040",
+        "P-0045",
+        "P-0060",
+        "P-0065",
+        "P-0070",
+        "P-0080",
+        "P-0090",
+        "P-0100",
+        "P-0140",
+        "P-0145",
+        "P-0165",
+        "P-0180",
+        "P-0195",
+        "P-0200"
+      ],
+      "selection_count": 16,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0095",
+          "reviewer_b": "P-0070"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0075",
+          "reviewer_b": "P-0180"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0060",
+          "reviewer_b": "P-0140"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0100",
+          "reviewer_b": "P-0065"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0090",
+          "reviewer_b": "P-0025"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0145"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0080",
+          "reviewer_b": "P-0095"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0045",
+          "reviewer_b": "P-0075"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0040",
+          "reviewer_b": "P-0035"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0195",
+          "reviewer_b": "P-0165"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-044",
+      "selection_property_ids": [
+        "P-0003",
+        "P-0028",
+        "P-0038",
+        "P-0058",
+        "P-0073",
+        "P-0088",
+        "P-0093",
+        "P-0103",
+        "P-0109",
+        "P-0113",
+        "P-0138",
+        "P-0153",
+        "P-0158",
+        "P-0163"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0088"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0118",
+          "reviewer_b": "P-0138"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0103"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0003",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0093",
+          "reviewer_b": "P-0153"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0028",
+          "reviewer_b": "P-0118"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0113",
+          "reviewer_b": "P-0038"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0073",
+          "reviewer_b": "P-0158"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0163"
+        }
+      ],
+      "rank_disagreement_count": 9
+    },
+    {
+      "request_id": "R-045",
+      "selection_property_ids": [
+        "P-0001",
+        "P-0031",
+        "P-0041",
+        "P-0051",
+        "P-0101",
+        "P-0116",
+        "P-0136",
+        "P-0151"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0006",
+          "reviewer_b": "P-0031"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0106",
+          "reviewer_b": "P-0041"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0176",
+          "reviewer_b": "P-0001"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0081",
+          "reviewer_b": "P-0006"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0086",
+          "reviewer_b": "P-0046"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0151",
+          "reviewer_b": "P-0101"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0051",
+          "reviewer_b": "P-0081"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0046",
+          "reviewer_b": "P-0176"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0136",
+          "reviewer_b": "P-0106"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0116",
+          "reviewer_b": "P-0086"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-046",
+      "selection_property_ids": [
+        "P-0005",
+        "P-0010",
+        "P-0025",
+        "P-0030",
+        "P-0045",
+        "P-0050",
+        "P-0075",
+        "P-0080",
+        "P-0090",
+        "P-0140",
+        "P-0145",
+        "P-0170",
+        "P-0185",
+        "P-0200"
+      ],
+      "selection_count": 14,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0200",
+          "reviewer_b": "P-0075"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0045",
+          "reviewer_b": "P-0170"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0065",
+          "reviewer_b": "P-0090"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0085",
+          "reviewer_b": "P-0110"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0140",
+          "reviewer_b": "P-0085"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0005",
+          "reviewer_b": "P-0065"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0030",
+          "reviewer_b": "P-0025"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0080",
+          "reviewer_b": "P-0185"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0010",
+          "reviewer_b": "P-0145"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0110",
+          "reviewer_b": "P-0050"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-047",
+      "selection_property_ids": [
+        "P-0003",
+        "P-0008",
+        "P-0058",
+        "P-0083",
+        "P-0093",
+        "P-0108",
+        "P-0128",
+        "P-0198"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0168",
+          "reviewer_b": "P-0108"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0093",
+          "reviewer_b": "P-0198"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0053",
+          "reviewer_b": "P-0083"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0008",
+          "reviewer_b": "P-0063"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0123",
+          "reviewer_b": "P-0003"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0063",
+          "reviewer_b": "P-0023"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0023",
+          "reviewer_b": "P-0143"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0143",
+          "reviewer_b": "P-0123"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0058",
+          "reviewer_b": "P-0053"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0128",
+          "reviewer_b": "P-0168"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-048",
+      "selection_property_ids": [
+        "P-0026",
+        "P-0041",
+        "P-0056",
+        "P-0066",
+        "P-0071",
+        "P-0091",
+        "P-0106",
+        "P-0111",
+        "P-0131",
+        "P-0146"
+      ],
+      "selection_count": 10,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0051",
+          "reviewer_b": "P-0091"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0081",
+          "reviewer_b": "P-0146"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0041",
+          "reviewer_b": "P-0106"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0056",
+          "reviewer_b": "P-0051"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0131",
+          "reviewer_b": "P-0196"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0196",
+          "reviewer_b": "P-0081"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0121",
+          "reviewer_b": "P-0181"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0181",
+          "reviewer_b": "P-0121"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0111",
+          "reviewer_b": "P-0026"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0071",
+          "reviewer_b": "P-0066"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-049",
+      "selection_property_ids": [
+        "P-0004",
+        "P-0044",
+        "P-0049",
+        "P-0054",
+        "P-0059",
+        "P-0064",
+        "P-0069",
+        "P-0074",
+        "P-0089",
+        "P-0094",
+        "P-0109",
+        "P-0134",
+        "P-0149",
+        "P-0154",
+        "P-0159",
+        "P-0184"
+      ],
+      "selection_count": 16,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0019",
+          "reviewer_b": "P-0134"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0109",
+          "reviewer_b": "P-0089"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0184"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0059",
+          "reviewer_b": "P-0044"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0049",
+          "reviewer_b": "P-0159"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0004",
+          "reviewer_b": "P-0199"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0094",
+          "reviewer_b": "P-0019"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0199",
+          "reviewer_b": "P-0074"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0154",
+          "reviewer_b": "P-0149"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0064",
+          "reviewer_b": "P-0054"
+        }
+      ],
+      "rank_disagreement_count": 10
+    },
+    {
+      "request_id": "R-050",
+      "selection_property_ids": [
+        "P-0017",
+        "P-0037",
+        "P-0052",
+        "P-0102",
+        "P-0142",
+        "P-0162",
+        "P-0177",
+        "P-0187"
+      ],
+      "selection_count": 8,
+      "rank_disagreements": [
+        {
+          "rank": 1,
+          "reviewer_a": "P-0017",
+          "reviewer_b": "P-0067"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0127",
+          "reviewer_b": "P-0142"
+        },
+        {
+          "rank": 3,
+          "reviewer_a": "P-0007",
+          "reviewer_b": "P-0162"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0037",
+          "reviewer_b": "P-0182"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0067",
+          "reviewer_b": "P-0002"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0187",
+          "reviewer_b": "P-0007"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0182",
+          "reviewer_b": "P-0177"
+        },
+        {
+          "rank": 9,
+          "reviewer_a": "P-0002",
+          "reviewer_b": "P-0127"
+        },
+        {
+          "rank": 10,
+          "reviewer_a": "P-0102",
+          "reviewer_b": "P-0052"
+        }
+      ],
+      "rank_disagreement_count": 9
+    }
+  ],
+  "summary": [
+    {
+      "config": "human_ceiling",
+      "category": "overall",
+      "request_count": 50,
+      "precision_at_10": 0.449,
+      "recall_at_10": 0.7785952380952381,
+      "mean_rank_of_top_choice": 12.15,
+      "top_choice_miss_rate": 0.04
+    },
+    {
+      "config": "human_ceiling",
+      "category": "budget",
+      "request_count": 10,
+      "precision_at_10": 0.625,
+      "recall_at_10": 0.7452777777777777,
+      "mean_rank_of_top_choice": 4.45,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "human_ceiling",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.51,
+      "recall_at_10": 0.76,
+      "mean_rank_of_top_choice": 4.4,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "human_ceiling",
+      "category": "family",
+      "request_count": 10,
+      "precision_at_10": 0.5399999999999999,
+      "recall_at_10": 0.8046031746031745,
+      "mean_rank_of_top_choice": 24.4,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "human_ceiling",
+      "category": "outdoors",
+      "request_count": 10,
+      "precision_at_10": 0.195,
+      "recall_at_10": 0.7766666666666666,
+      "mean_rank_of_top_choice": 23.8,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "human_ceiling",
+      "category": "work_trip",
+      "request_count": 10,
+      "precision_at_10": 0.375,
+      "recall_at_10": 0.8064285714285715,
+      "mean_rank_of_top_choice": 3.7,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "overall",
+      "request_count": 50,
+      "precision_at_10": 0.49200000000000005,
+      "recall_at_10": 0.8149920634920634,
+      "mean_rank_of_top_choice": 31.32,
+      "top_choice_miss_rate": 0.14
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "budget",
+      "request_count": 10,
+      "precision_at_10": 0.73,
+      "recall_at_10": 0.8775000000000001,
+      "mean_rank_of_top_choice": 3.6,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.47000000000000003,
+      "recall_at_10": 0.7214285714285714,
+      "mean_rank_of_top_choice": 25.9,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "family",
+      "request_count": 10,
+      "precision_at_10": 0.61,
+      "recall_at_10": 0.887936507936508,
+      "mean_rank_of_top_choice": 22.1,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "outdoors",
+      "request_count": 10,
+      "precision_at_10": 0.16999999999999998,
+      "recall_at_10": 0.6166666666666667,
+      "mean_rank_of_top_choice": 82.5,
+      "top_choice_miss_rate": 0.4
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "work_trip",
+      "request_count": 10,
+      "precision_at_10": 0.48,
+      "recall_at_10": 0.9714285714285713,
+      "mean_rank_of_top_choice": 22.5,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "overall",
+      "request_count": 50,
+      "precision_at_10": 0.494,
+      "recall_at_10": 0.8169920634920635,
+      "mean_rank_of_top_choice": 38.68,
+      "top_choice_miss_rate": 0.18
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "budget",
+      "request_count": 10,
+      "precision_at_10": 0.73,
+      "recall_at_10": 0.8775000000000001,
+      "mean_rank_of_top_choice": 3.5,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.48,
+      "recall_at_10": 0.7314285714285714,
+      "mean_rank_of_top_choice": 62.6,
+      "top_choice_miss_rate": 0.3
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "family",
+      "request_count": 10,
+      "precision_at_10": 0.61,
+      "recall_at_10": 0.887936507936508,
+      "mean_rank_of_top_choice": 22.2,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "outdoors",
+      "request_count": 10,
+      "precision_at_10": 0.16999999999999998,
+      "recall_at_10": 0.6166666666666667,
+      "mean_rank_of_top_choice": 82.6,
+      "top_choice_miss_rate": 0.4
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "work_trip",
+      "request_count": 10,
+      "precision_at_10": 0.48,
+      "recall_at_10": 0.9714285714285713,
+      "mean_rank_of_top_choice": 22.5,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "category": "overall",
+      "request_count": 50,
+      "precision_at_10": 0.47600000000000003,
+      "recall_at_10": 0.7969920634920635,
+      "mean_rank_of_top_choice": 31.74,
+      "top_choice_miss_rate": 0.14
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "category": "budget",
+      "request_count": 10,
+      "precision_at_10": 0.62,
+      "recall_at_10": 0.7675,
+      "mean_rank_of_top_choice": 3.1,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.53,
+      "recall_at_10": 0.8014285714285714,
+      "mean_rank_of_top_choice": 25.6,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "category": "family",
+      "request_count": 10,
+      "precision_at_10": 0.5900000000000001,
+      "recall_at_10": 0.8612698412698412,
+      "mean_rank_of_top_choice": 23.6,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "category": "outdoors",
+      "request_count": 10,
+      "precision_at_10": 0.16,
+      "recall_at_10": 0.5833333333333333,
+      "mean_rank_of_top_choice": 83.6,
+      "top_choice_miss_rate": 0.4
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "category": "work_trip",
+      "request_count": 10,
+      "precision_at_10": 0.48,
+      "recall_at_10": 0.9714285714285713,
+      "mean_rank_of_top_choice": 22.8,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "category": "overall",
+      "request_count": 50,
+      "precision_at_10": 0.47600000000000003,
+      "recall_at_10": 0.7969920634920635,
+      "mean_rank_of_top_choice": 31.74,
+      "top_choice_miss_rate": 0.14
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "category": "budget",
+      "request_count": 10,
+      "precision_at_10": 0.62,
+      "recall_at_10": 0.7675,
+      "mean_rank_of_top_choice": 3.1,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.53,
+      "recall_at_10": 0.8014285714285714,
+      "mean_rank_of_top_choice": 25.6,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "category": "family",
+      "request_count": 10,
+      "precision_at_10": 0.5900000000000001,
+      "recall_at_10": 0.8612698412698412,
+      "mean_rank_of_top_choice": 23.6,
+      "top_choice_miss_rate": 0.1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "category": "outdoors",
+      "request_count": 10,
+      "precision_at_10": 0.16,
+      "recall_at_10": 0.5833333333333333,
+      "mean_rank_of_top_choice": 83.6,
+      "top_choice_miss_rate": 0.4
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "category": "work_trip",
+      "request_count": 10,
+      "precision_at_10": 0.48,
+      "recall_at_10": 0.9714285714285713,
+      "mean_rank_of_top_choice": 22.8,
+      "top_choice_miss_rate": 0.1
+    }
+  ],
+  "request_metrics": [
+    {
+      "precision_at_10": 0.55,
+      "recall_at_10": 0.7857142857142857,
+      "mean_rank_of_top_choice": 7.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-001",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-001",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-001",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-001",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-001",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.8571428571428572,
+      "mean_rank_of_top_choice": 103.0,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
+      "request_id": "R-002",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-002",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.8571428571428571,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-002",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.8571428571428571,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-002",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.8571428571428571,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-002",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.8571428571428571,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-003",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-003",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-003",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-003",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-003",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.15000000000000002,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 5.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-004",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-004",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-004",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-004",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-004",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.75,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 7.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-005",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-006",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.4,
+      "mean_rank_of_top_choice": 19,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.4,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 7.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-007",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.8333333333333334,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.8333333333333334,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 10,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 10,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 6.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-008",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.05,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 105.5,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
+      "request_id": "R-009",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 8.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-010",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.875,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.875,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.875,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.875,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-011",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-011",
+      "category": "city_visit",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-011",
+      "category": "city_visit",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-011",
+      "category": "city_visit",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-011",
+      "category": "city_visit",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-012",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-012",
+      "category": "family",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-012",
+      "category": "family",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-012",
+      "category": "family",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-012",
+      "category": "family",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 3.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-013",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-013",
+      "category": "work_trip",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-013",
+      "category": "work_trip",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-013",
+      "category": "work_trip",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-013",
+      "category": "work_trip",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-014",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-014",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-014",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-014",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-014",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.6000000000000001,
+      "recall_at_10": 0.6000000000000001,
+      "mean_rank_of_top_choice": 3.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-015",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-015",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-015",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-015",
+      "category": "budget",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 13,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-015",
+      "category": "budget",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 13,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.6000000000000001,
+      "recall_at_10": 0.6000000000000001,
+      "mean_rank_of_top_choice": 7.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-016",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-016",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-016",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-016",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-016",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
+      "request_id": "R-017",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-017",
+      "category": "family",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-017",
+      "category": "family",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-017",
+      "category": "family",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-017",
+      "category": "family",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 7.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-018",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-018",
+      "category": "work_trip",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-018",
+      "category": "work_trip",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-018",
+      "category": "work_trip",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-018",
+      "category": "work_trip",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.30000000000000004,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 1.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-019",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-019",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-019",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-019",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-019",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.35,
+      "recall_at_10": 0.875,
+      "mean_rank_of_top_choice": 2.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-020",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-020",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-020",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-020",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-020",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 4.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-021",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-021",
+      "category": "city_visit",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.4,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-021",
+      "category": "city_visit",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.4,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-021",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-021",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.75,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 5.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-022",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-022",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-022",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-022",
+      "category": "family",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-022",
+      "category": "family",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 2.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-023",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-023",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-023",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-023",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-023",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.3,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 2.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-024",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-024",
+      "category": "outdoors",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-024",
+      "category": "outdoors",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-024",
+      "category": "outdoors",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-024",
+      "category": "outdoors",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.30000000000000004,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 2.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-025",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-025",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-025",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-025",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-025",
+      "category": "budget",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.35,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 1.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-026",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-026",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-026",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-026",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-026",
+      "category": "city_visit",
+      "precision_at_10": 0.5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7777777777777778,
+      "mean_rank_of_top_choice": 4.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-027",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-027",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-027",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-027",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-027",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.25,
+      "recall_at_10": 0.625,
+      "mean_rank_of_top_choice": 3.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-028",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-028",
+      "category": "work_trip",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-028",
+      "category": "work_trip",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-028",
+      "category": "work_trip",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-028",
+      "category": "work_trip",
+      "precision_at_10": 0.4,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.25,
+      "recall_at_10": 0.8333333333333333,
+      "mean_rank_of_top_choice": 2.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-029",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-029",
+      "category": "outdoors",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-029",
+      "category": "outdoors",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 6,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-029",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 11,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-029",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 11,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.6499999999999999,
+      "recall_at_10": 0.6499999999999999,
+      "mean_rank_of_top_choice": 5.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-030",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-030",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-030",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-030",
+      "category": "budget",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-030",
+      "category": "budget",
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 4.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-031",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-031",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 14,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-031",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-031",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 10,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-031",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 10,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7777777777777778,
+      "mean_rank_of_top_choice": 7.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-032",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-032",
+      "category": "family",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8888888888888888,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-032",
+      "category": "family",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8888888888888888,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-032",
+      "category": "family",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8888888888888888,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-032",
+      "category": "family",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8888888888888888,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-033",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-033",
+      "category": "work_trip",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-033",
+      "category": "work_trip",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-033",
+      "category": "work_trip",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-033",
+      "category": "work_trip",
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.15,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 105.0,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
+      "request_id": "R-034",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-034",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-034",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-034",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-034",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7777777777777778,
+      "mean_rank_of_top_choice": 2.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-035",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-035",
+      "category": "budget",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-035",
+      "category": "budget",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-035",
+      "category": "budget",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-035",
+      "category": "budget",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.44999999999999996,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 5.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-036",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-036",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-036",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-036",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-036",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.8333333333333333,
+      "mean_rank_of_top_choice": 3.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-037",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-037",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-037",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-037",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-037",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.875,
+      "mean_rank_of_top_choice": 3.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-038",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-038",
+      "category": "work_trip",
+      "precision_at_10": 0.8,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-038",
+      "category": "work_trip",
+      "precision_at_10": 0.8,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-038",
+      "category": "work_trip",
+      "precision_at_10": 0.8,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-038",
+      "category": "work_trip",
+      "precision_at_10": 0.8,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-039",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-039",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-039",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-039",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-039",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 4.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-040",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-040",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-040",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-040",
+      "category": "budget",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-040",
+      "category": "budget",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.7142857142857143,
+      "mean_rank_of_top_choice": 4.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-041",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-041",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-041",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-041",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-041",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.44999999999999996,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 5.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-042",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-042",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-042",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-042",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-042",
+      "category": "family",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.25,
+      "recall_at_10": 0.8333333333333333,
+      "mean_rank_of_top_choice": 4.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-043",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-043",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-043",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-043",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-043",
+      "category": "work_trip",
+      "precision_at_10": 0.3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.25,
+      "recall_at_10": 0.8333333333333333,
+      "mean_rank_of_top_choice": 4.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-044",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-044",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-044",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-044",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-044",
+      "category": "outdoors",
+      "precision_at_10": 0.2,
+      "recall_at_10": 0.6666666666666666,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 5.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-045",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-045",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-045",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-045",
+      "category": "budget",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-045",
+      "category": "budget",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.6499999999999999,
+      "recall_at_10": 0.6499999999999999,
+      "mean_rank_of_top_choice": 4.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-046",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.4,
+      "mean_rank_of_top_choice": 10,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.4,
+      "mean_rank_of_top_choice": 9,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 18,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 18,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 5.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-047",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.44999999999999996,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 4.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-048",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 7.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-049",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 0.5,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 4.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-050",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-050",
+      "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-050",
+      "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-050",
+      "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-050",
+      "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    }
+  ],
+  "labels": {
+    "reviewer_a_rankings": {
+      "R-001": [
+        "P-0176",
+        "P-0001",
+        "P-0101",
+        "P-0056",
+        "P-0036",
+        "P-0116",
+        "P-0081",
+        "P-0016",
+        "P-0096",
+        "P-0006"
+      ],
+      "R-002": [
+        "P-0069",
+        "P-0109",
+        "P-0049",
+        "P-0169",
+        "P-0019",
+        "P-0004",
+        "P-0029",
+        "P-0144",
+        "P-0094",
+        "P-0099"
+      ],
+      "R-003": [
+        "P-0017",
+        "P-0067",
+        "P-0102",
+        "P-0192",
+        "P-0127",
+        "P-0007",
+        "P-0012",
+        "P-0187",
+        "P-0142",
+        "P-0002"
+      ],
+      "R-004": [
+        "P-0100",
+        "P-0075",
+        "P-0200",
+        "P-0045",
+        "P-0145",
+        "P-0015",
+        "P-0095",
+        "P-0090",
+        "P-0175",
+        "P-0060"
+      ],
+      "R-005": [
+        "P-0068",
+        "P-0163",
+        "P-0008",
+        "P-0083",
+        "P-0108",
+        "P-0123",
+        "P-0063",
+        "P-0053",
+        "P-0118",
+        "P-0023"
+      ],
+      "R-006": [
+        "P-0197",
+        "P-0002",
+        "P-0102",
+        "P-0017",
+        "P-0152",
+        "P-0127",
+        "P-0007",
+        "P-0107",
+        "P-0037",
+        "P-0192"
+      ],
+      "R-007": [
+        "P-0200",
+        "P-0080",
+        "P-0045",
+        "P-0040",
+        "P-0100",
+        "P-0185",
+        "P-0195",
+        "P-0145",
+        "P-0095",
+        "P-0075"
+      ],
+      "R-008": [
+        "P-0168",
+        "P-0128",
+        "P-0093",
+        "P-0198",
+        "P-0118",
+        "P-0023",
+        "P-0143",
+        "P-0058",
+        "P-0193",
+        "P-0028"
+      ],
+      "R-009": [
+        "P-0016",
+        "P-0001",
+        "P-0101",
+        "P-0151",
+        "P-0046",
+        "P-0136",
+        "P-0091",
+        "P-0181",
+        "P-0071",
+        "P-0053"
+      ],
+      "R-010": [
+        "P-0109",
+        "P-0069",
+        "P-0049",
+        "P-0169",
+        "P-0019",
+        "P-0004",
+        "P-0104",
+        "P-0029",
+        "P-0144",
+        "P-0094"
+      ],
+      "R-011": [
+        "P-0003",
+        "P-0053",
+        "P-0073",
+        "P-0103",
+        "P-0058",
+        "P-0008",
+        "P-0088",
+        "P-0118",
+        "P-0148",
+        "P-0023"
+      ],
+      "R-012": [
+        "P-0051",
+        "P-0066",
+        "P-0131",
+        "P-0141",
+        "P-0126",
+        "P-0181",
+        "P-0061",
+        "P-0111",
+        "P-0171",
+        "P-0026"
+      ],
+      "R-013": [
+        "P-0149",
+        "P-0034",
+        "P-0199",
+        "P-0059",
+        "P-0009",
+        "P-0019",
+        "P-0064",
+        "P-0029",
+        "P-0079",
+        "P-0004"
+      ],
+      "R-014": [
+        "P-0092",
+        "P-0172",
+        "P-0082",
+        "P-0017",
+        "P-0127",
+        "P-0152",
+        "P-0037",
+        "P-0072",
+        "P-0107",
+        "P-0067"
+      ],
+      "R-015": [
+        "P-0200",
+        "P-0080",
+        "P-0045",
+        "P-0185",
+        "P-0040",
+        "P-0100",
+        "P-0195",
+        "P-0145",
+        "P-0015",
+        "P-0075"
+      ],
+      "R-016": [
+        "P-0024",
+        "P-0179",
+        "P-0064",
+        "P-0004",
+        "P-0069",
+        "P-0109",
+        "P-0189",
+        "P-0049",
+        "P-0094",
+        "P-0169"
+      ],
+      "R-017": [
+        "P-0007",
+        "P-0102",
+        "P-0037",
+        "P-0067",
+        "P-0127",
+        "P-0012",
+        "P-0182",
+        "P-0187",
+        "P-0072",
+        "P-0192"
+      ],
+      "R-018": [
+        "P-0010",
+        "P-0095",
+        "P-0075",
+        "P-0060",
+        "P-0005",
+        "P-0170",
+        "P-0110",
+        "P-0100",
+        "P-0090",
+        "P-0200"
+      ],
+      "R-019": [
+        "P-0053",
+        "P-0073",
+        "P-0118",
+        "P-0058",
+        "P-0003",
+        "P-0093",
+        "P-0028",
+        "P-0113",
+        "P-0109",
+        "P-0094"
+      ],
+      "R-020": [
+        "P-0081",
+        "P-0051",
+        "P-0116",
+        "P-0056",
+        "P-0146",
+        "P-0186",
+        "P-0066",
+        "P-0076",
+        "P-0196",
+        "P-0091"
+      ],
+      "R-021": [
+        "P-0200",
+        "P-0160",
+        "P-0045",
+        "P-0085",
+        "P-0140",
+        "P-0005",
+        "P-0030",
+        "P-0080",
+        "P-0010",
+        "P-0110"
+      ],
+      "R-022": [
+        "P-0168",
+        "P-0053",
+        "P-0008",
+        "P-0123",
+        "P-0063",
+        "P-0023",
+        "P-0058",
+        "P-0088",
+        "P-0128",
+        "P-0078"
+      ],
+      "R-023": [
+        "P-0051",
+        "P-0081",
+        "P-0161",
+        "P-0041",
+        "P-0056",
+        "P-0196",
+        "P-0131",
+        "P-0121",
+        "P-0181",
+        "P-0111"
+      ],
+      "R-024": [
+        "P-0109",
+        "P-0094",
+        "P-0019",
+        "P-0154",
+        "P-0064",
+        "P-0189",
+        "P-0074",
+        "P-0069",
+        "P-0049",
+        "P-0174"
+      ],
+      "R-025": [
+        "P-0017",
+        "P-0007",
+        "P-0002",
+        "P-0102",
+        "P-0037",
+        "P-0067",
+        "P-0127",
+        "P-0012",
+        "P-0182",
+        "P-0187"
+      ],
+      "R-026": [
+        "P-0176",
+        "P-0081",
+        "P-0101",
+        "P-0116",
+        "P-0056",
+        "P-0096",
+        "P-0051",
+        "P-0151",
+        "P-0146",
+        "P-0046"
+      ],
+      "R-027": [
+        "P-0069",
+        "P-0109",
+        "P-0049",
+        "P-0094",
+        "P-0169",
+        "P-0019",
+        "P-0029",
+        "P-0144",
+        "P-0004",
+        "P-0099"
+      ],
+      "R-028": [
+        "P-0017",
+        "P-0192",
+        "P-0067",
+        "P-0102",
+        "P-0127",
+        "P-0107",
+        "P-0012",
+        "P-0007",
+        "P-0072",
+        "P-0197"
+      ],
+      "R-029": [
+        "P-0010",
+        "P-0100",
+        "P-0075",
+        "P-0135",
+        "P-0145",
+        "P-0095",
+        "P-0055",
+        "P-0200",
+        "P-0160",
+        "P-0045"
+      ],
+      "R-030": [
+        "P-0168",
+        "P-0008",
+        "P-0108",
+        "P-0123",
+        "P-0063",
+        "P-0053",
+        "P-0118",
+        "P-0023",
+        "P-0158",
+        "P-0033"
+      ],
+      "R-031": [
+        "P-0197",
+        "P-0102",
+        "P-0017",
+        "P-0127",
+        "P-0007",
+        "P-0107",
+        "P-0192",
+        "P-0027",
+        "P-0067",
+        "P-0167"
+      ],
+      "R-032": [
+        "P-0080",
+        "P-0040",
+        "P-0195",
+        "P-0095",
+        "P-0015",
+        "P-0135",
+        "P-0140",
+        "P-0055",
+        "P-0020",
+        "P-0035"
+      ],
+      "R-033": [
+        "P-0138",
+        "P-0103",
+        "P-0083",
+        "P-0053",
+        "P-0003",
+        "P-0058",
+        "P-0118",
+        "P-0133",
+        "P-0023",
+        "P-0163"
+      ],
+      "R-034": [
+        "P-0101",
+        "P-0151",
+        "P-0046",
+        "P-0091",
+        "P-0181",
+        "P-0071",
+        "P-0016",
+        "P-0053",
+        "P-0109",
+        "P-0019"
+      ],
+      "R-035": [
+        "P-0109",
+        "P-0069",
+        "P-0049",
+        "P-0094",
+        "P-0169",
+        "P-0019",
+        "P-0144",
+        "P-0029",
+        "P-0004",
+        "P-0139"
+      ],
+      "R-036": [
+        "P-0023",
+        "P-0003",
+        "P-0053",
+        "P-0008",
+        "P-0118",
+        "P-0058",
+        "P-0078",
+        "P-0063",
+        "P-0123",
+        "P-0168"
+      ],
+      "R-037": [
+        "P-0081",
+        "P-0151",
+        "P-0051",
+        "P-0116",
+        "P-0096",
+        "P-0146",
+        "P-0066",
+        "P-0076",
+        "P-0161",
+        "P-0196"
+      ],
+      "R-038": [
+        "P-0149",
+        "P-0034",
+        "P-0199",
+        "P-0019",
+        "P-0064",
+        "P-0029",
+        "P-0079",
+        "P-0004",
+        "P-0074",
+        "P-0129"
+      ],
+      "R-039": [
+        "P-0172",
+        "P-0082",
+        "P-0017",
+        "P-0127",
+        "P-0072",
+        "P-0027",
+        "P-0107",
+        "P-0067",
+        "P-0167",
+        "P-0092"
+      ],
+      "R-040": [
+        "P-0200",
+        "P-0080",
+        "P-0045",
+        "P-0185",
+        "P-0040",
+        "P-0100",
+        "P-0195",
+        "P-0145",
+        "P-0135",
+        "P-0190"
+      ],
+      "R-041": [
+        "P-0004",
+        "P-0069",
+        "P-0059",
+        "P-0049",
+        "P-0169",
+        "P-0019",
+        "P-0104",
+        "P-0109",
+        "P-0029",
+        "P-0144"
+      ],
+      "R-042": [
+        "P-0127",
+        "P-0007",
+        "P-0067",
+        "P-0182",
+        "P-0012",
+        "P-0102",
+        "P-0072",
+        "P-0192",
+        "P-0107",
+        "P-0197"
+      ],
+      "R-043": [
+        "P-0095",
+        "P-0075",
+        "P-0060",
+        "P-0100",
+        "P-0090",
+        "P-0200",
+        "P-0080",
+        "P-0045",
+        "P-0040",
+        "P-0195"
+      ],
+      "R-044": [
+        "P-0053",
+        "P-0118",
+        "P-0023",
+        "P-0058",
+        "P-0003",
+        "P-0093",
+        "P-0028",
+        "P-0113",
+        "P-0073",
+        "P-0109"
+      ],
+      "R-045": [
+        "P-0006",
+        "P-0106",
+        "P-0176",
+        "P-0081",
+        "P-0086",
+        "P-0151",
+        "P-0051",
+        "P-0046",
+        "P-0136",
+        "P-0116"
+      ],
+      "R-046": [
+        "P-0200",
+        "P-0045",
+        "P-0065",
+        "P-0085",
+        "P-0140",
+        "P-0005",
+        "P-0030",
+        "P-0080",
+        "P-0010",
+        "P-0110"
+      ],
+      "R-047": [
+        "P-0168",
+        "P-0093",
+        "P-0053",
+        "P-0008",
+        "P-0123",
+        "P-0063",
+        "P-0023",
+        "P-0143",
+        "P-0058",
+        "P-0128"
+      ],
+      "R-048": [
+        "P-0051",
+        "P-0081",
+        "P-0041",
+        "P-0056",
+        "P-0131",
+        "P-0196",
+        "P-0121",
+        "P-0181",
+        "P-0111",
+        "P-0071"
+      ],
+      "R-049": [
+        "P-0019",
+        "P-0109",
+        "P-0069",
+        "P-0059",
+        "P-0049",
+        "P-0004",
+        "P-0094",
+        "P-0199",
+        "P-0154",
+        "P-0064"
+      ],
+      "R-050": [
+        "P-0017",
+        "P-0127",
+        "P-0007",
+        "P-0037",
+        "P-0067",
+        "P-0187",
+        "P-0182",
+        "P-0012",
+        "P-0002",
+        "P-0102"
+      ]
+    },
+    "reviewer_b_rankings": {
+      "R-001": [
+        "P-0176",
+        "P-0196",
+        "P-0046",
+        "P-0001",
+        "P-0101",
+        "P-0021",
+        "P-0041",
+        "P-0081",
+        "P-0066",
+        "P-0061"
+      ],
+      "R-002": [
+        "P-0004",
+        "P-0109",
+        "P-0009",
+        "P-0029",
+        "P-0039",
+        "P-0074",
+        "P-0104",
+        "P-0059",
+        "P-0169",
+        "P-0069"
+      ],
+      "R-003": [
+        "P-0017",
+        "P-0067",
+        "P-0102",
+        "P-0002",
+        "P-0007",
+        "P-0012",
+        "P-0027",
+        "P-0032",
+        "P-0037",
+        "P-0087"
+      ],
+      "R-004": [
+        "P-0015",
+        "P-0145",
+        "P-0045",
+        "P-0040",
+        "P-0020",
+        "P-0120",
+        "P-0030",
+        "P-0035",
+        "P-0100",
+        "P-0090"
+      ],
+      "R-005": [
+        "P-0008",
+        "P-0063",
+        "P-0088",
+        "P-0073",
+        "P-0138",
+        "P-0013",
+        "P-0118",
+        "P-0123",
+        "P-0038",
+        "P-0083"
+      ],
+      "R-006": [
+        "P-0012",
+        "P-0037",
+        "P-0002",
+        "P-0102",
+        "P-0197",
+        "P-0022",
+        "P-0167",
+        "P-0127",
+        "P-0142",
+        "P-0067"
+      ],
+      "R-007": [
+        "P-0080",
+        "P-0095",
+        "P-0045",
+        "P-0195",
+        "P-0020",
+        "P-0140",
+        "P-0030",
+        "P-0100",
+        "P-0185",
+        "P-0085"
+      ],
+      "R-008": [
+        "P-0058",
+        "P-0013",
+        "P-0033",
+        "P-0088",
+        "P-0108",
+        "P-0133",
+        "P-0053",
+        "P-0148",
+        "P-0168",
+        "P-0128"
+      ],
+      "R-009": [
+        "P-0056",
+        "P-0171",
+        "P-0111",
+        "P-0076",
+        "P-0106",
+        "P-0186",
+        "P-0166",
+        "P-0061",
+        "P-0041",
+        "P-0131"
+      ],
+      "R-010": [
+        "P-0054",
+        "P-0099",
+        "P-0059",
+        "P-0019",
+        "P-0069",
+        "P-0189",
+        "P-0129",
+        "P-0109",
+        "P-0149",
+        "P-0004"
+      ],
+      "R-011": [
+        "P-0058",
+        "P-0118",
+        "P-0053",
+        "P-0113",
+        "P-0073",
+        "P-0153",
+        "P-0088",
+        "P-0013",
+        "P-0188",
+        "P-0033"
+      ],
+      "R-012": [
+        "P-0171",
+        "P-0011",
+        "P-0071",
+        "P-0051",
+        "P-0146",
+        "P-0106",
+        "P-0186",
+        "P-0041",
+        "P-0131",
+        "P-0191"
+      ],
+      "R-013": [
+        "P-0019",
+        "P-0079",
+        "P-0039",
+        "P-0174",
+        "P-0154",
+        "P-0099",
+        "P-0189",
+        "P-0054",
+        "P-0074",
+        "P-0134"
+      ],
+      "R-014": [
+        "P-0017",
+        "P-0112",
+        "P-0092",
+        "P-0117",
+        "P-0032",
+        "P-0147",
+        "P-0127",
+        "P-0107",
+        "P-0087",
+        "P-0102"
+      ],
+      "R-015": [
+        "P-0100",
+        "P-0195",
+        "P-0055",
+        "P-0095",
+        "P-0190",
+        "P-0070",
+        "P-0110",
+        "P-0150",
+        "P-0170",
+        "P-0065"
+      ],
+      "R-016": [
+        "P-0074",
+        "P-0134",
+        "P-0054",
+        "P-0194",
+        "P-0119",
+        "P-0059",
+        "P-0019",
+        "P-0109",
+        "P-0014",
+        "P-0069"
+      ],
+      "R-017": [
+        "P-0072",
+        "P-0032",
+        "P-0017",
+        "P-0117",
+        "P-0037",
+        "P-0012",
+        "P-0132",
+        "P-0002",
+        "P-0147",
+        "P-0082"
+      ],
+      "R-018": [
+        "P-0035",
+        "P-0115",
+        "P-0190",
+        "P-0070",
+        "P-0015",
+        "P-0090",
+        "P-0110",
+        "P-0065",
+        "P-0005",
+        "P-0045"
+      ],
+      "R-019": [
+        "P-0153",
+        "P-0053",
+        "P-0073",
+        "P-0118",
+        "P-0058",
+        "P-0018",
+        "P-0088",
+        "P-0168",
+        "P-0003",
+        "P-0023"
+      ],
+      "R-020": [
+        "P-0131",
+        "P-0051",
+        "P-0111",
+        "P-0191",
+        "P-0016",
+        "P-0116",
+        "P-0096",
+        "P-0056",
+        "P-0076",
+        "P-0086"
+      ],
+      "R-021": [
+        "P-0015",
+        "P-0085",
+        "P-0075",
+        "P-0050",
+        "P-0045",
+        "P-0040",
+        "P-0125",
+        "P-0100",
+        "P-0150",
+        "P-0155"
+      ],
+      "R-022": [
+        "P-0078",
+        "P-0168",
+        "P-0118",
+        "P-0093",
+        "P-0148",
+        "P-0173",
+        "P-0088",
+        "P-0053",
+        "P-0058",
+        "P-0193"
+      ],
+      "R-023": [
+        "P-0051",
+        "P-0081",
+        "P-0066",
+        "P-0096",
+        "P-0131",
+        "P-0091",
+        "P-0071",
+        "P-0121",
+        "P-0016",
+        "P-0031"
+      ],
+      "R-024": [
+        "P-0034",
+        "P-0094",
+        "P-0144",
+        "P-0169",
+        "P-0199",
+        "P-0174",
+        "P-0114",
+        "P-0099",
+        "P-0139",
+        "P-0179"
+      ],
+      "R-025": [
+        "P-0067",
+        "P-0187",
+        "P-0017",
+        "P-0012",
+        "P-0102",
+        "P-0177",
+        "P-0137",
+        "P-0107",
+        "P-0157",
+        "P-0092"
+      ],
+      "R-026": [
+        "P-0081",
+        "P-0096",
+        "P-0016",
+        "P-0116",
+        "P-0151",
+        "P-0051",
+        "P-0186",
+        "P-0161",
+        "P-0046",
+        "P-0041"
+      ],
+      "R-027": [
+        "P-0164",
+        "P-0034",
+        "P-0069",
+        "P-0049",
+        "P-0019",
+        "P-0109",
+        "P-0154",
+        "P-0169",
+        "P-0104",
+        "P-0189"
+      ],
+      "R-028": [
+        "P-0022",
+        "P-0197",
+        "P-0107",
+        "P-0012",
+        "P-0192",
+        "P-0157",
+        "P-0172",
+        "P-0087",
+        "P-0057",
+        "P-0167"
+      ],
+      "R-029": [
+        "P-0075",
+        "P-0100",
+        "P-0045",
+        "P-0055",
+        "P-0090",
+        "P-0105",
+        "P-0145",
+        "P-0160",
+        "P-0135",
+        "P-0005"
+      ],
+      "R-030": [
+        "P-0108",
+        "P-0073",
+        "P-0053",
+        "P-0128",
+        "P-0148",
+        "P-0013",
+        "P-0183",
+        "P-0068",
+        "P-0168",
+        "P-0093"
+      ],
+      "R-031": [
+        "P-0052",
+        "P-0172",
+        "P-0067",
+        "P-0012",
+        "P-0027",
+        "P-0102",
+        "P-0127",
+        "P-0167",
+        "P-0192",
+        "P-0032"
+      ],
+      "R-032": [
+        "P-0015",
+        "P-0055",
+        "P-0095",
+        "P-0140",
+        "P-0020",
+        "P-0045",
+        "P-0060",
+        "P-0145",
+        "P-0200",
+        "P-0175"
+      ],
+      "R-033": [
+        "P-0093",
+        "P-0118",
+        "P-0003",
+        "P-0138",
+        "P-0103",
+        "P-0053",
+        "P-0163",
+        "P-0143",
+        "P-0018",
+        "P-0198"
+      ],
+      "R-034": [
+        "P-0041",
+        "P-0081",
+        "P-0046",
+        "P-0101",
+        "P-0181",
+        "P-0146",
+        "P-0176",
+        "P-0116",
+        "P-0111",
+        "P-0011"
+      ],
+      "R-035": [
+        "P-0169",
+        "P-0049",
+        "P-0004",
+        "P-0029",
+        "P-0069",
+        "P-0154",
+        "P-0189",
+        "P-0179",
+        "P-0059",
+        "P-0164"
+      ],
+      "R-036": [
+        "P-0138",
+        "P-0128",
+        "P-0168",
+        "P-0118",
+        "P-0053",
+        "P-0008",
+        "P-0078",
+        "P-0103",
+        "P-0073",
+        "P-0143"
+      ],
+      "R-037": [
+        "P-0121",
+        "P-0086",
+        "P-0101",
+        "P-0096",
+        "P-0081",
+        "P-0116",
+        "P-0151",
+        "P-0056",
+        "P-0196",
+        "P-0006"
+      ],
+      "R-038": [
+        "P-0069",
+        "P-0064",
+        "P-0034",
+        "P-0019",
+        "P-0099",
+        "P-0094",
+        "P-0149",
+        "P-0079",
+        "P-0029",
+        "P-0139"
+      ],
+      "R-039": [
+        "P-0087",
+        "P-0167",
+        "P-0072",
+        "P-0017",
+        "P-0172",
+        "P-0027",
+        "P-0067",
+        "P-0127",
+        "P-0182",
+        "P-0007"
+      ],
+      "R-040": [
+        "P-0005",
+        "P-0195",
+        "P-0135",
+        "P-0090",
+        "P-0055",
+        "P-0040",
+        "P-0015",
+        "P-0190",
+        "P-0175",
+        "P-0115"
+      ],
+      "R-041": [
+        "P-0179",
+        "P-0064",
+        "P-0159",
+        "P-0149",
+        "P-0029",
+        "P-0069",
+        "P-0019",
+        "P-0144",
+        "P-0044",
+        "P-0004"
+      ],
+      "R-042": [
+        "P-0197",
+        "P-0082",
+        "P-0002",
+        "P-0182",
+        "P-0142",
+        "P-0067",
+        "P-0047",
+        "P-0027",
+        "P-0007",
+        "P-0042"
+      ],
+      "R-043": [
+        "P-0070",
+        "P-0180",
+        "P-0140",
+        "P-0065",
+        "P-0025",
+        "P-0145",
+        "P-0095",
+        "P-0075",
+        "P-0035",
+        "P-0165"
+      ],
+      "R-044": [
+        "P-0088",
+        "P-0138",
+        "P-0023",
+        "P-0103",
+        "P-0053",
+        "P-0153",
+        "P-0118",
+        "P-0038",
+        "P-0158",
+        "P-0163"
+      ],
+      "R-045": [
+        "P-0031",
+        "P-0041",
+        "P-0001",
+        "P-0006",
+        "P-0046",
+        "P-0101",
+        "P-0081",
+        "P-0176",
+        "P-0106",
+        "P-0086"
+      ],
+      "R-046": [
+        "P-0075",
+        "P-0170",
+        "P-0090",
+        "P-0110",
+        "P-0085",
+        "P-0065",
+        "P-0025",
+        "P-0185",
+        "P-0145",
+        "P-0050"
+      ],
+      "R-047": [
+        "P-0108",
+        "P-0198",
+        "P-0083",
+        "P-0063",
+        "P-0003",
+        "P-0023",
+        "P-0143",
+        "P-0123",
+        "P-0053",
+        "P-0168"
+      ],
+      "R-048": [
+        "P-0091",
+        "P-0146",
+        "P-0106",
+        "P-0051",
+        "P-0196",
+        "P-0081",
+        "P-0181",
+        "P-0121",
+        "P-0026",
+        "P-0066"
+      ],
+      "R-049": [
+        "P-0134",
+        "P-0089",
+        "P-0184",
+        "P-0044",
+        "P-0159",
+        "P-0199",
+        "P-0019",
+        "P-0074",
+        "P-0149",
+        "P-0054"
+      ],
+      "R-050": [
+        "P-0067",
+        "P-0142",
+        "P-0162",
+        "P-0182",
+        "P-0002",
+        "P-0007",
+        "P-0177",
+        "P-0012",
+        "P-0127",
+        "P-0052"
+      ]
+    },
+    "adjudicated": {
+      "R-001": {
+        "relevant_property_ids": [
+          "P-0081",
+          "P-0196",
+          "P-0176",
+          "P-0001",
+          "P-0101",
+          "P-0056",
+          "P-0036"
+        ],
+        "top_choice_property_id": "P-0081",
+        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      },
+      "R-002": {
+        "relevant_property_ids": [
+          "P-0069",
+          "P-0109",
+          "P-0169",
+          "P-0004",
+          "P-0029",
+          "P-0049",
+          "P-0019"
+        ],
+        "top_choice_property_id": "P-0019",
+        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      },
+      "R-003": {
+        "relevant_property_ids": [
+          "P-0017",
+          "P-0067",
+          "P-0102"
+        ],
+        "top_choice_property_id": "P-0017",
+        "note": "Both reviewers picked every place marked relevant; kept those."
+      },
+      "R-004": {
+        "relevant_property_ids": [
+          "P-0100",
+          "P-0075"
+        ],
+        "top_choice_property_id": "P-0100",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-005": {
+        "relevant_property_ids": [
+          "P-0008",
+          "P-0063",
+          "P-0083",
+          "P-0123",
+          "P-0118",
+          "P-0068",
+          "P-0163",
+          "P-0088",
+          "P-0073",
+          "P-0108"
+        ],
+        "top_choice_property_id": "P-0083",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-006": {
+        "relevant_property_ids": [
+          "P-0197",
+          "P-0002",
+          "P-0102",
+          "P-0127",
+          "P-0037"
+        ],
+        "top_choice_property_id": "P-0102",
+        "note": "Both reviewers picked every place marked relevant; kept those."
+      },
+      "R-007": {
+        "relevant_property_ids": [
+          "P-0080",
+          "P-0045",
+          "P-0100",
+          "P-0185",
+          "P-0195",
+          "P-0095"
+        ],
+        "top_choice_property_id": "P-0185",
+        "note": "Both reviewers picked every place marked relevant; kept those."
+      },
+      "R-008": {
+        "relevant_property_ids": [
+          "P-0128"
+        ],
+        "top_choice_property_id": "P-0128",
+        "note": "Both reviewers picked every place marked relevant; kept those."
+      },
+      "R-009": {
+        "relevant_property_ids": [
+          "P-0053"
+        ],
+        "top_choice_property_id": "P-0053",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-010": {
+        "relevant_property_ids": [
+          "P-0109",
+          "P-0069",
+          "P-0019",
+          "P-0004",
+          "P-0049",
+          "P-0169",
+          "P-0104",
+          "P-0054"
+        ],
+        "top_choice_property_id": "P-0004",
+        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      },
+      "R-011": {
+        "relevant_property_ids": [
+          "P-0058"
+        ],
+        "top_choice_property_id": "P-0058",
+        "note": "Both reviewers picked every place marked relevant; kept those."
+      },
+      "R-012": {
+        "relevant_property_ids": [
+          "P-0131",
+          "P-0051"
+        ],
+        "top_choice_property_id": "P-0051",
+        "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+      },
+      "R-013": {
+        "relevant_property_ids": [
+          "P-0019",
+          "P-0079",
+          "P-0149",
+          "P-0034",
+          "P-0199",
+          "P-0059",
+          "P-0009",
+          "P-0064",
+          "P-0029",
+          "P-0004"
+        ],
+        "top_choice_property_id": "P-0019",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-014": {
+        "relevant_property_ids": [
+          "P-0092",
+          "P-0017"
+        ],
+        "top_choice_property_id": "P-0017",
+        "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+      },
+      "R-015": {
+        "relevant_property_ids": [
+          "P-0100",
+          "P-0195",
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0055",
+          "P-0185",
+          "P-0095",
+          "P-0040",
+          "P-0145"
+        ],
+        "top_choice_property_id": "P-0100",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-016": {
+        "relevant_property_ids": [
+          "P-0069",
+          "P-0109",
+          "P-0024",
+          "P-0074",
+          "P-0179",
+          "P-0064",
+          "P-0004",
+          "P-0189",
+          "P-0019",
+          "P-0049"
+        ],
+        "top_choice_property_id": "P-0109",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-017": {
+        "relevant_property_ids": [
+          "P-0007",
+          "P-0102"
+        ],
+        "top_choice_property_id": "P-0007",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-018": {
+        "relevant_property_ids": [
+          "P-0005",
+          "P-0010",
+          "P-0095",
+          "P-0075",
+          "P-0060",
+          "P-0090",
+          "P-0110"
+        ],
+        "top_choice_property_id": "P-0110",
+        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      },
+      "R-019": {
+        "relevant_property_ids": [
+          "P-0053",
+          "P-0073",
+          "P-0109",
+          "P-0094"
+        ],
+        "top_choice_property_id": "P-0053",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-020": {
+        "relevant_property_ids": [
+          "P-0051",
+          "P-0116",
+          "P-0056",
+          "P-0081"
+        ],
+        "top_choice_property_id": "P-0051",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-021": {
+        "relevant_property_ids": [
+          "P-0085",
+          "P-0045",
+          "P-0200",
+          "P-0015",
+          "P-0160",
+          "P-0075",
+          "P-0050",
+          "P-0140",
+          "P-0005",
+          "P-0040"
+        ],
+        "top_choice_property_id": "P-0045",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-022": {
+        "relevant_property_ids": [
+          "P-0168",
+          "P-0078",
+          "P-0053",
+          "P-0058",
+          "P-0088",
+          "P-0008",
+          "P-0123",
+          "P-0063",
+          "P-0148",
+          "P-0023"
+        ],
+        "top_choice_property_id": "P-0053",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-023": {
+        "relevant_property_ids": [
+          "P-0051",
+          "P-0081",
+          "P-0161",
+          "P-0041",
+          "P-0056",
+          "P-0196"
+        ],
+        "top_choice_property_id": "P-0081",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-024": {
+        "relevant_property_ids": [
+          "P-0094",
+          "P-0109",
+          "P-0019",
+          "P-0154",
+          "P-0064"
+        ],
+        "top_choice_property_id": "P-0094",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-025": {
+        "relevant_property_ids": [
+          "P-0017",
+          "P-0102",
+          "P-0007",
+          "P-0002"
+        ],
+        "top_choice_property_id": "P-0017",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-026": {
+        "relevant_property_ids": [
+          "P-0081",
+          "P-0116",
+          "P-0176",
+          "P-0101",
+          "P-0056"
+        ],
+        "top_choice_property_id": "P-0081",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-027": {
+        "relevant_property_ids": [
+          "P-0069",
+          "P-0109",
+          "P-0049",
+          "P-0169",
+          "P-0019",
+          "P-0094",
+          "P-0029",
+          "P-0144",
+          "P-0004"
+        ],
+        "top_choice_property_id": "P-0109",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-028": {
+        "relevant_property_ids": [
+          "P-0192",
+          "P-0017",
+          "P-0067",
+          "P-0102"
+        ],
+        "top_choice_property_id": "P-0192",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-029": {
+        "relevant_property_ids": [
+          "P-0075",
+          "P-0100",
+          "P-0010"
+        ],
+        "top_choice_property_id": "P-0100",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-030": {
+        "relevant_property_ids": [
+          "P-0168",
+          "P-0108",
+          "P-0053",
+          "P-0008",
+          "P-0073",
+          "P-0123",
+          "P-0128",
+          "P-0063",
+          "P-0148",
+          "P-0118"
+        ],
+        "top_choice_property_id": "P-0168",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-031": {
+        "relevant_property_ids": [
+          "P-0102",
+          "P-0067",
+          "P-0127",
+          "P-0027",
+          "P-0192",
+          "P-0167",
+          "P-0197",
+          "P-0172",
+          "P-0017",
+          "P-0012"
+        ],
+        "top_choice_property_id": "P-0102",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-032": {
+        "relevant_property_ids": [
+          "P-0015",
+          "P-0055",
+          "P-0095",
+          "P-0140",
+          "P-0080",
+          "P-0040",
+          "P-0195",
+          "P-0135",
+          "P-0020"
+        ],
+        "top_choice_property_id": "P-0020",
+        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      },
+      "R-033": {
+        "relevant_property_ids": [
+          "P-0138",
+          "P-0103"
+        ],
+        "top_choice_property_id": "P-0138",
+        "note": "Both reviewers picked every place marked relevant; kept those."
+      },
+      "R-034": {
+        "relevant_property_ids": [
+          "P-0053",
+          "P-0109",
+          "P-0019"
+        ],
+        "top_choice_property_id": "P-0109",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-035": {
+        "relevant_property_ids": [
+          "P-0169",
+          "P-0069",
+          "P-0049",
+          "P-0004",
+          "P-0029",
+          "P-0109",
+          "P-0094",
+          "P-0019",
+          "P-0144"
+        ],
+        "top_choice_property_id": "P-0049",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-036": {
+        "relevant_property_ids": [
+          "P-0053",
+          "P-0008",
+          "P-0118",
+          "P-0023",
+          "P-0003",
+          "P-0058"
+        ],
+        "top_choice_property_id": "P-0008",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-037": {
+        "relevant_property_ids": [
+          "P-0081",
+          "P-0151",
+          "P-0116",
+          "P-0096",
+          "P-0051",
+          "P-0146"
+        ],
+        "top_choice_property_id": "P-0081",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-038": {
+        "relevant_property_ids": [
+          "P-0149",
+          "P-0034",
+          "P-0064",
+          "P-0019",
+          "P-0029",
+          "P-0079",
+          "P-0199",
+          "P-0004"
+        ],
+        "top_choice_property_id": "P-0064",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-039": {
+        "relevant_property_ids": [
+          "P-0172"
+        ],
+        "top_choice_property_id": "P-0172",
+        "note": "Both reviewers picked every place marked relevant; kept those."
+      },
+      "R-040": {
+        "relevant_property_ids": [
+          "P-0195",
+          "P-0135",
+          "P-0040",
+          "P-0190",
+          "P-0200",
+          "P-0080",
+          "P-0045",
+          "P-0185",
+          "P-0090",
+          "P-0055"
+        ],
+        "top_choice_property_id": "P-0195",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-041": {
+        "relevant_property_ids": [
+          "P-0004",
+          "P-0069",
+          "P-0019",
+          "P-0059",
+          "P-0049",
+          "P-0169",
+          "P-0104"
+        ],
+        "top_choice_property_id": "P-0069",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-042": {
+        "relevant_property_ids": [
+          "P-0007",
+          "P-0067",
+          "P-0182",
+          "P-0127",
+          "P-0012",
+          "P-0102"
+        ],
+        "top_choice_property_id": "P-0007",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-043": {
+        "relevant_property_ids": [
+          "P-0095",
+          "P-0075",
+          "P-0060"
+        ],
+        "top_choice_property_id": "P-0095",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-044": {
+        "relevant_property_ids": [
+          "P-0053",
+          "P-0118",
+          "P-0109"
+        ],
+        "top_choice_property_id": "P-0118",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-045": {
+        "relevant_property_ids": [
+          "P-0006",
+          "P-0106",
+          "P-0176",
+          "P-0081",
+          "P-0086",
+          "P-0046",
+          "P-0001",
+          "P-0151",
+          "P-0101",
+          "P-0051"
+        ],
+        "top_choice_property_id": "P-0081",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-046": {
+        "relevant_property_ids": [
+          "P-0065",
+          "P-0085",
+          "P-0110",
+          "P-0200",
+          "P-0075",
+          "P-0045",
+          "P-0170",
+          "P-0090",
+          "P-0140",
+          "P-0005"
+        ],
+        "top_choice_property_id": "P-0065",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-047": {
+        "relevant_property_ids": [
+          "P-0168",
+          "P-0053",
+          "P-0063",
+          "P-0123",
+          "P-0023",
+          "P-0143",
+          "P-0093",
+          "P-0008",
+          "P-0003",
+          "P-0058"
+        ],
+        "top_choice_property_id": "P-0168",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-048": {
+        "relevant_property_ids": [
+          "P-0051",
+          "P-0081",
+          "P-0196",
+          "P-0041",
+          "P-0056",
+          "P-0131"
+        ],
+        "top_choice_property_id": "P-0081",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      },
+      "R-049": {
+        "relevant_property_ids": [
+          "P-0019",
+          "P-0199"
+        ],
+        "top_choice_property_id": "P-0199",
+        "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+      },
+      "R-050": {
+        "relevant_property_ids": [
+          "P-0067",
+          "P-0127",
+          "P-0007",
+          "P-0182",
+          "P-0002",
+          "P-0012",
+          "P-0017",
+          "P-0037",
+          "P-0187",
+          "P-0102"
+        ],
+        "top_choice_property_id": "P-0007",
+        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      }
+    }
+  }
+}
