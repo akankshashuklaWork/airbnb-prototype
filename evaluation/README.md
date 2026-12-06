@@ -14,6 +14,8 @@ The command writes `evaluation/data/property_pool.json`, `evaluation/data/reques
 
 ## Labeling protocol
 
+To get a second real human pass, see [LABELING.md](LABELING.md) (a one-file tool that exports `reviewer_c.json`).
+
 Before any system benchmark run:
 
 1. Give `reviewer_a.template.json` and `reviewer_b.template.json` to two different people. They should work independently and should not view each other's rankings.
