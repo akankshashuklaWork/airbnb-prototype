@@ -43,8 +43,9 @@ optional "reason for your edit" box was left empty on all 5.
 - **Hard constraints are now met.** All 35 recommendations matched city, guest count, budget and every requested
   amenity. On 2026-11-29, 11 of 35 broke the budget or missed an amenity; the changes are the candidate pool now
   filtering on budget, required amenities and minimum rating (#165) and clean seed data (#200).
-- **The risk agent's "no history" notes cost trust.** 4 of 7 rejections (rows 8, 16, 24, 31) and 3 of 5 edits
-  (rows 14, 18, 29) quote the risk agent saying there is not enough host or review history, although the seeded
+- **The risk agent's "no history" notes cost trust.** 3 of 7 rejections (rows 8, 16, 24) and 3 of 5 edits
+  (rows 14, 18, 29) quote the risk agent saying there is not enough host or review history (row 31 quotes the
+  auditor's "evidence is inconclusive" text instead), although the seeded
   listings have reviews (103 written by the seed). The risk agent reads `property_features`, which the demo seed does
   not compute (gap analysis: risk features are synthetic); since #194 it scores such a property and says the data is
   missing instead of failing. Correct picks were turned down because of this message.
@@ -54,6 +55,11 @@ optional "reason for your edit" box was left empty on all 5.
 ## Limitations
 
 - One reviewer, not two.
+- The 35 decisions were recorded within about 26 minutes (median 19 seconds between decisions; 12 gaps under
+  10 seconds).
+- Several written reasons are wholly or mostly the app's own text pasted back (rows 8, 14, 16, 18, 24, 29, 31),
+  and others are very short (rows 3, 30, 32, 34).
+- The 5 "edits" hold a comment about the recommendation, not a rewritten recommendation.
 - Two recorded reasons do not match the fact sheet: row 2 (edit says a cheaper option exists; no alternative was
   reported and $64 was the lowest price in the city) and row 3 (rejected as missing requirements; the condo met all
   of them). They are kept as recorded; decisions cannot be changed after submission.
