@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "dataset_id": "us37-v1-274f1fca8c60f3d4",
+  "adjudicator_id": "shrusti",
+  "adjudicated_at": "2026-11-30T16:52:21Z",
+  "requests": {
+    "R-001": {
+      "relevant_property_ids": [
+        "P-0081",
+        "P-0196",
+        "P-0176",
+        "P-0001",
+        "P-0101",
+        "P-0056",
+        "P-0036"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+    },
+    "R-002": {
+      "relevant_property_ids": [
+        "P-0069",
+        "P-0109",
+        "P-0169",
+        "P-0004",
+        "P-0029",
+        "P-0049",
+        "P-0019"
+      ],
+      "top_choice_property_id": "P-0019",
+      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+    },
+    "R-003": {
+      "relevant_property_ids": [
+        "P-0017",
+        "P-0067",
+        "P-0102"
+      ],
+      "top_choice_property_id": "P-0017",
+      "note": "Both reviewers picked every place marked relevant; kept those."
+    },
+    "R-004": {
+      "relevant_property_ids": [
+        "P-0100",
+        "P-0075"
+      ],
+      "top_choice_property_id": "P-0100",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-005": {
+      "relevant_property_ids": [
+        "P-0008",
+        "P-0063",
+        "P-0083",
+        "P-0123",
+        "P-0118",
+        "P-0068",
+        "P-0163",
+        "P-0088",
+        "P-0073",
+        "P-0108"
+      ],
+      "top_choice_property_id": "P-0083",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-006": {
+      "relevant_property_ids": [
+        "P-0197",
+        "P-0002",
+        "P-0102",
+        "P-0127",
+        "P-0037"
+      ],
+      "top_choice_property_id": "P-0102",
+      "note": "Both reviewers picked every place marked relevant; kept those."
+    },
+    "R-007": {
+      "relevant_property_ids": [
+        "P-0080",
+        "P-0045",
+        "P-0100",
+        "P-0185",
+        "P-0195",
+        "P-0095"
+      ],
+      "top_choice_property_id": "P-0185",
+      "note": "Both reviewers picked every place marked relevant; kept those."
+    },
+    "R-008": {
+      "relevant_property_ids": [
+        "P-0128"
+      ],
+      "top_choice_property_id": "P-0128",
+      "note": "Both reviewers picked every place marked relevant; kept those."
+    },
+    "R-009": {
+      "relevant_property_ids": [
+        "P-0053"
+      ],
+      "top_choice_property_id": "P-0053",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-010": {
+      "relevant_property_ids": [
+        "P-0109",
+        "P-0069",
+        "P-0019",
+        "P-0004",
+        "P-0049",
+        "P-0169",
+        "P-0104",
+        "P-0054"
+      ],
+      "top_choice_property_id": "P-0004",
+      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+    },
+    "R-011": {
+      "relevant_property_ids": [
+        "P-0058"
+      ],
+      "top_choice_property_id": "P-0058",
+      "note": "Both reviewers picked every place marked relevant; kept those."
+    },
+    "R-012": {
+      "relevant_property_ids": [
+        "P-0131",
+        "P-0051"
+      ],
+      "top_choice_property_id": "P-0051",
+      "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+    },
+    "R-013": {
+      "relevant_property_ids": [
+        "P-0019",
+        "P-0079",
+        "P-0149",
+        "P-0034",
+        "P-0199",
+        "P-0059",
+        "P-0009",
+        "P-0064",
+        "P-0029",
+        "P-0004"
+      ],
+      "top_choice_property_id": "P-0019",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-014": {
+      "relevant_property_ids": [
+        "P-0092",
+        "P-0017"
+      ],
+      "top_choice_property_id": "P-0017",
+      "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+    },
+    "R-015": {
+      "relevant_property_ids": [
+        "P-0100",
+        "P-0195",
+        "P-0200",
+        "P-0080",
+        "P-0045",
+        "P-0055",
+        "P-0185",
+        "P-0095",
+        "P-0040",
+        "P-0145"
+      ],
+      "top_choice_property_id": "P-0100",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-016": {
+      "relevant_property_ids": [
+        "P-0069",
+        "P-0109",
+        "P-0024",
+        "P-0074",
+        "P-0179",
+        "P-0064",
+        "P-0004",
+        "P-0189",
+        "P-0019",
+        "P-0049"
+      ],
+      "top_choice_property_id": "P-0109",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-017": {
+      "relevant_property_ids": [
+        "P-0007",
+        "P-0102"
+      ],
+      "top_choice_property_id": "P-0007",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-018": {
+      "relevant_property_ids": [
+        "P-0005",
+        "P-0010",
+        "P-0095",
+        "P-0075",
+        "P-0060",
+        "P-0090",
+        "P-0110"
+      ],
+      "top_choice_property_id": "P-0110",
+      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+    },
+    "R-019": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0073",
+        "P-0109",
+        "P-0094"
+      ],
+      "top_choice_property_id": "P-0053",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-020": {
+      "relevant_property_ids": [
+        "P-0051",
+        "P-0116",
+        "P-0056",
+        "P-0081"
+      ],
+      "top_choice_property_id": "P-0051",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-021": {
+      "relevant_property_ids": [
+        "P-0085",
+        "P-0045",
+        "P-0200",
+        "P-0015",
+        "P-0160",
+        "P-0075",
+        "P-0050",
+        "P-0140",
+        "P-0005",
+        "P-0040"
+      ],
+      "top_choice_property_id": "P-0045",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-022": {
+      "relevant_property_ids": [
+        "P-0168",
+        "P-0078",
+        "P-0053",
+        "P-0058",
+        "P-0088",
+        "P-0008",
+        "P-0123",
+        "P-0063",
+        "P-0148",
+        "P-0023"
+      ],
+      "top_choice_property_id": "P-0053",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-023": {
+      "relevant_property_ids": [
+        "P-0051",
+        "P-0081",
+        "P-0161",
+        "P-0041",
+        "P-0056",
+        "P-0196"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-024": {
+      "relevant_property_ids": [
+        "P-0094",
+        "P-0109",
+        "P-0019",
+        "P-0154",
+        "P-0064"
+      ],
+      "top_choice_property_id": "P-0094",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-025": {
+      "relevant_property_ids": [
+        "P-0017",
+        "P-0102",
+        "P-0007",
+        "P-0002"
+      ],
+      "top_choice_property_id": "P-0017",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-026": {
+      "relevant_property_ids": [
+        "P-0081",
+        "P-0116",
+        "P-0176",
+        "P-0101",
+        "P-0056"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-027": {
+      "relevant_property_ids": [
+        "P-0069",
+        "P-0109",
+        "P-0049",
+        "P-0169",
+        "P-0019",
+        "P-0094",
+        "P-0029",
+        "P-0144",
+        "P-0004"
+      ],
+      "top_choice_property_id": "P-0109",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-028": {
+      "relevant_property_ids": [
+        "P-0192",
+        "P-0017",
+        "P-0067",
+        "P-0102"
+      ],
+      "top_choice_property_id": "P-0192",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-029": {
+      "relevant_property_ids": [
+        "P-0075",
+        "P-0100",
+        "P-0010"
+      ],
+      "top_choice_property_id": "P-0100",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-030": {
+      "relevant_property_ids": [
+        "P-0168",
+        "P-0108",
+        "P-0053",
+        "P-0008",
+        "P-0073",
+        "P-0123",
+        "P-0128",
+        "P-0063",
+        "P-0148",
+        "P-0118"
+      ],
+      "top_choice_property_id": "P-0168",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-031": {
+      "relevant_property_ids": [
+        "P-0102",
+        "P-0067",
+        "P-0127",
+        "P-0027",
+        "P-0192",
+        "P-0167",
+        "P-0197",
+        "P-0172",
+        "P-0017",
+        "P-0012"
+      ],
+      "top_choice_property_id": "P-0102",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-032": {
+      "relevant_property_ids": [
+        "P-0015",
+        "P-0055",
+        "P-0095",
+        "P-0140",
+        "P-0080",
+        "P-0040",
+        "P-0195",
+        "P-0135",
+        "P-0020"
+      ],
+      "top_choice_property_id": "P-0020",
+      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+    },
+    "R-033": {
+      "relevant_property_ids": [
+        "P-0138",
+        "P-0103"
+      ],
+      "top_choice_property_id": "P-0138",
+      "note": "Both reviewers picked every place marked relevant; kept those."
+    },
+    "R-034": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0109",
+        "P-0019"
+      ],
+      "top_choice_property_id": "P-0109",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-035": {
+      "relevant_property_ids": [
+        "P-0169",
+        "P-0069",
+        "P-0049",
+        "P-0004",
+        "P-0029",
+        "P-0109",
+        "P-0094",
+        "P-0019",
+        "P-0144"
+      ],
+      "top_choice_property_id": "P-0049",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-036": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0008",
+        "P-0118",
+        "P-0023",
+        "P-0003",
+        "P-0058"
+      ],
+      "top_choice_property_id": "P-0008",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-037": {
+      "relevant_property_ids": [
+        "P-0081",
+        "P-0151",
+        "P-0116",
+        "P-0096",
+        "P-0051",
+        "P-0146"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-038": {
+      "relevant_property_ids": [
+        "P-0149",
+        "P-0034",
+        "P-0064",
+        "P-0019",
+        "P-0029",
+        "P-0079",
+        "P-0199",
+        "P-0004"
+      ],
+      "top_choice_property_id": "P-0064",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-039": {
+      "relevant_property_ids": [
+        "P-0172"
+      ],
+      "top_choice_property_id": "P-0172",
+      "note": "Both reviewers picked every place marked relevant; kept those."
+    },
+    "R-040": {
+      "relevant_property_ids": [
+        "P-0195",
+        "P-0135",
+        "P-0040",
+        "P-0190",
+        "P-0200",
+        "P-0080",
+        "P-0045",
+        "P-0185",
+        "P-0090",
+        "P-0055"
+      ],
+      "top_choice_property_id": "P-0195",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-041": {
+      "relevant_property_ids": [
+        "P-0004",
+        "P-0069",
+        "P-0019",
+        "P-0059",
+        "P-0049",
+        "P-0169",
+        "P-0104"
+      ],
+      "top_choice_property_id": "P-0069",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-042": {
+      "relevant_property_ids": [
+        "P-0007",
+        "P-0067",
+        "P-0182",
+        "P-0127",
+        "P-0012",
+        "P-0102"
+      ],
+      "top_choice_property_id": "P-0007",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-043": {
+      "relevant_property_ids": [
+        "P-0095",
+        "P-0075",
+        "P-0060"
+      ],
+      "top_choice_property_id": "P-0095",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-044": {
+      "relevant_property_ids": [
+        "P-0053",
+        "P-0118",
+        "P-0109"
+      ],
+      "top_choice_property_id": "P-0118",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-045": {
+      "relevant_property_ids": [
+        "P-0006",
+        "P-0106",
+        "P-0176",
+        "P-0081",
+        "P-0086",
+        "P-0046",
+        "P-0001",
+        "P-0151",
+        "P-0101",
+        "P-0051"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-046": {
+      "relevant_property_ids": [
+        "P-0065",
+        "P-0085",
+        "P-0110",
+        "P-0200",
+        "P-0075",
+        "P-0045",
+        "P-0170",
+        "P-0090",
+        "P-0140",
+        "P-0005"
+      ],
+      "top_choice_property_id": "P-0065",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-047": {
+      "relevant_property_ids": [
+        "P-0168",
+        "P-0053",
+        "P-0063",
+        "P-0123",
+        "P-0023",
+        "P-0143",
+        "P-0093",
+        "P-0008",
+        "P-0003",
+        "P-0058"
+      ],
+      "top_choice_property_id": "P-0168",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-048": {
+      "relevant_property_ids": [
+        "P-0051",
+        "P-0081",
+        "P-0196",
+        "P-0041",
+        "P-0056",
+        "P-0131"
+      ],
+      "top_choice_property_id": "P-0081",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    },
+    "R-049": {
+      "relevant_property_ids": [
+        "P-0019",
+        "P-0199"
+      ],
+      "top_choice_property_id": "P-0199",
+      "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+    },
+    "R-050": {
+      "relevant_property_ids": [
+        "P-0067",
+        "P-0127",
+        "P-0007",
+        "P-0182",
+        "P-0002",
+        "P-0012",
+        "P-0017",
+        "P-0037",
+        "P-0187",
+        "P-0102"
+      ],
+      "top_choice_property_id": "P-0007",
+      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+    }
+  }
+}
