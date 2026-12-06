@@ -55,3 +55,27 @@ def test_an_export_in_the_page_format_passes_the_runner_validation():
         export, "reviewer_c", data["dataset_id"], {r["request_id"] for r in data["requests"]}, ids
     )
     assert labeler == "someone" and len(rankings) == 50
+
+
+def test_the_adjudication_sheet_holds_both_reviewers_and_nothing_from_the_systems(tmp_path):
+    import pytest
+
+    from evaluation.make_adjudication_sheet import build as build_sheet
+
+    one = json.loads((LABELS / "reviewer_a.json").read_text())
+    two = json.loads((LABELS / "reviewer_b.json").read_text())
+    p1, p2 = tmp_path / "one.json", tmp_path / "two.json"
+    p1.write_text(json.dumps(one))
+    p2.write_text(json.dumps(two))
+    page = build_sheet(p1, p2)
+    match = re.search(r"const DATA=(\{.*?\});const KEY", page, re.S)
+    assert match
+    data = json.loads(match.group(1).replace("<\\/", "</"))
+    assert [r["labeler"] for r in data["reviewers"]] == [one["labeler_id"], two["labeler_id"]]
+    assert data["reviewers"][0]["rankings"] == one["rankings"]
+    assert data["latest_label_at"] == max(one["labeled_at"], two["labeled_at"])
+    for forbidden in ("synthetic_tags", 'relevant_property_ids":', "raw-runs", '"constraints"'):
+        assert forbidden not in page.split("const DATA=")[1].split(";const KEY")[0]
+    p2.write_text(json.dumps({**two, "labeler_id": one["labeler_id"]}))
+    with pytest.raises(SystemExit):
+        build_sheet(p1, p2)

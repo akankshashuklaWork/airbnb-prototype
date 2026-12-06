@@ -30,3 +30,16 @@ person can do this.** Rankings written by an AI tool, or copied from the existin
    reviewer B, with a timestamp after both reviews. Commit it alone.
 5. Rerun the three benchmark runs (they must start after the new adjudication timestamp), regenerate the metrics and cases,
    and update the tracker and the matrix (R-7.16 to R-7.24). Do not quote benchmark numbers until this is done.
+
+## The adjudication sheet
+
+After the two reviewers' files exist, the adjudicator uses a second one-file page:
+
+```sh
+python -m evaluation.make_adjudication_sheet --reviewer-1 evaluation/labels/incoming/reviewer_c.json \
+    --reviewer-2 evaluation/labels/reviewer_b.json --output adjudication-sheet.html
+```
+
+It lists both reviewers' top tens with the listing facts and who chose what. The adjudicator ticks 1 to 10 relevant listings per
+request, picks the top choice, and must write a note where the two reviewers differ. It exports `adjudication.json` with the
+adjudicator's name and the time of the export, and refuses an export dated before the reviewers' files. It decides nothing itself.
