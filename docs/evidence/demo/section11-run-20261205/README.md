@@ -1,4 +1,4 @@
-# Demo rehearsal: brief section 11 flow, timed (2026-12-05)
+# Demo run: brief section 11 flow, timed (2026-12-05)
 
 Gap-analysis to-do #3, first part: the section 11 demonstration flow run once end to end on the demo seed, with times
 and trace IDs. Not covered in this run (still open under #3): the 7.5.5 harness pieces (invalid response, delayed
