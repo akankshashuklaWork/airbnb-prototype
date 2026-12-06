@@ -1,0 +1,5 @@
+{"trace_id":"trace-6583eb8a-b83d-441b-a790-89181a11fef7","event_type":"review.created","service":"ai-features","timestamp":"2026-12-06T03:43:05.397Z","latency_ms":4.45,"status":"PROCESSED","error":null,"attempts":1,"idem
+{"trace_id":"trace-02fe4585-3bf1-4073-8f4c-73cba15e3f68","event_type":"booking.cancelled","service":"ai-features","timestamp":"2026-12-06T03:43:05.403Z","latency_ms":2.58,"status":"PROCESSED","error":null,"attempts":1,"i
+{"trace_id":"trace-804d4705-b600-4e50-8fe5-35d523c3da9e","event_type":"booking.cancelled","service":"ai-features","timestamp":"2026-12-06T03:43:05.406Z","latency_ms":2.13,"status":"PROCESSED","error":null,"attempts":1,"i
+{"trace_id":"trace-65fbd453-9f16-474b-8999-47c244c92daa","event_type":"review.created","service":"ai-features","timestamp":"2026-12-06T03:43:05.642Z","latency_ms":5.08,"status":"PROCESSED","error":null,"attempts":1,"idem
+{"trace_id":"trace-e9061b70-c6e9-4e10-ae85-c2c94470e840","event_type":"review.created","service":"ai-features","timestamp":"2026-12-06T03:43:05.647Z","latency_ms":4.06,"status":"PROCESSED","error":null,"attempts":1,"idem

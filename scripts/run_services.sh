@@ -7,7 +7,8 @@
 #                                     availability.updated: without it nothing live about nights ever reaches Kafka),
 #                                     property-rating-updater, review-reservation-facts,
 #                                     cache-invalidator (search-cache safety net, US-15), user-counter (saved count, US-06),
-#                                     AI parser/matcher/value/risk/auditor/chair/explainer workers, recorder and watchdog
+#                                     AI parser/matcher/value/risk/auditor/chair/explainer workers, recorder, watchdog and
+#                                     the feature builder (host and review signals for the risk agent, from booking and review events)
 #                                     (safe to run twice: running ones are kept)
 #   scripts/run_services.sh status    which are running
 #   scripts/run_services.sh logs [x]  follow every log (or just service x)
@@ -63,6 +64,7 @@ user-counter|workers/user-worker|user_counter.py|-
 realtime-gateway|services/realtime-gateway|-m uvicorn app.main:create_gateway_app --factory --port 8008 --log-level warning|http://127.0.0.1:8008/health
 ai-service|services/ai-service|-m uvicorn app.main:create_ai_app --factory --port 8007 --log-level warning|http://127.0.0.1:8007/health
 ai-recorder|services/ai-service|-m app.recorder.run|-
+ai-features|services/ai-service|-m app.features.run|-
 ai-watchdog|services/ai-service|-m app.harness.watchdog|-
 agent-parser|services/ai-service|-m app.agents.run_parser|-
 agent-matcher|services/ai-service|-m app.agents.run_matcher|-

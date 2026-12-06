@@ -1,0 +1,155 @@
+listings property-5a73bc54-41ba-4e65-85c6-28800fca1ef4 property-92009b69-f8de-4e88-9268-0c2ee4e2b2a6
+features of the host's listing: {"property_id": "property-5a73bc54-41ba-4e65-85c6-28800fca1ef4", "cleanliness_complaint_rate": 0.3333, "cleanliness_review_count": 6, "computed_at": "2026-12-06 03:43:05.646000", "host_cancel_rate": 0.4, "host_id": "host-a2e0576d-d4c4-4914-b236-aa74ef1373e3", "host_stay_count": 5, "response_rate": 100.0, "response_sample_count": 6, "response_time": 0, "source": "computed-from-events"}
+{
+  "city": "Featureville CIFIA",
+  "task_id": "task-f84f6c99-2802-472e-8c16-b312586032b0",
+  "properties": {
+    "host_a_with_history": "property-5a73bc54-41ba-4e65-85c6-28800fca1ef4",
+    "host_b_no_history": "property-92009b69-f8de-4e88-9268-0c2ee4e2b2a6"
+  },
+  "features_of_host_a_listing": {
+    "property_id": "property-5a73bc54-41ba-4e65-85c6-28800fca1ef4",
+    "cleanliness_complaint_rate": 0.3333,
+    "cleanliness_review_count": 6,
+    "computed_at": "2026-12-06 03:43:05.646000",
+    "host_cancel_rate": 0.4,
+    "host_id": "host-a2e0576d-d4c4-4914-b236-aa74ef1373e3",
+    "host_stay_count": 5,
+    "response_rate": 100.0,
+    "response_sample_count": 6,
+    "response_time": 0,
+    "source": "computed-from-events"
+  },
+  "risk_opinion": {
+    "task_id": "task-f84f6c99-2802-472e-8c16-b312586032b0",
+    "round": 0,
+    "agent": "risk",
+    "agent_version": "risk-v1",
+    "pool_id": "pool-task-f84f6c99-2802-472e-8c16-b312586032b0",
+    "ranking": [
+      {
+        "property_id": "property-92009b69-f8de-4e88-9268-0c2ee4e2b2a6",
+        "score": 1.0,
+        "factors": {
+          "missing_requested_amenities": 0.5,
+          "unusual_nightly_price": 0.5
+        },
+        "flags": [],
+        "signals": [
+          {
+            "name": "repeated_host_cancellations",
+            "status": "INSUFFICIENT_DATA",
+            "evidence": "No host or review history is recorded for this property yet."
+          },
+          {
+            "name": "cleanliness_complaints",
+            "status": "INSUFFICIENT_DATA",
+            "evidence": "No host or review history is recorded for this property yet."
+          },
+          {
+            "name": "missing_requested_amenities",
+            "status": "CLEAR",
+            "evidence": "All requested amenities are present."
+          },
+          {
+            "name": "unusual_nightly_price",
+            "status": "CLEAR",
+            "evidence": "Nightly price 125 is within 0.5x to 2x the eligible pool median 122.5."
+          },
+          {
+            "name": "unresponsive_host",
+            "status": "INSUFFICIENT_DATA",
+            "evidence": "No host or review history is recorded for this property yet."
+          }
+        ],
+        "confidence": 0.4
+      },
+      {
+        "property_id": "property-5a73bc54-41ba-4e65-85c6-28800fca1ef4",
+        "score": 0.6,
+        "factors": {
+          "repeated_host_cancellations": 0.0,
+          "cleanliness_complaints": 0.0,
+          "missing_requested_amenities": 0.2,
+          "unusual_nightly_price": 0.2,
+          "unresponsive_host": 0.2
+        },
+        "flags": [
+          "repeated_host_cancellations",
+          "cleanliness_complaints"
+        ],
+        "signals": [
+          {
+            "name": "repeated_host_cancellations",
+            "status": "FLAGGED",
+            "evidence": "Cancellation rate is 40.0% across 5 host stays."
+          },
+          {
+            "name": "cleanliness_complaints",
+            "status": "FLAGGED",
+            "evidence": "Complaint rate is 33.3% across 6 cleanliness reviews."
+          },
+          {
+            "name": "missing_requested_amenities",
+            "status": "CLEAR",
+            "evidence": "All requested amenities are present."
+          },
+          {
+            "name": "unusual_nightly_price",
+            "status": "CLEAR",
+            "evidence": "Nightly price 120 is within 0.5x to 2x the eligible pool median 122.5."
+          },
+          {
+            "name": "unresponsive_host",
+            "status": "CLEAR",
+            "evidence": "Host response rate is 100% and median response time is 0 minutes."
+          }
+        ],
+        "confidence": 1.0
+      }
+    ],
+    "top1": "property-92009b69-f8de-4e88-9268-0c2ee4e2b2a6",
+    "reasons": [
+      "No configured risk thresholds were triggered for property-92009b69-f8de-4e88-9268-0c2ee4e2b2a6.",
+      "Risk evidence covers 2 of 5 signals for property-92009b69-f8de-4e88-9268-0c2ee4e2b2a6."
+    ],
+    "confidence": 0.4,
+    "reflection": {
+      "cycles": 1,
+      "checks": [
+        {
+          "name": "constraint",
+          "passed": true,
+          "note": "Every ranked property meets the city, guest count, property type and minimum rating."
+        },
+        {
+          "name": "evidence",
+          "passed": true,
+          "note": "Every score comes from the assessed signals, and each signal has its evidence."
+        },
+        {
+          "name": "risk",
+          "passed": true,
+          "note": "Flags match the signal results and no flagged property ranks above one with no flags."
+        },
+        {
+          "name": "conflict",
+          "passed": true,
+          "note": "Each property is ranked once and the order follows the scores."
+        },
+        {
+          "name": "action",
+          "passed": true,
+          "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+        }
+      ],
+      "action": "KEEP",
+      "reason": "All five checks passed on the first pass."
+    }
+  },
+  "recommended": "property-5a73bc54-41ba-4e65-85c6-28800fca1ef4",
+  "risks": [
+    "repeated_host_cancellations is flagged by the risk assessment.",
+    "cleanliness_complaints is flagged by the risk assessment."
+  ]
+}

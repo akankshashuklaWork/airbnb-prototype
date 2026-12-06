@@ -86,6 +86,14 @@ const features = ensure('property_features');               // per-property risk
 features.createIndex({ property_id: 1 }, { unique: true });
 features.createIndex({ host_id: 1 });
 
+const featureReservations = ensure('feature_reservations'); // one fact per reservation the feature builder has seen (risk signals)
+featureReservations.createIndex({ reservation_id: 1 }, { unique: true });
+featureReservations.createIndex({ host_id: 1 });
+
+const featureReviews = ensure('feature_reviews');           // one fact per review: is it a cleanliness complaint (risk signals)
+featureReviews.createIndex({ review_id: 1 }, { unique: true });
+featureReviews.createIndex({ property_id: 1 });
+
 // ---------------- AI ----------------
 const pools = ensure('property_pools');                     // frozen candidate snapshot per AI task
 pools.createIndex({ pool_id: 1 }, { unique: true });

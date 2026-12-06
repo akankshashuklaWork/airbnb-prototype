@@ -1,0 +1,26 @@
+# $ pytest tests/test_features.py -v   (with MONGO_URL set to a local MongoDB)
+tests/test_features.py::test_cleanliness_complaints_are_recognised[The room was dirty and the sheets had stains.] PASSED [  5%]
+tests/test_features.py::test_cleanliness_complaints_are_recognised[It was not very clean.] PASSED [ 11%]
+tests/test_features.py::test_cleanliness_complaints_are_recognised[Smelly bathroom, bugs in the kitchen] PASSED [ 16%]
+tests/test_features.py::test_cleanliness_complaints_are_recognised[wasn't clean at all] PASSED [ 22%]
+tests/test_features.py::test_cleanliness_complaints_are_recognised[Bed bugs!] PASSED [ 27%]
+tests/test_features.py::test_praise_and_missing_text_are_not_complaints[Spotless and very clean, lovely host.] PASSED [ 33%]
+tests/test_features.py::test_praise_and_missing_text_are_not_complaints[Not dirty at all, great stay.] PASSED [ 38%]
+tests/test_features.py::test_praise_and_missing_text_are_not_complaints[Clean, quiet, close to everything.] PASSED [ 44%]
+tests/test_features.py::test_praise_and_missing_text_are_not_complaints[] PASSED [ 50%]
+tests/test_features.py::test_praise_and_missing_text_are_not_complaints[None] PASSED [ 55%]
+tests/test_features.py::test_cancellations_are_host_cancelled_confirmed_stays_over_all_stays PASSED [ 61%]
+tests/test_features.py::test_response_time_and_rate_count_only_replies_by_hand_and_requests_left_waiting PASSED [ 66%]
+tests/test_features.py::test_a_host_with_nothing_recorded_has_no_figures_to_judge PASSED [ 72%]
+tests/test_features.py::test_the_builder_turns_events_into_the_document_the_risk_agent_reads PASSED [ 77%]
+tests/test_features.py::test_a_low_cleanliness_score_counts_even_when_the_text_does_not_complain PASSED [ 83%]
+tests/test_features.py::test_the_same_events_again_or_out_of_order_give_the_same_document PASSED [ 88%]
+tests/test_features.py::test_the_risk_agent_flags_what_the_events_show_and_asks_for_more_when_there_is_too_little PASSED [ 94%]
+tests/test_features.py::test_mongo_replaces_synthetic_documents_keeps_other_sources_and_shares_host_figures PASSED [100%]
+============================== 18 passed in 0.21s ==============================
+
+# $ pytest tests -q   (services/ai-service)
+644 passed, 43 skipped, 1 warning in 70.40s (0:01:10)
+
+# $ ruff check .
+All checks passed!
