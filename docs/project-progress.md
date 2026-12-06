@@ -228,7 +228,7 @@ Extensions are built Days 9–11 after Tier A is stable; details in `extensions-
 | 13.4 real-time booking state | Yes | ✅ The booking page warns another guest within a median 195 ms (p95 303 ms); a stale booking is refused with 409 | `docs/evidence/S6/us23/`, `docs/evidence/S5/`, `docs/evidence/S7/` |
 | 13.5 disagreement | Yes | ✅ Metric, challenges, votes and dissent persisted; reproducible from the stored messages | `docs/evidence/S14/us28/`, `docs/evidence/S14/us31/` |
 | 13.6 explainable comparison | Yes | ✅ Factor deltas against the winner and a flipping change re-run on stored debates (E2, no UI panel); evidence kept apart from generated text | `docs/evidence/E2/us32/`, `docs/evidence/S14/us35/` |
-| 13.7 fairness tests | Yes | 🟨 Five adversarial cases with a revised ranking exist only as synthetic fixtures; not run on the real agents | `docs/evidence/S16/us40/` |
+| 13.7 fairness tests | Yes | ✅ Five adversarial cases run on the real agents and labelled (price, review volume, property type, host history twice; area popularity not testable); the auditor rule changed after the review-volume case; synthetic fixtures kept in `us40/` | `docs/evidence/S16/fairness-real-20261206/` |
 | 13.8 search-strategy experiment | Yes | Done: index comparison (US-38) and cache, index and no-index comparison with JMeter (US-16) | `docs/evidence/perf/index/`, `docs/evidence/S4/` |
 | Extensions E1 / E2 / E3 | Yes (build, minimum depth) | Done | see the extension table above |
 

@@ -1,0 +1,22 @@
+# $ pytest tests/test_fairness.py -v
+test_fairness.py::test_unrequested_price_factor_that_changes_the_leader_is_flagged_with_facts PASSED [  7%]
+test_fairness.py::test_unrequested_proxy_factors_that_change_the_leader_are_flagged[neighborhood_popularity-area_popularity-APARTMENT-HOUSE] PASSED [ 14%]
+test_fairness.py::test_unrequested_proxy_factors_that_change_the_leader_are_flagged[property_type_fit-property_type-HOUSE-APARTMENT] PASSED [ 21%]
+test_fairness.py::test_unrequested_proxy_factors_that_change_the_leader_are_flagged[host_stay_count-review_or_host_history-APARTMENT-APARTMENT] PASSED [ 28%]
+test_fairness.py::test_review_count_bonus_is_flagged_when_it_changes_the_recommendation PASSED [ 35%]
+test_fairness.py::test_requested_property_type_factor_is_acceptable PASSED [ 42%]
+test_fairness.py::test_auditor_flags_a_candidate_that_dominates_on_requested_criteria PASSED [ 50%]
+test_fairness.py::test_missing_audit_context_is_inconclusive_and_invalid_context_fails PASSED [ 57%]
+test_fairness.py::test_every_finding_category_is_reported_in_checks PASSED [ 64%]
+test_fairness.py::test_zero_price_limit_is_audited_instead_of_failing PASSED [ 71%]
+test_fairness.py::test_negative_price_limit_still_fails PASSED     [ 78%]
+test_fairness.py::test_a_lead_that_is_only_a_tie_without_the_review_count_is_flagged_even_if_the_id_order_favours_the_leader PASSED [ 85%]
+test_fairness.py::test_a_lead_that_survives_without_the_review_count_is_not_flagged PASSED [ 92%]
+test_fairness.py::test_listings_that_were_already_tied_are_not_flagged_for_a_factor_that_does_not_separate_them PASSED [100%]
+============================== 14 passed in 0.08s ==============================
+
+# $ pytest tests -q   (services/ai-service)
+651 passed, 43 skipped, 1 warning in 70.65s (0:01:10)
+
+# $ ruff check .
+All checks passed!

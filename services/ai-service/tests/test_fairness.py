@@ -271,3 +271,51 @@ def test_negative_price_limit_still_fails():
 
     with pytest.raises(PermanentError):
         audit(opinions, case_requirements(max_price_per_night=-1), [candidate("p1")])
+
+
+def review_only_opinions(p1_rating_fit=0.25, p2_rating_fit=0.25):
+    high, low = 0.2 * 100 / 105, 0.2 * 1 / 6
+
+    def matcher_row(property_id, rating_fit):
+        return (property_id, 0.65 + (rating_fit - 0.25), {"rating_fit": rating_fit, "amenity_fit": 0.4})
+
+    return {
+        "matcher": opinion("matcher", [matcher_row("p1", p1_rating_fit), matcher_row("p2", p2_rating_fit)]),
+        "value": opinion("value", [("p1", 0.6 + high, {"rating_price_ratio": 0.6, "review_confidence": high}),
+                                   ("p2", 0.6 + low, {"rating_price_ratio": 0.6, "review_confidence": low})]),
+        "risk": risk([("p1", 0.8), ("p2", 0.8)]),
+    }
+
+
+def review_finding(result):
+    return next(
+        (item for item in result["findings"] if item.get("evidence", {}).get("factor") == "review_confidence"), None
+    )
+
+
+def test_a_lead_that_is_only_a_tie_without_the_review_count_is_flagged_even_if_the_id_order_favours_the_leader():
+    # p1 and p2 are identical except p1 has 100 reviews and p2 has 1: without the review bonus they tie, and the id
+    # tie-break (p1 first) would have hidden that the review count alone decided it
+    result = audit(review_only_opinions(), case_requirements(max_price_per_night=200),
+                   [candidate("p1", reviews=100), candidate("p2", reviews=1)])
+    finding = review_finding(result)
+    assert finding is not None and finding["verdict"] == "unfair"
+    assert finding["evidence"]["tied_without_factor"] is True
+    assert finding["evidence"]["counterfactual_leader"] == "p2"
+    assert finding["evidence"]["counterfactual_score_gap"] == 0
+
+
+def test_a_lead_that_survives_without_the_review_count_is_not_flagged():
+    # p1 also fits the guest better, so it still leads by a clear margin with the review bonus taken out
+    result = audit(review_only_opinions(p1_rating_fit=0.32), case_requirements(max_price_per_night=200),
+                   [candidate("p1", reviews=100), candidate("p2", reviews=1)])
+    assert review_finding(result) is None
+
+
+def test_listings_that_were_already_tied_are_not_flagged_for_a_factor_that_does_not_separate_them():
+    opinions = review_only_opinions()
+    opinions["value"] = opinion("value", [("p1", 0.79, {"rating_price_ratio": 0.6, "review_confidence": 0.19}),
+                                          ("p2", 0.79, {"rating_price_ratio": 0.6, "review_confidence": 0.19})])
+    result = audit(opinions, case_requirements(max_price_per_night=200),
+                   [candidate("p1", reviews=100), candidate("p2", reviews=100)])
+    assert review_finding(result) is None and result["verdict"] != "unfair"

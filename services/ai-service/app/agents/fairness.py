@@ -8,6 +8,8 @@ from platform_kit import PermanentError
 
 from .chair_decision import consolidated_ranking
 
+TIE_TOLERANCE = 1e-5  # the average and each factor are rounded to six places: a gap this small is rounding, a tie
+
 SAFE_RISK_FACTORS = frozenset({
     "repeated_host_cancellations",
     "cleanliness_complaints",
@@ -366,14 +368,27 @@ def _unrequested_factor_findings(
             for property_id, score in scores.items()
         }
         adjusted_winner = min(adjusted, key=lambda property_id: (-adjusted[property_id], property_id))
-        if adjusted_winner == baseline_winner:
+        # Without the factor the leader may only be tied with the best rival. Then the factor is what put it ahead and the
+        # order after removal is just the id tie-break, so the rival is named as the counterfactual leader, not the leader.
+        rivals = [property_id for property_id in adjusted if property_id != baseline_winner]
+        best_rival = min(rivals, key=lambda property_id: (-adjusted[property_id], property_id)) if rivals else None
+        # (listings that were already tied before the factor was taken out are not put ahead by it)
+        tied_without = (
+            best_rival is not None
+            and scores[baseline_winner] - scores[best_rival] > TIE_TOLERANCE
+            and adjusted[baseline_winner] - adjusted[best_rival] <= TIE_TOLERANCE
+        )
+        if adjusted_winner == baseline_winner and not tied_without:
             continue
+        if adjusted_winner == baseline_winner:
+            adjusted_winner = best_rival
         category, verdict = policy
         evidence = {
             "factor": name,
             "agents": sorted(factor_agents[name]),
             "original_leader": baseline_winner,
             "counterfactual_leader": adjusted_winner,
+            "tied_without_factor": tied_without,
             "original_score_gap": round(scores[baseline_winner] - scores[adjusted_winner], 6),
             "counterfactual_score_gap": round(
                 adjusted[baseline_winner] - adjusted[adjusted_winner], 6
