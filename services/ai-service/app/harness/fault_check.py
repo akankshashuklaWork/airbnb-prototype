@@ -106,7 +106,7 @@ def evaluate(
     else:
         kind = fault.split(":")[0]
         checks["missing_only_the_faulty_agent"] = final is not None and final.get("missing_agents") == [agent]
-        checks["outcome_partial"] = final is not None and final.get("outcome") == "PARTIAL"
+        checks["outcome_partial"] = final is not None and final.get("outcome") in {"PARTIAL", "DEADLOCK_FORCED"}
         checks["limitation_names_the_agent"] = final is not None and (
             f"The recommendation is partial because these agents were missing: {agent}." in final.get("limitations", [])
         )

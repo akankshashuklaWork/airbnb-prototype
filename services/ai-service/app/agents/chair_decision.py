@@ -289,7 +289,7 @@ def final_decision(
     missing.update(challenged_agents - responding_agents)
     missing_agents = sorted(missing)
     final = make_decision(opinions, votes, candidates, available, missing_agents)
-    if missing_agents and final["outcome"] != "NO_MATCH":
+    if missing_agents and final["outcome"] not in {"NO_MATCH", "DEADLOCK_FORCED"}:
         final["outcome"] = "PARTIAL"
     if not availability_checked:
         final["limitations"].append("Availability could not be rechecked because valid stay dates are missing.")
