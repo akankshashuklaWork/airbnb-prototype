@@ -1,5 +1,5 @@
 // US-23: the guest's pages follow the booking and the nights live (REQ-RT-01), through the realtime gateway's pushes.
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthProvider } from "../auth/AuthContext";
@@ -87,7 +87,10 @@ describe("the booking page warns when the chosen nights are taken meanwhile", ()
     server({ "/properties/get": () => ok(listing) });
     open(entry);
     await screen.findByRole("heading", { name: "Review your trip" });
-    // Availability and presence use independent sockets; select by the actual subscription.
+    // Availability and presence use independent sockets, and the second one is created a moment after the heading shows:
+    // wait for both, or the late one is never opened and its join is never sent (this test failed that way now and then).
+    await waitFor(() => expect(Sock.all.length).toBeGreaterThanOrEqual(2));
+    // Select by the actual subscription.
     Sock.all.forEach(socket => socket.open());
     return Sock.all.find(socket => socket.sent.some(frame =>
       (frame as { action?: string }).action === "subscribe"))!;
