@@ -19,7 +19,7 @@ comparisons*, not as capacity claims. Rerun on a quiet machine before quoting an
 | PERF-03 AI debate timing | **Partly**: the plumbing only (measured before the agents existed). Agent thinking time is not measured here | AI stream, below |
 | PERF-04 Kafka scaling | **Measured** (1 vs 3 consumers, and 2 groups) | Kafka, below |
 | PERF-05 index impact | **Measured** | Indexes, below |
-| PERF-06 failure recovery | **Not re-measured here**: existing evidence is summarised | Recovery, below |
+| PERF-06 failure recovery | Re-measured 2026-12-06: retry 1.54 s then dead letter, 120 of 120 after a SIGKILL, recovery 16.5 to 17.1 s | Recovery, below |
 | PERF-07 WebSocket notification latency | **Partly**: the AI stream only. The realtime gateway (US-23) does not exist | AI stream, below |
 | PERF-08 this report | done | |
 
@@ -302,15 +302,22 @@ per-call price here, so these are relative units, not dollars.
 **One request through the real agents (2026-11-30, a single probe).** Superseded by the 10-debate run in "AI debate on the real
 agents" above.
 
-## Recovery (PERF-06): existing evidence, not re-measured
+## Recovery (PERF-06): measured 2026-12-06
 
-- Retries and dead letters: `docs/evidence/S0/smoke-20261112T234502Z.json` (a transient failure is retried twice, with 0.5 s and 1 s
-  waits, then dead-lettered; 1 duplicate skipped; 3 dead letters with reasons; the producer refused an invalid envelope).
-- Outbox: `docs/evidence/S2/us14-*.txt` (a rolled-back change is never published; a restart loses nothing).
-- A recorder killed with `kill -9` and restarted: nothing lost or doubled (14 rows, 14 distinct sequence numbers), but it took
-  **about a minute** to resume, because Kafka only gives a dead consumer's partitions away after its session times out
-  (`docs/evidence/S15/us33-part3-*.txt`).
-- No new recovery benchmark was run for this report.
+Real Kafka, MySQL 8, a property-service process and a booking-worker process killed with SIGKILL; three runs of the kill test, one run
+of each other test, all on `main` at 50eb86c (`docs/evidence/S9/recovery-measurement-20261206/`).
+
+| Measure | Result |
+|---|---|
+| Retry duration (property-service down) | 3 attempts in 1.54 s (waits about 0.4 s and 1.1 s), then dead-lettered with the reason; the same request replayed after the service came back was processed on the first attempt (82 ms) |
+| Duplicate prevention | A message delivered twice gave 1 reservation; the second delivery was logged `DUPLICATE_SKIPPED` (8 ms). After a crash following the database write, the restarted worker skipped the saved row once and committed the offset |
+| Dead letters | 2 for 2 malformed messages (with the reason), and the valid message after them was saved; 0 in the three kill runs |
+| Consistency after a SIGKILL | 120 requests: 120 reservations, 120 history rows, 120 outbox rows, 120 processed-event rows, lag 0, in all three runs |
+| Recovery time after the kill | 17.1 s, 17.1 s, 16.5 s with a 10 s session timeout; the 2026-11-27 run with Kafka's 45 s default took 52 s |
+
+Limits: one laptop and one broker; the crash is a killed process, not a power cut or a broker failure; the retry settings are the
+platform defaults and no others were tried; nobody else has re-run it. Earlier evidence still stands: the recorder killed and restarted
+(`docs/evidence/S15/us33-part3-*.txt`, which took about a minute to resume) and the outbox (`docs/evidence/S2/us14-*.txt`).
 
 ## Where the time goes, and what to try (hypotheses, not tested)
 

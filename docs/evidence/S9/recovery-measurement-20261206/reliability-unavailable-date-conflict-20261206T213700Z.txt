@@ -1,0 +1,23 @@
+# REQ-REL-03 reliability test: unavailable-date-conflict, 20261206T213700Z
+# command: /Users/akanksha/Documents/agentic ai project final/.venv/bin/python -m pytest services/booking-service/tests/test_approve_e2e.py::test_when_the_host_blocked_a_night_meanwhile_the_request_is_declined_by_the_real_ledger services/booking-service/tests/test_instant_book_e2e.py::test_a_host_block_makes_the_instant_request_rejected_and_a_cancel_makes_the_dates_bookable_again -v -s
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/akanksha/Documents/agentic ai project final/.venv/bin/python
+rootdir: /private/tmp/claude-501/-Users-akanksha-Documents-agentic-ai-project-final/bf8d049a-5d80-418d-ae7c-655702bae96e/scratchpad/wt-recovery
+configfile: pyproject.toml
+plugins: locust-2.47.0, anyio-4.16.0
+collecting ... collected 2 items
+
+services/booking-service/tests/test_approve_e2e.py::test_when_the_host_blocked_a_night_meanwhile_the_request_is_declined_by_the_real_ledger {"trace_id":null,"event_type":"outbox.relay","service":"booking-worker","timestamp":"2026-12-06T21:38:03.933Z","latency_ms":55.2,"status":"PUBLISHED","error":null,"rows":1,"first_id":35004,"last_id":35004}
+PASSED
+services/booking-service/tests/test_instant_book_e2e.py::test_a_host_block_makes_the_instant_request_rejected_and_a_cancel_makes_the_dates_bookable_again {"trace_id":"trace-489be1b3-65ac-4fec-a07f-257ff4fa9d45","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-12-06T21:38:06.746Z","latency_ms":66.67,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"booking-request-instant-28c34c0d-15cf-4260-a716-a980a9eb679a"}
+{"trace_id":"trace-e679ee8d-0f1b-4459-88b7-7ba3785bf84a","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-12-06T21:38:06.999Z","latency_ms":69.06,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"booking-request-instant-2551a697-3ae5-4122-a1f1-b4dab9c77c00"}
+{"trace_id":"trace-30f51e72-4f38-41aa-af95-8ff1fa6f38cb","event_type":"booking.requested","service":"booking-worker","timestamp":"2026-12-06T21:38:07.319Z","latency_ms":45.72,"status":"PROCESSED","error":null,"attempts":1,"idempotency_key":"booking-request-instant-7bf2f5ab-afb8-4b8d-894a-46a579e11430"}
+PASSED
+
+=============================== warnings summary ===============================
+../../../../../../../Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/akanksha/Documents/agentic ai project final/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 2 passed, 1 warning in 5.64s =========================
