@@ -15,6 +15,7 @@ from app.agents.reflection import (
     reflect,
     reflection_enabled,
 )
+from app.agents.requirements import parse_rules
 from app.agents.risk import RiskAgent, risk_checks
 from app.harness.guard import ActionGuard
 from app.harness.runner import AgentRunner, Context
@@ -262,3 +263,41 @@ def test_a_risk_opinion_always_passes_the_harness_checks_with_reflection():
     [(_, envelope)] = publisher.sent
     assert envelope["payload"]["reflection"]["action"] == "KEEP"
     assert [step["status"] for step in steps] == ["PUBLISHED"]
+
+
+def test_risk_reflection_drops_a_listing_of_another_type_for_a_house_request():
+    requirements = parse_rules(
+        "A house in San Jose for 2 guests from Feb 5, 2027 to Feb 7, 2027, under $250 a night, "
+        "with parking and a kitchen"
+    ).requirements
+    assert requirements.property_types == ["HOUSE"]
+    listing = {"city": "San Jose", "capacity": 4, "rating": 4.8}
+    condo = risk_fixtures.property_item("condo-japantown", price=168, amenities=["parking", "kitchen"]) | listing | {
+        "property_type": "CONDO"}
+    house = risk_fixtures.property_item("house-willow-glen", price=210, amenities=["parking", "kitchen"],
+                                        host_id="host-2") | listing | {"property_type": "HOUSE"}
+    pool = risk_fixtures.pool_with([condo, house], {
+        "city": requirements.city,
+        "guests": requirements.guests,
+        "property_types": requirements.property_types,
+        "required_amenities": requirements.required_amenities,
+    })
+    features = [
+        risk_fixtures.feature_item("condo-japantown"),
+        risk_fixtures.feature_item("house-willow-glen", host_id="host-2", host_cancel_rate=0.4),
+    ]
+
+    off = risk_run(pool, features, reflection=False)
+    on = risk_run(pool, features)
+
+    assert off["top1"] == "condo-japantown"
+    assert [item["property_id"] for item in off["ranking"]] == ["condo-japantown", "house-willow-glen"]
+    assert on["top1"] == "house-willow-glen"
+    assert [item["property_id"] for item in on["ranking"]] == ["house-willow-glen"]
+    assert on["reflection"]["action"] == "REVISE"
+    assert on["reflection"]["revision"]["dropped"] == ["condo-japantown"]
+    first_pass = {item["name"]: item for item in on["reflection"]["checks"]}
+    assert first_pass["constraint"]["passed"] is False
+    assert "condo-japantown" in first_pass["constraint"]["note"]
+    assert all(item["passed"] for item in on["reflection"]["revision"]["checks"])
+    assert on["ranking"][0]["flags"] == ["repeated_host_cancellations"]
