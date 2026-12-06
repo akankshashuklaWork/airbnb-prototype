@@ -1,0 +1,669 @@
+{
+  "run_id": "20261206T122036Z",
+  "request_text": "Looking for a place in Brindle Gjjsqb for 2 guests from 2027-06-04 to 2027-06-07 under $150 per night with wifi and kitchen",
+  "inject_fault": "delay:risk:30",
+  "listings": {
+    "twin-a": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+    "twin-b": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+    "pricier": "property-81732844-0c04-47ee-8582-f0c7617a66c6"
+  },
+  "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+  "trace_id": "trace-88b007a0-5fe1-4cb6-8a28-50fcce59bbeb",
+  "state": "AWAITING_APPROVAL",
+  "final": {
+    "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+    "recommended_property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+    "runner_up_property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+    "confidence": 0.1875,
+    "outcome": "DEADLOCK_FORCED",
+    "rationale": [
+      "The written rule selected property-0521de20-e234-41ea-a6f7-1101587664c0 from the available candidates."
+    ],
+    "risks": [],
+    "dissent": [
+      {
+        "agent": "auditor",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because the available fairness or safety evidence is inconclusive."
+      },
+      {
+        "agent": "matcher",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient."
+      },
+      {
+        "agent": "value",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient."
+      }
+    ],
+    "vote_tally": {
+      "KEEP": 0,
+      "SWITCH": 0,
+      "ABSTAIN": 3,
+      "by_property": {}
+    },
+    "missing_agents": [
+      "risk"
+    ],
+    "limitations": [
+      "No response or vote was received from risk.",
+      "Safety was not assessed because the risk agent did not respond; check the host and the listing before booking.",
+      "The recommendation is partial because these agents were missing: risk."
+    ],
+    "decision_rule_applied": "The risk agent did not respond and the written rule tied on price without a safety check, so the lexicographically smallest property id was selected.",
+    "decision_inputs": {
+      "pool_id": "pool-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+      "opinion_message_ids": {
+        "matcher": "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+        "value": "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+      },
+      "challenge_message_ids": [
+        "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-2a4faf525a7c57aaa495b37be8c76f94",
+        "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-a09270a7c3eb5682ac32044658e131a2",
+        "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-aa82cd312adf5b4bbed3cdce1ea07e69"
+      ],
+      "response_message_ids": [
+        "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-2a4faf525a7c57aaa495b37be8c76f94",
+        "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-a09270a7c3eb5682ac32044658e131a2",
+        "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-aa82cd312adf5b4bbed3cdce1ea07e69"
+      ],
+      "vote_message_ids": {
+        "auditor": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-auditor",
+        "matcher": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+        "value": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+      },
+      "available_property_ids": [
+        "property-0521de20-e234-41ea-a6f7-1101587664c0",
+        "property-dfea4f7d-7003-40db-9321-2ce919077058"
+      ],
+      "availability_checked": true
+    },
+    "plan_id": "plan-b6983384-5038-4a56-9e51-d970433cde28",
+    "availability_verified_at": "2026-12-06T12:21:00.499Z",
+    "status": "AWAITING_APPROVAL"
+  },
+  "messages": [
+    {
+      "seq": 1,
+      "message_id": "ai.requests.created-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+      "event_type": "ai.requests.created",
+      "timestamp": "2026-12-06 12:20:37.210000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "guest_id": "guest-4c79cde9-9a04-45b2-8496-54d876b9534a",
+        "request_text": "Looking for a place in Brindle Gjjsqb for 2 guests from 2027-06-04 to 2027-06-07 under $150 per night with wifi and kitchen",
+        "inject_fault": "delay:risk:30"
+      }
+    },
+    {
+      "seq": 2,
+      "message_id": "ai.requests.parsed-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+      "event_type": "ai.requests.parsed",
+      "timestamp": "2026-12-06 12:20:45.413000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "requirements": {
+          "city": "Brindle Gjjsqb",
+          "check_in": "2027-06-04",
+          "check_out": "2027-06-07",
+          "nights": 3,
+          "guests": 2,
+          "max_price_per_night": 150.0,
+          "min_rating": null,
+          "required_amenities": [
+            "wifi",
+            "kitchen"
+          ],
+          "property_types": [],
+          "soft_preferences": []
+        },
+        "pool_id": "pool-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "pool_size": 2,
+        "parser": {
+          "method": "rules",
+          "model": "deterministic-rules",
+          "version": "1"
+        },
+        "warnings": [
+          "AI parsing was unavailable; deterministic rules were used."
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "message_id": "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+      "event_type": "debate.round.0.opinion",
+      "timestamp": "2026-12-06 12:20:45.483000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 0,
+        "agent": "matcher",
+        "agent_version": "matcher-v1",
+        "pool_id": "pool-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "ranking": [
+          {
+            "property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "score": 0.75,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.0
+            }
+          },
+          {
+            "property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+            "score": 0.75,
+            "factors": {
+              "price_fit": 0.35,
+              "amenity_fit": 0.4,
+              "rating_fit": 0.0
+            }
+          }
+        ],
+        "top1": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+        "reasons": [
+          "The ranking combines affordability, requested amenities, and rating using the documented matcher weights.",
+          "City, date availability, and guest capacity are applied when the parser builds the candidate pool."
+        ],
+        "confidence": 0.75,
+        "reflection": {
+          "cycles": 1,
+          "checks": [
+            {
+              "name": "constraint",
+              "passed": true,
+              "note": "Every ranked property meets the city, guest count, property type and minimum rating."
+            },
+            {
+              "name": "evidence",
+              "passed": true,
+              "note": "Every score is the sum of its weighted price, amenity and rating factors."
+            },
+            {
+              "name": "risk",
+              "passed": true,
+              "note": "The top choice is within the budget, or no ranked property is."
+            },
+            {
+              "name": "conflict",
+              "passed": true,
+              "note": "Each property is ranked once and the order follows the scores."
+            },
+            {
+              "name": "action",
+              "passed": true,
+              "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+            }
+          ],
+          "action": "KEEP",
+          "reason": "All five checks passed on the first pass."
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "message_id": "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value",
+      "event_type": "debate.round.0.opinion",
+      "timestamp": "2026-12-06 12:20:45.485000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 0,
+        "agent": "value",
+        "agent_version": "value-v1",
+        "pool_id": "pool-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "ranking": [
+          {
+            "property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "score": 0.0,
+            "factors": {
+              "rating_price_ratio": 0.0,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.0
+            }
+          },
+          {
+            "property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+            "score": 0.0,
+            "factors": {
+              "rating_price_ratio": 0.0,
+              "amenity_extras": 0.0,
+              "review_confidence": 0.0
+            }
+          }
+        ],
+        "top1": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+        "reasons": [
+          "The value ranking balances rating relative to price, extra amenities, and review-count confidence.",
+          "The score is the sum of the three weighted value contributions."
+        ],
+        "confidence": 0.0,
+        "reflection": {
+          "cycles": 0,
+          "checks": [
+            {
+              "name": "weighted_factors_sum_to_score",
+              "passed": true,
+              "note": "The rounded contributions sum to each ranking score."
+            }
+          ],
+          "action": "KEEP"
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "message_id": "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-aa82cd312adf5b4bbed3cdce1ea07e69",
+      "event_type": "debate.round.1.challenge",
+      "timestamp": "2026-12-06 12:21:00.416000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 1,
+        "challenge_id": "challenge-aa82cd312adf5b4bbed3cdce1ea07e69",
+        "to_agent": "matcher",
+        "kind": "DISAGREEMENT",
+        "disagreement": {
+          "score": 0.0,
+          "consolidated_leader": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+          "top1_by_agent": {
+            "matcher": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "value": "property-0521de20-e234-41ea-a6f7-1101587664c0"
+          }
+        },
+        "question": "Defend the consolidated leader property-0521de20-e234-41ea-a6f7-1101587664c0 against the strongest available alternative property-dfea4f7d-7003-40db-9321-2ce919077058, using only the cited pool evidence.",
+        "subject_property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+        "consolidated_ranking": [
+          {
+            "property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "avg_score": 0.375
+          },
+          {
+            "property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+            "avg_score": 0.375
+          }
+        ],
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ],
+        "respond_by": "2026-12-06T12:21:10.393Z",
+        "rival_property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058"
+      }
+    },
+    {
+      "seq": 6,
+      "message_id": "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-2a4faf525a7c57aaa495b37be8c76f94",
+      "event_type": "debate.round.1.challenge",
+      "timestamp": "2026-12-06 12:21:00.421000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 1,
+        "challenge_id": "challenge-2a4faf525a7c57aaa495b37be8c76f94",
+        "to_agent": "value",
+        "kind": "DISAGREEMENT",
+        "disagreement": {
+          "score": 0.0,
+          "consolidated_leader": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+          "top1_by_agent": {
+            "matcher": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "value": "property-0521de20-e234-41ea-a6f7-1101587664c0"
+          }
+        },
+        "question": "Defend the consolidated leader property-0521de20-e234-41ea-a6f7-1101587664c0 against the strongest available alternative property-dfea4f7d-7003-40db-9321-2ce919077058, using only the cited pool evidence.",
+        "subject_property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+        "consolidated_ranking": [
+          {
+            "property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "avg_score": 0.375
+          },
+          {
+            "property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+            "avg_score": 0.375
+          }
+        ],
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ],
+        "respond_by": "2026-12-06T12:21:10.393Z",
+        "rival_property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058"
+      }
+    },
+    {
+      "seq": 7,
+      "message_id": "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-a09270a7c3eb5682ac32044658e131a2",
+      "event_type": "debate.round.1.challenge",
+      "timestamp": "2026-12-06 12:21:00.426000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 1,
+        "challenge_id": "challenge-a09270a7c3eb5682ac32044658e131a2",
+        "to_agent": "auditor",
+        "kind": "AUDIT",
+        "disagreement": {
+          "score": 0.0,
+          "consolidated_leader": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+          "top1_by_agent": {
+            "matcher": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "value": "property-0521de20-e234-41ea-a6f7-1101587664c0"
+          }
+        },
+        "question": "Audit the leader and its strongest available alternative for unsupported risk penalties and safer near-tied options.",
+        "subject_property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+        "consolidated_ranking": [
+          {
+            "property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "avg_score": 0.375
+          },
+          {
+            "property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+            "avg_score": 0.375
+          }
+        ],
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ],
+        "respond_by": "2026-12-06T12:21:10.393Z",
+        "audit_context": {
+          "pool_id": "pool-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+          "requirements": {
+            "city": "Brindle Gjjsqb",
+            "check_in": "2027-06-04",
+            "check_out": "2027-06-07",
+            "nights": 3,
+            "guests": 2,
+            "max_price_per_night": 150.0,
+            "min_rating": null,
+            "required_amenities": [
+              "wifi",
+              "kitchen"
+            ],
+            "property_types": [],
+            "soft_preferences": []
+          },
+          "properties": [
+            {
+              "property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+              "city": "Brindle Gjjsqb",
+              "property_type": "APARTMENT",
+              "nightly_price": 100.0,
+              "capacity": 4,
+              "rating": 0.0,
+              "review_count": 0,
+              "amenities": [
+                "kitchen",
+                "wifi"
+              ]
+            },
+            {
+              "property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+              "city": "Brindle Gjjsqb",
+              "property_type": "APARTMENT",
+              "nightly_price": 100.0,
+              "capacity": 4,
+              "rating": 0.0,
+              "review_count": 0,
+              "amenities": [
+                "kitchen",
+                "wifi"
+              ]
+            }
+          ]
+        },
+        "rival_property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058"
+      }
+    },
+    {
+      "seq": 8,
+      "message_id": "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-aa82cd312adf5b4bbed3cdce1ea07e69",
+      "event_type": "debate.round.2.response",
+      "timestamp": "2026-12-06 12:21:00.430000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 2,
+        "challenge_id": "challenge-aa82cd312adf5b4bbed3cdce1ea07e69",
+        "agent": "matcher",
+        "answer": "Abstained because confidence or stored decision evidence is insufficient.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ],
+        "factors_considered": {
+          "confidence": 0.75,
+          "leader_safety": null,
+          "rival_score": 0.75,
+          "agent_best_score": 0.75
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "message_id": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+      "event_type": "debate.round.2.vote",
+      "timestamp": "2026-12-06 12:21:00.434000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 2,
+        "agent": "matcher",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "message_id": "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-2a4faf525a7c57aaa495b37be8c76f94",
+      "event_type": "debate.round.2.response",
+      "timestamp": "2026-12-06 12:21:00.434000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 2,
+        "challenge_id": "challenge-2a4faf525a7c57aaa495b37be8c76f94",
+        "agent": "value",
+        "answer": "Abstained because confidence or stored decision evidence is insufficient.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ],
+        "factors_considered": {
+          "confidence": 0.0,
+          "leader_safety": null,
+          "rival_score": 0.0,
+          "agent_best_score": 0.0
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "message_id": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value",
+      "event_type": "debate.round.2.vote",
+      "timestamp": "2026-12-06 12:21:00.436000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 2,
+        "agent": "value",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "message_id": "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-a09270a7c3eb5682ac32044658e131a2",
+      "event_type": "debate.round.2.response",
+      "timestamp": "2026-12-06 12:21:00.445000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 2,
+        "challenge_id": "challenge-a09270a7c3eb5682ac32044658e131a2",
+        "agent": "auditor",
+        "answer": "Abstained because the available fairness or safety evidence is inconclusive.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ],
+        "factors_considered": {
+          "fairness_verdict": "acceptable",
+          "findings": [],
+          "checks": [
+            {
+              "category": "price",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "price_and_rating",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "rating",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "amenities",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "extra_amenities",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "area_popularity",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "review_or_host_history",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "property_type",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "ignored_candidate",
+              "verdict": "acceptable"
+            },
+            {
+              "category": "unrecognized_factor",
+              "verdict": "acceptable"
+            }
+          ],
+          "leader_safety": null,
+          "rival_safety": null,
+          "consolidated_score_gap": null
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "message_id": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-auditor",
+      "event_type": "debate.round.2.vote",
+      "timestamp": "2026-12-06 12:21:00.447000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "round": 2,
+        "agent": "auditor",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because the available fairness or safety evidence is inconclusive.",
+        "evidence_refs": [
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+          "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "message_id": "ai.results.final-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+      "event_type": "ai.results.final",
+      "timestamp": "2026-12-06 12:21:00.501000+00:00",
+      "payload": {
+        "task_id": "task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+        "recommended_property_id": "property-0521de20-e234-41ea-a6f7-1101587664c0",
+        "runner_up_property_id": "property-dfea4f7d-7003-40db-9321-2ce919077058",
+        "confidence": 0.1875,
+        "outcome": "DEADLOCK_FORCED",
+        "rationale": [
+          "The written rule selected property-0521de20-e234-41ea-a6f7-1101587664c0 from the available candidates."
+        ],
+        "risks": [],
+        "dissent": [
+          {
+            "agent": "auditor",
+            "vote": "ABSTAIN",
+            "chosen_property_id": null,
+            "reason": "Abstained because the available fairness or safety evidence is inconclusive."
+          },
+          {
+            "agent": "matcher",
+            "vote": "ABSTAIN",
+            "chosen_property_id": null,
+            "reason": "Abstained because confidence or stored decision evidence is insufficient."
+          },
+          {
+            "agent": "value",
+            "vote": "ABSTAIN",
+            "chosen_property_id": null,
+            "reason": "Abstained because confidence or stored decision evidence is insufficient."
+          }
+        ],
+        "vote_tally": {
+          "KEEP": 0,
+          "SWITCH": 0,
+          "ABSTAIN": 3,
+          "by_property": {}
+        },
+        "missing_agents": [
+          "risk"
+        ],
+        "limitations": [
+          "No response or vote was received from risk.",
+          "Safety was not assessed because the risk agent did not respond; check the host and the listing before booking.",
+          "The recommendation is partial because these agents were missing: risk."
+        ],
+        "decision_rule_applied": "The risk agent did not respond and the written rule tied on price without a safety check, so the lexicographically smallest property id was selected.",
+        "decision_inputs": {
+          "pool_id": "pool-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d",
+          "opinion_message_ids": {
+            "matcher": "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+            "value": "debate.round.0.opinion-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+          },
+          "challenge_message_ids": [
+            "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-2a4faf525a7c57aaa495b37be8c76f94",
+            "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-a09270a7c3eb5682ac32044658e131a2",
+            "debate.round.1.challenge-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-aa82cd312adf5b4bbed3cdce1ea07e69"
+          ],
+          "response_message_ids": [
+            "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-2a4faf525a7c57aaa495b37be8c76f94",
+            "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-a09270a7c3eb5682ac32044658e131a2",
+            "debate.round.2.response-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-challenge-aa82cd312adf5b4bbed3cdce1ea07e69"
+          ],
+          "vote_message_ids": {
+            "auditor": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-auditor",
+            "matcher": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-matcher",
+            "value": "debate.round.2.vote-task-e40e88ea-ecbe-4f83-9de9-00ba4bed4f7d-value"
+          },
+          "available_property_ids": [
+            "property-0521de20-e234-41ea-a6f7-1101587664c0",
+            "property-dfea4f7d-7003-40db-9321-2ce919077058"
+          ],
+          "availability_checked": true
+        },
+        "plan_id": "plan-b6983384-5038-4a56-9e51-d970433cde28",
+        "availability_verified_at": "2026-12-06T12:21:00.499Z",
+        "status": "AWAITING_APPROVAL"
+      }
+    }
+  ]
+}
