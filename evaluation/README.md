@@ -105,7 +105,7 @@ The configurations without the auditor and with it come from the same debate: th
 
 What the run adds to or cannot carry from the pool:
 
-- The prompts have no dates, and without dates the chair finds no property available, so every debate would end `NO_MATCH`. Every prompt is sent with the same stay appended, "The stay is from 2027-03-10 to 2027-03-13." The benchmark MySQL has no bookings, so every property is free on those nights and the labels stay valid. `run-log.json` records the exact text sent.
+- The prompts have no dates. Without dates the chair cannot re-check availability (until 2026-12-05 that also ended every such debate in `NO_MATCH`; it now recommends a place and records that availability was not checked). Every prompt is sent with the same stay appended, "The stay is from 2027-03-10 to 2027-03-13." The benchmark MySQL has no bookings, so every property is free on those nights and the labels stay valid. `run-log.json` records the exact text sent.
 - `neighborhood` and `outdoor_access` have no column in `property_db`. They are written into the title and description, which no agent reads, so the system cannot use them; the labels may.
 - `bedrooms` and `bathrooms` are not in the pool and are stored as 1; no agent reads them. `cleaning_fee` is 0.
 - `pet_friendly` is added to the amenity table of the benchmark MySQL only. The dev schema leaves it out on purpose for the R-13.12 change request.

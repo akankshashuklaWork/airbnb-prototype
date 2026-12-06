@@ -108,9 +108,9 @@ def test_the_city_stops_at_a_time_or_place_word(text, city):
 
 
 def test_a_city_found_by_the_model_removes_the_rules_missing_city_warning():
-    """The real model finds the city in 'San Francisco, 2 guests, ...' (the rules need a word like 'in'). Before, the
-    rules' 'Please include a destination city.' stayed on screen next to the filled city."""
-    text = "San Francisco, 2 guests, 4+ stars, pet-friendly"
+    """The real model finds a city the rules miss (they need a word like 'in', or "City, 2 guests"). Before, the rules'
+    'Please include a destination city.' stayed on screen next to the filled city."""
+    text = "San Francisco trip, 2 guests, 4+ stars, pet-friendly"
     assert "Please include a destination city." in parse_rules(text).warnings
     result = parse_request(text, _model_answering({"city": "San Francisco"}))
     assert result.requirements.city == "San Francisco" and result.requirements.guests == 2

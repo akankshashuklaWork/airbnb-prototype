@@ -126,7 +126,19 @@ def _city(text: str) -> str | None:
         city = re.sub(r"^(?:downtown|central)\s+", "", city, flags=re.I)
         if city:
             return city
-    return None
+    return _leading_city(text)
+
+
+def _leading_city(text: str) -> str | None:
+    """The short form "San Jose, 2 guests, ...": capitalised words, a comma, then the party. Nothing else is guessed."""
+    match = _LEADING_CITY.match(text)
+    if match is None:
+        return None
+    city = " ".join(match.group("city").split())
+    first = city.split()[0].lower()
+    if first in _NOT_A_CITY or re.match(rf"^{_MONTH}\b", city, re.I):
+        return None
+    return city
 
 
 def _guests(text: str) -> tuple[int | None, str | None]:
@@ -175,7 +187,13 @@ def _date_range(text: str) -> tuple[date | None, date | None, str | None, bool]:
         groups = month_match.groupdict()
         year1, year2 = groups["year1"], groups["year2"]
         if year1 is None and year2 is None:
-            return None, None, "Please include the year for the requested dates.", True
+            upcoming = _next_occurrence(
+                _month_number(groups["month1"]), int(groups["day1"]),
+                _month_number(groups["month2"]), int(groups["day2"]),
+            )
+            if upcoming is None:
+                return None, None, "Please include the year for the requested dates.", True
+            return _validate_dates(*upcoming)
         try:
             check_in = date(int(year1 or year2), _month_number(groups["month1"]), int(groups["day1"]))
             check_out = date(int(year2 or year1), _month_number(groups["month2"]), int(groups["day2"]))
@@ -188,6 +206,31 @@ def _date_range(text: str) -> tuple[date | None, date | None, str | None, bool]:
     if _DATE_KEYWORD.search(text) and re.search(rf"\b{_MONTH}\b", text, re.I):
         return None, None, "Please provide check-in and check-out dates in a supported explicit format.", True
     return None, None, None, False
+
+
+def _next_occurrence(month1: int, day1: int, month2: int, day2: int) -> tuple[date, date] | None:
+    """The next stay with these months and days, for dates written without a year; None when there is none soon.
+
+    Only this year and next are tried, so a date that does not exist then (29 February) is asked about, not guessed.
+    """
+    today = date.today()
+    for year in (today.year, today.year + 1):
+        try:
+            check_in = date(year, month1, day1)
+            check_out = date(year if (month2, day2) > (month1, day1) else year + 1, month2, day2)
+        except ValueError:
+            continue
+        if check_in >= today:
+            return check_in, check_out
+    return None
+
+
+def _assumed_year_note(text: str, check_in: date | None) -> str | None:
+    """Says which year was assumed, so the guest sees it; None when the guest wrote a year (or no dates were read)."""
+    match = _MONTH_RANGE.search(text)
+    if check_in is None or _ISO_RANGE.search(text) or match is None or match["year1"] or match["year2"]:
+        return None
+    return f"No year was given for the dates, so {check_in.year} was assumed."
 
 
 def _validate_dates(check_in: date, check_out: date) -> tuple[date | None, date | None, str | None, bool]:
@@ -259,6 +302,14 @@ def _amenity_requested(text: str, phrases: tuple[str, ...]) -> bool:
 
 
 _NO_CITY = "Please include a destination city."
+_NO_NIGHTLY = 'No price limit was applied because the price was not given per night, for example "under $250 per night".'
+_LEADING_CITY = re.compile(
+    rf"\s*(?P<city>[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){{0,3}})\s*,\s*(?=(?i:{_NUMBER}\s+(?:guests?|people|persons?|adults?))\b)"
+)
+_NOT_A_CITY = frozenset({"a", "an", "the", "i", "we", "hi", "hello", "please", "find", "need", "looking", "stay", "trip"})
+_UNSPECIFIED_PRICE = re.compile(
+    r"\b(?:under|below|less than|up to|max(?:imum)?(?: of)?|budget(?: of)?)\s*(?:\$|USD\s*)\s*\d", re.I
+)
 _NIGHTLY_RATE = re.compile(
     r"(?:under|below|less than|up to|max(?:imum)?(?: of)?)?\s*"
     r"(?P<cur>\$|USD\s*)?\s*(?P<amount>\d+(?:\.\d{1,2})?)\s*(?P<unit>dollars?|USD)?\s*"
@@ -299,10 +350,15 @@ def parse_rules(text: str) -> ParsedRequest:
         warnings.append("Please include the number of guests.")
     if date_warning:
         warnings.append(date_warning)
+    elif note := _assumed_year_note(text, check_in):
+        warnings.append(note)
+    budget = _nightly_budget(text)
+    if budget is None and _UNSPECIFIED_PRICE.search(text) and not re.search(r"\btotal\b", text, re.I):
+        warnings.append(_NO_NIGHTLY)
 
     nights = (check_out - check_in).days if check_in and check_out else None
     if nights is None:
-        stay = re.search(rf"\b({_NUMBER})\s+nights?\b", text, re.I)
+        stay = re.search(rf"\b({_NUMBER})[\s-]+nights?\b", text, re.I)
         nights = _number(stay.group(1)) if stay else None
         if nights is not None and not 1 <= nights <= 30:
             warnings.append("The requested stay must be between 1 and 30 nights.")
@@ -318,7 +374,7 @@ def parse_rules(text: str) -> ParsedRequest:
         check_out=check_out,
         nights=nights,
         guests=guests,
-        max_price_per_night=_nightly_budget(text),
+        max_price_per_night=budget,
         min_rating=_minimum_rating(text),
         required_amenities=amenities,
         property_types=[property_type] if property_type else [],
@@ -426,6 +482,8 @@ def parse_request(text: str, llm: OllamaParser | None = None) -> ParsedRequest:
             }
             warnings = [warning for warning in warnings if warning != unsupported_date_warning]
             search_blocked = False
+    if "max_price_per_night" in scalar_fields:
+        warnings = [warning for warning in warnings if warning != _NO_NIGHTLY]
     # A city the model found (and the text states) answers the rules' "please include a city"; do not leave both on screen.
     if rules.requirements.city is None and grounded_city:
         warnings = [warning for warning in warnings if warning != _NO_CITY]

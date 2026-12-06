@@ -24,6 +24,12 @@ def _stated_limits(requirements: Requirements) -> str:
     return ", ".join(limits)
 
 
+NO_DATES = (
+    "No stay dates were given, so availability is not checked. "
+    "Add check-in and check-out dates before booking."
+)
+
+
 class PropertySearch(Protocol):
     def search(self, requirements: Requirements) -> list[dict[str, Any]]: ...
 
@@ -139,6 +145,8 @@ class ParserAgent:
             else:
                 message += "."
             warnings.append(message)
+        if properties and requirements.check_in is None:
+            warnings = [*warnings, NO_DATES]
         pool = {
             "pool_id": pool_id,
             "task_id": task_id,

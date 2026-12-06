@@ -1,0 +1,74 @@
+{
+  "label": "before: main",
+  "results": {
+    "brief 7.1 example (no dates)": {
+      "request_text": "I need a two-night stay in San Jose for two people, under $250 per night, with parking and a kitchen",
+      "task_id": "task-42e0e6de-c910-463f-943b-1e4e8679e987",
+      "trace_id": "trace-d5eb88dd-ca4a-4cdc-b517-d456161ca09a",
+      "state": "AWAITING_APPROVAL",
+      "requirements": {
+        "city": "San Jose",
+        "check_in": null,
+        "check_out": null,
+        "nights": null,
+        "guests": 2,
+        "max_price_per_night": 250.0,
+        "min_rating": null,
+        "required_amenities": [
+          "kitchen",
+          "parking"
+        ],
+        "property_types": [],
+        "soft_preferences": []
+      },
+      "warnings": [
+        "AI parsing was unavailable; deterministic rules were used."
+      ],
+      "final": {
+        "outcome": "NO_MATCH",
+        "recommended_property_id": null,
+        "confidence": 0.0,
+        "decision_rule_applied": "No candidate remained available after the stay-date re-check.",
+        "limitations": [
+          "The availability re-check found no available candidates.",
+          "Availability could not be rechecked because valid stay dates are missing."
+        ],
+        "missing_agents": []
+      }
+    },
+    "short form (no year)": {
+      "request_text": "San Jose, 2 guests, Dec 15 to Dec 17, under $250 per night, parking and kitchen",
+      "task_id": "task-12b40e1e-423f-4b59-a7a0-a101b961d74e",
+      "trace_id": "trace-d0335a3d-6762-4979-a399-98eab234b703",
+      "state": "AWAITING_APPROVAL",
+      "requirements": {
+        "city": null,
+        "check_in": null,
+        "check_out": null,
+        "nights": null,
+        "guests": 2,
+        "max_price_per_night": 250.0,
+        "min_rating": null,
+        "required_amenities": [
+          "kitchen",
+          "parking"
+        ],
+        "property_types": [],
+        "soft_preferences": []
+      },
+      "warnings": [
+        "Please include a destination city.",
+        "Please include the year for the requested dates.",
+        "AI parsing was unavailable; deterministic rules were used."
+      ],
+      "final": {
+        "outcome": "NO_MATCH",
+        "recommended_property_id": null,
+        "confidence": 0.0,
+        "decision_rule_applied": "The parsed pool contained no candidate properties.",
+        "limitations": [],
+        "missing_agents": []
+      }
+    }
+  }
+}
