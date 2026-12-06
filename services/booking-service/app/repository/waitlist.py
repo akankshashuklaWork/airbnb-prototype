@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
+import time
 import uuid
 from contextlib import contextmanager
 from datetime import UTC, datetime
@@ -51,6 +53,30 @@ class WaitlistRepository(Protocol):
     def finish_release(self, waitlist_id: str, offer_id: str, envelope: dict[str, Any] | None) -> dict[str, Any] | None: ...
 
 
+_CONFLICT_CODES = (1205, 1213)  # lock wait timeout, deadlock
+MAX_TX_ATTEMPTS = 4
+
+
+def _retry_on_conflict(method):
+    """Run a method that is one whole transaction again when MySQL picks it as a deadlock victim (or a lock wait times out).
+
+    The victim is rolled back completely, so running it again is safe; concurrent claims on the same property are expected
+    to collide now and then, and the same retry already protects the reservation code (see actions.py `_run`).
+    """
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        for attempt in range(1, MAX_TX_ATTEMPTS + 1):
+            try:
+                return method(self, *args, **kwargs)
+            except pymysql.err.OperationalError as exc:
+                if not (exc.args and exc.args[0] in _CONFLICT_CODES) or attempt == MAX_TX_ATTEMPTS:
+                    raise
+                time.sleep(0.02 * attempt)
+        raise AssertionError("unreachable")
+
+    return wrapper
+
+
 class MySQLWaitlistRepository:
     def __init__(self, settings: Settings):
         self._reservations = MySQLReservationRepository(settings)
@@ -84,6 +110,7 @@ class MySQLWaitlistRepository:
         cursor.execute(f"SELECT * FROM waitlist_entries WHERE waitlist_id = %s{suffix}", (waitlist_id,))
         return cursor.fetchone()
 
+    @_retry_on_conflict
     def join(self, entry: dict[str, Any], envelope: dict[str, Any]) -> dict[str, Any]:
         try:
             with self._transaction() as cursor:
@@ -126,6 +153,7 @@ class MySQLWaitlistRepository:
                 raise WaitlistAlreadyExists(entry["property_id"]) from exc
             raise
 
+    @_retry_on_conflict
     def by_guest(self, guest_id: str, page: int, page_size: int) -> dict[str, Any]:
         offset = (page - 1) * page_size
         with self._transaction() as cursor:
@@ -139,10 +167,12 @@ class MySQLWaitlistRepository:
             entries = list(cursor.fetchall())
         return {"entries": entries, "page": page, "page_size": page_size, "total": total}
 
+    @_retry_on_conflict
     def get(self, waitlist_id: str) -> dict[str, Any] | None:
         with self._transaction() as cursor:
             return self._entry(cursor, waitlist_id)
 
+    @_retry_on_conflict
     def leave(self, waitlist_id: str, guest_id: str) -> dict[str, Any]:
         with self._transaction() as cursor:
             entry = self._entry(cursor, waitlist_id, lock=True)
@@ -170,6 +200,7 @@ class MySQLWaitlistRepository:
                 raise WaitlistConflict(f"Cannot leave a waitlist entry in state {status}")
             return self._entry(cursor, waitlist_id)
 
+    @_retry_on_conflict
     def accept(self, waitlist_id: str, guest_id: str, key: str, now: datetime,
                envelope: dict[str, Any]) -> dict[str, Any]:
         try:
@@ -225,6 +256,7 @@ class MySQLWaitlistRepository:
             finally:
                 connection.close()
 
+    @_retry_on_conflict
     def claim_next(self, property_id: str, start_date, end_date, trigger_id: str, trace_id: str,
                    excluded: set[str]) -> dict[str, Any] | None:
         with self._transaction() as cursor:
@@ -257,6 +289,7 @@ class MySQLWaitlistRepository:
             return {**entry, "status": "OFFERING", "offer_reservation_id": offer_id,
                     "offer_triggered_by_reservation_id": trigger_id, "offer_trace_id": trace_id}
 
+    @_retry_on_conflict
     def offering(self, property_id: str) -> list[dict[str, Any]]:
         with self._transaction() as cursor:
             cursor.execute(
@@ -266,11 +299,13 @@ class MySQLWaitlistRepository:
             )
             return list(cursor.fetchall())
 
+    @_retry_on_conflict
     def offering_properties(self) -> list[str]:
         with self._transaction() as cursor:
             cursor.execute("SELECT DISTINCT property_id FROM waitlist_entries WHERE status = 'OFFERING'")
             return [row["property_id"] for row in cursor.fetchall()]
 
+    @_retry_on_conflict
     def mark_offered(self, waitlist_id: str, offer_id: str, expires_at: datetime,
                      envelope: dict[str, Any]) -> bool:
         with self._transaction() as cursor:
@@ -284,6 +319,7 @@ class MySQLWaitlistRepository:
             self._outbox(cursor, "waitlist.offered", envelope["payload"]["property_id"], envelope)
             return True
 
+    @_retry_on_conflict
     def reset_offer(self, waitlist_id: str, offer_id: str) -> None:
         with self._transaction() as cursor:
             cursor.execute(
@@ -293,6 +329,7 @@ class MySQLWaitlistRepository:
                 (waitlist_id, offer_id),
             )
 
+    @_retry_on_conflict
     def claim_expired(self, now: datetime) -> list[dict[str, Any]]:
         with self._transaction() as cursor:
             cursor.execute(
@@ -310,6 +347,7 @@ class MySQLWaitlistRepository:
             return [{**entry, "status": "RELEASING", "offer_release_target": "EXPIRED",
                      "offer_release_reason": "OFFER_TIMEOUT"} for entry in entries]
 
+    @_retry_on_conflict
     def releasing(self) -> list[dict[str, Any]]:
         with self._transaction() as cursor:
             cursor.execute(
@@ -317,6 +355,7 @@ class MySQLWaitlistRepository:
             )
             return list(cursor.fetchall())
 
+    @_retry_on_conflict
     def finish_release(self, waitlist_id: str, offer_id: str,
                        envelope: dict[str, Any] | None) -> dict[str, Any] | None:
         with self._transaction() as cursor:

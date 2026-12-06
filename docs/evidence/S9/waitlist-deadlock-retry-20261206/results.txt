@@ -1,0 +1,23 @@
+# main CI failed on 7e9f636: services/booking-service/tests/test_waitlist_mysql.py::test_concurrent_claims_never_offer_the_same_waiter_twice raised pymysql OperationalError (1213, 'Deadlock found when trying to get lock; try restarting transaction'); it passed on the pull request run and on earlier runs
+# Not reproduced locally: before the fix, 40 rounds (12 workers, 8 waiters) and 120 rounds (16 workers, 3 waiters) of racing claim_next on MySQL 8 gave no error.
+
+# $ pytest tests/test_waitlist_retry.py tests/test_waitlist_mysql.py -q   (MySQL 8 on port 3317)
+tests/test_waitlist_retry.py::test_a_deadlock_or_lock_timeout_is_retried_until_it_succeeds[1213] PASSED [  7%]
+tests/test_waitlist_retry.py::test_a_deadlock_or_lock_timeout_is_retried_until_it_succeeds[1205] PASSED [ 15%]
+tests/test_waitlist_retry.py::test_a_conflict_that_keeps_happening_is_raised_after_the_last_attempt PASSED [ 23%]
+tests/test_waitlist_retry.py::test_any_other_database_error_is_raised_at_once PASSED [ 30%]
+tests/test_waitlist_retry.py::test_every_transactional_method_of_the_repository_retries PASSED [ 38%]
+tests/test_waitlist_mysql.py::test_join_writes_entry_and_outbox_together_and_reports_position PASSED [ 46%]
+tests/test_waitlist_mysql.py::test_duplicate_join_is_rejected_and_leaves_no_second_event PASSED [ 53%]
+tests/test_waitlist_mysql.py::test_claim_next_is_first_in_first_out_and_skips_non_overlapping_dates PASSED [ 61%]
+tests/test_waitlist_mysql.py::test_concurrent_claims_never_offer_the_same_waiter_twice PASSED [ 69%]
+tests/test_waitlist_mysql.py::test_accept_is_idempotent_and_emits_one_booking_request PASSED [ 76%]
+tests/test_waitlist_mysql.py::test_same_idempotency_key_cannot_accept_two_different_offers PASSED [ 84%]
+tests/test_waitlist_mysql.py::test_expired_offer_moves_to_releasing_then_expired_with_one_event PASSED [ 92%]
+tests/test_waitlist_mysql.py::test_leaving_an_active_offer_releases_it_before_marking_left PASSED [100%]
+============================== 13 passed in 0.44s ==============================
+
+# $ python stress_claims.py 60 16 4   (after the fix)
+{'rounds where every waiter was claimed once': 60} | rounds with a waiter claimed twice: 0 | rounds: 60 workers: 16 waiters: 4
+
+# Local note: the whole booking suite against my long-lived dev Kafka showed 4 failures in tests/test_recovery.py (dead-letter counts of 4 instead of 2, leftovers from earlier runs on the shared topic); they do not touch the waitlist. CI runs on fresh services.
