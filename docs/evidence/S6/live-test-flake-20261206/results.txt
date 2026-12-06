@@ -1,0 +1,10 @@
+# CI failed once on PR 215 (docs only): src/booking/live.test.tsx > keeps availability warnings working while presence becomes unavailable: TypeError: Cannot read properties of undefined (reading 'push') (line 107, the presence socket was not found). A rerun passed.
+# Cause: ready() opened the sockets that existed when the heading appeared; the presence socket is created a moment later, so it was never opened and presence_join never sent.
+# Reproduced under load before the fix: 1 failing run in 36 (6 vitest processes at once, 6 rounds); alone: 0 in 25.
+# After the fix: 0 failing runs in 72 under the same load (6 at once, 12 rounds).
+
+# $ vitest run   (whole frontend suite)
+ Test Files  40 passed (40)
+      Tests  454 passed (454)
+# $ tsc --noEmit -p .
+(no output above = clean)
