@@ -27,6 +27,7 @@ PRICE_LOW_MULTIPLIER = 0.5
 PRICE_HIGH_MULTIPLIER = 2.0
 MIN_RESPONSE_RATE = 80.0
 MAX_RESPONSE_TIME_MINUTES = 1440
+MIN_RESPONSES = 5
 SIGNAL_COUNT = 5
 
 
@@ -294,17 +295,24 @@ def _evaluate_signals(
     response_detail = (
         f"Host response rate is {response_rate:g}% and median response time is {response_time} minutes."
     )
+    responses = feature.get("response_sample_count")  # computed documents say how many requests the figures rest on
+    if type(responses) is int and responses < MIN_RESPONSES:
+        responsiveness = _no_history_signal(
+            "unresponsive_host", f"Only {responses} host responses are available; {MIN_RESPONSES} are required."
+        )
+    else:
+        responsiveness = {
+            "name": "unresponsive_host",
+            "status": "FLAGGED" if host_unresponsive else "CLEAR",
+            "risk": 1.0 if host_unresponsive else 0.0,
+            "evidence": response_detail,
+        }
     return [
         cancellation,
         cleanliness,
         _amenity_signal(missing_amenities),
         _price_signal(price, price_median),
-        {
-            "name": "unresponsive_host",
-            "status": "FLAGGED" if host_unresponsive else "CLEAR",
-            "risk": 1.0 if host_unresponsive else 0.0,
-            "evidence": response_detail,
-        },
+        responsiveness,
     ]
 
 
@@ -524,17 +532,24 @@ def _evaluate_signals(
     response_detail = (
         f"Host response rate is {response_rate:g}% and median response time is {response_time} minutes."
     )
+    responses = feature.get("response_sample_count")  # computed documents say how many requests the figures rest on
+    if type(responses) is int and responses < MIN_RESPONSES:
+        responsiveness = _no_history_signal(
+            "unresponsive_host", f"Only {responses} host responses are available; {MIN_RESPONSES} are required."
+        )
+    else:
+        responsiveness = {
+            "name": "unresponsive_host",
+            "status": "FLAGGED" if host_unresponsive else "CLEAR",
+            "risk": 1.0 if host_unresponsive else 0.0,
+            "evidence": response_detail,
+        }
     return [
         cancellation,
         cleanliness,
         _amenity_signal(missing_amenities),
         _price_signal(price, price_median),
-        {
-            "name": "unresponsive_host",
-            "status": "FLAGGED" if host_unresponsive else "CLEAR",
-            "risk": 1.0 if host_unresponsive else 0.0,
-            "evidence": response_detail,
-        },
+        responsiveness,
     ]
 
 

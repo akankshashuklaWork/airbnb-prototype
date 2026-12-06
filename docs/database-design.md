@@ -515,14 +515,23 @@ db.createCollection('property_pools');        // frozen snapshot of the candidat
 db.property_pools.createIndex({ pool_id: 1 }, { unique: true });
 db.property_pools.createIndex({ trace_id: 1 });
 
-db.createCollection('property_features');     // "feature store lite": per-property risk/quality signals the agents read (written by seed script + analytics-logger)
+db.createCollection('property_features');     // "feature store lite": per-property risk/quality signals the agents read (written by the ai-features worker from booking and review events; the seed script fills in only for demo pools)
 db.property_features.createIndex({ property_id: 1 }, { unique: true });
 db.property_features.createIndex({ host_id: 1 });
 // doc (what the risk agent reads, US-27): { property_id, host_id, host_cancel_rate (0-1), host_stay_count,
 //        cleanliness_complaint_rate (0-1), cleanliness_review_count, response_rate (percent 0-100, as hosts.response_rate),
 //        response_time (median minutes, as hosts.response_time), source, updated_datetime }
-//        Rates with fewer than 5 observations are INSUFFICIENT_DATA, not clear. Until a real feature pipeline exists the
-//        documents come from `python -m app.agents.seed_features POOL_ID`, marked source "synthetic-seed".
+//        + response_sample_count (requests the response figures rest on; fewer than 5 is INSUFFICIENT_DATA), computed_at.
+//        Rates with fewer than 5 observations are INSUFFICIENT_DATA, not clear. The `ai-features` worker (python -m
+//        app.features.run) computes these from booking.pending/approved/declined/cancelled and review.created and marks
+//        them source "computed-from-events"; it replaces "synthetic-seed" documents and never touches other sources.
+//        `python -m app.agents.seed_features POOL_ID` (source "synthetic-seed") remains only for demo pools with no history.
+db.createCollection('feature_reservations');  // the worker's own facts, one per reservation: { reservation_id, host_id, property_id,
+db.feature_reservations.createIndex({ reservation_id: 1 }, { unique: true });  //   requested_at, decision, decided_at, instant_book,
+db.feature_reservations.createIndex({ host_id: 1 });                           //   reason_code, cancelled_by, previous_status }
+db.createCollection('feature_reviews');       // one per review: { review_id, property_id, host_id, rating, complaint, created_at }
+db.feature_reviews.createIndex({ review_id: 1 }, { unique: true });
+db.feature_reviews.createIndex({ property_id: 1 });
 
 db.createCollection('ai_tasks');
 db.ai_tasks.createIndex({ task_id: 1 }, { unique: true });
