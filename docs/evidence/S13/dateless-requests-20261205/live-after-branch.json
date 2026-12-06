@@ -1,0 +1,73 @@
+{
+  "label": "after: feature/s13-dateless-requests",
+  "results": {
+    "brief 7.1 example (no dates)": {
+      "request_text": "I need a two-night stay in San Jose for two people, under $250 per night, with parking and a kitchen",
+      "task_id": "task-49b2d1a7-9b93-4660-9a27-137676fa391e",
+      "trace_id": "trace-66040d0d-244c-45e3-aa95-185e3765e184",
+      "state": "AWAITING_APPROVAL",
+      "requirements": {
+        "city": "San Jose",
+        "check_in": null,
+        "check_out": null,
+        "nights": 2,
+        "guests": 2,
+        "max_price_per_night": 250.0,
+        "min_rating": null,
+        "required_amenities": [
+          "kitchen",
+          "parking"
+        ],
+        "property_types": [],
+        "soft_preferences": []
+      },
+      "warnings": [
+        "AI parsing was unavailable; deterministic rules were used.",
+        "No stay dates were given, so availability is not checked. Add check-in and check-out dates before booking."
+      ],
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0146",
+        "confidence": 0.984872,
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0146.",
+        "limitations": [
+          "Availability could not be rechecked because valid stay dates are missing."
+        ],
+        "missing_agents": []
+      }
+    },
+    "short form (no year)": {
+      "request_text": "San Jose, 2 guests, Dec 15 to Dec 17, under $250 per night, parking and kitchen",
+      "task_id": "task-60bc9644-091e-4a1b-9e7e-669fb3fa9b62",
+      "trace_id": "trace-30f29b30-395f-44af-9f57-d7df562f536c",
+      "state": "AWAITING_APPROVAL",
+      "requirements": {
+        "city": "San Jose",
+        "check_in": "2026-12-15",
+        "check_out": "2026-12-17",
+        "nights": 2,
+        "guests": 2,
+        "max_price_per_night": 250.0,
+        "min_rating": null,
+        "required_amenities": [
+          "kitchen",
+          "parking"
+        ],
+        "property_types": [],
+        "soft_preferences": []
+      },
+      "warnings": [
+        "No year was given for the dates, so 2026 was assumed.",
+        "AI parsing was unavailable; deterministic rules were used."
+      ],
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0146",
+        "confidence": 0.984872,
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0146.",
+        "limitations": [],
+        "missing_agents": []
+      }
+    }
+  }
+}

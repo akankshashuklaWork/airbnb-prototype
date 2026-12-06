@@ -415,6 +415,10 @@ class ChairAgent:
             ):
                 raise PermanentError("property pool contains an invalid candidate price or id")
             candidates[property_id] = float(price)
+        if dates is None:
+            # The guest gave no stay dates (the brief's own example has none), so there is nothing to re-check. Every
+            # candidate stays in the running; the result records availability_checked=false and says so in limitations.
+            available = set(candidates)
         challenges = chair.get("challenges", [])
         responses = chair.get("responses", {})
         expected_agents = {item["to_agent"] for item in challenges}

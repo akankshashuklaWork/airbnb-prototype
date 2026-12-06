@@ -1,0 +1,104 @@
+{
+  "label": "more requests with Ollama running",
+  "results": {
+    "price without per night": {
+      "request_text": "A place in San Jose for 2 guests from Dec 15 to Dec 17 under $250 with parking",
+      "task_id": "task-eddb8e79-e10f-4037-8d43-5d885cfe94ab",
+      "trace_id": "trace-8e92c847-b652-4cee-ba00-bac26b1d8159",
+      "state": "AWAITING_APPROVAL",
+      "requirements": {
+        "city": "San Jose",
+        "check_in": "2026-12-15",
+        "check_out": "2026-12-17",
+        "nights": 2,
+        "guests": 2,
+        "max_price_per_night": null,
+        "min_rating": null,
+        "required_amenities": [
+          "parking"
+        ],
+        "property_types": [],
+        "soft_preferences": []
+      },
+      "warnings": [
+        "No year was given for the dates, so 2026 was assumed.",
+        "No price limit was applied because the price was not given per night, for example \"under $250 per night\".",
+        "AI parsing was unavailable; deterministic rules were used."
+      ],
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0181",
+        "confidence": 0.579676,
+        "decision_rule_applied": "A strict majority (3 of 4 non-abstaining votes) selected P-0181.",
+        "limitations": [],
+        "missing_agents": []
+      }
+    },
+    "brief 7.1 example again": {
+      "request_text": "I need a two-night stay in San Jose for two people, under $250 per night, with parking and a kitchen",
+      "task_id": "task-96bc9514-8eaf-43a7-9d9a-43fb74d5ee88",
+      "trace_id": "trace-63fc2772-5618-4daa-9933-ff86dfd593e6",
+      "state": "AWAITING_APPROVAL",
+      "requirements": {
+        "city": "San Jose",
+        "check_in": null,
+        "check_out": null,
+        "nights": 2,
+        "guests": 2,
+        "max_price_per_night": 250.0,
+        "min_rating": null,
+        "required_amenities": [
+          "kitchen",
+          "parking"
+        ],
+        "property_types": [],
+        "soft_preferences": []
+      },
+      "warnings": [
+        "No stay dates were given, so availability is not checked. Add check-in and check-out dates before booking."
+      ],
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0146",
+        "confidence": 0.984872,
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0146.",
+        "limitations": [
+          "Availability could not be rechecked because valid stay dates are missing."
+        ],
+        "missing_agents": []
+      }
+    },
+    "section 11 with dates": {
+      "request_text": "I need a stay in San Jose for two people from Dec 20, 2026 to Dec 22, 2026, under $250 per night, with parking, a kitchen and a rating of at least 4.5",
+      "task_id": "task-7234f6eb-47f3-4a20-8d03-b7e5d5a7e95d",
+      "trace_id": "trace-d2215fc7-7a00-4cc4-a757-de5fa3509d55",
+      "state": "AWAITING_APPROVAL",
+      "requirements": {
+        "city": "San Jose",
+        "check_in": "2026-12-20",
+        "check_out": "2026-12-22",
+        "nights": 2,
+        "guests": 2,
+        "max_price_per_night": 250.0,
+        "min_rating": 4.5,
+        "required_amenities": [
+          "kitchen",
+          "parking"
+        ],
+        "property_types": [],
+        "soft_preferences": []
+      },
+      "warnings": [
+        "AI parsing was unavailable; deterministic rules were used."
+      ],
+      "final": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "P-0151",
+        "confidence": 0.918205,
+        "decision_rule_applied": "A strict majority (4 of 4 non-abstaining votes) selected P-0151.",
+        "limitations": [],
+        "missing_agents": []
+      }
+    }
+  }
+}

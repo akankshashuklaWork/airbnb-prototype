@@ -151,10 +151,6 @@ def test_month_name_dates_are_parsed_and_year_rollover_is_preserved():
 def test_unsupported_or_yearless_requested_dates_block_search():
     for text, expected_warning in [
         (
-            "Find a place in Rome for 2 guests from May 10 to May 12",
-            "Please include the year for the requested dates.",
-        ),
-        (
             "Find a place in Rome for 2 guests, check in next weekend",
             "Please provide check-in and check-out dates in a supported explicit format.",
         ),
