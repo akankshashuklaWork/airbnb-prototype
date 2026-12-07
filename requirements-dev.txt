@@ -1,4 +1,5 @@
 # Tooling + shared-library dependencies for S0. Service-specific dependencies are added by each service's own requirements file.
+-c constraints.txt
 jsonschema>=4.21
 PyYAML>=6.0
 confluent-kafka>=2.5
