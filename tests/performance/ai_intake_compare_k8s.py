@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -43,9 +44,13 @@ _SHAPES = [
 CONFIGS = ([(cid, label, {**cfg, "code": "before", "miss": None}) for cid, label, cfg in _SHAPES]
            + [(cid + "n", label + "New", {**cfg, "code": "after", "miss": "rules" if cfg["semantic"] else None})
               for cid, label, cfg in _SHAPES])
-JMETER_POD = "jmeter"
-JMETER_IMAGE = "eclipse-temurin:21-jre"
+JMETER_POD = "jmeter-load"
+# Pinned: the JDK image and the JMeter release the 2026-12-07 run used; the download is checked against Apache's sha512.
+JMETER_IMAGE = "eclipse-temurin@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7"  # 21-jre
 JMETER_URL = "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz"
+JMETER_SHA512 = ("5978a1a35edb5a7d428e270564ff49d2b1b257a65e17a759d259a9283fc17093"
+                 "e522fe46f474a043864aea6910683486340706d745fcdf3db1505fd71e689083")
+RUNNER_POD = "intake-runner"
 GUEST = "guest-perf-intake"
 
 
@@ -60,8 +65,11 @@ class Cluster:
         return done.stdout
 
     def py(self, code: str) -> str:
-        """Python in the runner pod (the backend image, the namespace's settings)."""
-        return self.run("exec", "-i", "runner", "--", "python", "-", stdin=code)
+        """Python in the helper pod (the backend image, the namespace's settings)."""
+        return self.run("exec", "-i", RUNNER_POD, "--", "python", "-", stdin=code)
+
+    def running(self, pod: str) -> bool:
+        return self.run("get", "pod", pod, "--ignore-not-found", "-o", "jsonpath={.status.phase}").strip() == "Running"
 
     def mongo(self, js: str) -> str:
         return self.run("exec", "mongo-0", "--", "mongosh", "--quiet", "rental_benchmark", "--eval", js)
@@ -145,13 +153,28 @@ def restore_cache(k: Cluster, snapshot: Path) -> int:
     return int(k.mongo("print(db.semantic_cache.countDocuments({}))").strip())
 
 
-def jmeter_pod(k: Cluster) -> None:
-    if k.run("get", "pod", JMETER_POD, "--ignore-not-found", "-o", "name"):
+def runner_pod(k: Cluster) -> None:
+    """A pod on the backend image with the namespace's settings, for the warm-up and token (kept running)."""
+    if k.running(RUNNER_POD):
         return
+    image = k.run("get", "deploy", "booking-service", "-o", "jsonpath={.spec.template.spec.containers[0].image}")
+    spec = {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": RUNNER_POD},
+            "spec": {"restartPolicy": "Always", "containers": [{
+                "name": "runner", "image": image, "command": ["sleep", "infinity"],
+                "envFrom": [{"configMapRef": {"name": "app-config"}}, {"secretRef": {"name": "app-secrets"}}],
+                "resources": {"requests": {"cpu": "100m", "memory": "256Mi"}, "limits": {"memory": "1Gi"}}}]}}
+    k.run("apply", "-f", "-", stdin=json.dumps(spec))
+    k.run("wait", "--for=condition=Ready", f"pod/{RUNNER_POD}", "--timeout=180s")
+
+
+def jmeter_pod(k: Cluster) -> None:
+    if k.running(JMETER_POD):
+        return
+    install = (f"mkdir -p /work && cd /opt && curl -fsSL -o jmeter.tgz {JMETER_URL}"
+               f" && echo '{JMETER_SHA512}  jmeter.tgz' | sha512sum -c - && tar -xzf jmeter.tgz && sleep infinity")
     spec = {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": JMETER_POD},
-            "spec": {"restartPolicy": "Never", "containers": [{
-                "name": "jmeter", "image": JMETER_IMAGE, "workingDir": "/work",
-                "command": ["sh", "-c", f"mkdir -p /work && cd /opt && curl -fsSL {JMETER_URL} | tar -xz && sleep 86400"],
+            "spec": {"restartPolicy": "Always", "containers": [{
+                "name": "jmeter", "image": JMETER_IMAGE, "workingDir": "/work", "command": ["sh", "-c", install],
                 "resources": {"requests": {"cpu": "500m", "memory": "1Gi"}, "limits": {"memory": "2Gi"}}}]}}
     k.run("apply", "-f", "-", stdin=json.dumps(spec))
     k.run("wait", "--for=condition=Ready", f"pod/{JMETER_POD}", "--timeout=180s")
@@ -211,6 +234,7 @@ def main() -> None:
     wanted = set(a.only.split(",")) if a.only else None
     texts = "\n".join(BASE + REWORDED) + "\n"
     (out / "request_texts.txt").write_text(texts)
+    runner_pod(k)
     jmeter_pod(k)
     k.run("exec", "-i", JMETER_POD, "--", "sh", "-c", "cat > /work/plan.jmx", stdin=PLAN.read_text())
     k.run("exec", "-i", JMETER_POD, "--", "sh", "-c", "cat > /work/texts.txt", stdin=texts)
@@ -238,6 +262,10 @@ def main() -> None:
             jtl = run_jmeter(k, name, tok, a.users, a.seconds, a.rampup, out)
             trips = out / f"{name}-roundtrips.jtl"
             round_trips(jtl, trips)
+            if shutil.which("jmeter"):  # JMeter's HTML dashboard, built on this machine from the round trips
+                shutil.rmtree(out / name, ignore_errors=True)
+                subprocess.run(["jmeter", "-g", str(trips), "-o", str(out / name)], check=False,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             after = int(k.mongo("print(db.semantic_cache.countDocuments({}))").strip()) if cfg["semantic"] else None
             row = {"config": cid, "label": label, "parser_code": cfg["code"], "users": a.users, "parsers": cfg["parsers"],
                    "recorders": cfg["recorders"], "semantic_cache": cfg["semantic"], "miss_mode": cfg.get("miss") or "wait",
