@@ -40,6 +40,12 @@ if [ ! -f "$APP/.env" ]; then
   chown ubuntu:ubuntu "$APP/.env" && chmod 600 "$APP/.env"
 fi
 
+# The realtime gateway refuses WebSocket connections whose Origin it does not know (default: the Vite dev server only).
+# The browser's origin here is this box's public address, so allow it. It changes after a stop/start: deploy again then.
+TOKEN=$(curl -fsS -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 60" http://169.254.169.254/latest/api/token)
+PUBLIC_IP=$(curl -fsS -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4)
+sed -i '/^ALLOWED_ORIGINS=/d' "$APP/.env" && echo "ALLOWED_ORIGINS=http://$PUBLIC_IP" >> "$APP/.env"
+
 echo "== Python, databases, Kafka topics"
 [ -x "$APP/.venv/bin/python" ] || as_app make venv
 as_app ".venv/bin/python -m pip install -q -r requirements-dev.txt"   # picks up dependency changes on redeploy
