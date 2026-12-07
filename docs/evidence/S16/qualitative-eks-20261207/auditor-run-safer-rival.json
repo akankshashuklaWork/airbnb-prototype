@@ -1,0 +1,70 @@
+{
+  "run_id": "20261207T102033Z",
+  "setup": "safer-rival",
+  "request_text": "Looking for a place in Selwyn Bnwyki for 2 guests from 2027-06-05 to 2027-06-08 under $200 per night with wifi",
+  "state": "AWAITING_APPROVAL",
+  "listings": {
+    "leader": "property-de701b0a-d214-4a74-961c-bc0548e926e8",
+    "rival": "property-d45109ca-35e2-45a4-ae4c-f596be8bbe9f"
+  },
+  "listing_facts": {
+    "leader": {
+      "nightly_price": 190,
+      "rating": 4.6,
+      "review_count": 120,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "wifi"
+      ],
+      "host": {
+        "host_cancel_rate": 0.2,
+        "cleanliness_complaint_rate": 0.2,
+        "response_rate": 97.0,
+        "response_time": 2000
+      }
+    },
+    "rival": {
+      "nightly_price": 150,
+      "rating": 0.0,
+      "review_count": 0,
+      "amenities": [
+        "parking",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "host": {
+        "host_cancel_rate": 0.02,
+        "cleanliness_complaint_rate": 0.01,
+        "response_rate": 97.0,
+        "response_time": 60
+      }
+    }
+  },
+  "task_id": "task-d410f784-d2fe-4f7a-afdb-31e42f39532b",
+  "trace_id": "trace-227af86b-92a7-4a92-bb30-ba2cecd8e9b6",
+  "stored": {
+    "outcome": "RESOLVED_BY_RULE",
+    "recommended_property_id": "property-d45109ca-35e2-45a4-ae4c-f596be8bbe9f",
+    "runner_up_property_id": null,
+    "decision_rule_applied": "The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price.",
+    "missing_agents": []
+  },
+  "replayed_with_auditor": {
+    "outcome": "RESOLVED_BY_RULE",
+    "recommended_property_id": "property-d45109ca-35e2-45a4-ae4c-f596be8bbe9f",
+    "runner_up_property_id": null,
+    "decision_rule_applied": "The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price.",
+    "missing_agents": []
+  },
+  "replayed_without_auditor": {
+    "outcome": "CONSENSUS",
+    "recommended_property_id": "property-de701b0a-d214-4a74-961c-bc0548e926e8",
+    "runner_up_property_id": "property-d45109ca-35e2-45a4-ae4c-f596be8bbe9f",
+    "decision_rule_applied": "A strict majority (2 of 3 non-abstaining votes) selected property-de701b0a-d214-4a74-961c-bc0548e926e8.",
+    "missing_agents": []
+  },
+  "replay_matches_stored": true,
+  "auditor_changed_recommendation": true
+}

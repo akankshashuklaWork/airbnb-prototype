@@ -1,0 +1,27 @@
+{
+  "task_id": "task-82228f83-e354-4413-a8ee-b0bc2e82e3ea",
+  "trace_id": "trace-f732ae8a-d286-456f-af84-90d37f0db6bd",
+  "stored": {
+    "outcome": "CONSENSUS",
+    "recommended_property_id": "P-0075",
+    "runner_up_property_id": "P-0045",
+    "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0075.",
+    "missing_agents": []
+  },
+  "replayed_with_auditor": {
+    "outcome": "CONSENSUS",
+    "recommended_property_id": "P-0075",
+    "runner_up_property_id": "P-0045",
+    "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0075.",
+    "missing_agents": []
+  },
+  "replayed_without_auditor": {
+    "outcome": "CONSENSUS",
+    "recommended_property_id": "P-0075",
+    "runner_up_property_id": "P-0045",
+    "decision_rule_applied": "A strict majority (3 of 3 non-abstaining votes) selected P-0075.",
+    "missing_agents": []
+  },
+  "replay_matches_stored": true,
+  "auditor_changed_recommendation": false
+}

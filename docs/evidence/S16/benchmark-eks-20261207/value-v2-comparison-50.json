@@ -1,0 +1,124 @@
+{
+  "before": {
+    "agent_version": "value-v1",
+    "label": "reflection-on",
+    "run_started_at": "2026-12-07T10:14:03Z",
+    "requests": 50,
+    "errors": 0,
+    "latency_ms": {
+      "median": 763.5,
+      "p95": 1405.0,
+      "mean": 828.2
+    },
+    "outcomes": {
+      "CONSENSUS": 50
+    },
+    "approval_check": {
+      "passed": 50,
+      "of": 50
+    },
+    "debates_with_unrequested_factor_objection": 12,
+    "debates_where_amenity_extras_decided_the_leader": [
+      "R-004",
+      "R-007",
+      "R-008",
+      "R-013",
+      "R-038",
+      "R-040",
+      "R-048"
+    ],
+    "auditor_verdicts": {
+      "unfair": 34,
+      "inconclusive": 12
+    }
+  },
+  "after": {
+    "agent_version": "value-v2",
+    "label": "value-v2",
+    "run_started_at": "2026-12-07T10:18:13Z",
+    "requests": 50,
+    "errors": 0,
+    "latency_ms": {
+      "median": 614.0,
+      "p95": 1254.0,
+      "mean": 717.1
+    },
+    "outcomes": {
+      "CONSENSUS": 50
+    },
+    "approval_check": {
+      "passed": 50,
+      "of": 50
+    },
+    "debates_with_unrequested_factor_objection": 9,
+    "debates_where_amenity_extras_decided_the_leader": [
+      "R-004",
+      "R-007",
+      "R-013",
+      "R-015",
+      "R-023",
+      "R-038",
+      "R-040"
+    ],
+    "auditor_verdicts": {
+      "unfair": 30,
+      "inconclusive": 13
+    }
+  },
+  "difference": {
+    "requests_compared": 50,
+    "recommendation_changed": [
+      "R-008",
+      "R-015",
+      "R-048"
+    ],
+    "ranking_changed": {
+      "filter_count_baseline": [],
+      "single_agent_matching": [],
+      "full_debate_without_auditor": [
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-010",
+        "R-013",
+        "R-015",
+        "R-021",
+        "R-023",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-040",
+        "R-041",
+        "R-042",
+        "R-043",
+        "R-045",
+        "R-046",
+        "R-048",
+        "R-050"
+      ],
+      "full_debate_with_auditor": [
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-010",
+        "R-013",
+        "R-015",
+        "R-021",
+        "R-023",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-040",
+        "R-041",
+        "R-042",
+        "R-043",
+        "R-045",
+        "R-046",
+        "R-048",
+        "R-050"
+      ]
+    }
+  }
+}

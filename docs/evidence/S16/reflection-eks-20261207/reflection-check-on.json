@@ -1,0 +1,25 @@
+{
+  "run_id": "20261207T102230Z",
+  "label": "eks-reflection-on",
+  "request_text": "Looking for a place in Ostrava Mslejm for 2 guests from 2027-05-16 to 2027-05-19 under $100 per night with wifi and kitchen",
+  "parsed_budget": 100.0,
+  "listings": {
+    "over-budget": {
+      "property_id": "property-f8b4022b-56d0-40b9-8bde-c5ef95e6d3ab"
+    },
+    "within-budget": {
+      "property_id": "property-215cf95b-10c9-40ae-8087-94d2f6df19dc"
+    },
+    "mid": {
+      "property_id": "property-ed44000c-93ea-4be2-b139-f7852e3a5e1c"
+    }
+  },
+  "task_id": "task-fb676563-fb91-432d-8098-4e9a82dc06a0",
+  "trace_id": "trace-5943be1a-5106-4371-b12a-57cb7e987173",
+  "state": "AWAITING_APPROVAL",
+  "opinions": {
+    "matcher": null,
+    "risk": null
+  },
+  "final_recommendation": null
+}

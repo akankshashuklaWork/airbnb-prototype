@@ -1,0 +1,89 @@
+{
+  "run_id": "20261207T102040Z",
+  "request_text": "Looking for a place in Brindle Uonuhm for 2 guests from 2027-06-05 to 2027-06-08 under $150 per night with wifi and kitchen",
+  "inject_fault": "delay:risk:30",
+  "listings": {
+    "twin-a": "property-7c23f089-56b0-4cb1-9845-6a66ca64b5ed",
+    "twin-b": "property-c1b0ccd0-0d7c-472c-8321-e7054fb1cd67",
+    "pricier": "property-5d7a0f6a-aa7c-426b-b9d3-bb6520c49f36"
+  },
+  "task_id": "task-7dcdee18-7dee-4984-a2c5-dcd54b984158",
+  "trace_id": "trace-ecc7178e-06ba-4a60-9f36-d5983be1b373",
+  "state": "AWAITING_APPROVAL",
+  "final": {
+    "task_id": "task-7dcdee18-7dee-4984-a2c5-dcd54b984158",
+    "recommended_property_id": "property-7c23f089-56b0-4cb1-9845-6a66ca64b5ed",
+    "runner_up_property_id": "property-c1b0ccd0-0d7c-472c-8321-e7054fb1cd67",
+    "confidence": 0.1875,
+    "outcome": "DEADLOCK_FORCED",
+    "rationale": [
+      "The written rule selected property-7c23f089-56b0-4cb1-9845-6a66ca64b5ed from the available candidates."
+    ],
+    "risks": [],
+    "dissent": [
+      {
+        "agent": "auditor",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because the available fairness or safety evidence is inconclusive."
+      },
+      {
+        "agent": "matcher",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient."
+      },
+      {
+        "agent": "value",
+        "vote": "ABSTAIN",
+        "chosen_property_id": null,
+        "reason": "Abstained because confidence or stored decision evidence is insufficient."
+      }
+    ],
+    "vote_tally": {
+      "KEEP": 0,
+      "SWITCH": 0,
+      "ABSTAIN": 3,
+      "by_property": {}
+    },
+    "missing_agents": [
+      "risk"
+    ],
+    "limitations": [
+      "No response or vote was received from risk.",
+      "Safety was not assessed because the risk agent did not respond; check the host and the listing before booking.",
+      "The recommendation is partial because these agents were missing: risk."
+    ],
+    "decision_rule_applied": "The risk agent did not respond and the written rule tied on price without a safety check, so the lexicographically smallest property id was selected.",
+    "decision_inputs": {
+      "pool_id": "pool-task-7dcdee18-7dee-4984-a2c5-dcd54b984158",
+      "opinion_message_ids": {
+        "matcher": "debate.round.0.opinion-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-matcher",
+        "value": "debate.round.0.opinion-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-value"
+      },
+      "challenge_message_ids": [
+        "debate.round.1.challenge-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-challenge-370003e3c1785f878cc6014b3641e472",
+        "debate.round.1.challenge-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-challenge-681ed787bfc65d22b49251c2ab26c9ac",
+        "debate.round.1.challenge-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-challenge-8f92d87fefd65821bf413773ac6e8e4f"
+      ],
+      "response_message_ids": [
+        "debate.round.2.response-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-challenge-370003e3c1785f878cc6014b3641e472",
+        "debate.round.2.response-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-challenge-681ed787bfc65d22b49251c2ab26c9ac",
+        "debate.round.2.response-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-challenge-8f92d87fefd65821bf413773ac6e8e4f"
+      ],
+      "vote_message_ids": {
+        "auditor": "debate.round.2.vote-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-auditor",
+        "matcher": "debate.round.2.vote-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-matcher",
+        "value": "debate.round.2.vote-task-7dcdee18-7dee-4984-a2c5-dcd54b984158-value"
+      },
+      "available_property_ids": [
+        "property-7c23f089-56b0-4cb1-9845-6a66ca64b5ed",
+        "property-c1b0ccd0-0d7c-472c-8321-e7054fb1cd67"
+      ],
+      "availability_checked": true
+    },
+    "plan_id": "plan-dfa63c05-c20b-4e5c-9e72-dab3f86b444a",
+    "availability_verified_at": "2026-12-07T10:20:57.427Z",
+    "status": "AWAITING_APPROVAL"
+  }
+}

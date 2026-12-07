@@ -1,0 +1,47 @@
+{
+  "run": "1796639823",
+  "started_at": "2026-12-07T10:37:03Z",
+  "property_id": "property-6aeeb190-c348-43d7-91f7-16c92f00beb6",
+  "fifty_reserves_same_nights": {
+    "status_codes": {
+      "200": 1,
+      "409": 49
+    },
+    "error_codes": {
+      "DATES_UNAVAILABLE": 49
+    },
+    "elapsed_s": 1.14,
+    "nights_held": [
+      "2027-06-25",
+      "2027-06-26",
+      "2027-06-27"
+    ],
+    "held_by_winner_only": true,
+    "passed": true
+  },
+  "two_hosts_overlapping_blocks": {
+    "query_status": 200,
+    "expected_version": 1,
+    "results": [
+      {
+        "range": "2027-07-05..2027-07-09",
+        "status": 409,
+        "error": "STALE_AVAILABILITY"
+      },
+      {
+        "range": "2027-07-07..2027-07-11",
+        "status": 201,
+        "error": null
+      }
+    ],
+    "passed": true
+  },
+  "same_reservation_retried": {
+    "status_codes": {
+      "200": 10
+    },
+    "active_blocks_for_range": 1,
+    "passed": true
+  },
+  "passed": true
+}
