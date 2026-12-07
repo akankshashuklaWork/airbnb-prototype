@@ -142,3 +142,95 @@ def test_parser_deadline_keeps_its_default_and_can_be_raised(monkeypatch):
     assert load_settings().parser_deadline_s == 20.0
     monkeypatch.setenv("PARSER_DEADLINE_S", "200")
     assert load_settings().parser_deadline_s == 200.0
+
+
+# ---------------------------------------------------------------- miss mode `rules`: a miss never waits for the model
+import threading  # noqa: E402
+
+SAN_JOSE = "Find a cheap apartment in San Jose for 2 guests"
+REWORDED = "Find an affordable apartment in San Jose for two guests"
+
+
+class BlockingLLM(FakeLLM):
+    """The model call waits until the test lets it finish, like a slow CPU model."""
+
+    def __init__(self):
+        super().__init__()
+        self.release = threading.Event()
+
+    def parse(self, text):
+        self.release.wait(5)
+        return super().parse(text)
+
+
+def test_rules_mode_answers_a_miss_at_once_and_the_background_answer_makes_the_next_one_a_hit():
+    llm, store = BlockingLLM(), MemoryCacheStore()
+    cache = CachedParser(llm, FakeEmbedder(), store, miss_mode="rules")
+    with pytest.raises(ParserUnavailable):  # the caller falls back to the rules; the model is still running
+        cache.parse(SAN_JOSE)
+    assert store.entries == []
+    llm.release.set()
+    cache.fill.join()
+    assert llm.calls == 1 and len(store.entries) == 1 and cache.stats.filled == 1
+    assert cache.parse(REWORDED).city == "San Jose"  # a different wording of the same request now hits
+    assert (cache.stats.hits, cache.stats.misses, llm.calls) == (1, 1, 1)
+
+
+def test_rules_mode_queues_one_job_per_text_while_it_is_pending():
+    llm = BlockingLLM()
+    cache = CachedParser(llm, FakeEmbedder(), MemoryCacheStore(), miss_mode="rules")
+    for _ in range(3):
+        with pytest.raises(ParserUnavailable):
+            cache.parse(SAN_JOSE)
+    llm.release.set()
+    cache.fill.join()
+    assert llm.calls == 1 and cache.stats.misses == 3
+
+
+def test_rules_mode_drops_misses_when_the_queue_is_full():
+    from app.agents.semantic_cache import BackgroundFill, CacheStats
+    llm, stats = BlockingLLM(), CacheStats()
+    fill = BackgroundFill(llm, MemoryCacheStore(), stats, lambda: None, size=1)
+    for text in ("a one", "b two", "c three", "d four"):  # the thread takes one, the queue holds one, two are dropped
+        fill.submit(text, "key", [1.0])
+        if text == "a one":
+            while fill.jobs.qsize():  # wait until the thread has taken the first job
+                pass
+    llm.release.set()
+    fill.join()
+    assert stats.fill_dropped == 2 and llm.calls == 2
+
+
+def test_rules_mode_background_model_failure_stores_nothing_and_keeps_working():
+    cache, llm, _, store = make(miss_mode="rules")
+    llm.fail = True
+    with pytest.raises(ParserUnavailable):
+        cache.parse(SAN_JOSE)
+    cache.fill.join()
+    assert store.entries == [] and cache.stats.fill_failed == 1
+    llm.fail = False
+    with pytest.raises(ParserUnavailable):
+        cache.parse(SAN_JOSE)
+    cache.fill.join()
+    assert len(store.entries) == 1 and cache.stats.filled == 1
+
+
+def test_rules_mode_with_the_embedder_down_still_answers_at_once():
+    cache, llm, embedder, store = make(miss_mode="rules")
+    embedder.down = True
+    with pytest.raises(ParserUnavailable):
+        cache.parse(SAN_JOSE)
+    cache.fill.join()
+    assert llm.calls == 0 and store.entries == [] and cache.stats.errors == 1
+
+
+def test_wait_mode_is_the_default_and_an_unknown_mode_is_refused(monkeypatch):
+    from app.config import load_settings
+    monkeypatch.delenv("SEMANTIC_MISS", raising=False)
+    assert load_settings().semantic_miss == "wait"
+    cache, *_ = make()
+    assert cache.fill is None
+    monkeypatch.setenv("SEMANTIC_MISS", "rules")
+    assert load_settings().semantic_miss == "rules"
+    with pytest.raises(ValueError):
+        make(miss_mode="later")

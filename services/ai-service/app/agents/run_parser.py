@@ -16,7 +16,7 @@ def build_llm(settings, database):
     store = MongoCacheStore(database)
     store.ensure_indexes()
     embedder = OllamaEmbedder(settings.ollama_url, settings.embed_model)
-    return CachedParser(llm, embedder, store, threshold=settings.semantic_threshold)
+    return CachedParser(llm, embedder, store, threshold=settings.semantic_threshold, miss_mode=settings.semantic_miss)
 
 
 def main() -> None:
