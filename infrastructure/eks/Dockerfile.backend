@@ -9,7 +9,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     PYTHONPATH=/app/shared/event-contracts/src:/app/shared/platform/src:/app/shared/api-contract/src
 WORKDIR /app
 
-COPY requirements-dev.txt ./
+# requirements-dev.txt reads the exact package versions from constraints.txt
+COPY requirements-dev.txt constraints.txt ./
 COPY services/realtime-gateway/requirements.txt services/realtime-gateway/requirements.txt
 RUN pip install -r requirements-dev.txt
 
