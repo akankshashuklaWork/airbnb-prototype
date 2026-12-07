@@ -9,12 +9,22 @@ thing, so the model need not run twice. The model's answer is reused only when B
 
 Anything else is a miss and the model runs as before. A failing embedder or store never fails a request: the model runs.
 The cached value is the model's raw `Requirements`; `parse_request` still checks it against the NEW text afterwards.
+
+Miss mode (`SEMANTIC_MISS`). `wait` (default) runs the model on a miss and the request waits for it. `rules` answers a miss
+at once with the deterministic rules (`ParserUnavailable`, the same fallback as a model timeout) and hands the text to
+one background thread that runs the model and stores the answer, so the next request with that meaning is a hit. Why:
+a parser consumer handles one Kafka message at a time and a partition keeps order, so with `wait` one slow model call on
+a CPU (30 to 150 s measured) holds every cache hit queued behind it (docs/evidence/perf/diagnosis-20261130/). The cost:
+the first request with a new meaning gets the rules' reading instead of the model's.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import math
+import queue
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -22,10 +32,14 @@ from typing import Any, Protocol
 
 import httpx
 
-from .requirements import OllamaParser, Requirements, parse_rules
+from .requirements import OllamaParser, ParserUnavailable, Requirements, parse_rules
 
 DEFAULT_THRESHOLD = 0.85
 MAX_CANDIDATES = 50
+MISS_MODES = ("wait", "rules")
+FILL_QUEUE = 32  # misses waiting for the background model; more are dropped (the next miss of that text queues it again)
+
+log = logging.getLogger(__name__)
 
 
 class EmbeddingUnavailable(Exception):
@@ -109,6 +123,9 @@ class CacheStats:
     hits: int = 0
     misses: int = 0
     errors: int = 0  # embedder or store failed: the model ran anyway
+    filled: int = 0  # misses the background model answered and stored (miss mode `rules`)
+    fill_dropped: int = 0  # misses not queued: the queue was full
+    fill_failed: int = 0  # the background model or the store failed; nothing stored
     model_ms_saved: float = 0.0
     last: str = ""
     _per_miss_ms: list[float] = field(default_factory=list)
@@ -119,14 +136,64 @@ class CacheStats:
         return self.hits / total if total else None
 
 
+class BackgroundFill:
+    """One daemon thread that runs the model for cache misses and stores the answers. At most one job per text at a time."""
+
+    def __init__(self, llm: OllamaParser, store: CacheStore, stats: CacheStats, clock, *, size: int = FILL_QUEUE):
+        self.llm, self.store, self.stats, self.clock = llm, store, stats, clock
+        self.jobs: queue.Queue = queue.Queue(maxsize=size)
+        self.pending: set[str] = set()
+        self.lock = threading.Lock()
+        threading.Thread(target=self._work, name="semantic-cache-fill", daemon=True).start()
+
+    def submit(self, text: str, key: str, vector: list[float]) -> None:
+        name = " ".join(text.casefold().split())
+        with self.lock:
+            if name in self.pending:
+                return
+            try:
+                self.jobs.put_nowait((name, text, key, vector))
+            except queue.Full:
+                self.stats.fill_dropped += 1
+                return
+            self.pending.add(name)
+
+    def join(self) -> None:
+        """Wait until every queued miss is answered (tests and shutdown)."""
+        self.jobs.join()
+
+    def _work(self) -> None:
+        while True:
+            name, text, key, vector = self.jobs.get()
+            try:
+                started = time.perf_counter()
+                result = self.llm.parse(text)
+                self.store.save({
+                    "fingerprint": key, "model": self.llm.model, "text": text, "embedding": vector,
+                    "requirements": result.model_dump(mode="json"),
+                    "model_ms": (time.perf_counter() - started) * 1000, "created_at": self.clock(),
+                })
+                self.stats.filled += 1
+            except Exception as exc:  # noqa: BLE001 - a background failure must not stop the thread
+                self.stats.fill_failed += 1
+                log.warning("semantic cache fill failed: %s", type(exc).__name__)
+            finally:
+                with self.lock:
+                    self.pending.discard(name)
+                self.jobs.task_done()
+
+
 class CachedParser:
     """Drop-in for `OllamaParser`: same `.model` and `.parse(text)`; adds the semantic cache."""
 
     def __init__(self, llm: OllamaParser, embedder: OllamaEmbedder, store: CacheStore, *,
-                 threshold: float = DEFAULT_THRESHOLD, clock=lambda: datetime.now(UTC)):
+                 threshold: float = DEFAULT_THRESHOLD, miss_mode: str = "wait", clock=lambda: datetime.now(UTC)):
+        if miss_mode not in MISS_MODES:
+            raise ValueError(f"miss_mode must be one of {MISS_MODES}, not {miss_mode!r}")
         self.llm, self.embedder, self.store = llm, embedder, store
-        self.threshold, self.clock = threshold, clock
+        self.threshold, self.clock, self.miss_mode = threshold, clock, miss_mode
         self.stats = CacheStats()
+        self.fill = BackgroundFill(llm, store, self.stats, clock) if miss_mode == "rules" else None
 
     @property
     def model(self) -> str:
@@ -150,6 +217,12 @@ class CachedParser:
         except Exception:  # noqa: BLE001 - a cache fault must never fail a request; run the model
             self.stats.errors += 1
             vector = None
+        if self.fill is not None:  # miss mode `rules`: never hold the consumer for the model
+            self.stats.misses += 1
+            self.stats.last = "miss"
+            if vector is not None and key is not None:
+                self.fill.submit(text, key, vector)
+            raise ParserUnavailable("semantic cache miss: rules now, the model fills the cache in the background")
         started = time.perf_counter()
         result = self.llm.parse(text)  # may raise ParserUnavailable: unchanged behaviour
         model_ms = (time.perf_counter() - started) * 1000

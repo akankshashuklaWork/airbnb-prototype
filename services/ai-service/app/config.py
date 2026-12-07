@@ -25,6 +25,7 @@ class Settings:
     semantic_cache: bool = False  # SEMANTIC_CACHE=1 reuses the parser model answer for repeated or reworded requests
     embed_model: str = "nomic-embed-text"
     semantic_threshold: float = 0.85
+    semantic_miss: str = "wait"  # SEMANTIC_MISS=rules: rules at once on a miss, model fills the cache later
 
 
 def load_settings() -> Settings:
@@ -46,4 +47,5 @@ def load_settings() -> Settings:
         semantic_cache=os.getenv("SEMANTIC_CACHE") == "1",
         embed_model=os.getenv("EMBED_MODEL", d.embed_model),
         semantic_threshold=float(os.getenv("SEMANTIC_THRESHOLD", d.semantic_threshold)),
+        semantic_miss=os.getenv("SEMANTIC_MISS", d.semantic_miss),
     )

@@ -406,6 +406,9 @@ class OllamaParser:
                         f"Request: {text}"
                     ),
                     "stream": False,
+                    # qwen3 otherwise writes hidden reasoning first and only the JSON is used: measured on a 16-vCPU
+                    # node, 885 tokens and 87.8 s with it, 91 tokens and 9.9 s without (same request)
+                    "think": False,
                     "format": Requirements.model_json_schema(),
                     "options": {"temperature": 0},
                 },

@@ -1,0 +1,34 @@
+{
+  "AI request completed" : {
+    "transaction" : "AI request completed",
+    "sampleCount" : 903,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 12375.50166112958,
+    "medianResTime" : 11285.0,
+    "minResTime" : 2548.0,
+    "maxResTime" : 28743.0,
+    "pct1ResTime" : 21271.0,
+    "pct2ResTime" : 24997.79999999999,
+    "pct3ResTime" : 27174.28,
+    "throughput" : 7.582054963601099,
+    "receivedKBytesPerSec" : 0.0,
+    "sentKBytesPerSec" : 0.0
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 903,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 12375.50166112958,
+    "medianResTime" : 11285.0,
+    "minResTime" : 2548.0,
+    "maxResTime" : 28743.0,
+    "pct1ResTime" : 21271.0,
+    "pct2ResTime" : 24997.79999999999,
+    "pct3ResTime" : 27174.28,
+    "throughput" : 7.582054963601099,
+    "receivedKBytesPerSec" : 0.0,
+    "sentKBytesPerSec" : 0.0
+  }
+}

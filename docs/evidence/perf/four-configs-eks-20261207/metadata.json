@@ -1,0 +1,20 @@
+{
+  "when": "2026-12-07T18:26:14+00:00",
+  "users": 100,
+  "seconds": 300,
+  "rampup_s": 10,
+  "namespace": "airbnb-bench",
+  "images": {
+    "before": "backend:1ec87e7",
+    "after": "backend:parser-49fedeb"
+  },
+  "distinct_requests": 8,
+  "texts_in_rotation": 24,
+  "warm_up_parsed": {
+    "before": 6,
+    "after": 8
+  },
+  "workload": "POST /ai/requests, poll until parser stage ends",
+  "load_generator": "JMeter 5.6.3 in a pod (eclipse-temurin:21-jre)",
+  "note": "every cached configuration starts from the same 8 warmed cache entries"
+}

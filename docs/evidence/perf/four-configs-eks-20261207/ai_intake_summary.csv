@@ -1,0 +1,9 @@
+config,label,parser_code,users,parsers,recorders,semantic_cache,miss_mode,started,round_trips,successes,failures,span_s,success_per_s,all_per_s,avg_ms,p50_ms,p95_ms,p99_ms,cache_entries_at_start,model_answers_stored_in_window,tasks_tasks,tasks_rules_used
+B,Baseline,before,100,1,1,False,wait,2026-12-07T17:07:18+00:00,1,1,0,151.4,0.007,0.007,151416,151416,151416,151416,,,101,2
+BS,SemanticCache,before,100,1,1,True,wait,2026-12-07T17:40:12+00:00,2,2,0,151.6,0.013,0.013,76622,151213,151213,151213,4,0,102,2
+BSK,ThreeConsumers,before,100,3,1,True,wait,2026-12-07T17:46:45+00:00,0,0,0,0,0.0,0.0,,,,,4,1,100,0
+BSKO,ThreeRecorders,before,100,3,3,True,wait,2026-12-07T17:53:26+00:00,0,0,0,0,0.0,0.0,,,,,4,0,100,0
+Bn,BaselineNew,after,100,1,1,False,wait,2026-12-07T17:59:52+00:00,0,0,0,0,0.0,0.0,,,,,,,100,0
+BSn,SemanticCacheNew,after,100,1,1,True,rules,2026-12-07T18:08:30+00:00,2335,2333,2,298.3,7.82,7.827,12340,12725,16954,17977,8,2,2434,13
+BSKn,ThreeConsumersNew,after,100,3,1,True,rules,2026-12-07T18:14:48+00:00,1706,1414,292,299.0,4.729,5.705,16694,16982,19760,20775,8,6,1806,15
+BSKOn,ThreeRecordersNew,after,100,3,3,True,rules,2026-12-07T18:20:56+00:00,2357,2351,6,298.8,7.868,7.888,12230,10776,24799,26375,8,6,2451,24
