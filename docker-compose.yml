@@ -7,6 +7,7 @@ services:
   mysql:
     image: mysql:8.0
     container_name: rental-mysql
+    restart: unless-stopped
     command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-dev_root_pw}
@@ -32,6 +33,7 @@ services:
   mongo:
     image: mongo:7
     container_name: rental-mongo
+    restart: unless-stopped
     environment:
       MONGO_INITDB_DATABASE: rental_mongo
     ports: ["${MONGO_PORT:-27017}:27017"]
@@ -49,6 +51,7 @@ services:
   redis:
     image: redis:7-alpine
     container_name: rental-redis
+    restart: unless-stopped
     ports: ["${REDIS_PORT:-6380}:6379"]   # 6380 on the host: 6379 is commonly taken by another local Redis
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -60,6 +63,7 @@ services:
   kafka:
     image: apache/kafka:3.8.0
     container_name: rental-kafka
+    restart: unless-stopped
     ports: ["9092:9092"]
     environment:
       KAFKA_NODE_ID: 1
