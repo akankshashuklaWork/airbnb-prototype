@@ -1,0 +1,102 @@
+{
+  "before": {
+    "agent_version": "value-v1",
+    "label": "main",
+    "run_started_at": "2026-12-06T23:59:00Z",
+    "requests": 50,
+    "errors": 0,
+    "latency_ms": {
+      "median": 194.5,
+      "p95": 368.0,
+      "mean": 218.3
+    },
+    "outcomes": {
+      "CONSENSUS": 50
+    },
+    "approval_check": {
+      "passed": 50,
+      "of": 50
+    },
+    "debates_with_unrequested_factor_objection": 0,
+    "debates_where_amenity_extras_decided_the_leader": [],
+    "auditor_verdicts": {}
+  },
+  "after": {
+    "agent_version": "value-v2",
+    "label": "value-v2",
+    "run_started_at": "2026-12-07T00:02:39Z",
+    "requests": 50,
+    "errors": 0,
+    "latency_ms": {
+      "median": 197.5,
+      "p95": 356.0,
+      "mean": 220.8
+    },
+    "outcomes": {
+      "CONSENSUS": 50
+    },
+    "approval_check": {
+      "passed": 50,
+      "of": 50
+    },
+    "debates_with_unrequested_factor_objection": 0,
+    "debates_where_amenity_extras_decided_the_leader": [],
+    "auditor_verdicts": {}
+  },
+  "difference": {
+    "requests_compared": 50,
+    "recommendation_changed": [
+      "R-008",
+      "R-015",
+      "R-048"
+    ],
+    "ranking_changed": {
+      "filter_count_baseline": [],
+      "single_agent_matching": [],
+      "full_debate_without_auditor": [
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-010",
+        "R-013",
+        "R-015",
+        "R-021",
+        "R-023",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-040",
+        "R-041",
+        "R-042",
+        "R-043",
+        "R-045",
+        "R-046",
+        "R-048",
+        "R-050"
+      ],
+      "full_debate_with_auditor": [
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-010",
+        "R-013",
+        "R-015",
+        "R-021",
+        "R-023",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-040",
+        "R-041",
+        "R-042",
+        "R-043",
+        "R-045",
+        "R-046",
+        "R-048",
+        "R-050"
+      ]
+    }
+  }
+}
