@@ -1,4 +1,5 @@
 import { post } from "./api";
+import { uuid } from "./uuid";
 
 const SESSION_KEY = "airbnb-prototype.view-session";
 
@@ -7,7 +8,7 @@ export interface ViewedListing { property_id: string; host_id: string; city: str
 function viewSession(): string {
   const saved = sessionStorage.getItem(SESSION_KEY);
   if (saved && /^[A-Za-z0-9_-]{1,64}$/.test(saved)) return saved;
-  const fresh = crypto.randomUUID();
+  const fresh = uuid();
   sessionStorage.setItem(SESSION_KEY, fresh);
   return fresh;
 }

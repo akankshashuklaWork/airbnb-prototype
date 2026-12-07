@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { post } from "./api";
 import { buildDebate, type Debate, type StateChange, type StreamMessage } from "./debate";
+import { uuid } from "./uuid";
 
 export async function submitRequest(requestText: string): Promise<{ task_id: string; state: string }> {
-  const key = `ask-${crypto.randomUUID()}`;
+  const key = `ask-${uuid()}`;
   return (await post<{ task_id: string; state: string }>("/ai/requests", { request_text: requestText.trim() }, { idempotencyKey: key })).data;
 }
 

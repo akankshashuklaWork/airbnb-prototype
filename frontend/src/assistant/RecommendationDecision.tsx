@@ -12,6 +12,7 @@ import {
   type DecisionAttempt,
   type DecisionReasonCategory,
 } from "./decision";
+import { uuid } from "../lib/uuid";
 
 type FormMode = Exclude<DecisionAction, "approve">;
 type UserFacingError = { message: string; traceId?: string };
@@ -121,7 +122,7 @@ export function RecommendationDecision({ taskId, debate, onSubmitFocus }: { task
       const note = editReason.trim();
       void submit({
         action: "edit",
-        key: crypto.randomUUID(),
+        key: uuid(),
         body: { edited_text: text, ...(note ? { note } : {}) },
       });
       return;
@@ -139,7 +140,7 @@ export function RecommendationDecision({ taskId, debate, onSubmitFocus }: { task
     }
     void submit({
       action: "reject",
-      key: crypto.randomUUID(),
+      key: uuid(),
       body: { reason_category: reasonCategory, reason },
     });
   };
@@ -181,7 +182,7 @@ export function RecommendationDecision({ taskId, debate, onSubmitFocus }: { task
         </div>
       ) : ready && !blocked && !mode ? (
         <div className="mt-3 flex flex-wrap gap-3">
-          <Button onClick={() => void submit({ action: "approve", key: crypto.randomUUID(), body: {} })}>Approve recommendation</Button>
+          <Button onClick={() => void submit({ action: "approve", key: uuid(), body: {} })}>Approve recommendation</Button>
           <Button ref={editButton} variant="secondary" onClick={() => chooseMode("edit")}>Edit recommendation</Button>
           <Button ref={rejectButton} variant="danger" onClick={() => chooseMode("reject")}>Reject recommendation</Button>
         </div>
