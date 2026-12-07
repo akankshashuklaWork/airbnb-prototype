@@ -1,45 +1,41 @@
 {
   "schema_version": 1,
   "dataset_id": "us37-v1-274f1fca8c60f3d4",
-  "generated_at": "2026-11-30T17:29:47.977166+00:00",
+  "generated_at": "2026-12-07T00:06:40.382883+00:00",
   "labelers": {
     "reviewer_a": {
-      "labeler_id": "reviewer-a",
-      "labeled_at": "2026-11-30T10:31:03+00:00"
+      "labeler_id": "PA",
+      "labeled_at": "2026-12-06T23:09:29+00:00"
     },
     "reviewer_b": {
       "labeler_id": "shrusti",
       "labeled_at": "2026-11-30T06:06:04+00:00"
     },
     "adjudicator": {
-      "adjudicator_id": "shrusti",
-      "adjudicated_at": "2026-11-30T16:52:21+00:00"
+      "adjudicator_id": "akanksha shukla",
+      "adjudicated_at": "2026-12-06T23:52:13+00:00"
     }
   },
   "system_run_started_at": {
-    "filter_count_baseline": "2026-11-30T17:21:50+00:00",
-    "single_agent_matching": "2026-11-30T17:21:50+00:00",
-    "full_debate_without_auditor": "2026-11-30T17:21:50+00:00",
-    "full_debate_with_auditor": "2026-11-30T17:21:50+00:00"
+    "filter_count_baseline": "2026-12-06T23:59:00+00:00",
+    "single_agent_matching": "2026-12-06T23:59:00+00:00",
+    "full_debate_without_auditor": "2026-12-06T23:59:00+00:00",
+    "full_debate_with_auditor": "2026-12-06T23:59:00+00:00"
   },
   "disagreements": [
     {
       "request_id": "R-001",
       "selection_property_ids": [
-        "P-0006",
         "P-0016",
         "P-0021",
         "P-0036",
-        "P-0041",
         "P-0046",
         "P-0056",
         "P-0061",
         "P-0066",
-        "P-0096",
-        "P-0116",
-        "P-0196"
+        "P-0116"
       ],
-      "selection_count": 12,
+      "selection_count": 8,
       "rank_disagreements": [
         {
           "rank": 2,
@@ -63,12 +59,12 @@
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0116",
+          "reviewer_a": "P-0081",
           "reviewer_b": "P-0021"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0081",
+          "reviewer_a": "P-0116",
           "reviewer_b": "P-0041"
         },
         {
@@ -78,12 +74,12 @@
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0096",
+          "reviewer_a": "P-0041",
           "reviewer_b": "P-0066"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0006",
+          "reviewer_a": "P-0196",
           "reviewer_b": "P-0061"
         }
       ],
@@ -107,8 +103,13 @@
       "rank_disagreements": [
         {
           "rank": 1,
-          "reviewer_a": "P-0069",
+          "reviewer_a": "P-0109",
           "reviewer_b": "P-0004"
+        },
+        {
+          "rank": 2,
+          "reviewer_a": "P-0069",
+          "reviewer_b": "P-0109"
         },
         {
           "rank": 3,
@@ -132,7 +133,7 @@
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0029",
+          "reviewer_a": "P-0094",
           "reviewer_b": "P-0104"
         },
         {
@@ -142,7 +143,7 @@
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0094",
+          "reviewer_a": "P-0029",
           "reviewer_b": "P-0169"
         },
         {
@@ -151,21 +152,25 @@
           "reviewer_b": "P-0069"
         }
       ],
-      "rank_disagreement_count": 9
+      "rank_disagreement_count": 10
     },
     {
       "request_id": "R-003",
       "selection_property_ids": [
+        "P-0007",
+        "P-0012",
+        "P-0022",
         "P-0027",
         "P-0032",
         "P-0037",
+        "P-0062",
         "P-0087",
-        "P-0127",
         "P-0142",
+        "P-0147",
         "P-0187",
         "P-0192"
       ],
-      "selection_count": 8,
+      "selection_count": 12,
       "rank_disagreements": [
         {
           "rank": 4,
@@ -174,32 +179,32 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0127",
+          "reviewer_a": "P-0147",
           "reviewer_b": "P-0007"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0007",
+          "reviewer_a": "P-0187",
           "reviewer_b": "P-0012"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0012",
+          "reviewer_a": "P-0142",
           "reviewer_b": "P-0027"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0187",
+          "reviewer_a": "P-0002",
           "reviewer_b": "P-0032"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0142",
+          "reviewer_a": "P-0022",
           "reviewer_b": "P-0037"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0002",
+          "reviewer_a": "P-0062",
           "reviewer_b": "P-0087"
         }
       ],
@@ -208,18 +213,20 @@
     {
       "request_id": "R-004",
       "selection_property_ids": [
+        "P-0010",
+        "P-0015",
         "P-0020",
         "P-0030",
-        "P-0035",
         "P-0040",
-        "P-0060",
+        "P-0055",
         "P-0075",
+        "P-0090",
         "P-0095",
         "P-0120",
-        "P-0175",
+        "P-0135",
         "P-0200"
       ],
-      "selection_count": 10,
+      "selection_count": 12,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -233,22 +240,22 @@
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0200",
+          "reviewer_a": "P-0010",
           "reviewer_b": "P-0045"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0045",
+          "reviewer_a": "P-0135",
           "reviewer_b": "P-0040"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0145",
+          "reviewer_a": "P-0035",
           "reviewer_b": "P-0020"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0015",
+          "reviewer_a": "P-0145",
           "reviewer_b": "P-0120"
         },
         {
@@ -258,17 +265,17 @@
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0090",
+          "reviewer_a": "P-0055",
           "reviewer_b": "P-0035"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0175",
+          "reviewer_a": "P-0200",
           "reviewer_b": "P-0100"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0060",
+          "reviewer_a": "P-0045",
           "reviewer_b": "P-0090"
         }
       ],
@@ -332,12 +339,12 @@
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0118",
+          "reviewer_a": "P-0023",
           "reviewer_b": "P-0038"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0023",
+          "reviewer_a": "P-0118",
           "reviewer_b": "P-0083"
         }
       ],
@@ -351,11 +358,11 @@
         "P-0017",
         "P-0022",
         "P-0067",
+        "P-0077",
         "P-0107",
         "P-0142",
         "P-0152",
-        "P-0167",
-        "P-0192"
+        "P-0167"
       ],
       "selection_count": 10,
       "rank_disagreements": [
@@ -376,12 +383,12 @@
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0017",
+          "reviewer_a": "P-0152",
           "reviewer_b": "P-0102"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0152",
+          "reviewer_a": "P-0017",
           "reviewer_b": "P-0197"
         },
         {
@@ -391,12 +398,12 @@
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0007",
+          "reviewer_a": "P-0107",
           "reviewer_b": "P-0167"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0107",
+          "reviewer_a": "P-0007",
           "reviewer_b": "P-0127"
         },
         {
@@ -406,7 +413,7 @@
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0192",
+          "reviewer_a": "P-0077",
           "reviewer_b": "P-0067"
         }
       ],
@@ -415,10 +422,10 @@
     {
       "request_id": "R-007",
       "selection_property_ids": [
+        "P-0015",
         "P-0020",
         "P-0030",
         "P-0040",
-        "P-0075",
         "P-0085",
         "P-0140",
         "P-0145",
@@ -438,17 +445,17 @@
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0040",
+          "reviewer_a": "P-0185",
           "reviewer_b": "P-0195"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0100",
+          "reviewer_a": "P-0040",
           "reviewer_b": "P-0020"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0185",
+          "reviewer_a": "P-0100",
           "reviewer_b": "P-0140"
         },
         {
@@ -463,12 +470,12 @@
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0095",
+          "reviewer_a": "P-0015",
           "reviewer_b": "P-0185"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0075",
+          "reviewer_a": "P-0095",
           "reviewer_b": "P-0085"
         }
       ],
@@ -479,18 +486,18 @@
       "selection_property_ids": [
         "P-0013",
         "P-0023",
-        "P-0028",
         "P-0033",
         "P-0053",
         "P-0088",
         "P-0093",
+        "P-0098",
         "P-0108",
         "P-0118",
         "P-0133",
         "P-0143",
         "P-0148",
-        "P-0193",
-        "P-0198"
+        "P-0178",
+        "P-0193"
       ],
       "selection_count": 14,
       "rank_disagreements": [
@@ -501,32 +508,32 @@
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0128",
+          "reviewer_a": "P-0093",
           "reviewer_b": "P-0013"
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0093",
+          "reviewer_a": "P-0023",
           "reviewer_b": "P-0033"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0198",
+          "reviewer_a": "P-0118",
           "reviewer_b": "P-0088"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0118",
+          "reviewer_a": "P-0143",
           "reviewer_b": "P-0108"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0023",
+          "reviewer_a": "P-0128",
           "reviewer_b": "P-0133"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0143",
+          "reviewer_a": "P-0193",
           "reviewer_b": "P-0053"
         },
         {
@@ -536,12 +543,12 @@
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0193",
+          "reviewer_a": "P-0098",
           "reviewer_b": "P-0168"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0028",
+          "reviewer_a": "P-0178",
           "reviewer_b": "P-0128"
         }
       ],
@@ -554,7 +561,6 @@
         "P-0016",
         "P-0041",
         "P-0046",
-        "P-0053",
         "P-0056",
         "P-0061",
         "P-0071",
@@ -563,7 +569,6 @@
         "P-0101",
         "P-0106",
         "P-0111",
-        "P-0131",
         "P-0136",
         "P-0151",
         "P-0166",
@@ -571,7 +576,7 @@
         "P-0181",
         "P-0186"
       ],
-      "selection_count": 20,
+      "selection_count": 18,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -580,56 +585,50 @@
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0001",
+          "reviewer_a": "P-0151",
           "reviewer_b": "P-0171"
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0101",
+          "reviewer_a": "P-0046",
           "reviewer_b": "P-0111"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0151",
+          "reviewer_a": "P-0136",
           "reviewer_b": "P-0076"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0046",
+          "reviewer_a": "P-0091",
           "reviewer_b": "P-0106"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0136",
+          "reviewer_a": "P-0181",
           "reviewer_b": "P-0186"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0091",
+          "reviewer_a": "P-0071",
           "reviewer_b": "P-0166"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0181",
+          "reviewer_a": "P-0001",
           "reviewer_b": "P-0061"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0071",
+          "reviewer_a": "P-0101",
           "reviewer_b": "P-0041"
-        },
-        {
-          "rank": 10,
-          "reviewer_a": "P-0053",
-          "reviewer_b": "P-0131"
         }
       ],
-      "rank_disagreement_count": 10
+      "rank_disagreement_count": 9
     },
     {
       "request_id": "R-010",
       "selection_property_ids": [
-        "P-0029",
         "P-0049",
         "P-0054",
         "P-0059",
@@ -637,12 +636,11 @@
         "P-0099",
         "P-0104",
         "P-0129",
-        "P-0144",
-        "P-0149",
+        "P-0139",
         "P-0169",
         "P-0189"
       ],
-      "selection_count": 12,
+      "selection_count": 10,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -681,21 +679,16 @@
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0029",
+          "reviewer_a": "P-0094",
           "reviewer_b": "P-0109"
         },
         {
-          "rank": 9,
-          "reviewer_a": "P-0144",
-          "reviewer_b": "P-0149"
-        },
-        {
           "rank": 10,
-          "reviewer_a": "P-0094",
+          "reviewer_a": "P-0139",
           "reviewer_b": "P-0004"
         }
       ],
-      "rank_disagreement_count": 10
+      "rank_disagreement_count": 9
     },
     {
       "request_id": "R-011",
@@ -705,13 +698,17 @@
         "P-0013",
         "P-0023",
         "P-0033",
+        "P-0063",
+        "P-0088",
         "P-0103",
         "P-0113",
-        "P-0148",
+        "P-0118",
         "P-0153",
-        "P-0188"
+        "P-0178",
+        "P-0188",
+        "P-0198"
       ],
-      "selection_count": 10,
+      "selection_count": 14,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -720,17 +717,12 @@
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0053",
+          "reviewer_a": "P-0103",
           "reviewer_b": "P-0118"
         },
         {
-          "rank": 3,
-          "reviewer_a": "P-0073",
-          "reviewer_b": "P-0053"
-        },
-        {
           "rank": 4,
-          "reviewer_a": "P-0103",
+          "reviewer_a": "P-0073",
           "reviewer_b": "P-0113"
         },
         {
@@ -740,22 +732,27 @@
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0008",
+          "reviewer_a": "P-0023",
           "reviewer_b": "P-0153"
         },
         {
+          "rank": 7,
+          "reviewer_a": "P-0063",
+          "reviewer_b": "P-0088"
+        },
+        {
           "rank": 8,
-          "reviewer_a": "P-0118",
+          "reviewer_a": "P-0008",
           "reviewer_b": "P-0013"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0148",
+          "reviewer_a": "P-0198",
           "reviewer_b": "P-0188"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0023",
+          "reviewer_a": "P-0178",
           "reviewer_b": "P-0033"
         }
       ],
@@ -868,27 +865,27 @@
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0199",
+          "reviewer_a": "P-0009",
           "reviewer_b": "P-0039"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0059",
+          "reviewer_a": "P-0199",
           "reviewer_b": "P-0174"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0009",
+          "reviewer_a": "P-0059",
           "reviewer_b": "P-0154"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0019",
+          "reviewer_a": "P-0064",
           "reviewer_b": "P-0099"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0064",
+          "reviewer_a": "P-0019",
           "reviewer_b": "P-0189"
         },
         {
@@ -914,7 +911,6 @@
       "selection_property_ids": [
         "P-0032",
         "P-0037",
-        "P-0067",
         "P-0072",
         "P-0082",
         "P-0087",
@@ -923,6 +919,7 @@
         "P-0117",
         "P-0147",
         "P-0152",
+        "P-0167",
         "P-0172"
       ],
       "selection_count": 12,
@@ -949,12 +946,12 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0127",
+          "reviewer_a": "P-0152",
           "reviewer_b": "P-0032"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0152",
+          "reviewer_a": "P-0127",
           "reviewer_b": "P-0147"
         },
         {
@@ -974,7 +971,7 @@
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0067",
+          "reviewer_a": "P-0167",
           "reviewer_b": "P-0102"
         }
       ],
@@ -989,9 +986,7 @@
         "P-0055",
         "P-0065",
         "P-0070",
-        "P-0075",
         "P-0080",
-        "P-0095",
         "P-0110",
         "P-0145",
         "P-0150",
@@ -1000,7 +995,7 @@
         "P-0190",
         "P-0200"
       ],
-      "selection_count": 16,
+      "selection_count": 14,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -1049,7 +1044,7 @@
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0075",
+          "reviewer_a": "P-0095",
           "reviewer_b": "P-0065"
         }
       ],
@@ -1070,7 +1065,7 @@
         "P-0094",
         "P-0119",
         "P-0134",
-        "P-0169",
+        "P-0174",
         "P-0179",
         "P-0189",
         "P-0194"
@@ -1099,12 +1094,12 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0069",
+          "reviewer_a": "P-0109",
           "reviewer_b": "P-0119"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0109",
+          "reviewer_a": "P-0069",
           "reviewer_b": "P-0059"
         },
         {
@@ -1114,17 +1109,17 @@
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0049",
+          "reviewer_a": "P-0094",
           "reviewer_b": "P-0109"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0094",
+          "reviewer_a": "P-0049",
           "reviewer_b": "P-0014"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0169",
+          "reviewer_a": "P-0174",
           "reviewer_b": "P-0069"
         }
       ],
@@ -1167,22 +1162,27 @@
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0067",
+          "reviewer_a": "P-0127",
           "reviewer_b": "P-0117"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0127",
+          "reviewer_a": "P-0012",
           "reviewer_b": "P-0037"
         },
         {
-          "rank": 7,
+          "rank": 6,
           "reviewer_a": "P-0182",
+          "reviewer_b": "P-0012"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0187",
           "reviewer_b": "P-0132"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0187",
+          "reviewer_a": "P-0067",
           "reviewer_b": "P-0002"
         },
         {
@@ -1196,7 +1196,7 @@
           "reviewer_b": "P-0082"
         }
       ],
-      "rank_disagreement_count": 9
+      "rank_disagreement_count": 10
     },
     {
       "request_id": "R-018",
@@ -1206,15 +1206,15 @@
         "P-0035",
         "P-0045",
         "P-0060",
-        "P-0065",
         "P-0070",
         "P-0075",
+        "P-0090",
         "P-0095",
         "P-0100",
         "P-0115",
+        "P-0130",
         "P-0170",
-        "P-0190",
-        "P-0200"
+        "P-0190"
       ],
       "selection_count": 14,
       "rank_disagreements": [
@@ -1225,12 +1225,12 @@
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0095",
+          "reviewer_a": "P-0075",
           "reviewer_b": "P-0115"
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0075",
+          "reviewer_a": "P-0095",
           "reviewer_b": "P-0190"
         },
         {
@@ -1245,8 +1245,13 @@
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0170",
+          "reviewer_a": "P-0110",
           "reviewer_b": "P-0090"
+        },
+        {
+          "rank": 7,
+          "reviewer_a": "P-0170",
+          "reviewer_b": "P-0110"
         },
         {
           "rank": 8,
@@ -1255,16 +1260,16 @@
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0090",
+          "reviewer_a": "P-0065",
           "reviewer_b": "P-0005"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0200",
+          "reviewer_a": "P-0130",
           "reviewer_b": "P-0045"
         }
       ],
-      "rank_disagreement_count": 9
+      "rank_disagreement_count": 10
     },
     {
       "request_id": "R-019",
@@ -1272,15 +1277,13 @@
         "P-0018",
         "P-0023",
         "P-0028",
-        "P-0088",
         "P-0093",
-        "P-0094",
-        "P-0109",
         "P-0113",
         "P-0153",
-        "P-0168"
+        "P-0168",
+        "P-0188"
       ],
-      "selection_count": 10,
+      "selection_count": 8,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -1299,37 +1302,37 @@
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0058",
+          "reviewer_a": "P-0093",
           "reviewer_b": "P-0118"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0003",
+          "reviewer_a": "P-0028",
           "reviewer_b": "P-0058"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0093",
+          "reviewer_a": "P-0113",
           "reviewer_b": "P-0018"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0028",
+          "reviewer_a": "P-0058",
           "reviewer_b": "P-0088"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0113",
+          "reviewer_a": "P-0003",
           "reviewer_b": "P-0168"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0109",
+          "reviewer_a": "P-0188",
           "reviewer_b": "P-0003"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0094",
+          "reviewer_a": "P-0088",
           "reviewer_b": "P-0023"
         }
       ],
@@ -1339,17 +1342,17 @@
       "request_id": "R-020",
       "selection_property_ids": [
         "P-0016",
+        "P-0041",
+        "P-0061",
         "P-0066",
+        "P-0076",
         "P-0081",
         "P-0086",
         "P-0091",
         "P-0096",
         "P-0111",
-        "P-0131",
-        "P-0146",
-        "P-0186",
-        "P-0191",
-        "P-0196"
+        "P-0156",
+        "P-0191"
       ],
       "selection_count": 12,
       "rank_disagreements": [
@@ -1370,32 +1373,32 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0146",
+          "reviewer_a": "P-0061",
           "reviewer_b": "P-0016"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0186",
+          "reviewer_a": "P-0041",
           "reviewer_b": "P-0116"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0066",
+          "reviewer_a": "P-0091",
           "reviewer_b": "P-0096"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0076",
+          "reviewer_a": "P-0066",
           "reviewer_b": "P-0056"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0196",
+          "reviewer_a": "P-0156",
           "reviewer_b": "P-0076"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0091",
+          "reviewer_a": "P-0131",
           "reviewer_b": "P-0086"
         }
       ],
@@ -1460,17 +1463,17 @@
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0080",
+          "reviewer_a": "P-0010",
           "reviewer_b": "P-0100"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0010",
+          "reviewer_a": "P-0110",
           "reviewer_b": "P-0150"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0110",
+          "reviewer_a": "P-0080",
           "reviewer_b": "P-0155"
         }
       ],
@@ -1499,22 +1502,22 @@
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0053",
+          "reviewer_a": "P-0008",
           "reviewer_b": "P-0168"
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0008",
+          "reviewer_a": "P-0123",
           "reviewer_b": "P-0118"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0123",
+          "reviewer_a": "P-0063",
           "reviewer_b": "P-0093"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0063",
+          "reviewer_a": "P-0053",
           "reviewer_b": "P-0148"
         },
         {
@@ -1524,17 +1527,17 @@
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0058",
+          "reviewer_a": "P-0128",
           "reviewer_b": "P-0088"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0088",
+          "reviewer_a": "P-0058",
           "reviewer_b": "P-0053"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0128",
+          "reviewer_a": "P-0088",
           "reviewer_b": "P-0058"
         },
         {
@@ -1606,7 +1609,6 @@
       "selection_property_ids": [
         "P-0019",
         "P-0034",
-        "P-0049",
         "P-0064",
         "P-0069",
         "P-0074",
@@ -1618,10 +1620,9 @@
         "P-0154",
         "P-0169",
         "P-0179",
-        "P-0189",
-        "P-0199"
+        "P-0189"
       ],
-      "selection_count": 16,
+      "selection_count": 14,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -1630,7 +1631,7 @@
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0019",
+          "reviewer_a": "P-0064",
           "reviewer_b": "P-0144"
         },
         {
@@ -1640,27 +1641,27 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0064",
+          "reviewer_a": "P-0019",
           "reviewer_b": "P-0199"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0189",
+          "reviewer_a": "P-0199",
           "reviewer_b": "P-0174"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0074",
+          "reviewer_a": "P-0189",
           "reviewer_b": "P-0114"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0069",
+          "reviewer_a": "P-0074",
           "reviewer_b": "P-0099"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0049",
+          "reviewer_a": "P-0069",
           "reviewer_b": "P-0139"
         },
         {
@@ -1709,22 +1710,22 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0037",
+          "reviewer_a": "P-0127",
           "reviewer_b": "P-0102"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0067",
+          "reviewer_a": "P-0037",
           "reviewer_b": "P-0177"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0127",
+          "reviewer_a": "P-0187",
           "reviewer_b": "P-0137"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0012",
+          "reviewer_a": "P-0067",
           "reviewer_b": "P-0107"
         },
         {
@@ -1734,7 +1735,7 @@
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0187",
+          "reviewer_a": "P-0012",
           "reviewer_b": "P-0092"
         }
       ],
@@ -1744,24 +1745,23 @@
       "request_id": "R-026",
       "selection_property_ids": [
         "P-0016",
-        "P-0041",
+        "P-0046",
+        "P-0051",
         "P-0056",
+        "P-0061",
         "P-0101",
-        "P-0146",
+        "P-0151",
+        "P-0156",
         "P-0161",
         "P-0176",
-        "P-0186"
+        "P-0186",
+        "P-0196"
       ],
-      "selection_count": 8,
+      "selection_count": 12,
       "rank_disagreements": [
         {
-          "rank": 1,
-          "reviewer_a": "P-0176",
-          "reviewer_b": "P-0081"
-        },
-        {
           "rank": 2,
-          "reviewer_a": "P-0081",
+          "reviewer_a": "P-0176",
           "reviewer_b": "P-0096"
         },
         {
@@ -1776,31 +1776,31 @@
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0096",
+          "reviewer_a": "P-0041",
           "reviewer_b": "P-0051"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0051",
+          "reviewer_a": "P-0196",
           "reviewer_b": "P-0186"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0151",
+          "reviewer_a": "P-0096",
           "reviewer_b": "P-0161"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0146",
+          "reviewer_a": "P-0061",
           "reviewer_b": "P-0046"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0046",
+          "reviewer_a": "P-0156",
           "reviewer_b": "P-0041"
         }
       ],
-      "rank_disagreement_count": 9
+      "rank_disagreement_count": 8
     },
     {
       "request_id": "R-027",
@@ -1820,23 +1820,18 @@
       "rank_disagreements": [
         {
           "rank": 1,
-          "reviewer_a": "P-0069",
+          "reviewer_a": "P-0109",
           "reviewer_b": "P-0164"
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0109",
+          "reviewer_a": "P-0069",
           "reviewer_b": "P-0034"
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0049",
-          "reviewer_b": "P-0069"
-        },
-        {
-          "rank": 4,
           "reviewer_a": "P-0094",
-          "reviewer_b": "P-0049"
+          "reviewer_b": "P-0069"
         },
         {
           "rank": 5,
@@ -1850,12 +1845,12 @@
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0029",
+          "reviewer_a": "P-0144",
           "reviewer_b": "P-0154"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0144",
+          "reviewer_a": "P-0029",
           "reviewer_b": "P-0169"
         },
         {
@@ -1869,25 +1864,27 @@
           "reviewer_b": "P-0189"
         }
       ],
-      "rank_disagreement_count": 10
+      "rank_disagreement_count": 9
     },
     {
       "request_id": "R-028",
       "selection_property_ids": [
         "P-0007",
+        "P-0012",
         "P-0017",
-        "P-0022",
         "P-0057",
+        "P-0062",
         "P-0067",
-        "P-0072",
         "P-0087",
         "P-0102",
         "P-0127",
+        "P-0147",
         "P-0157",
         "P-0167",
-        "P-0172"
+        "P-0172",
+        "P-0197"
       ],
-      "selection_count": 12,
+      "selection_count": 14,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -1911,32 +1908,32 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0127",
+          "reviewer_a": "P-0147",
           "reviewer_b": "P-0192"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0107",
+          "reviewer_a": "P-0022",
           "reviewer_b": "P-0157"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0012",
+          "reviewer_a": "P-0062",
           "reviewer_b": "P-0172"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0007",
+          "reviewer_a": "P-0107",
           "reviewer_b": "P-0087"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0072",
+          "reviewer_a": "P-0127",
           "reviewer_b": "P-0057"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0197",
+          "reviewer_a": "P-0007",
           "reviewer_b": "P-0167"
         }
       ],
@@ -1947,12 +1944,14 @@
       "selection_property_ids": [
         "P-0005",
         "P-0010",
+        "P-0035",
+        "P-0045",
         "P-0090",
         "P-0095",
         "P-0105",
         "P-0200"
       ],
-      "selection_count": 6,
+      "selection_count": 8,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -1971,32 +1970,32 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0145",
+          "reviewer_a": "P-0035",
           "reviewer_b": "P-0090"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0095",
+          "reviewer_a": "P-0145",
           "reviewer_b": "P-0105"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0055",
+          "reviewer_a": "P-0095",
           "reviewer_b": "P-0145"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0200",
+          "reviewer_a": "P-0055",
           "reviewer_b": "P-0160"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0160",
+          "reviewer_a": "P-0200",
           "reviewer_b": "P-0135"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0045",
+          "reviewer_a": "P-0160",
           "reviewer_b": "P-0005"
         }
       ],
@@ -2054,22 +2053,22 @@
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0118",
+          "reviewer_a": "P-0023",
           "reviewer_b": "P-0183"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0023",
+          "reviewer_a": "P-0118",
           "reviewer_b": "P-0068"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0158",
+          "reviewer_a": "P-0033",
           "reviewer_b": "P-0168"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0033",
+          "reviewer_a": "P-0158",
           "reviewer_b": "P-0093"
         }
       ],
@@ -2083,11 +2082,13 @@
         "P-0017",
         "P-0032",
         "P-0052",
+        "P-0067",
         "P-0107",
         "P-0172",
+        "P-0182",
         "P-0197"
       ],
-      "selection_count": 8,
+      "selection_count": 10,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -2111,32 +2112,32 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0007",
+          "reviewer_a": "P-0107",
           "reviewer_b": "P-0027"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0107",
+          "reviewer_a": "P-0007",
           "reviewer_b": "P-0102"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0192",
+          "reviewer_a": "P-0027",
           "reviewer_b": "P-0127"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0027",
+          "reviewer_a": "P-0192",
           "reviewer_b": "P-0167"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0067",
+          "reviewer_a": "P-0167",
           "reviewer_b": "P-0192"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0167",
+          "reviewer_a": "P-0182",
           "reviewer_b": "P-0032"
         }
       ],
@@ -2175,7 +2176,7 @@
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0095",
+          "reviewer_a": "P-0135",
           "reviewer_b": "P-0140"
         },
         {
@@ -2185,7 +2186,7 @@
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0135",
+          "reviewer_a": "P-0095",
           "reviewer_b": "P-0045"
         },
         {
@@ -2214,16 +2215,20 @@
     {
       "request_id": "R-033",
       "selection_property_ids": [
+        "P-0003",
         "P-0018",
         "P-0023",
+        "P-0053",
         "P-0058",
         "P-0083",
         "P-0093",
+        "P-0128",
         "P-0133",
         "P-0143",
+        "P-0168",
         "P-0198"
       ],
-      "selection_count": 8,
+      "selection_count": 12,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -2242,12 +2247,12 @@
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0053",
+          "reviewer_a": "P-0118",
           "reviewer_b": "P-0138"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0003",
+          "reviewer_a": "P-0133",
           "reviewer_b": "P-0103"
         },
         {
@@ -2257,22 +2262,22 @@
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0118",
+          "reviewer_a": "P-0023",
           "reviewer_b": "P-0163"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0133",
+          "reviewer_a": "P-0163",
           "reviewer_b": "P-0143"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0023",
+          "reviewer_a": "P-0168",
           "reviewer_b": "P-0018"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0163",
+          "reviewer_a": "P-0128",
           "reviewer_b": "P-0198"
         }
       ],
@@ -2283,63 +2288,64 @@
       "selection_property_ids": [
         "P-0011",
         "P-0016",
-        "P-0019",
         "P-0041",
-        "P-0053",
         "P-0071",
         "P-0081",
         "P-0091",
-        "P-0109",
-        "P-0111",
         "P-0116",
-        "P-0146",
+        "P-0131",
         "P-0151",
         "P-0176"
       ],
-      "selection_count": 14,
+      "selection_count": 10,
       "rank_disagreements": [
         {
           "rank": 1,
-          "reviewer_a": "P-0101",
+          "reviewer_a": "P-0151",
           "reviewer_b": "P-0041"
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0151",
+          "reviewer_a": "P-0046",
           "reviewer_b": "P-0081"
         },
         {
-          "rank": 4,
+          "rank": 3,
           "reviewer_a": "P-0091",
+          "reviewer_b": "P-0046"
+        },
+        {
+          "rank": 4,
+          "reviewer_a": "P-0181",
           "reviewer_b": "P-0101"
         },
         {
-          "rank": 6,
+          "rank": 5,
           "reviewer_a": "P-0071",
+          "reviewer_b": "P-0181"
+        },
+        {
+          "rank": 6,
+          "reviewer_a": "P-0016",
           "reviewer_b": "P-0146"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0016",
+          "reviewer_a": "P-0101",
           "reviewer_b": "P-0176"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0053",
+          "reviewer_a": "P-0131",
           "reviewer_b": "P-0116"
         },
         {
-          "rank": 9,
-          "reviewer_a": "P-0109",
-          "reviewer_b": "P-0111"
-        },
-        {
           "rank": 10,
-          "reviewer_a": "P-0019",
+          "reviewer_a": "P-0146",
           "reviewer_b": "P-0011"
         }
       ],
-      "rank_disagreement_count": 8
+      "rank_disagreement_count": 9
     },
     {
       "request_id": "R-035",
@@ -2369,12 +2375,12 @@
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0049",
+          "reviewer_a": "P-0094",
           "reviewer_b": "P-0004"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0094",
+          "reviewer_a": "P-0049",
           "reviewer_b": "P-0029"
         },
         {
@@ -2418,13 +2424,15 @@
         "P-0058",
         "P-0063",
         "P-0073",
+        "P-0078",
         "P-0103",
-        "P-0123",
         "P-0128",
         "P-0138",
-        "P-0143"
+        "P-0143",
+        "P-0178",
+        "P-0198"
       ],
-      "selection_count": 10,
+      "selection_count": 12,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -2438,12 +2446,12 @@
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0053",
+          "reviewer_a": "P-0008",
           "reviewer_b": "P-0168"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0008",
+          "reviewer_a": "P-0053",
           "reviewer_b": "P-0118"
         },
         {
@@ -2457,13 +2465,18 @@
           "reviewer_b": "P-0008"
         },
         {
-          "rank": 8,
+          "rank": 7,
           "reviewer_a": "P-0063",
+          "reviewer_b": "P-0078"
+        },
+        {
+          "rank": 8,
+          "reviewer_a": "P-0198",
           "reviewer_b": "P-0103"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0123",
+          "reviewer_a": "P-0178",
           "reviewer_b": "P-0073"
         },
         {
@@ -2472,7 +2485,7 @@
           "reviewer_b": "P-0143"
         }
       ],
-      "rank_disagreement_count": 9
+      "rank_disagreement_count": 10
     },
     {
       "request_id": "R-037",
@@ -2573,8 +2586,13 @@
           "reviewer_b": "P-0034"
         },
         {
-          "rank": 5,
+          "rank": 4,
           "reviewer_a": "P-0064",
+          "reviewer_b": "P-0019"
+        },
+        {
+          "rank": 5,
+          "reviewer_a": "P-0019",
           "reviewer_b": "P-0099"
         },
         {
@@ -2603,7 +2621,7 @@
           "reviewer_b": "P-0139"
         }
       ],
-      "rank_disagreement_count": 9
+      "rank_disagreement_count": 10
     },
     {
       "request_id": "R-039",
@@ -2624,23 +2642,23 @@
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0082",
+          "reviewer_a": "P-0092",
           "reviewer_b": "P-0167"
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0017",
+          "reviewer_a": "P-0082",
           "reviewer_b": "P-0072"
         },
         {
-          "rank": 4,
+          "rank": 5,
           "reviewer_a": "P-0127",
-          "reviewer_b": "P-0017"
+          "reviewer_b": "P-0172"
         },
         {
-          "rank": 5,
+          "rank": 6,
           "reviewer_a": "P-0072",
-          "reviewer_b": "P-0172"
+          "reviewer_b": "P-0027"
         },
         {
           "rank": 7,
@@ -2649,7 +2667,7 @@
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0067",
+          "reviewer_a": "P-0027",
           "reviewer_b": "P-0127"
         },
         {
@@ -2659,7 +2677,7 @@
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0092",
+          "reviewer_a": "P-0067",
           "reviewer_b": "P-0007"
         }
       ],
@@ -2739,18 +2757,22 @@
     {
       "request_id": "R-041",
       "selection_property_ids": [
+        "P-0029",
         "P-0044",
         "P-0049",
         "P-0059",
         "P-0064",
         "P-0104",
         "P-0109",
+        "P-0139",
+        "P-0144",
         "P-0149",
         "P-0159",
         "P-0169",
-        "P-0179"
+        "P-0179",
+        "P-0199"
       ],
-      "selection_count": 10,
+      "selection_count": 14,
       "rank_disagreements": [
         {
           "rank": 1,
@@ -2789,17 +2811,17 @@
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0109",
+          "reviewer_a": "P-0139",
           "reviewer_b": "P-0144"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0029",
+          "reviewer_a": "P-0199",
           "reviewer_b": "P-0044"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0144",
+          "reviewer_a": "P-0109",
           "reviewer_b": "P-0004"
         }
       ],
@@ -2874,33 +2896,31 @@
     {
       "request_id": "R-043",
       "selection_property_ids": [
+        "P-0005",
+        "P-0010",
         "P-0025",
         "P-0035",
-        "P-0040",
         "P-0045",
         "P-0060",
         "P-0065",
         "P-0070",
-        "P-0080",
         "P-0090",
         "P-0100",
         "P-0140",
         "P-0145",
         "P-0165",
-        "P-0180",
-        "P-0195",
-        "P-0200"
+        "P-0170"
       ],
-      "selection_count": 16,
+      "selection_count": 14,
       "rank_disagreements": [
         {
           "rank": 1,
-          "reviewer_a": "P-0095",
+          "reviewer_a": "P-0075",
           "reviewer_b": "P-0070"
         },
         {
           "rank": 2,
-          "reviewer_a": "P-0075",
+          "reviewer_a": "P-0095",
           "reviewer_b": "P-0180"
         },
         {
@@ -2915,32 +2935,32 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0090",
+          "reviewer_a": "P-0180",
           "reviewer_b": "P-0025"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0200",
+          "reviewer_a": "P-0170",
           "reviewer_b": "P-0145"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0080",
+          "reviewer_a": "P-0010",
           "reviewer_b": "P-0095"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0045",
+          "reviewer_a": "P-0005",
           "reviewer_b": "P-0075"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0040",
+          "reviewer_a": "P-0090",
           "reviewer_b": "P-0035"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0195",
+          "reviewer_a": "P-0045",
           "reviewer_b": "P-0165"
         }
       ],
@@ -2957,12 +2977,12 @@
         "P-0088",
         "P-0093",
         "P-0103",
-        "P-0109",
         "P-0113",
         "P-0138",
         "P-0153",
         "P-0158",
-        "P-0163"
+        "P-0163",
+        "P-0188"
       ],
       "selection_count": 14,
       "rank_disagreements": [
@@ -2977,42 +2997,47 @@
           "reviewer_b": "P-0138"
         },
         {
+          "rank": 3,
+          "reviewer_a": "P-0093",
+          "reviewer_b": "P-0023"
+        },
+        {
           "rank": 4,
-          "reviewer_a": "P-0058",
+          "reviewer_a": "P-0028",
           "reviewer_b": "P-0103"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0003",
+          "reviewer_a": "P-0113",
           "reviewer_b": "P-0053"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0093",
+          "reviewer_a": "P-0073",
           "reviewer_b": "P-0153"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0028",
+          "reviewer_a": "P-0023",
           "reviewer_b": "P-0118"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0113",
+          "reviewer_a": "P-0058",
           "reviewer_b": "P-0038"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0073",
+          "reviewer_a": "P-0003",
           "reviewer_b": "P-0158"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0109",
+          "reviewer_a": "P-0188",
           "reviewer_b": "P-0163"
         }
       ],
-      "rank_disagreement_count": 9
+      "rank_disagreement_count": 10
     },
     {
       "request_id": "R-045",
@@ -3138,17 +3163,17 @@
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0080",
+          "reviewer_a": "P-0010",
           "reviewer_b": "P-0185"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0010",
+          "reviewer_a": "P-0110",
           "reviewer_b": "P-0145"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0110",
+          "reviewer_a": "P-0080",
           "reviewer_b": "P-0050"
         }
       ],
@@ -3180,22 +3205,22 @@
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0053",
+          "reviewer_a": "P-0008",
           "reviewer_b": "P-0083"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0008",
+          "reviewer_a": "P-0123",
           "reviewer_b": "P-0063"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0123",
+          "reviewer_a": "P-0063",
           "reviewer_b": "P-0003"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0063",
+          "reviewer_a": "P-0053",
           "reviewer_b": "P-0023"
         },
         {
@@ -3210,12 +3235,12 @@
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0058",
+          "reviewer_a": "P-0128",
           "reviewer_b": "P-0053"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0128",
+          "reviewer_a": "P-0058",
           "reviewer_b": "P-0168"
         }
       ],
@@ -3293,7 +3318,6 @@
     {
       "request_id": "R-049",
       "selection_property_ids": [
-        "P-0004",
         "P-0044",
         "P-0049",
         "P-0054",
@@ -3304,6 +3328,7 @@
         "P-0089",
         "P-0094",
         "P-0109",
+        "P-0114",
         "P-0134",
         "P-0149",
         "P-0154",
@@ -3324,42 +3349,42 @@
         },
         {
           "rank": 3,
-          "reviewer_a": "P-0069",
+          "reviewer_a": "P-0094",
           "reviewer_b": "P-0184"
         },
         {
           "rank": 4,
-          "reviewer_a": "P-0059",
+          "reviewer_a": "P-0199",
           "reviewer_b": "P-0044"
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0049",
+          "reviewer_a": "P-0154",
           "reviewer_b": "P-0159"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0004",
+          "reviewer_a": "P-0064",
           "reviewer_b": "P-0199"
         },
         {
           "rank": 7,
-          "reviewer_a": "P-0094",
+          "reviewer_a": "P-0114",
           "reviewer_b": "P-0019"
         },
         {
           "rank": 8,
-          "reviewer_a": "P-0199",
+          "reviewer_a": "P-0069",
           "reviewer_b": "P-0074"
         },
         {
           "rank": 9,
-          "reviewer_a": "P-0154",
+          "reviewer_a": "P-0059",
           "reviewer_b": "P-0149"
         },
         {
           "rank": 10,
-          "reviewer_a": "P-0064",
+          "reviewer_a": "P-0049",
           "reviewer_b": "P-0054"
         }
       ],
@@ -3401,12 +3426,12 @@
         },
         {
           "rank": 5,
-          "reviewer_a": "P-0067",
+          "reviewer_a": "P-0187",
           "reviewer_b": "P-0002"
         },
         {
           "rank": 6,
-          "reviewer_a": "P-0187",
+          "reviewer_a": "P-0067",
           "reviewer_b": "P-0007"
         },
         {
@@ -3434,277 +3459,277 @@
       "category": "overall",
       "request_count": 50,
       "precision_at_10": 0.449,
-      "recall_at_10": 0.7785952380952381,
-      "mean_rank_of_top_choice": 12.15,
-      "top_choice_miss_rate": 0.04
+      "recall_at_10": 0.7538333333333332,
+      "mean_rank_of_top_choice": 52.18,
+      "top_choice_miss_rate": 0.25
     },
     {
       "config": "human_ceiling",
       "category": "budget",
       "request_count": 10,
       "precision_at_10": 0.625,
-      "recall_at_10": 0.7452777777777777,
-      "mean_rank_of_top_choice": 4.45,
-      "top_choice_miss_rate": 0.0
-    },
-    {
-      "config": "human_ceiling",
-      "category": "city_visit",
-      "request_count": 10,
-      "precision_at_10": 0.51,
-      "recall_at_10": 0.76,
-      "mean_rank_of_top_choice": 4.4,
-      "top_choice_miss_rate": 0.0
-    },
-    {
-      "config": "human_ceiling",
-      "category": "family",
-      "request_count": 10,
-      "precision_at_10": 0.5399999999999999,
-      "recall_at_10": 0.8046031746031745,
-      "mean_rank_of_top_choice": 24.4,
-      "top_choice_miss_rate": 0.1
-    },
-    {
-      "config": "human_ceiling",
-      "category": "outdoors",
-      "request_count": 10,
-      "precision_at_10": 0.195,
-      "recall_at_10": 0.7766666666666666,
-      "mean_rank_of_top_choice": 23.8,
-      "top_choice_miss_rate": 0.1
-    },
-    {
-      "config": "human_ceiling",
-      "category": "work_trip",
-      "request_count": 10,
-      "precision_at_10": 0.375,
-      "recall_at_10": 0.8064285714285715,
-      "mean_rank_of_top_choice": 3.7,
-      "top_choice_miss_rate": 0.0
-    },
-    {
-      "config": "filter_count_baseline",
-      "category": "overall",
-      "request_count": 50,
-      "precision_at_10": 0.49200000000000005,
-      "recall_at_10": 0.8149920634920634,
-      "mean_rank_of_top_choice": 31.32,
-      "top_choice_miss_rate": 0.14
-    },
-    {
-      "config": "filter_count_baseline",
-      "category": "budget",
-      "request_count": 10,
-      "precision_at_10": 0.73,
-      "recall_at_10": 0.8775000000000001,
-      "mean_rank_of_top_choice": 3.6,
-      "top_choice_miss_rate": 0.0
-    },
-    {
-      "config": "filter_count_baseline",
-      "category": "city_visit",
-      "request_count": 10,
-      "precision_at_10": 0.47000000000000003,
-      "recall_at_10": 0.7214285714285714,
-      "mean_rank_of_top_choice": 25.9,
-      "top_choice_miss_rate": 0.1
-    },
-    {
-      "config": "filter_count_baseline",
-      "category": "family",
-      "request_count": 10,
-      "precision_at_10": 0.61,
-      "recall_at_10": 0.887936507936508,
-      "mean_rank_of_top_choice": 22.1,
-      "top_choice_miss_rate": 0.1
-    },
-    {
-      "config": "filter_count_baseline",
-      "category": "outdoors",
-      "request_count": 10,
-      "precision_at_10": 0.16999999999999998,
-      "recall_at_10": 0.6166666666666667,
-      "mean_rank_of_top_choice": 82.5,
-      "top_choice_miss_rate": 0.4
-    },
-    {
-      "config": "filter_count_baseline",
-      "category": "work_trip",
-      "request_count": 10,
-      "precision_at_10": 0.48,
-      "recall_at_10": 0.9714285714285713,
-      "mean_rank_of_top_choice": 22.5,
-      "top_choice_miss_rate": 0.1
-    },
-    {
-      "config": "single_agent_matching",
-      "category": "overall",
-      "request_count": 50,
-      "precision_at_10": 0.494,
-      "recall_at_10": 0.8169920634920635,
-      "mean_rank_of_top_choice": 38.68,
-      "top_choice_miss_rate": 0.18
-    },
-    {
-      "config": "single_agent_matching",
-      "category": "budget",
-      "request_count": 10,
-      "precision_at_10": 0.73,
-      "recall_at_10": 0.8775000000000001,
-      "mean_rank_of_top_choice": 3.5,
-      "top_choice_miss_rate": 0.0
-    },
-    {
-      "config": "single_agent_matching",
-      "category": "city_visit",
-      "request_count": 10,
-      "precision_at_10": 0.48,
-      "recall_at_10": 0.7314285714285714,
-      "mean_rank_of_top_choice": 62.6,
+      "recall_at_10": 0.7538492063492064,
+      "mean_rank_of_top_choice": 62.3,
       "top_choice_miss_rate": 0.3
     },
     {
+      "config": "human_ceiling",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.545,
+      "recall_at_10": 0.7114285714285714,
+      "mean_rank_of_top_choice": 71.7,
+      "top_choice_miss_rate": 0.35
+    },
+    {
+      "config": "human_ceiling",
+      "category": "family",
+      "request_count": 10,
+      "precision_at_10": 0.53,
+      "recall_at_10": 0.7794444444444444,
+      "mean_rank_of_top_choice": 42.15,
+      "top_choice_miss_rate": 0.2
+    },
+    {
+      "config": "human_ceiling",
+      "category": "outdoors",
+      "request_count": 10,
+      "precision_at_10": 0.145,
+      "recall_at_10": 0.7683333333333333,
+      "mean_rank_of_top_choice": 52.3,
+      "top_choice_miss_rate": 0.25
+    },
+    {
+      "config": "human_ceiling",
+      "category": "work_trip",
+      "request_count": 10,
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.7561111111111111,
+      "mean_rank_of_top_choice": 32.45,
+      "top_choice_miss_rate": 0.15
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "overall",
+      "request_count": 50,
+      "precision_at_10": 0.578,
+      "recall_at_10": 0.932,
+      "mean_rank_of_top_choice": 10.2,
+      "top_choice_miss_rate": 0.04
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "budget",
+      "request_count": 10,
+      "precision_at_10": 0.8300000000000001,
+      "recall_at_10": 0.99,
+      "mean_rank_of_top_choice": 1.3,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.6599999999999999,
+      "recall_at_10": 0.8800000000000001,
+      "mean_rank_of_top_choice": 4.6,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "family",
+      "request_count": 10,
+      "precision_at_10": 0.67,
+      "recall_at_10": 0.99,
+      "mean_rank_of_top_choice": 1.1,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "outdoors",
+      "request_count": 10,
+      "precision_at_10": 0.16999999999999998,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 42.5,
+      "top_choice_miss_rate": 0.2
+    },
+    {
+      "config": "filter_count_baseline",
+      "category": "work_trip",
+      "request_count": 10,
+      "precision_at_10": 0.5599999999999999,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1.5,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "overall",
+      "request_count": 50,
+      "precision_at_10": 0.58,
+      "recall_at_10": 0.934,
+      "mean_rank_of_top_choice": 14.06,
+      "top_choice_miss_rate": 0.06
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "budget",
+      "request_count": 10,
+      "precision_at_10": 0.8300000000000001,
+      "recall_at_10": 0.99,
+      "mean_rank_of_top_choice": 1.6,
+      "top_choice_miss_rate": 0.0
+    },
+    {
+      "config": "single_agent_matching",
+      "category": "city_visit",
+      "request_count": 10,
+      "precision_at_10": 0.67,
+      "recall_at_10": 0.89,
+      "mean_rank_of_top_choice": 23.5,
+      "top_choice_miss_rate": 0.1
+    },
+    {
       "config": "single_agent_matching",
       "category": "family",
       "request_count": 10,
-      "precision_at_10": 0.61,
-      "recall_at_10": 0.887936507936508,
-      "mean_rank_of_top_choice": 22.2,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.67,
+      "recall_at_10": 0.99,
+      "mean_rank_of_top_choice": 1.1,
+      "top_choice_miss_rate": 0.0
     },
     {
       "config": "single_agent_matching",
       "category": "outdoors",
       "request_count": 10,
       "precision_at_10": 0.16999999999999998,
-      "recall_at_10": 0.6166666666666667,
-      "mean_rank_of_top_choice": 82.6,
-      "top_choice_miss_rate": 0.4
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 42.6,
+      "top_choice_miss_rate": 0.2
     },
     {
       "config": "single_agent_matching",
       "category": "work_trip",
       "request_count": 10,
-      "precision_at_10": 0.48,
-      "recall_at_10": 0.9714285714285713,
-      "mean_rank_of_top_choice": 22.5,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.5599999999999999,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1.5,
+      "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_without_auditor",
       "category": "overall",
       "request_count": 50,
-      "precision_at_10": 0.47600000000000003,
-      "recall_at_10": 0.7969920634920635,
-      "mean_rank_of_top_choice": 31.74,
-      "top_choice_miss_rate": 0.14
+      "precision_at_10": 0.54,
+      "recall_at_10": 0.8893333333333334,
+      "mean_rank_of_top_choice": 11.7,
+      "top_choice_miss_rate": 0.04
     },
     {
       "config": "full_debate_without_auditor",
       "category": "budget",
       "request_count": 10,
-      "precision_at_10": 0.62,
-      "recall_at_10": 0.7675,
-      "mean_rank_of_top_choice": 3.1,
+      "precision_at_10": 0.6799999999999999,
+      "recall_at_10": 0.8400000000000001,
+      "mean_rank_of_top_choice": 4.3,
       "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_without_auditor",
       "category": "city_visit",
       "request_count": 10,
-      "precision_at_10": 0.53,
-      "recall_at_10": 0.8014285714285714,
-      "mean_rank_of_top_choice": 25.6,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.6599999999999999,
+      "recall_at_10": 0.8800000000000001,
+      "mean_rank_of_top_choice": 5.3,
+      "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_without_auditor",
       "category": "family",
       "request_count": 10,
-      "precision_at_10": 0.5900000000000001,
-      "recall_at_10": 0.8612698412698412,
-      "mean_rank_of_top_choice": 23.6,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.64,
+      "recall_at_10": 0.96,
+      "mean_rank_of_top_choice": 2.5,
+      "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_without_auditor",
       "category": "outdoors",
       "request_count": 10,
       "precision_at_10": 0.16,
-      "recall_at_10": 0.5833333333333333,
-      "mean_rank_of_top_choice": 83.6,
-      "top_choice_miss_rate": 0.4
+      "recall_at_10": 0.7666666666666667,
+      "mean_rank_of_top_choice": 43.4,
+      "top_choice_miss_rate": 0.2
     },
     {
       "config": "full_debate_without_auditor",
       "category": "work_trip",
       "request_count": 10,
-      "precision_at_10": 0.48,
-      "recall_at_10": 0.9714285714285713,
-      "mean_rank_of_top_choice": 22.8,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.5599999999999999,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3.0,
+      "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_with_auditor",
       "category": "overall",
       "request_count": 50,
-      "precision_at_10": 0.47600000000000003,
-      "recall_at_10": 0.7969920634920635,
-      "mean_rank_of_top_choice": 31.74,
-      "top_choice_miss_rate": 0.14
+      "precision_at_10": 0.54,
+      "recall_at_10": 0.8893333333333334,
+      "mean_rank_of_top_choice": 11.7,
+      "top_choice_miss_rate": 0.04
     },
     {
       "config": "full_debate_with_auditor",
       "category": "budget",
       "request_count": 10,
-      "precision_at_10": 0.62,
-      "recall_at_10": 0.7675,
-      "mean_rank_of_top_choice": 3.1,
+      "precision_at_10": 0.6799999999999999,
+      "recall_at_10": 0.8400000000000001,
+      "mean_rank_of_top_choice": 4.3,
       "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_with_auditor",
       "category": "city_visit",
       "request_count": 10,
-      "precision_at_10": 0.53,
-      "recall_at_10": 0.8014285714285714,
-      "mean_rank_of_top_choice": 25.6,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.6599999999999999,
+      "recall_at_10": 0.8800000000000001,
+      "mean_rank_of_top_choice": 5.3,
+      "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_with_auditor",
       "category": "family",
       "request_count": 10,
-      "precision_at_10": 0.5900000000000001,
-      "recall_at_10": 0.8612698412698412,
-      "mean_rank_of_top_choice": 23.6,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.64,
+      "recall_at_10": 0.96,
+      "mean_rank_of_top_choice": 2.5,
+      "top_choice_miss_rate": 0.0
     },
     {
       "config": "full_debate_with_auditor",
       "category": "outdoors",
       "request_count": 10,
       "precision_at_10": 0.16,
-      "recall_at_10": 0.5833333333333333,
-      "mean_rank_of_top_choice": 83.6,
-      "top_choice_miss_rate": 0.4
+      "recall_at_10": 0.7666666666666667,
+      "mean_rank_of_top_choice": 43.4,
+      "top_choice_miss_rate": 0.2
     },
     {
       "config": "full_debate_with_auditor",
       "category": "work_trip",
       "request_count": 10,
-      "precision_at_10": 0.48,
-      "recall_at_10": 0.9714285714285713,
-      "mean_rank_of_top_choice": 22.8,
-      "top_choice_miss_rate": 0.1
+      "precision_at_10": 0.5599999999999999,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3.0,
+      "top_choice_miss_rate": 0.0
     }
   ],
   "request_metrics": [
     {
-      "precision_at_10": 0.55,
-      "recall_at_10": 0.7857142857142857,
-      "mean_rank_of_top_choice": 7.5,
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 1.0,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-001",
@@ -3715,42 +3740,42 @@
       "request_id": "R-001",
       "category": "city_visit",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-001",
       "category": "city_visit",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-001",
       "category": "city_visit",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-001",
       "category": "city_visit",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.8571428571428572,
-      "mean_rank_of_top_choice": 103.0,
-      "top_choice_miss_rate": 0.5,
+      "precision_at_10": 0.5,
+      "recall_at_10": 0.8333333333333333,
+      "mean_rank_of_top_choice": 1.5,
+      "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-002",
       "category": "family"
@@ -3760,8 +3785,8 @@
       "request_id": "R-002",
       "category": "family",
       "precision_at_10": 0.6,
-      "recall_at_10": 0.8571428571428571,
-      "mean_rank_of_top_choice": 5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -3769,8 +3794,8 @@
       "request_id": "R-002",
       "category": "family",
       "precision_at_10": 0.6,
-      "recall_at_10": 0.8571428571428571,
-      "mean_rank_of_top_choice": 5,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -3778,8 +3803,8 @@
       "request_id": "R-002",
       "category": "family",
       "precision_at_10": 0.6,
-      "recall_at_10": 0.8571428571428571,
-      "mean_rank_of_top_choice": 6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
@@ -3787,8 +3812,8 @@
       "request_id": "R-002",
       "category": "family",
       "precision_at_10": 0.6,
-      "recall_at_10": 0.8571428571428571,
-      "mean_rank_of_top_choice": 6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
@@ -3839,8 +3864,8 @@
     {
       "precision_at_10": 0.15000000000000002,
       "recall_at_10": 0.75,
-      "mean_rank_of_top_choice": 5.0,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.5,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-004",
       "category": "outdoors"
@@ -3851,7 +3876,7 @@
       "category": "outdoors",
       "precision_at_10": 0.2,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
@@ -3860,7 +3885,7 @@
       "category": "outdoors",
       "precision_at_10": 0.2,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
@@ -3869,7 +3894,7 @@
       "category": "outdoors",
       "precision_at_10": 0.2,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 7,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
@@ -3878,285 +3903,285 @@
       "category": "outdoors",
       "precision_at_10": 0.2,
       "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.75,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
+      "request_id": "R-005",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-005",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
       "mean_rank_of_top_choice": 7,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.75,
       "recall_at_10": 0.75,
-      "mean_rank_of_top_choice": 7.0,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-005",
-      "category": "budget"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-005",
-      "category": "budget",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 4,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-005",
-      "category": "budget",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 4,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-005",
-      "category": "budget",
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 2,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-005",
-      "category": "budget",
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 2,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.5,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3.5,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-006",
-      "category": "city_visit"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-006",
-      "category": "city_visit",
-      "precision_at_10": 0.2,
-      "recall_at_10": 0.4,
-      "mean_rank_of_top_choice": 19,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-006",
-      "category": "city_visit",
-      "precision_at_10": 0.2,
-      "recall_at_10": 0.4,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-006",
-      "category": "city_visit",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 8,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-006",
-      "category": "city_visit",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 8,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.6,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 7.5,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-007",
-      "category": "family"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-007",
-      "category": "family",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.8333333333333334,
-      "mean_rank_of_top_choice": 4,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-007",
-      "category": "family",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.8333333333333334,
-      "mean_rank_of_top_choice": 4,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-007",
-      "category": "family",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 10,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-007",
-      "category": "family",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 10,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.1,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 6.0,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-008",
-      "category": "work_trip"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-008",
-      "category": "work_trip",
-      "precision_at_10": 0.1,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 7,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-008",
-      "category": "work_trip",
-      "precision_at_10": 0.1,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 7,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-008",
-      "category": "work_trip",
-      "precision_at_10": 0.1,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 6,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-008",
-      "category": "work_trip",
-      "precision_at_10": 0.1,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 6,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.05,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 105.5,
-      "top_choice_miss_rate": 0.5,
-      "config": "human_ceiling",
-      "request_id": "R-009",
-      "category": "outdoors"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-009",
-      "category": "outdoors",
-      "precision_at_10": 0.0,
-      "recall_at_10": 0.0,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-009",
-      "category": "outdoors",
-      "precision_at_10": 0.0,
-      "recall_at_10": 0.0,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-009",
-      "category": "outdoors",
-      "precision_at_10": 0.0,
-      "recall_at_10": 0.0,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-009",
-      "category": "outdoors",
-      "precision_at_10": 0.0,
-      "recall_at_10": 0.0,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.75,
-      "mean_rank_of_top_choice": 8.0,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-010",
-      "category": "budget"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-010",
-      "category": "budget",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.875,
-      "mean_rank_of_top_choice": 6,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-010",
-      "category": "budget",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.875,
-      "mean_rank_of_top_choice": 6,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-010",
-      "category": "budget",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.875,
-      "mean_rank_of_top_choice": 3,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-010",
-      "category": "budget",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.875,
-      "mean_rank_of_top_choice": 3,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.1,
-      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 3.0,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
+      "request_id": "R-006",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 11,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 9,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-006",
+      "category": "city_visit",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 9,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
+      "request_id": "R-007",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-007",
+      "category": "family",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.55,
+      "recall_at_10": 0.611111111111111,
+      "mean_rank_of_top_choice": 5.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-008",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-008",
+      "category": "work_trip",
+      "precision_at_10": 0.9,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201.0,
+      "top_choice_miss_rate": 1.0,
+      "config": "human_ceiling",
+      "request_id": "R-009",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-009",
+      "category": "outdoors",
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "mean_rank_of_top_choice": 201,
+      "top_choice_miss_rate": 1
+    },
+    {
+      "precision_at_10": 0.55,
+      "recall_at_10": 0.7857142857142857,
+      "mean_rank_of_top_choice": 4.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-010",
+      "category": "budget"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-010",
+      "category": "budget",
+      "precision_at_10": 0.7,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.4,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
       "request_id": "R-011",
       "category": "city_visit"
     },
@@ -4164,40 +4189,40 @@
       "config": "filter_count_baseline",
       "request_id": "R-011",
       "category": "city_visit",
-      "precision_at_10": 0.1,
+      "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-011",
       "category": "city_visit",
-      "precision_at_10": 0.1,
+      "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-011",
       "category": "city_visit",
-      "precision_at_10": 0.1,
+      "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 4,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-011",
       "category": "city_visit",
-      "precision_at_10": 0.1,
+      "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 4,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.2,
+      "precision_at_10": 0.1,
       "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 2.5,
       "top_choice_miss_rate": 0.0,
@@ -4210,7 +4235,7 @@
       "request_id": "R-012",
       "category": "family",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -4219,7 +4244,7 @@
       "request_id": "R-012",
       "category": "family",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -4228,7 +4253,7 @@
       "request_id": "R-012",
       "category": "family",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -4237,15 +4262,15 @@
       "request_id": "R-012",
       "category": "family",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.6,
       "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 3.5,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 102.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-013",
       "category": "work_trip"
@@ -4256,7 +4281,7 @@
       "category": "work_trip",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 6,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4265,7 +4290,7 @@
       "category": "work_trip",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 6,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4274,7 +4299,7 @@
       "category": "work_trip",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 8,
+      "mean_rank_of_top_choice": 7,
       "top_choice_miss_rate": 0
     },
     {
@@ -4283,13 +4308,13 @@
       "category": "work_trip",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 8,
+      "mean_rank_of_top_choice": 7,
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.2,
+      "precision_at_10": 0.1,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2.5,
+      "mean_rank_of_top_choice": 2.0,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-014",
@@ -4300,42 +4325,42 @@
       "request_id": "R-014",
       "category": "outdoors",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-014",
       "category": "outdoors",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-014",
       "category": "outdoors",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-014",
       "category": "outdoors",
       "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.6000000000000001,
-      "recall_at_10": 0.6000000000000001,
-      "mean_rank_of_top_choice": 3.5,
-      "top_choice_miss_rate": 0.0,
+      "precision_at_10": 0.65,
+      "recall_at_10": 0.65,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-015",
       "category": "budget"
@@ -4344,43 +4369,43 @@
       "config": "filter_count_baseline",
       "request_id": "R-015",
       "category": "budget",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 6,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-015",
       "category": "budget",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 6,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-015",
       "category": "budget",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 13,
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 8,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-015",
       "category": "budget",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 13,
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 8,
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.6000000000000001,
-      "recall_at_10": 0.6000000000000001,
-      "mean_rank_of_top_choice": 7.0,
-      "top_choice_miss_rate": 0.0,
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-016",
       "category": "city_visit"
@@ -4389,36 +4414,36 @@
       "config": "filter_count_baseline",
       "request_id": "R-016",
       "category": "city_visit",
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 1,
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 6,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-016",
       "category": "city_visit",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 1,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-016",
       "category": "city_visit",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 3,
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-016",
       "category": "city_visit",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 3,
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
@@ -4467,10 +4492,10 @@
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 7.0,
-      "top_choice_miss_rate": 0.0,
+      "precision_at_10": 0.3,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-018",
       "category": "work_trip"
@@ -4480,40 +4505,40 @@
       "request_id": "R-018",
       "category": "work_trip",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-018",
       "category": "work_trip",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-018",
       "category": "work_trip",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-018",
       "category": "work_trip",
       "precision_at_10": 0.5,
-      "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.30000000000000004,
-      "recall_at_10": 0.75,
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1.5,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
@@ -4525,7 +4550,7 @@
       "request_id": "R-019",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -4534,7 +4559,7 @@
       "request_id": "R-019",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -4543,7 +4568,7 @@
       "request_id": "R-019",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -4552,15 +4577,15 @@
       "request_id": "R-019",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.5,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.35,
       "recall_at_10": 0.875,
-      "mean_rank_of_top_choice": 2.0,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-020",
       "category": "budget"
@@ -4571,7 +4596,7 @@
       "category": "budget",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4580,7 +4605,7 @@
       "category": "budget",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4589,7 +4614,7 @@
       "category": "budget",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -4598,14 +4623,14 @@
       "category": "budget",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.6,
       "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 4.0,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-021",
       "category": "city_visit"
@@ -4614,42 +4639,42 @@
       "config": "filter_count_baseline",
       "request_id": "R-021",
       "category": "city_visit",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.4,
-      "mean_rank_of_top_choice": 7,
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-021",
       "category": "city_visit",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.4,
-      "mean_rank_of_top_choice": 7,
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-021",
       "category": "city_visit",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 4,
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 9,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-021",
       "category": "city_visit",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 4,
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 9,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.75,
       "recall_at_10": 0.75,
-      "mean_rank_of_top_choice": 5.0,
+      "mean_rank_of_top_choice": 1.5,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-022",
@@ -4659,42 +4684,42 @@
       "config": "filter_count_baseline",
       "request_id": "R-022",
       "category": "family",
-      "precision_at_10": 0.9,
-      "recall_at_10": 0.9,
-      "mean_rank_of_top_choice": 5,
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-022",
       "category": "family",
-      "precision_at_10": 0.9,
-      "recall_at_10": 0.9,
-      "mean_rank_of_top_choice": 6,
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-022",
       "category": "family",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 8,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-022",
       "category": "family",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 8,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.4,
       "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 2.0,
+      "mean_rank_of_top_choice": 1.0,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-023",
@@ -4706,7 +4731,7 @@
       "category": "work_trip",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
@@ -4715,7 +4740,7 @@
       "category": "work_trip",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
@@ -4724,7 +4749,7 @@
       "category": "work_trip",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 6,
       "top_choice_miss_rate": 0
     },
     {
@@ -4733,7 +4758,7 @@
       "category": "work_trip",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 6,
       "top_choice_miss_rate": 0
     },
     {
@@ -4829,8 +4854,8 @@
     {
       "precision_at_10": 0.35,
       "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 1.5,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.5,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-026",
       "category": "city_visit"
@@ -4841,7 +4866,7 @@
       "category": "city_visit",
       "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4850,7 +4875,7 @@
       "category": "city_visit",
       "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -4859,7 +4884,7 @@
       "category": "city_visit",
       "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
@@ -4868,13 +4893,13 @@
       "category": "city_visit",
       "precision_at_10": 0.5,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.7,
       "recall_at_10": 0.7777777777777778,
-      "mean_rank_of_top_choice": 4.0,
+      "mean_rank_of_top_choice": 3.5,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-027",
@@ -4919,8 +4944,8 @@
     {
       "precision_at_10": 0.25,
       "recall_at_10": 0.625,
-      "mean_rank_of_top_choice": 3.5,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-028",
       "category": "work_trip"
@@ -4931,7 +4956,7 @@
       "category": "work_trip",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4940,7 +4965,7 @@
       "category": "work_trip",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4949,7 +4974,7 @@
       "category": "work_trip",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 4,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4958,14 +4983,14 @@
       "category": "work_trip",
       "precision_at_10": 0.4,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 4,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.25,
       "recall_at_10": 0.8333333333333333,
-      "mean_rank_of_top_choice": 2.0,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-029",
       "category": "outdoors"
@@ -4976,7 +5001,7 @@
       "category": "outdoors",
       "precision_at_10": 0.3,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 6,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4985,7 +5010,7 @@
       "category": "outdoors",
       "precision_at_10": 0.3,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 6,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -4994,7 +5019,7 @@
       "category": "outdoors",
       "precision_at_10": 0.2,
       "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 11,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
@@ -5003,12 +5028,12 @@
       "category": "outdoors",
       "precision_at_10": 0.2,
       "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 11,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.6499999999999999,
-      "recall_at_10": 0.6499999999999999,
+      "precision_at_10": 0.65,
+      "recall_at_10": 0.65,
       "mean_rank_of_top_choice": 5.0,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
@@ -5019,8 +5044,8 @@
       "config": "filter_count_baseline",
       "request_id": "R-030",
       "category": "budget",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -5028,8 +5053,8 @@
       "config": "single_agent_matching",
       "request_id": "R-030",
       "category": "budget",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -5037,8 +5062,8 @@
       "config": "full_debate_without_auditor",
       "request_id": "R-030",
       "category": "budget",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.5,
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
@@ -5046,16 +5071,16 @@
       "config": "full_debate_with_auditor",
       "request_id": "R-030",
       "category": "budget",
-      "precision_at_10": 0.5,
-      "recall_at_10": 0.5,
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
       "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 4.0,
-      "top_choice_miss_rate": 0.0,
+      "precision_at_10": 0.75,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-031",
       "category": "city_visit"
@@ -5064,43 +5089,43 @@
       "config": "filter_count_baseline",
       "request_id": "R-031",
       "category": "city_visit",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 14,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 8,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-031",
       "category": "city_visit",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 8,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-031",
       "category": "city_visit",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 10,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-031",
       "category": "city_visit",
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 10,
+      "precision_at_10": 0.9,
+      "recall_at_10": 0.9,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.7,
-      "recall_at_10": 0.7777777777777778,
-      "mean_rank_of_top_choice": 7.0,
-      "top_choice_miss_rate": 0.0,
+      "precision_at_10": 0.6000000000000001,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-032",
       "category": "family"
@@ -5110,36 +5135,36 @@
       "request_id": "R-032",
       "category": "family",
       "precision_at_10": 0.8,
-      "recall_at_10": 0.8888888888888888,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-032",
       "category": "family",
       "precision_at_10": 0.8,
-      "recall_at_10": 0.8888888888888888,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
       "request_id": "R-032",
       "category": "family",
       "precision_at_10": 0.8,
-      "recall_at_10": 0.8888888888888888,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
       "request_id": "R-032",
       "category": "family",
       "precision_at_10": 0.8,
-      "recall_at_10": 0.8888888888888888,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.2,
@@ -5187,9 +5212,9 @@
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.15,
+      "precision_at_10": 0.05,
       "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 105.0,
+      "mean_rank_of_top_choice": 104.0,
       "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-034",
@@ -5234,8 +5259,8 @@
     {
       "precision_at_10": 0.7,
       "recall_at_10": 0.7777777777777778,
-      "mean_rank_of_top_choice": 2.5,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-035",
       "category": "budget"
@@ -5246,7 +5271,7 @@
       "category": "budget",
       "precision_at_10": 0.9,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -5255,7 +5280,7 @@
       "category": "budget",
       "precision_at_10": 0.9,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -5264,7 +5289,7 @@
       "category": "budget",
       "precision_at_10": 0.9,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
@@ -5273,14 +5298,14 @@
       "category": "budget",
       "precision_at_10": 0.9,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.44999999999999996,
       "recall_at_10": 0.75,
-      "mean_rank_of_top_choice": 5.0,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-036",
       "category": "city_visit"
@@ -5291,7 +5316,7 @@
       "category": "city_visit",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
@@ -5300,7 +5325,7 @@
       "category": "city_visit",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5309,7 +5334,7 @@
       "category": "city_visit",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 4,
+      "mean_rank_of_top_choice": 6,
       "top_choice_miss_rate": 0
     },
     {
@@ -5318,7 +5343,7 @@
       "category": "city_visit",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 4,
+      "mean_rank_of_top_choice": 6,
       "top_choice_miss_rate": 0
     },
     {
@@ -5369,7 +5394,7 @@
     {
       "precision_at_10": 0.7,
       "recall_at_10": 0.875,
-      "mean_rank_of_top_choice": 3.5,
+      "mean_rank_of_top_choice": 4.0,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-038",
@@ -5381,7 +5406,7 @@
       "category": "work_trip",
       "precision_at_10": 0.8,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5390,7 +5415,7 @@
       "category": "work_trip",
       "precision_at_10": 0.8,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5399,7 +5424,7 @@
       "category": "work_trip",
       "precision_at_10": 0.8,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5408,7 +5433,7 @@
       "category": "work_trip",
       "precision_at_10": 0.8,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5459,8 +5484,8 @@
     {
       "precision_at_10": 0.7,
       "recall_at_10": 0.7,
-      "mean_rank_of_top_choice": 4.5,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-040",
       "category": "budget"
@@ -5469,18 +5494,18 @@
       "config": "filter_count_baseline",
       "request_id": "R-040",
       "category": "budget",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 7,
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
       "request_id": "R-040",
       "category": "budget",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 7,
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -5489,7 +5514,7 @@
       "category": "budget",
       "precision_at_10": 0.6,
       "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 8,
       "top_choice_miss_rate": 0
     },
     {
@@ -5498,13 +5523,13 @@
       "category": "budget",
       "precision_at_10": 0.6,
       "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 8,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.5,
       "recall_at_10": 0.7142857142857143,
-      "mean_rank_of_top_choice": 4.0,
+      "mean_rank_of_top_choice": 5.5,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-041",
@@ -5516,7 +5541,7 @@
       "category": "city_visit",
       "precision_at_10": 0.7,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 6,
       "top_choice_miss_rate": 0
     },
     {
@@ -5525,7 +5550,7 @@
       "category": "city_visit",
       "precision_at_10": 0.7,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 6,
       "top_choice_miss_rate": 0
     },
     {
@@ -5534,7 +5559,7 @@
       "category": "city_visit",
       "precision_at_10": 0.7,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
@@ -5543,14 +5568,14 @@
       "category": "city_visit",
       "precision_at_10": 0.7,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 3,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.44999999999999996,
       "recall_at_10": 0.75,
-      "mean_rank_of_top_choice": 5.5,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-042",
       "category": "family"
@@ -5561,7 +5586,7 @@
       "category": "family",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5570,7 +5595,7 @@
       "category": "family",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5579,7 +5604,7 @@
       "category": "family",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
@@ -5588,13 +5613,13 @@
       "category": "family",
       "precision_at_10": 0.6,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 5,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.25,
       "recall_at_10": 0.8333333333333333,
-      "mean_rank_of_top_choice": 4.0,
+      "mean_rank_of_top_choice": 4.5,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-043",
@@ -5637,9 +5662,9 @@
       "top_choice_miss_rate": 0
     },
     {
-      "precision_at_10": 0.25,
-      "recall_at_10": 0.8333333333333333,
-      "mean_rank_of_top_choice": 4.5,
+      "precision_at_10": 0.2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3.0,
       "top_choice_miss_rate": 0.0,
       "config": "human_ceiling",
       "request_id": "R-044",
@@ -5650,8 +5675,8 @@
       "request_id": "R-044",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 2,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -5659,8 +5684,8 @@
       "request_id": "R-044",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 3,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5668,8 +5693,8 @@
       "request_id": "R-044",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5677,8 +5702,8 @@
       "request_id": "R-044",
       "category": "outdoors",
       "precision_at_10": 0.2,
-      "recall_at_10": 0.6666666666666666,
-      "mean_rank_of_top_choice": 1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5694,223 +5719,223 @@
       "config": "filter_count_baseline",
       "request_id": "R-045",
       "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-045",
+      "category": "budget",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-045",
+      "category": "budget",
       "precision_at_10": 0.8,
       "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-045",
+      "category": "budget",
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.65,
+      "recall_at_10": 0.65,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
+      "config": "human_ceiling",
+      "request_id": "R-046",
+      "category": "city_visit"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.7,
+      "recall_at_10": 0.7,
+      "mean_rank_of_top_choice": 3,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-046",
+      "category": "city_visit",
+      "precision_at_10": 0.6,
+      "recall_at_10": 0.6,
+      "mean_rank_of_top_choice": 7,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.8,
+      "recall_at_10": 0.8,
+      "mean_rank_of_top_choice": 5.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-047",
+      "category": "family"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-047",
+      "category": "family",
+      "precision_at_10": 1.0,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 1,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.44999999999999996,
+      "recall_at_10": 0.75,
+      "mean_rank_of_top_choice": 2.5,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-048",
+      "category": "work_trip"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "single_agent_matching",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 2,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_without_auditor",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "config": "full_debate_with_auditor",
+      "request_id": "R-048",
+      "category": "work_trip",
+      "precision_at_10": 0.6,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 5,
+      "top_choice_miss_rate": 0
+    },
+    {
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4.0,
+      "top_choice_miss_rate": 0.0,
+      "config": "human_ceiling",
+      "request_id": "R-049",
+      "category": "outdoors"
+    },
+    {
+      "config": "filter_count_baseline",
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
       "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
       "config": "single_agent_matching",
-      "request_id": "R-045",
-      "category": "budget",
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 3,
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_without_auditor",
-      "request_id": "R-045",
-      "category": "budget",
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 1,
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
       "config": "full_debate_with_auditor",
-      "request_id": "R-045",
-      "category": "budget",
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.6499999999999999,
-      "recall_at_10": 0.6499999999999999,
-      "mean_rank_of_top_choice": 4.5,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-046",
-      "category": "city_visit"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-046",
-      "category": "city_visit",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.4,
-      "mean_rank_of_top_choice": 10,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-046",
-      "category": "city_visit",
-      "precision_at_10": 0.4,
-      "recall_at_10": 0.4,
-      "mean_rank_of_top_choice": 9,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-046",
-      "category": "city_visit",
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 18,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-046",
-      "category": "city_visit",
-      "precision_at_10": 0.6,
-      "recall_at_10": 0.6,
-      "mean_rank_of_top_choice": 18,
+      "request_id": "R-049",
+      "category": "outdoors",
+      "precision_at_10": 0.1,
+      "recall_at_10": 1.0,
+      "mean_rank_of_top_choice": 4,
       "top_choice_miss_rate": 0
     },
     {
       "precision_at_10": 0.8,
       "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 5.5,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-047",
-      "category": "family"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-047",
-      "category": "family",
-      "precision_at_10": 0.9,
-      "recall_at_10": 0.9,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-047",
-      "category": "family",
-      "precision_at_10": 0.9,
-      "recall_at_10": 0.9,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-047",
-      "category": "family",
-      "precision_at_10": 0.9,
-      "recall_at_10": 0.9,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-047",
-      "category": "family",
-      "precision_at_10": 0.9,
-      "recall_at_10": 0.9,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.44999999999999996,
-      "recall_at_10": 0.75,
-      "mean_rank_of_top_choice": 4.0,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-048",
-      "category": "work_trip"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-048",
-      "category": "work_trip",
-      "precision_at_10": 0.6,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-048",
-      "category": "work_trip",
-      "precision_at_10": 0.6,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-048",
-      "category": "work_trip",
-      "precision_at_10": 0.6,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-048",
-      "category": "work_trip",
-      "precision_at_10": 0.6,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
-      "top_choice_miss_rate": 0
-    },
-    {
-      "precision_at_10": 0.2,
-      "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 7.0,
-      "top_choice_miss_rate": 0.0,
-      "config": "human_ceiling",
-      "request_id": "R-049",
-      "category": "outdoors"
-    },
-    {
-      "config": "filter_count_baseline",
-      "request_id": "R-049",
-      "category": "outdoors",
-      "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "config": "single_agent_matching",
-      "request_id": "R-049",
-      "category": "outdoors",
-      "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "config": "full_debate_without_auditor",
-      "request_id": "R-049",
-      "category": "outdoors",
-      "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "config": "full_debate_with_auditor",
-      "request_id": "R-049",
-      "category": "outdoors",
-      "precision_at_10": 0.1,
-      "recall_at_10": 0.5,
-      "mean_rank_of_top_choice": 201,
-      "top_choice_miss_rate": 1
-    },
-    {
-      "precision_at_10": 0.8,
-      "recall_at_10": 0.8,
-      "mean_rank_of_top_choice": 4.5,
-      "top_choice_miss_rate": 0.0,
+      "mean_rank_of_top_choice": 101.0,
+      "top_choice_miss_rate": 0.5,
       "config": "human_ceiling",
       "request_id": "R-050",
       "category": "budget"
@@ -5921,7 +5946,7 @@
       "category": "budget",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 2,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -5930,7 +5955,7 @@
       "category": "budget",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 1,
+      "mean_rank_of_top_choice": 2,
       "top_choice_miss_rate": 0
     },
     {
@@ -5939,7 +5964,7 @@
       "category": "budget",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     },
     {
@@ -5948,7 +5973,7 @@
       "category": "budget",
       "precision_at_10": 1.0,
       "recall_at_10": 1.0,
-      "mean_rank_of_top_choice": 3,
+      "mean_rank_of_top_choice": 1,
       "top_choice_miss_rate": 0
     }
   ],
@@ -5960,22 +5985,22 @@
         "P-0101",
         "P-0056",
         "P-0036",
-        "P-0116",
         "P-0081",
+        "P-0116",
         "P-0016",
-        "P-0096",
-        "P-0006"
+        "P-0041",
+        "P-0196"
       ],
       "R-002": [
-        "P-0069",
         "P-0109",
+        "P-0069",
         "P-0049",
         "P-0169",
         "P-0019",
         "P-0004",
-        "P-0029",
-        "P-0144",
         "P-0094",
+        "P-0144",
+        "P-0029",
         "P-0099"
       ],
       "R-003": [
@@ -5983,24 +6008,24 @@
         "P-0067",
         "P-0102",
         "P-0192",
-        "P-0127",
-        "P-0007",
-        "P-0012",
+        "P-0147",
         "P-0187",
         "P-0142",
-        "P-0002"
+        "P-0002",
+        "P-0022",
+        "P-0062"
       ],
       "R-004": [
         "P-0100",
         "P-0075",
-        "P-0200",
-        "P-0045",
+        "P-0010",
+        "P-0135",
+        "P-0035",
         "P-0145",
-        "P-0015",
         "P-0095",
-        "P-0090",
-        "P-0175",
-        "P-0060"
+        "P-0055",
+        "P-0200",
+        "P-0045"
       ],
       "R-005": [
         "P-0068",
@@ -6011,56 +6036,56 @@
         "P-0123",
         "P-0063",
         "P-0053",
-        "P-0118",
-        "P-0023"
+        "P-0023",
+        "P-0118"
       ],
       "R-006": [
         "P-0197",
         "P-0002",
         "P-0102",
-        "P-0017",
         "P-0152",
+        "P-0017",
         "P-0127",
-        "P-0007",
         "P-0107",
+        "P-0007",
         "P-0037",
-        "P-0192"
+        "P-0077"
       ],
       "R-007": [
         "P-0200",
         "P-0080",
         "P-0045",
+        "P-0185",
         "P-0040",
         "P-0100",
-        "P-0185",
         "P-0195",
         "P-0145",
-        "P-0095",
-        "P-0075"
+        "P-0015",
+        "P-0095"
       ],
       "R-008": [
         "P-0168",
-        "P-0128",
         "P-0093",
-        "P-0198",
-        "P-0118",
         "P-0023",
+        "P-0118",
         "P-0143",
-        "P-0058",
+        "P-0128",
         "P-0193",
-        "P-0028"
+        "P-0058",
+        "P-0098",
+        "P-0178"
       ],
       "R-009": [
         "P-0016",
-        "P-0001",
-        "P-0101",
         "P-0151",
         "P-0046",
         "P-0136",
         "P-0091",
         "P-0181",
         "P-0071",
-        "P-0053"
+        "P-0001",
+        "P-0101",
+        "P-0131"
       ],
       "R-010": [
         "P-0109",
@@ -6070,21 +6095,21 @@
         "P-0019",
         "P-0004",
         "P-0104",
-        "P-0029",
-        "P-0144",
-        "P-0094"
+        "P-0094",
+        "P-0149",
+        "P-0139"
       ],
       "R-011": [
         "P-0003",
+        "P-0103",
         "P-0053",
         "P-0073",
-        "P-0103",
         "P-0058",
+        "P-0023",
+        "P-0063",
         "P-0008",
-        "P-0088",
-        "P-0118",
-        "P-0148",
-        "P-0023"
+        "P-0198",
+        "P-0178"
       ],
       "R-012": [
         "P-0051",
@@ -6101,11 +6126,11 @@
       "R-013": [
         "P-0149",
         "P-0034",
+        "P-0009",
         "P-0199",
         "P-0059",
-        "P-0009",
-        "P-0019",
         "P-0064",
+        "P-0019",
         "P-0029",
         "P-0079",
         "P-0004"
@@ -6115,12 +6140,12 @@
         "P-0172",
         "P-0082",
         "P-0017",
-        "P-0127",
         "P-0152",
+        "P-0127",
         "P-0037",
         "P-0072",
         "P-0107",
-        "P-0067"
+        "P-0167"
       ],
       "R-015": [
         "P-0200",
@@ -6132,67 +6157,67 @@
         "P-0195",
         "P-0145",
         "P-0015",
-        "P-0075"
+        "P-0095"
       ],
       "R-016": [
         "P-0024",
         "P-0179",
         "P-0064",
         "P-0004",
-        "P-0069",
         "P-0109",
+        "P-0069",
         "P-0189",
-        "P-0049",
         "P-0094",
-        "P-0169"
+        "P-0049",
+        "P-0174"
       ],
       "R-017": [
         "P-0007",
         "P-0102",
         "P-0037",
-        "P-0067",
         "P-0127",
         "P-0012",
         "P-0182",
         "P-0187",
+        "P-0067",
         "P-0072",
         "P-0192"
       ],
       "R-018": [
         "P-0010",
-        "P-0095",
         "P-0075",
+        "P-0095",
         "P-0060",
         "P-0005",
-        "P-0170",
         "P-0110",
+        "P-0170",
         "P-0100",
-        "P-0090",
-        "P-0200"
+        "P-0065",
+        "P-0130"
       ],
       "R-019": [
         "P-0053",
         "P-0073",
         "P-0118",
-        "P-0058",
-        "P-0003",
         "P-0093",
         "P-0028",
         "P-0113",
-        "P-0109",
-        "P-0094"
+        "P-0058",
+        "P-0003",
+        "P-0188",
+        "P-0088"
       ],
       "R-020": [
         "P-0081",
         "P-0051",
         "P-0116",
         "P-0056",
-        "P-0146",
-        "P-0186",
+        "P-0061",
+        "P-0041",
+        "P-0091",
         "P-0066",
-        "P-0076",
-        "P-0196",
-        "P-0091"
+        "P-0156",
+        "P-0131"
       ],
       "R-021": [
         "P-0200",
@@ -6202,20 +6227,20 @@
         "P-0140",
         "P-0005",
         "P-0030",
-        "P-0080",
         "P-0010",
-        "P-0110"
+        "P-0110",
+        "P-0080"
       ],
       "R-022": [
         "P-0168",
-        "P-0053",
         "P-0008",
         "P-0123",
         "P-0063",
+        "P-0053",
         "P-0023",
+        "P-0128",
         "P-0058",
         "P-0088",
-        "P-0128",
         "P-0078"
       ],
       "R-023": [
@@ -6233,13 +6258,13 @@
       "R-024": [
         "P-0109",
         "P-0094",
-        "P-0019",
-        "P-0154",
         "P-0064",
+        "P-0154",
+        "P-0019",
+        "P-0199",
         "P-0189",
         "P-0074",
         "P-0069",
-        "P-0049",
         "P-0174"
       ],
       "R-025": [
@@ -6247,34 +6272,34 @@
         "P-0007",
         "P-0002",
         "P-0102",
-        "P-0037",
-        "P-0067",
         "P-0127",
-        "P-0012",
+        "P-0037",
+        "P-0187",
+        "P-0067",
         "P-0182",
-        "P-0187"
+        "P-0012"
       ],
       "R-026": [
-        "P-0176",
         "P-0081",
+        "P-0176",
         "P-0101",
         "P-0116",
         "P-0056",
+        "P-0041",
+        "P-0196",
         "P-0096",
-        "P-0051",
-        "P-0151",
-        "P-0146",
-        "P-0046"
+        "P-0061",
+        "P-0156"
       ],
       "R-027": [
-        "P-0069",
         "P-0109",
-        "P-0049",
+        "P-0069",
         "P-0094",
+        "P-0049",
         "P-0169",
         "P-0019",
-        "P-0029",
         "P-0144",
+        "P-0029",
         "P-0004",
         "P-0099"
       ],
@@ -6283,24 +6308,24 @@
         "P-0192",
         "P-0067",
         "P-0102",
-        "P-0127",
+        "P-0147",
+        "P-0022",
+        "P-0062",
         "P-0107",
-        "P-0012",
-        "P-0007",
-        "P-0072",
-        "P-0197"
+        "P-0127",
+        "P-0007"
       ],
       "R-029": [
         "P-0010",
         "P-0100",
         "P-0075",
         "P-0135",
+        "P-0035",
         "P-0145",
         "P-0095",
         "P-0055",
         "P-0200",
-        "P-0160",
-        "P-0045"
+        "P-0160"
       ],
       "R-030": [
         "P-0168",
@@ -6309,30 +6334,30 @@
         "P-0123",
         "P-0063",
         "P-0053",
-        "P-0118",
         "P-0023",
-        "P-0158",
-        "P-0033"
+        "P-0118",
+        "P-0033",
+        "P-0158"
       ],
       "R-031": [
         "P-0197",
         "P-0102",
         "P-0017",
         "P-0127",
-        "P-0007",
         "P-0107",
-        "P-0192",
+        "P-0007",
         "P-0027",
-        "P-0067",
-        "P-0167"
+        "P-0192",
+        "P-0167",
+        "P-0182"
       ],
       "R-032": [
         "P-0080",
         "P-0040",
         "P-0195",
-        "P-0095",
-        "P-0015",
         "P-0135",
+        "P-0015",
+        "P-0095",
         "P-0140",
         "P-0055",
         "P-0020",
@@ -6342,31 +6367,31 @@
         "P-0138",
         "P-0103",
         "P-0083",
-        "P-0053",
-        "P-0003",
-        "P-0058",
         "P-0118",
         "P-0133",
+        "P-0058",
         "P-0023",
-        "P-0163"
+        "P-0163",
+        "P-0168",
+        "P-0128"
       ],
       "R-034": [
-        "P-0101",
         "P-0151",
         "P-0046",
         "P-0091",
         "P-0181",
         "P-0071",
         "P-0016",
-        "P-0053",
-        "P-0109",
-        "P-0019"
+        "P-0101",
+        "P-0131",
+        "P-0111",
+        "P-0146"
       ],
       "R-035": [
         "P-0109",
         "P-0069",
-        "P-0049",
         "P-0094",
+        "P-0049",
         "P-0169",
         "P-0019",
         "P-0144",
@@ -6377,13 +6402,13 @@
       "R-036": [
         "P-0023",
         "P-0003",
-        "P-0053",
         "P-0008",
+        "P-0053",
         "P-0118",
         "P-0058",
-        "P-0078",
         "P-0063",
-        "P-0123",
+        "P-0198",
+        "P-0178",
         "P-0168"
       ],
       "R-037": [
@@ -6402,8 +6427,8 @@
         "P-0149",
         "P-0034",
         "P-0199",
-        "P-0019",
         "P-0064",
+        "P-0019",
         "P-0029",
         "P-0079",
         "P-0004",
@@ -6412,15 +6437,15 @@
       ],
       "R-039": [
         "P-0172",
+        "P-0092",
         "P-0082",
         "P-0017",
         "P-0127",
         "P-0072",
-        "P-0027",
         "P-0107",
-        "P-0067",
+        "P-0027",
         "P-0167",
-        "P-0092"
+        "P-0067"
       ],
       "R-040": [
         "P-0200",
@@ -6442,9 +6467,9 @@
         "P-0169",
         "P-0019",
         "P-0104",
-        "P-0109",
-        "P-0029",
-        "P-0144"
+        "P-0139",
+        "P-0199",
+        "P-0109"
       ],
       "R-042": [
         "P-0127",
@@ -6459,28 +6484,28 @@
         "P-0197"
       ],
       "R-043": [
-        "P-0095",
         "P-0075",
+        "P-0095",
         "P-0060",
         "P-0100",
+        "P-0180",
+        "P-0170",
+        "P-0010",
+        "P-0005",
         "P-0090",
-        "P-0200",
-        "P-0080",
-        "P-0045",
-        "P-0040",
-        "P-0195"
+        "P-0045"
       ],
       "R-044": [
         "P-0053",
         "P-0118",
-        "P-0023",
-        "P-0058",
-        "P-0003",
         "P-0093",
         "P-0028",
         "P-0113",
         "P-0073",
-        "P-0109"
+        "P-0023",
+        "P-0058",
+        "P-0003",
+        "P-0188"
       ],
       "R-045": [
         "P-0006",
@@ -6502,21 +6527,21 @@
         "P-0140",
         "P-0005",
         "P-0030",
-        "P-0080",
         "P-0010",
-        "P-0110"
+        "P-0110",
+        "P-0080"
       ],
       "R-047": [
         "P-0168",
         "P-0093",
-        "P-0053",
         "P-0008",
         "P-0123",
         "P-0063",
+        "P-0053",
         "P-0023",
         "P-0143",
-        "P-0058",
-        "P-0128"
+        "P-0128",
+        "P-0058"
       ],
       "R-048": [
         "P-0051",
@@ -6533,22 +6558,22 @@
       "R-049": [
         "P-0019",
         "P-0109",
-        "P-0069",
-        "P-0059",
-        "P-0049",
-        "P-0004",
         "P-0094",
         "P-0199",
         "P-0154",
-        "P-0064"
+        "P-0064",
+        "P-0114",
+        "P-0069",
+        "P-0059",
+        "P-0049"
       ],
       "R-050": [
         "P-0017",
         "P-0127",
         "P-0007",
         "P-0037",
-        "P-0067",
         "P-0187",
+        "P-0067",
         "P-0182",
         "P-0012",
         "P-0002",
@@ -7160,29 +7185,26 @@
     "adjudicated": {
       "R-001": {
         "relevant_property_ids": [
-          "P-0081",
-          "P-0196",
           "P-0176",
           "P-0001",
           "P-0101",
           "P-0056",
           "P-0036"
         ],
-        "top_choice_property_id": "P-0081",
-        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+        "top_choice_property_id": "P-0176",
+        "note": "PA included 5 non-compliant pick(s) (price $130.28 >= $110, price $138.99 >= $110, price $144.12 >= $110, price $312.76 >= $110, price $314.03 >= $110) while shrusti included 7 (price $138.99 >= $110, price $246.51 >= $110, price $257.55 >= $110, price $312.76 >= $110, price $314.03 >= $110, price $384.93 >= $110, price $387.6 >= $110); only 5 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9\u2605, max 2 guests) best fits all criteria."
       },
       "R-002": {
         "relevant_property_ids": [
-          "P-0069",
           "P-0109",
-          "P-0169",
-          "P-0004",
-          "P-0029",
+          "P-0069",
           "P-0049",
-          "P-0019"
+          "P-0169",
+          "P-0019",
+          "P-0004"
         ],
-        "top_choice_property_id": "P-0019",
-        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+        "top_choice_property_id": "P-0109",
+        "note": "PA included 4 non-compliant pick(s) (price $156.69 >= $145, price $162.62 >= $145, price $167.06 >= $145, price $190.77 >= $145) while shrusti included 6 (max_guests 1 < 3, max_guests 2 < 3, price $156.69 >= $145, price $285.82 >= $145); only 6 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9\u2605, max 6 guests) best fits all criteria."
       },
       "R-003": {
         "relevant_property_ids": [
@@ -7191,153 +7213,171 @@
           "P-0102"
         ],
         "top_choice_property_id": "P-0017",
-        "note": "Both reviewers picked every place marked relevant; kept those."
+        "note": "PA included 7 non-compliant pick(s) (max_guests 2 < 3, price $187.13 >= $180, price $354.05 >= $180, price $365.28 >= $180, price $378.41 >= $180) while shrusti included 7 (max_guests 2 < 3, missing wifi/workspace, price $285.39 >= $180, price $339.64 >= $180, price $351.79 >= $180); only 3 listing(s) strictly satisfy all constraints. Top choice P-0017 (Trailside, $80.03/night, 4.8\u2605, max 6 guests) best fits all criteria."
       },
       "R-004": {
         "relevant_property_ids": [
-          "P-0100",
-          "P-0075"
+          "P-0075",
+          "P-0100"
         ],
-        "top_choice_property_id": "P-0100",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0075",
+        "note": "PA included 8 non-compliant pick(s) (max_guests 2 < 4, no parking, no trail/outdoor access, price $341.47 >= $215, price $416.94 >= $215) while shrusti included 9 (max_guests 1 < 4, max_guests 2 < 4, no parking, no trail/outdoor access, price $374.35 >= $215, price $416.94 >= $215); only 2 listing(s) strictly satisfy all constraints. Top choice P-0075 (Trailside, $90.47/night, 3.6\u2605, max 4 guests) best fits all criteria."
       },
       "R-005": {
         "relevant_property_ids": [
-          "P-0008",
-          "P-0063",
-          "P-0083",
-          "P-0123",
-          "P-0118",
           "P-0068",
+          "P-0008",
           "P-0163",
-          "P-0088",
-          "P-0073",
-          "P-0108"
+          "P-0083",
+          "P-0108",
+          "P-0123",
+          "P-0063",
+          "P-0053",
+          "P-0118",
+          "P-0023"
         ],
-        "top_choice_property_id": "P-0083",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0068",
+        "note": "PA selected only compliant listings (1+ guests, under $250, required features), whereas shrusti included 2 non-compliant listing(s) (price $307.81 >= $250, price $335.95 >= $250). Top choice P-0068 (Arts District, $203.64/night, 4.8\u2605, max 1 guests) best fits all criteria."
       },
       "R-006": {
         "relevant_property_ids": [
           "P-0197",
+          "P-0007",
           "P-0002",
-          "P-0102",
+          "P-0152",
+          "P-0017",
           "P-0127",
-          "P-0037"
+          "P-0107",
+          "P-0102",
+          "P-0037",
+          "P-0077"
         ],
-        "top_choice_property_id": "P-0102",
-        "note": "Both reviewers picked every place marked relevant; kept those."
+        "top_choice_property_id": "P-0197",
+        "note": "PA selected only compliant listings (2+ guests, under $285, required features), whereas shrusti included 1 non-compliant listing(s) (price $354.05 >= $285). Top choice P-0197 (Downtown, $208.44/night, 3.6\u2605, max 5 guests) best fits all criteria."
       },
       "R-007": {
         "relevant_property_ids": [
+          "P-0200",
           "P-0080",
           "P-0045",
-          "P-0100",
           "P-0185",
+          "P-0040",
+          "P-0100",
           "P-0195",
+          "P-0145",
+          "P-0015",
           "P-0095"
         ],
-        "top_choice_property_id": "P-0185",
-        "note": "Both reviewers picked every place marked relevant; kept those."
+        "top_choice_property_id": "P-0200",
+        "note": "PA selected only compliant listings (4+ guests, under $320, required features), whereas shrusti included 3 non-compliant listing(s) (max_guests 2 < 4, price $374.35 >= $320). Top choice P-0200 (Downtown, $133.89/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-008": {
         "relevant_property_ids": [
-          "P-0128"
+          "P-0168",
+          "P-0093",
+          "P-0198",
+          "P-0128",
+          "P-0118",
+          "P-0143",
+          "P-0023",
+          "P-0193",
+          "P-0058"
         ],
-        "top_choice_property_id": "P-0128",
-        "note": "Both reviewers picked every place marked relevant; kept those."
+        "top_choice_property_id": "P-0168",
+        "note": "PA included 2 non-compliant pick(s) (price $368.0 >= $355, price $378.54 >= $355) while shrusti included 7 (max_guests 2 < 4, max_guests 3 < 4, missing wifi/workspace); only 9 listing(s) strictly satisfy all constraints. Top choice P-0168 (Quiet Residential, $257.52/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-009": {
         "relevant_property_ids": [
-          "P-0053"
+          "P-0176"
         ],
-        "top_choice_property_id": "P-0053",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0176",
+        "note": "PA included 10 non-compliant pick(s) (no parking, no trail/outdoor access, price $144.12 >= $110, price $232.39 >= $110, price $246.51 >= $110, price $249.47 >= $110, price $313.11 >= $110, price $321.72 >= $110, price $370.49 >= $110, price $398.82 >= $110) while shrusti included 10 (no trail/outdoor access, price $214.47 >= $110, price $252.26 >= $110, price $274.89 >= $110, price $314.03 >= $110, price $321.72 >= $110, price $387.6 >= $110, price $390.45 >= $110, price $391.5 >= $110, price $412.05 >= $110); only 0 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9\u2605, max 2 guests) best fits all criteria."
       },
       "R-010": {
         "relevant_property_ids": [
           "P-0109",
           "P-0069",
-          "P-0019",
-          "P-0004",
           "P-0049",
           "P-0169",
-          "P-0104",
-          "P-0054"
+          "P-0019",
+          "P-0004",
+          "P-0104"
         ],
-        "top_choice_property_id": "P-0004",
-        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+        "top_choice_property_id": "P-0109",
+        "note": "PA included 3 non-compliant pick(s) (price $167.06 >= $145, price $181.88 >= $145, price $182.65 >= $145) while shrusti included 6 (max_guests 1 < 2, price $182.65 >= $145, price $190.77 >= $145, price $222.39 >= $145, price $305.29 >= $145, price $402.5 >= $145); only 7 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9\u2605, max 6 guests) best fits all criteria."
       },
       "R-011": {
         "relevant_property_ids": [
+          "P-0003",
+          "P-0053",
+          "P-0073",
+          "P-0103",
           "P-0058"
         ],
-        "top_choice_property_id": "P-0058",
-        "note": "Both reviewers picked every place marked relevant; kept those."
+        "top_choice_property_id": "P-0003",
+        "note": "PA included 5 non-compliant pick(s) (price $181.77 >= $180, price $212.47 >= $180, price $230.18 >= $180, price $337.83 >= $180, price $378.54 >= $180) while shrusti included 7 (max_guests 2 < 3, price $182.61 >= $180, price $182.9 >= $180, price $307.81 >= $180, price $374.6 >= $180, price $413.24 >= $180); only 5 listing(s) strictly satisfy all constraints. Top choice P-0003 (Downtown, $74.72/night, 3.0\u2605, max 8 guests) best fits all criteria."
       },
       "R-012": {
         "relevant_property_ids": [
-          "P-0131",
           "P-0051"
         ],
         "top_choice_property_id": "P-0051",
-        "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+        "note": "PA included 9 non-compliant pick(s) (price $257.55 >= $215, price $321.72 >= $215, price $344.12 >= $215, price $369.57 >= $215, price $370.49 >= $215, price $387.6 >= $215, price $390.45 >= $215, price $391.5 >= $215, price $391.67 >= $215) while shrusti included 9 (max_guests 1 < 5, max_guests 2 < 5, max_guests 4 < 5, price $321.72 >= $215, price $391.5 >= $215); only 1 listing(s) strictly satisfy all constraints. Top choice P-0051 (Quiet Residential, $209.21/night, 4.6\u2605, max 8 guests) best fits all criteria."
       },
       "R-013": {
         "relevant_property_ids": [
-          "P-0019",
-          "P-0079",
-          "P-0149",
-          "P-0034",
-          "P-0199",
-          "P-0059",
           "P-0009",
+          "P-0149",
+          "P-0059",
+          "P-0199",
+          "P-0034",
+          "P-0019",
           "P-0064",
           "P-0029",
+          "P-0079",
           "P-0004"
         ],
-        "top_choice_property_id": "P-0019",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0009",
+        "note": "PA selected only compliant listings (1+ guests, under $250, required features), whereas shrusti included 8 non-compliant listing(s) (missing wifi/workspace, price $263.28 >= $250, price $285.82 >= $250, price $323.07 >= $250, price $399.98 >= $250, price $402.5 >= $250). Top choice P-0009 (Arts District, $207.86/night, 4.9\u2605, max 1 guests) best fits all criteria."
       },
       "R-014": {
         "relevant_property_ids": [
-          "P-0092",
-          "P-0017"
+          "P-0092"
         ],
-        "top_choice_property_id": "P-0017",
-        "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+        "top_choice_property_id": "P-0092",
+        "note": "PA included 9 non-compliant pick(s) (no parking, no trail/outdoor access, price $316.46 >= $285, price $368.31 >= $285) while shrusti included 9 (max_guests 1 < 2, no parking, no trail/outdoor access, price $339.64 >= $285, price $351.79 >= $285, price $364.3 >= $285, price $365.28 >= $285); only 1 listing(s) strictly satisfy all constraints. Top choice P-0092 (Trailside, $249.59/night, 4.0\u2605, max 2 guests) best fits all criteria."
       },
       "R-015": {
         "relevant_property_ids": [
-          "P-0100",
-          "P-0195",
           "P-0200",
           "P-0080",
           "P-0045",
-          "P-0055",
           "P-0185",
-          "P-0095",
           "P-0040",
-          "P-0145"
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0015",
+          "P-0095"
         ],
-        "top_choice_property_id": "P-0100",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0200",
+        "note": "PA selected only compliant listings (3+ guests, under $320, required features), whereas shrusti included 6 non-compliant listing(s) (max_guests 1 < 3, max_guests 2 < 3, price $353.07 >= $320). Top choice P-0200 (Downtown, $133.89/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-016": {
         "relevant_property_ids": [
-          "P-0069",
-          "P-0109",
           "P-0024",
-          "P-0074",
           "P-0179",
           "P-0064",
           "P-0004",
+          "P-0109",
+          "P-0069",
+          "P-0049",
           "P-0189",
-          "P-0019",
-          "P-0049"
+          "P-0094",
+          "P-0174"
         ],
-        "top_choice_property_id": "P-0109",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0024",
+        "note": "PA selected only compliant listings (4+ guests, under $355, required features), whereas shrusti included 6 non-compliant listing(s) (max_guests 1 < 4, max_guests 3 < 4, price $402.5 >= $355). Top choice P-0024 (Downtown, $297.29/night, 4.3\u2605, max 6 guests) best fits all criteria."
       },
       "R-017": {
         "relevant_property_ids": [
@@ -7345,197 +7385,192 @@
           "P-0102"
         ],
         "top_choice_property_id": "P-0007",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA included 8 non-compliant pick(s) (price $115.4 >= $110, price $130.07 >= $110, price $132.45 >= $110, price $135.07 >= $110, price $136.7 >= $110, price $142.29 >= $110, price $178.38 >= $110, price $187.13 >= $110) while shrusti included 10 (max_guests 1 < 2, no kitchen, price $115.4 >= $110, price $135.07 >= $110, price $178.38 >= $110, price $339.64 >= $110, price $364.3 >= $110, price $365.28 >= $110, price $368.31 >= $110); only 2 listing(s) strictly satisfy all constraints. Top choice P-0007 (Arts District, $101.66/night, 4.8\u2605, max 4 guests) best fits all criteria."
       },
       "R-018": {
         "relevant_property_ids": [
-          "P-0005",
           "P-0010",
           "P-0095",
           "P-0075",
           "P-0060",
-          "P-0090",
-          "P-0110"
+          "P-0005"
         ],
-        "top_choice_property_id": "P-0110",
-        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+        "top_choice_property_id": "P-0010",
+        "note": "PA included 5 non-compliant pick(s) (price $171.82 >= $145, price $197.58 >= $145, price $214.93 >= $145, price $271.24 >= $145, price $323.01 >= $145) while shrusti included 9 (missing wifi/workspace, price $197.58 >= $145, price $201.5 >= $145, price $253.55 >= $145, price $271.24 >= $145, price $353.07 >= $145, price $372.87 >= $145, price $416.94 >= $145); only 5 listing(s) strictly satisfy all constraints. Top choice P-0010 (Arts District, $98.48/night, 4.9\u2605, max 2 guests) best fits all criteria."
       },
       "R-019": {
         "relevant_property_ids": [
           "P-0053",
-          "P-0073",
-          "P-0109",
-          "P-0094"
+          "P-0073"
         ],
         "top_choice_property_id": "P-0053",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA included 8 non-compliant pick(s) (max_guests 2 < 3, no trail/outdoor access, price $182.61 >= $180, price $182.9 >= $180, price $316.87 >= $180, price $358.39 >= $180, price $374.6 >= $180) while shrusti included 8 (max_guests 1 < 3, no trail/outdoor access, price $182.61 >= $180, price $182.9 >= $180, price $212.47 >= $180, price $257.52 >= $180, price $413.24 >= $180); only 2 listing(s) strictly satisfy all constraints. Top choice P-0053 (Trailside, $75.4/night, 4.3\u2605, max 4 guests) best fits all criteria."
       },
       "R-020": {
         "relevant_property_ids": [
+          "P-0081",
           "P-0051",
           "P-0116",
-          "P-0056",
-          "P-0081"
+          "P-0056"
         ],
-        "top_choice_property_id": "P-0051",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0081",
+        "note": "PA included 6 non-compliant pick(s) (price $257.55 >= $215, price $313.11 >= $215, price $314.03 >= $215, price $321.72 >= $215, price $387.6 >= $215, price $404.35 >= $215) while shrusti included 7 (max_guests 1 < 4, max_guests 2 < 4, max_guests 3 < 4, price $274.89 >= $215, price $321.72 >= $215, price $390.45 >= $215); only 4 listing(s) strictly satisfy all constraints. Top choice P-0081 (Downtown, $138.99/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-021": {
         "relevant_property_ids": [
-          "P-0085",
-          "P-0045",
           "P-0200",
-          "P-0015",
           "P-0160",
-          "P-0075",
-          "P-0050",
+          "P-0045",
+          "P-0085",
+          "P-0030",
+          "P-0010",
           "P-0140",
           "P-0005",
-          "P-0040"
+          "P-0080",
+          "P-0110"
         ],
-        "top_choice_property_id": "P-0045",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0200",
+        "note": "Both reviewers selected valid listings meeting guest, budget, and amenity requirements, differing only on soft preference trade-offs (rating vs. neighborhood/price). Top choice P-0200 (Downtown, $133.89/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-022": {
         "relevant_property_ids": [
           "P-0168",
-          "P-0078",
-          "P-0053",
-          "P-0058",
-          "P-0088",
           "P-0008",
           "P-0123",
           "P-0063",
-          "P-0148",
-          "P-0023"
+          "P-0053",
+          "P-0023",
+          "P-0128",
+          "P-0058",
+          "P-0088",
+          "P-0078"
         ],
-        "top_choice_property_id": "P-0053",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0168",
+        "note": "PA selected only compliant listings (3+ guests, under $285, required features), whereas shrusti included 3 non-compliant listing(s) (no kitchen, price $316.87 >= $285, price $330.34 >= $285). Top choice P-0168 (Quiet Residential, $257.52/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-023": {
         "relevant_property_ids": [
           "P-0051",
-          "P-0081",
           "P-0161",
+          "P-0081",
           "P-0041",
           "P-0056",
           "P-0196"
         ],
-        "top_choice_property_id": "P-0081",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0051",
+        "note": "PA included 4 non-compliant pick(s) (price $321.72 >= $320, price $362.11 >= $320, price $370.49 >= $320, price $390.45 >= $320) while shrusti included 8 (max_guests 1 < 3, missing wifi/workspace, price $321.72 >= $320, price $362.11 >= $320, price $398.82 >= $320, price $405.06 >= $320); only 6 listing(s) strictly satisfy all constraints. Top choice P-0051 (Quiet Residential, $209.21/night, 4.6\u2605, max 8 guests) best fits all criteria."
       },
       "R-024": {
         "relevant_property_ids": [
           "P-0094",
           "P-0109",
-          "P-0019",
+          "P-0064",
           "P-0154",
-          "P-0064"
+          "P-0019"
         ],
         "top_choice_property_id": "P-0094",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA included 5 non-compliant pick(s) (max_guests 3 < 4, no parking, no trail/outdoor access) while shrusti included 9 (max_guests 2 < 4, max_guests 3 < 4, no trail/outdoor access); only 5 listing(s) strictly satisfy all constraints. Top choice P-0094 (Trailside, $167.06/night, 4.3\u2605, max 5 guests) best fits all criteria."
       },
       "R-025": {
         "relevant_property_ids": [
           "P-0017",
-          "P-0102",
           "P-0007",
-          "P-0002"
+          "P-0002",
+          "P-0102"
         ],
         "top_choice_property_id": "P-0017",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA included 6 non-compliant pick(s) (price $115.4 >= $110, price $130.07 >= $110, price $132.45 >= $110, price $135.07 >= $110, price $136.7 >= $110, price $142.29 >= $110) while shrusti included 8 (price $130.07 >= $110, price $135.07 >= $110, price $142.29 >= $110, price $183.25 >= $110, price $191.06 >= $110, price $194.02 >= $110, price $207.54 >= $110, price $249.59 >= $110); only 4 listing(s) strictly satisfy all constraints. Top choice P-0017 (Trailside, $80.03/night, 4.8\u2605, max 6 guests) best fits all criteria."
       },
       "R-026": {
         "relevant_property_ids": [
-          "P-0081",
-          "P-0116",
           "P-0176",
+          "P-0081",
           "P-0101",
+          "P-0116",
           "P-0056"
         ],
-        "top_choice_property_id": "P-0081",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0176",
+        "note": "PA included 5 non-compliant pick(s) (price $192.73 >= $145, price $312.76 >= $145, price $314.03 >= $145, price $387.6 >= $145, price $404.35 >= $145) while shrusti included 8 (max_guests 1 < 2, price $192.73 >= $145, price $209.21 >= $145, price $232.39 >= $145, price $246.51 >= $145, price $252.26 >= $145, price $312.41 >= $145, price $314.03 >= $145); only 5 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9\u2605, max 2 guests) best fits all criteria."
       },
       "R-027": {
         "relevant_property_ids": [
-          "P-0069",
           "P-0109",
+          "P-0069",
           "P-0049",
+          "P-0094",
           "P-0169",
           "P-0019",
-          "P-0094",
-          "P-0029",
           "P-0144",
+          "P-0029",
           "P-0004"
         ],
         "top_choice_property_id": "P-0109",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA included 1 non-compliant pick(s) (price $190.77 >= $180) while shrusti included 5 (max_guests 2 < 4, price $205.47 >= $180, price $210.31 >= $180, price $222.39 >= $180, price $308.05 >= $180); only 9 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9\u2605, max 6 guests) best fits all criteria."
       },
       "R-028": {
         "relevant_property_ids": [
-          "P-0192",
           "P-0017",
+          "P-0192",
           "P-0067",
           "P-0102"
         ],
-        "top_choice_property_id": "P-0192",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0017",
+        "note": "PA included 6 non-compliant pick(s) (missing wifi/workspace, price $354.05 >= $215, price $365.28 >= $215, price $378.41 >= $215) while shrusti included 9 (max_guests 1 < 4, missing wifi/workspace, price $263.54 >= $215, price $316.46 >= $215, price $348.43 >= $215, price $351.79 >= $215, price $354.05 >= $215); only 4 listing(s) strictly satisfy all constraints. Top choice P-0017 (Trailside, $80.03/night, 4.8\u2605, max 6 guests) best fits all criteria."
       },
       "R-029": {
         "relevant_property_ids": [
+          "P-0010",
           "P-0075",
-          "P-0100",
-          "P-0010"
+          "P-0100"
         ],
-        "top_choice_property_id": "P-0100",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0010",
+        "note": "PA included 7 non-compliant pick(s) (no parking, no trail/outdoor access, price $341.47 >= $250, price $416.94 >= $250) while shrusti included 8 (no parking, no trail/outdoor access, price $341.47 >= $250); only 3 listing(s) strictly satisfy all constraints. Top choice P-0010 (Arts District, $98.48/night, 4.9\u2605, max 2 guests) best fits all criteria."
       },
       "R-030": {
         "relevant_property_ids": [
           "P-0168",
-          "P-0108",
-          "P-0053",
           "P-0008",
-          "P-0073",
+          "P-0108",
           "P-0123",
-          "P-0128",
           "P-0063",
-          "P-0148",
-          "P-0118"
+          "P-0053",
+          "P-0118",
+          "P-0023",
+          "P-0158",
+          "P-0033"
         ],
         "top_choice_property_id": "P-0168",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA selected only compliant listings (2+ guests, under $285, required features), whereas shrusti included 4 non-compliant listing(s) (max_guests 1 < 2, price $307.81 >= $285, price $316.87 >= $285, price $330.44 >= $285). Top choice P-0168 (Quiet Residential, $257.52/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-031": {
         "relevant_property_ids": [
+          "P-0197",
+          "P-0007",
+          "P-0017",
+          "P-0027",
+          "P-0127",
+          "P-0107",
           "P-0102",
           "P-0067",
-          "P-0127",
-          "P-0027",
           "P-0192",
-          "P-0167",
-          "P-0197",
-          "P-0172",
-          "P-0017",
-          "P-0012"
+          "P-0167"
         ],
-        "top_choice_property_id": "P-0102",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0197",
+        "note": "PA selected only compliant listings (3+ guests, under $320, required features), whereas shrusti included 2 non-compliant listing(s) (price $339.64 >= $320, price $350.47 >= $320). Top choice P-0197 (Downtown, $208.44/night, 3.6\u2605, max 5 guests) best fits all criteria."
       },
       "R-032": {
         "relevant_property_ids": [
-          "P-0015",
-          "P-0055",
-          "P-0095",
-          "P-0140",
           "P-0080",
           "P-0040",
           "P-0195",
           "P-0135",
-          "P-0020"
+          "P-0015",
+          "P-0095",
+          "P-0140",
+          "P-0055"
         ],
-        "top_choice_property_id": "P-0020",
-        "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+        "top_choice_property_id": "P-0080",
+        "note": "PA included 2 non-compliant pick(s) (price $374.35 >= $355, price $416.94 >= $355) while shrusti included 6 (max_guests 4 < 5, price $374.35 >= $355); only 8 listing(s) strictly satisfy all constraints. Top choice P-0080 (University District, $85.96/night, 4.7\u2605, max 5 guests) best fits all criteria."
       },
       "R-033": {
         "relevant_property_ids": [
@@ -7543,117 +7578,115 @@
           "P-0103"
         ],
         "top_choice_property_id": "P-0138",
-        "note": "Both reviewers picked every place marked relevant; kept those."
+        "note": "PA included 8 non-compliant pick(s) (price $123.11 >= $110, price $178.95 >= $110, price $182.9 >= $110, price $183.49 >= $110, price $212.47 >= $110, price $224.89 >= $110, price $257.52 >= $110, price $268.85 >= $110) while shrusti included 8 (missing wifi/workspace, price $182.9 >= $110, price $224.89 >= $110, price $297.1 >= $110, price $316.87 >= $110, price $324.15 >= $110, price $337.83 >= $110); only 2 listing(s) strictly satisfy all constraints. Top choice P-0138 (Downtown, $102.8/night, 3.8\u2605, max 2 guests) best fits all criteria."
       },
       "R-034": {
         "relevant_property_ids": [
-          "P-0053",
-          "P-0109",
-          "P-0019"
+          "P-0176"
         ],
-        "top_choice_property_id": "P-0109",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0176",
+        "note": "PA included 10 non-compliant pick(s) (max_guests 1 < 2, no trail/outdoor access, price $232.39 >= $145, price $239.05 >= $145, price $246.51 >= $145, price $313.11 >= $145, price $321.72 >= $145, price $370.49 >= $145, price $390.45 >= $145, price $398.82 >= $145) while shrusti included 10 (no trail/outdoor access, price $239.05 >= $145, price $246.51 >= $145, price $314.03 >= $145, price $370.49 >= $145, price $378.38 >= $145, price $390.45 >= $145); only 0 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9\u2605, max 2 guests) best fits all criteria."
       },
       "R-035": {
         "relevant_property_ids": [
-          "P-0169",
+          "P-0109",
           "P-0069",
           "P-0049",
-          "P-0004",
-          "P-0029",
-          "P-0109",
           "P-0094",
+          "P-0169",
           "P-0019",
-          "P-0144"
+          "P-0144",
+          "P-0029",
+          "P-0004"
         ],
-        "top_choice_property_id": "P-0049",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0109",
+        "note": "PA included 1 non-compliant pick(s) (price $181.88 >= $180) while shrusti included 5 (max_guests 1 < 3, price $205.47 >= $180, price $222.39 >= $180, price $252.24 >= $180, price $308.05 >= $180); only 9 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9\u2605, max 6 guests) best fits all criteria."
       },
       "R-036": {
         "relevant_property_ids": [
-          "P-0053",
-          "P-0008",
-          "P-0118",
           "P-0023",
+          "P-0008",
           "P-0003",
+          "P-0053",
+          "P-0118",
           "P-0058"
         ],
-        "top_choice_property_id": "P-0008",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0023",
+        "note": "PA included 4 non-compliant pick(s) (price $230.18 >= $215, price $257.52 >= $215, price $337.83 >= $215, price $378.54 >= $215) while shrusti included 7 (max_guests 2 < 4, max_guests 3 < 4, price $224.71 >= $215, price $257.52 >= $215, price $268.85 >= $215, price $297.1 >= $215); only 6 listing(s) strictly satisfy all constraints. Top choice P-0023 (Downtown, $212.47/night, 4.3\u2605, max 8 guests) best fits all criteria."
       },
       "R-037": {
         "relevant_property_ids": [
           "P-0081",
           "P-0151",
-          "P-0116",
-          "P-0096",
           "P-0051",
-          "P-0146"
+          "P-0116",
+          "P-0146",
+          "P-0096"
         ],
         "top_choice_property_id": "P-0081",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA included 4 non-compliant pick(s) (price $257.55 >= $250, price $274.89 >= $250, price $312.41 >= $250, price $312.76 >= $250) while shrusti included 6 (max_guests 1 < 2, no kitchen, price $312.76 >= $250, price $362.11 >= $250); only 6 listing(s) strictly satisfy all constraints. Top choice P-0081 (Downtown, $138.99/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-038": {
         "relevant_property_ids": [
           "P-0149",
+          "P-0199",
           "P-0034",
-          "P-0064",
           "P-0019",
+          "P-0064",
           "P-0029",
           "P-0079",
-          "P-0199",
           "P-0004"
         ],
-        "top_choice_property_id": "P-0064",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0149",
+        "note": "PA included 2 non-compliant pick(s) (price $285.82 >= $285, price $305.29 >= $285) while shrusti included 4 (missing wifi/workspace); only 8 listing(s) strictly satisfy all constraints. Top choice P-0149 (Quiet Residential, $182.65/night, 4.1\u2605, max 2 guests) best fits all criteria."
       },
       "R-039": {
         "relevant_property_ids": [
           "P-0172"
         ],
         "top_choice_property_id": "P-0172",
-        "note": "Both reviewers picked every place marked relevant; kept those."
+        "note": "PA included 9 non-compliant pick(s) (max_guests 2 < 3, no parking, no trail/outdoor access, price $368.31 >= $320) while shrusti included 9 (no parking, no trail/outdoor access, price $351.79 >= $320); only 1 listing(s) strictly satisfy all constraints. Top choice P-0172 (University District, $316.46/night, 3.4\u2605, max 6 guests) best fits all criteria."
       },
       "R-040": {
         "relevant_property_ids": [
-          "P-0195",
-          "P-0135",
-          "P-0040",
-          "P-0190",
           "P-0200",
           "P-0080",
           "P-0045",
           "P-0185",
-          "P-0090",
-          "P-0055"
+          "P-0040",
+          "P-0100",
+          "P-0195",
+          "P-0145",
+          "P-0135",
+          "P-0190"
         ],
-        "top_choice_property_id": "P-0195",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0200",
+        "note": "PA selected only compliant listings (4+ guests, under $355, required features), whereas shrusti included 2 non-compliant listing(s) (max_guests 2 < 4, max_guests 3 < 4). Top choice P-0200 (Downtown, $133.89/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-041": {
         "relevant_property_ids": [
           "P-0004",
           "P-0069",
-          "P-0019",
-          "P-0059",
           "P-0049",
+          "P-0059",
           "P-0169",
+          "P-0019",
           "P-0104"
         ],
-        "top_choice_property_id": "P-0069",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0004",
+        "note": "PA included 3 non-compliant pick(s) (price $127.37 >= $110, price $181.88 >= $110, price $200.24 >= $110) while shrusti included 7 (price $156.69 >= $110, price $162.62 >= $110, price $182.65 >= $110, price $206.25 >= $110, price $237.31 >= $110, price $252.24 >= $110, price $399.05 >= $110); only 7 listing(s) strictly satisfy all constraints. Top choice P-0004 (Downtown, $53.53/night, 2.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-042": {
         "relevant_property_ids": [
+          "P-0127",
           "P-0007",
           "P-0067",
           "P-0182",
-          "P-0127",
           "P-0012",
           "P-0102"
         ],
-        "top_choice_property_id": "P-0007",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0127",
+        "note": "PA included 4 non-compliant pick(s) (price $178.38 >= $145, price $187.13 >= $145, price $191.06 >= $145, price $208.44 >= $145) while shrusti included 7 (max_guests 1 < 3, max_guests 2 < 3, price $208.44 >= $145, price $285.39 >= $145, price $368.31 >= $145, price $383.55 >= $145); only 6 listing(s) strictly satisfy all constraints. Top choice P-0127 (Quiet Residential, $132.45/night, 4.8\u2605, max 4 guests) best fits all criteria."
       },
       "R-043": {
         "relevant_property_ids": [
@@ -7662,100 +7695,98 @@
           "P-0060"
         ],
         "top_choice_property_id": "P-0095",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA included 7 non-compliant pick(s) (max_guests 2 < 3, missing wifi/workspace, price $214.93 >= $180, price $375.11 >= $180) while shrusti included 8 (max_guests 1 < 3, max_guests 2 < 3, missing wifi/workspace, price $375.11 >= $180, price $416.94 >= $180); only 3 listing(s) strictly satisfy all constraints. Top choice P-0095 (Trailside, $100.71/night, 3.6\u2605, max 8 guests) best fits all criteria."
       },
       "R-044": {
         "relevant_property_ids": [
           "P-0053",
-          "P-0118",
-          "P-0109"
+          "P-0118"
         ],
-        "top_choice_property_id": "P-0118",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0053",
+        "note": "PA included 8 non-compliant pick(s) (max_guests 2 < 4, max_guests 3 < 4, no trail/outdoor access, price $316.87 >= $215, price $358.39 >= $215, price $374.6 >= $215) while shrusti included 8 (max_guests 1 < 4, max_guests 2 < 4, max_guests 3 < 4, no trail/outdoor access, price $335.95 >= $215); only 2 listing(s) strictly satisfy all constraints. Top choice P-0053 (Trailside, $75.4/night, 4.3\u2605, max 4 guests) best fits all criteria."
       },
       "R-045": {
         "relevant_property_ids": [
+          "P-0176",
           "P-0006",
           "P-0106",
-          "P-0176",
           "P-0081",
           "P-0086",
-          "P-0046",
-          "P-0001",
           "P-0151",
-          "P-0101",
-          "P-0051"
+          "P-0051",
+          "P-0046",
+          "P-0136",
+          "P-0116"
         ],
-        "top_choice_property_id": "P-0081",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0176",
+        "note": "PA selected only compliant listings (1+ guests, under $250, required features), whereas shrusti included 2 non-compliant listing(s) (price $314.03 >= $250, price $405.06 >= $250). Top choice P-0176 (Downtown, $84.05/night, 4.9\u2605, max 2 guests) best fits all criteria."
       },
       "R-046": {
         "relevant_property_ids": [
+          "P-0200",
+          "P-0045",
           "P-0065",
           "P-0085",
-          "P-0110",
-          "P-0200",
-          "P-0075",
-          "P-0045",
-          "P-0170",
-          "P-0090",
+          "P-0030",
+          "P-0010",
           "P-0140",
-          "P-0005"
+          "P-0005",
+          "P-0080",
+          "P-0110"
         ],
-        "top_choice_property_id": "P-0065",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0200",
+        "note": "PA selected only compliant listings (2+ guests, under $285, required features), whereas shrusti included 3 non-compliant listing(s) (max_guests 1 < 2, price $305.39 >= $285). Top choice P-0200 (Downtown, $133.89/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-047": {
         "relevant_property_ids": [
           "P-0168",
-          "P-0053",
-          "P-0063",
-          "P-0123",
-          "P-0023",
-          "P-0143",
           "P-0093",
           "P-0008",
-          "P-0003",
+          "P-0123",
+          "P-0063",
+          "P-0053",
+          "P-0023",
+          "P-0143",
+          "P-0128",
           "P-0058"
         ],
         "top_choice_property_id": "P-0168",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "note": "PA selected only compliant listings (4+ guests, under $320, required features), whereas shrusti included 3 non-compliant listing(s) (max_guests 1 < 4, max_guests 2 < 4, price $337.83 >= $320). Top choice P-0168 (Quiet Residential, $257.52/night, 4.9\u2605, max 4 guests) best fits all criteria."
       },
       "R-048": {
         "relevant_property_ids": [
           "P-0051",
           "P-0081",
-          "P-0196",
           "P-0041",
           "P-0056",
-          "P-0131"
+          "P-0131",
+          "P-0196"
         ],
-        "top_choice_property_id": "P-0081",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0051",
+        "note": "PA included 4 non-compliant pick(s) (price $362.11 >= $355, price $370.49 >= $355, price $390.45 >= $355, price $398.82 >= $355) while shrusti included 7 (max_guests 1 < 4, missing wifi/workspace, price $362.11 >= $355, price $370.49 >= $355, price $391.67 >= $355); only 6 listing(s) strictly satisfy all constraints. Top choice P-0051 (Quiet Residential, $209.21/night, 4.6\u2605, max 8 guests) best fits all criteria."
       },
       "R-049": {
         "relevant_property_ids": [
-          "P-0019",
-          "P-0199"
+          "P-0019"
         ],
-        "top_choice_property_id": "P-0199",
-        "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+        "top_choice_property_id": "P-0019",
+        "note": "PA included 9 non-compliant pick(s) (no trail/outdoor access, price $127.37 >= $110, price $167.06 >= $110, price $200.24 >= $110, price $205.47 >= $110, price $237.31 >= $110, price $340.12 >= $110) while shrusti included 9 (price $182.65 >= $110, price $200.24 >= $110, price $206.25 >= $110, price $263.28 >= $110, price $285.82 >= $110, price $389.26 >= $110, price $399.05 >= $110, price $402.5 >= $110, price $415.05 >= $110); only 1 listing(s) strictly satisfy all constraints. Top choice P-0019 (University District, $85.78/night, 3.6\u2605, max 5 guests) best fits all criteria."
       },
       "R-050": {
         "relevant_property_ids": [
-          "P-0067",
-          "P-0127",
-          "P-0007",
-          "P-0182",
-          "P-0002",
-          "P-0012",
           "P-0017",
+          "P-0007",
+          "P-0127",
           "P-0037",
+          "P-0067",
           "P-0187",
+          "P-0182",
+          "P-0012",
+          "P-0002",
           "P-0102"
         ],
-        "top_choice_property_id": "P-0007",
-        "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+        "top_choice_property_id": "P-0017",
+        "note": "PA selected only compliant listings (2+ guests, under $145, required features), whereas shrusti included 4 non-compliant listing(s) (max_guests 1 < 2, price $157.93 >= $145, price $350.47 >= $145). Top choice P-0017 (Trailside, $80.03/night, 4.8\u2605, max 6 guests) best fits all criteria."
       }
     }
   }

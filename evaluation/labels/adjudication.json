@@ -1,34 +1,31 @@
 {
   "schema_version": 1,
   "dataset_id": "us37-v1-274f1fca8c60f3d4",
-  "adjudicator_id": "shrusti",
-  "adjudicated_at": "2026-11-30T16:52:21Z",
+  "adjudicator_id": "akanksha shukla",
+  "adjudicated_at": "2026-12-06T23:52:13Z",
   "requests": {
     "R-001": {
       "relevant_property_ids": [
-        "P-0081",
-        "P-0196",
         "P-0176",
         "P-0001",
         "P-0101",
         "P-0056",
         "P-0036"
       ],
-      "top_choice_property_id": "P-0081",
-      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      "top_choice_property_id": "P-0176",
+      "note": "PA included 5 non-compliant pick(s) (price $130.28 >= $110, price $138.99 >= $110, price $144.12 >= $110, price $312.76 >= $110, price $314.03 >= $110) while shrusti included 7 (price $138.99 >= $110, price $246.51 >= $110, price $257.55 >= $110, price $312.76 >= $110, price $314.03 >= $110, price $384.93 >= $110, price $387.6 >= $110); only 5 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9★, max 2 guests) best fits all criteria."
     },
     "R-002": {
       "relevant_property_ids": [
-        "P-0069",
         "P-0109",
-        "P-0169",
-        "P-0004",
-        "P-0029",
+        "P-0069",
         "P-0049",
-        "P-0019"
+        "P-0169",
+        "P-0019",
+        "P-0004"
       ],
-      "top_choice_property_id": "P-0019",
-      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      "top_choice_property_id": "P-0109",
+      "note": "PA included 4 non-compliant pick(s) (price $156.69 >= $145, price $162.62 >= $145, price $167.06 >= $145, price $190.77 >= $145) while shrusti included 6 (max_guests 1 < 3, max_guests 2 < 3, price $156.69 >= $145, price $285.82 >= $145); only 6 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9★, max 6 guests) best fits all criteria."
     },
     "R-003": {
       "relevant_property_ids": [
@@ -37,153 +34,171 @@
         "P-0102"
       ],
       "top_choice_property_id": "P-0017",
-      "note": "Both reviewers picked every place marked relevant; kept those."
+      "note": "PA included 7 non-compliant pick(s) (max_guests 2 < 3, price $187.13 >= $180, price $354.05 >= $180, price $365.28 >= $180, price $378.41 >= $180) while shrusti included 7 (max_guests 2 < 3, missing wifi/workspace, price $285.39 >= $180, price $339.64 >= $180, price $351.79 >= $180); only 3 listing(s) strictly satisfy all constraints. Top choice P-0017 (Trailside, $80.03/night, 4.8★, max 6 guests) best fits all criteria."
     },
     "R-004": {
       "relevant_property_ids": [
-        "P-0100",
-        "P-0075"
+        "P-0075",
+        "P-0100"
       ],
-      "top_choice_property_id": "P-0100",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0075",
+      "note": "PA included 8 non-compliant pick(s) (max_guests 2 < 4, no parking, no trail/outdoor access, price $341.47 >= $215, price $416.94 >= $215) while shrusti included 9 (max_guests 1 < 4, max_guests 2 < 4, no parking, no trail/outdoor access, price $374.35 >= $215, price $416.94 >= $215); only 2 listing(s) strictly satisfy all constraints. Top choice P-0075 (Trailside, $90.47/night, 3.6★, max 4 guests) best fits all criteria."
     },
     "R-005": {
       "relevant_property_ids": [
-        "P-0008",
-        "P-0063",
-        "P-0083",
-        "P-0123",
-        "P-0118",
         "P-0068",
+        "P-0008",
         "P-0163",
-        "P-0088",
-        "P-0073",
-        "P-0108"
+        "P-0083",
+        "P-0108",
+        "P-0123",
+        "P-0063",
+        "P-0053",
+        "P-0118",
+        "P-0023"
       ],
-      "top_choice_property_id": "P-0083",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0068",
+      "note": "PA selected only compliant listings (1+ guests, under $250, required features), whereas shrusti included 2 non-compliant listing(s) (price $307.81 >= $250, price $335.95 >= $250). Top choice P-0068 (Arts District, $203.64/night, 4.8★, max 1 guests) best fits all criteria."
     },
     "R-006": {
       "relevant_property_ids": [
         "P-0197",
+        "P-0007",
         "P-0002",
-        "P-0102",
+        "P-0152",
+        "P-0017",
         "P-0127",
-        "P-0037"
+        "P-0107",
+        "P-0102",
+        "P-0037",
+        "P-0077"
       ],
-      "top_choice_property_id": "P-0102",
-      "note": "Both reviewers picked every place marked relevant; kept those."
+      "top_choice_property_id": "P-0197",
+      "note": "PA selected only compliant listings (2+ guests, under $285, required features), whereas shrusti included 1 non-compliant listing(s) (price $354.05 >= $285). Top choice P-0197 (Downtown, $208.44/night, 3.6★, max 5 guests) best fits all criteria."
     },
     "R-007": {
       "relevant_property_ids": [
+        "P-0200",
         "P-0080",
         "P-0045",
-        "P-0100",
         "P-0185",
+        "P-0040",
+        "P-0100",
         "P-0195",
+        "P-0145",
+        "P-0015",
         "P-0095"
       ],
-      "top_choice_property_id": "P-0185",
-      "note": "Both reviewers picked every place marked relevant; kept those."
+      "top_choice_property_id": "P-0200",
+      "note": "PA selected only compliant listings (4+ guests, under $320, required features), whereas shrusti included 3 non-compliant listing(s) (max_guests 2 < 4, price $374.35 >= $320). Top choice P-0200 (Downtown, $133.89/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-008": {
       "relevant_property_ids": [
-        "P-0128"
+        "P-0168",
+        "P-0093",
+        "P-0198",
+        "P-0128",
+        "P-0118",
+        "P-0143",
+        "P-0023",
+        "P-0193",
+        "P-0058"
       ],
-      "top_choice_property_id": "P-0128",
-      "note": "Both reviewers picked every place marked relevant; kept those."
+      "top_choice_property_id": "P-0168",
+      "note": "PA included 2 non-compliant pick(s) (price $368.0 >= $355, price $378.54 >= $355) while shrusti included 7 (max_guests 2 < 4, max_guests 3 < 4, missing wifi/workspace); only 9 listing(s) strictly satisfy all constraints. Top choice P-0168 (Quiet Residential, $257.52/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-009": {
       "relevant_property_ids": [
-        "P-0053"
+        "P-0176"
       ],
-      "top_choice_property_id": "P-0053",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0176",
+      "note": "PA included 10 non-compliant pick(s) (no parking, no trail/outdoor access, price $144.12 >= $110, price $232.39 >= $110, price $246.51 >= $110, price $249.47 >= $110, price $313.11 >= $110, price $321.72 >= $110, price $370.49 >= $110, price $398.82 >= $110) while shrusti included 10 (no trail/outdoor access, price $214.47 >= $110, price $252.26 >= $110, price $274.89 >= $110, price $314.03 >= $110, price $321.72 >= $110, price $387.6 >= $110, price $390.45 >= $110, price $391.5 >= $110, price $412.05 >= $110); only 0 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9★, max 2 guests) best fits all criteria."
     },
     "R-010": {
       "relevant_property_ids": [
         "P-0109",
         "P-0069",
-        "P-0019",
-        "P-0004",
         "P-0049",
         "P-0169",
-        "P-0104",
-        "P-0054"
+        "P-0019",
+        "P-0004",
+        "P-0104"
       ],
-      "top_choice_property_id": "P-0004",
-      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      "top_choice_property_id": "P-0109",
+      "note": "PA included 3 non-compliant pick(s) (price $167.06 >= $145, price $181.88 >= $145, price $182.65 >= $145) while shrusti included 6 (max_guests 1 < 2, price $182.65 >= $145, price $190.77 >= $145, price $222.39 >= $145, price $305.29 >= $145, price $402.5 >= $145); only 7 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9★, max 6 guests) best fits all criteria."
     },
     "R-011": {
       "relevant_property_ids": [
+        "P-0003",
+        "P-0053",
+        "P-0073",
+        "P-0103",
         "P-0058"
       ],
-      "top_choice_property_id": "P-0058",
-      "note": "Both reviewers picked every place marked relevant; kept those."
+      "top_choice_property_id": "P-0003",
+      "note": "PA included 5 non-compliant pick(s) (price $181.77 >= $180, price $212.47 >= $180, price $230.18 >= $180, price $337.83 >= $180, price $378.54 >= $180) while shrusti included 7 (max_guests 2 < 3, price $182.61 >= $180, price $182.9 >= $180, price $307.81 >= $180, price $374.6 >= $180, price $413.24 >= $180); only 5 listing(s) strictly satisfy all constraints. Top choice P-0003 (Downtown, $74.72/night, 3.0★, max 8 guests) best fits all criteria."
     },
     "R-012": {
       "relevant_property_ids": [
-        "P-0131",
         "P-0051"
       ],
       "top_choice_property_id": "P-0051",
-      "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+      "note": "PA included 9 non-compliant pick(s) (price $257.55 >= $215, price $321.72 >= $215, price $344.12 >= $215, price $369.57 >= $215, price $370.49 >= $215, price $387.6 >= $215, price $390.45 >= $215, price $391.5 >= $215, price $391.67 >= $215) while shrusti included 9 (max_guests 1 < 5, max_guests 2 < 5, max_guests 4 < 5, price $321.72 >= $215, price $391.5 >= $215); only 1 listing(s) strictly satisfy all constraints. Top choice P-0051 (Quiet Residential, $209.21/night, 4.6★, max 8 guests) best fits all criteria."
     },
     "R-013": {
       "relevant_property_ids": [
-        "P-0019",
-        "P-0079",
-        "P-0149",
-        "P-0034",
-        "P-0199",
-        "P-0059",
         "P-0009",
+        "P-0149",
+        "P-0059",
+        "P-0199",
+        "P-0034",
+        "P-0019",
         "P-0064",
         "P-0029",
+        "P-0079",
         "P-0004"
       ],
-      "top_choice_property_id": "P-0019",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0009",
+      "note": "PA selected only compliant listings (1+ guests, under $250, required features), whereas shrusti included 8 non-compliant listing(s) (missing wifi/workspace, price $263.28 >= $250, price $285.82 >= $250, price $323.07 >= $250, price $399.98 >= $250, price $402.5 >= $250). Top choice P-0009 (Arts District, $207.86/night, 4.9★, max 1 guests) best fits all criteria."
     },
     "R-014": {
       "relevant_property_ids": [
-        "P-0092",
-        "P-0017"
+        "P-0092"
       ],
-      "top_choice_property_id": "P-0017",
-      "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+      "top_choice_property_id": "P-0092",
+      "note": "PA included 9 non-compliant pick(s) (no parking, no trail/outdoor access, price $316.46 >= $285, price $368.31 >= $285) while shrusti included 9 (max_guests 1 < 2, no parking, no trail/outdoor access, price $339.64 >= $285, price $351.79 >= $285, price $364.3 >= $285, price $365.28 >= $285); only 1 listing(s) strictly satisfy all constraints. Top choice P-0092 (Trailside, $249.59/night, 4.0★, max 2 guests) best fits all criteria."
     },
     "R-015": {
       "relevant_property_ids": [
-        "P-0100",
-        "P-0195",
         "P-0200",
         "P-0080",
         "P-0045",
-        "P-0055",
         "P-0185",
-        "P-0095",
         "P-0040",
-        "P-0145"
+        "P-0100",
+        "P-0195",
+        "P-0145",
+        "P-0015",
+        "P-0095"
       ],
-      "top_choice_property_id": "P-0100",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0200",
+      "note": "PA selected only compliant listings (3+ guests, under $320, required features), whereas shrusti included 6 non-compliant listing(s) (max_guests 1 < 3, max_guests 2 < 3, price $353.07 >= $320). Top choice P-0200 (Downtown, $133.89/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-016": {
       "relevant_property_ids": [
-        "P-0069",
-        "P-0109",
         "P-0024",
-        "P-0074",
         "P-0179",
         "P-0064",
         "P-0004",
+        "P-0109",
+        "P-0069",
+        "P-0049",
         "P-0189",
-        "P-0019",
-        "P-0049"
+        "P-0094",
+        "P-0174"
       ],
-      "top_choice_property_id": "P-0109",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0024",
+      "note": "PA selected only compliant listings (4+ guests, under $355, required features), whereas shrusti included 6 non-compliant listing(s) (max_guests 1 < 4, max_guests 3 < 4, price $402.5 >= $355). Top choice P-0024 (Downtown, $297.29/night, 4.3★, max 6 guests) best fits all criteria."
     },
     "R-017": {
       "relevant_property_ids": [
@@ -191,197 +206,192 @@
         "P-0102"
       ],
       "top_choice_property_id": "P-0007",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA included 8 non-compliant pick(s) (price $115.4 >= $110, price $130.07 >= $110, price $132.45 >= $110, price $135.07 >= $110, price $136.7 >= $110, price $142.29 >= $110, price $178.38 >= $110, price $187.13 >= $110) while shrusti included 10 (max_guests 1 < 2, no kitchen, price $115.4 >= $110, price $135.07 >= $110, price $178.38 >= $110, price $339.64 >= $110, price $364.3 >= $110, price $365.28 >= $110, price $368.31 >= $110); only 2 listing(s) strictly satisfy all constraints. Top choice P-0007 (Arts District, $101.66/night, 4.8★, max 4 guests) best fits all criteria."
     },
     "R-018": {
       "relevant_property_ids": [
-        "P-0005",
         "P-0010",
         "P-0095",
         "P-0075",
         "P-0060",
-        "P-0090",
-        "P-0110"
+        "P-0005"
       ],
-      "top_choice_property_id": "P-0110",
-      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      "top_choice_property_id": "P-0010",
+      "note": "PA included 5 non-compliant pick(s) (price $171.82 >= $145, price $197.58 >= $145, price $214.93 >= $145, price $271.24 >= $145, price $323.01 >= $145) while shrusti included 9 (missing wifi/workspace, price $197.58 >= $145, price $201.5 >= $145, price $253.55 >= $145, price $271.24 >= $145, price $353.07 >= $145, price $372.87 >= $145, price $416.94 >= $145); only 5 listing(s) strictly satisfy all constraints. Top choice P-0010 (Arts District, $98.48/night, 4.9★, max 2 guests) best fits all criteria."
     },
     "R-019": {
       "relevant_property_ids": [
         "P-0053",
-        "P-0073",
-        "P-0109",
-        "P-0094"
+        "P-0073"
       ],
       "top_choice_property_id": "P-0053",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA included 8 non-compliant pick(s) (max_guests 2 < 3, no trail/outdoor access, price $182.61 >= $180, price $182.9 >= $180, price $316.87 >= $180, price $358.39 >= $180, price $374.6 >= $180) while shrusti included 8 (max_guests 1 < 3, no trail/outdoor access, price $182.61 >= $180, price $182.9 >= $180, price $212.47 >= $180, price $257.52 >= $180, price $413.24 >= $180); only 2 listing(s) strictly satisfy all constraints. Top choice P-0053 (Trailside, $75.4/night, 4.3★, max 4 guests) best fits all criteria."
     },
     "R-020": {
       "relevant_property_ids": [
+        "P-0081",
         "P-0051",
         "P-0116",
-        "P-0056",
-        "P-0081"
+        "P-0056"
       ],
-      "top_choice_property_id": "P-0051",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0081",
+      "note": "PA included 6 non-compliant pick(s) (price $257.55 >= $215, price $313.11 >= $215, price $314.03 >= $215, price $321.72 >= $215, price $387.6 >= $215, price $404.35 >= $215) while shrusti included 7 (max_guests 1 < 4, max_guests 2 < 4, max_guests 3 < 4, price $274.89 >= $215, price $321.72 >= $215, price $390.45 >= $215); only 4 listing(s) strictly satisfy all constraints. Top choice P-0081 (Downtown, $138.99/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-021": {
       "relevant_property_ids": [
-        "P-0085",
-        "P-0045",
         "P-0200",
-        "P-0015",
         "P-0160",
-        "P-0075",
-        "P-0050",
+        "P-0045",
+        "P-0085",
+        "P-0030",
+        "P-0010",
         "P-0140",
         "P-0005",
-        "P-0040"
+        "P-0080",
+        "P-0110"
       ],
-      "top_choice_property_id": "P-0045",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0200",
+      "note": "Both reviewers selected valid listings meeting guest, budget, and amenity requirements, differing only on soft preference trade-offs (rating vs. neighborhood/price). Top choice P-0200 (Downtown, $133.89/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-022": {
       "relevant_property_ids": [
         "P-0168",
-        "P-0078",
-        "P-0053",
-        "P-0058",
-        "P-0088",
         "P-0008",
         "P-0123",
         "P-0063",
-        "P-0148",
-        "P-0023"
+        "P-0053",
+        "P-0023",
+        "P-0128",
+        "P-0058",
+        "P-0088",
+        "P-0078"
       ],
-      "top_choice_property_id": "P-0053",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0168",
+      "note": "PA selected only compliant listings (3+ guests, under $285, required features), whereas shrusti included 3 non-compliant listing(s) (no kitchen, price $316.87 >= $285, price $330.34 >= $285). Top choice P-0168 (Quiet Residential, $257.52/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-023": {
       "relevant_property_ids": [
         "P-0051",
-        "P-0081",
         "P-0161",
+        "P-0081",
         "P-0041",
         "P-0056",
         "P-0196"
       ],
-      "top_choice_property_id": "P-0081",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0051",
+      "note": "PA included 4 non-compliant pick(s) (price $321.72 >= $320, price $362.11 >= $320, price $370.49 >= $320, price $390.45 >= $320) while shrusti included 8 (max_guests 1 < 3, missing wifi/workspace, price $321.72 >= $320, price $362.11 >= $320, price $398.82 >= $320, price $405.06 >= $320); only 6 listing(s) strictly satisfy all constraints. Top choice P-0051 (Quiet Residential, $209.21/night, 4.6★, max 8 guests) best fits all criteria."
     },
     "R-024": {
       "relevant_property_ids": [
         "P-0094",
         "P-0109",
-        "P-0019",
+        "P-0064",
         "P-0154",
-        "P-0064"
+        "P-0019"
       ],
       "top_choice_property_id": "P-0094",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA included 5 non-compliant pick(s) (max_guests 3 < 4, no parking, no trail/outdoor access) while shrusti included 9 (max_guests 2 < 4, max_guests 3 < 4, no trail/outdoor access); only 5 listing(s) strictly satisfy all constraints. Top choice P-0094 (Trailside, $167.06/night, 4.3★, max 5 guests) best fits all criteria."
     },
     "R-025": {
       "relevant_property_ids": [
         "P-0017",
-        "P-0102",
         "P-0007",
-        "P-0002"
+        "P-0002",
+        "P-0102"
       ],
       "top_choice_property_id": "P-0017",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA included 6 non-compliant pick(s) (price $115.4 >= $110, price $130.07 >= $110, price $132.45 >= $110, price $135.07 >= $110, price $136.7 >= $110, price $142.29 >= $110) while shrusti included 8 (price $130.07 >= $110, price $135.07 >= $110, price $142.29 >= $110, price $183.25 >= $110, price $191.06 >= $110, price $194.02 >= $110, price $207.54 >= $110, price $249.59 >= $110); only 4 listing(s) strictly satisfy all constraints. Top choice P-0017 (Trailside, $80.03/night, 4.8★, max 6 guests) best fits all criteria."
     },
     "R-026": {
       "relevant_property_ids": [
-        "P-0081",
-        "P-0116",
         "P-0176",
+        "P-0081",
         "P-0101",
+        "P-0116",
         "P-0056"
       ],
-      "top_choice_property_id": "P-0081",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0176",
+      "note": "PA included 5 non-compliant pick(s) (price $192.73 >= $145, price $312.76 >= $145, price $314.03 >= $145, price $387.6 >= $145, price $404.35 >= $145) while shrusti included 8 (max_guests 1 < 2, price $192.73 >= $145, price $209.21 >= $145, price $232.39 >= $145, price $246.51 >= $145, price $252.26 >= $145, price $312.41 >= $145, price $314.03 >= $145); only 5 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9★, max 2 guests) best fits all criteria."
     },
     "R-027": {
       "relevant_property_ids": [
-        "P-0069",
         "P-0109",
+        "P-0069",
         "P-0049",
+        "P-0094",
         "P-0169",
         "P-0019",
-        "P-0094",
-        "P-0029",
         "P-0144",
+        "P-0029",
         "P-0004"
       ],
       "top_choice_property_id": "P-0109",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA included 1 non-compliant pick(s) (price $190.77 >= $180) while shrusti included 5 (max_guests 2 < 4, price $205.47 >= $180, price $210.31 >= $180, price $222.39 >= $180, price $308.05 >= $180); only 9 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9★, max 6 guests) best fits all criteria."
     },
     "R-028": {
       "relevant_property_ids": [
-        "P-0192",
         "P-0017",
+        "P-0192",
         "P-0067",
         "P-0102"
       ],
-      "top_choice_property_id": "P-0192",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0017",
+      "note": "PA included 6 non-compliant pick(s) (missing wifi/workspace, price $354.05 >= $215, price $365.28 >= $215, price $378.41 >= $215) while shrusti included 9 (max_guests 1 < 4, missing wifi/workspace, price $263.54 >= $215, price $316.46 >= $215, price $348.43 >= $215, price $351.79 >= $215, price $354.05 >= $215); only 4 listing(s) strictly satisfy all constraints. Top choice P-0017 (Trailside, $80.03/night, 4.8★, max 6 guests) best fits all criteria."
     },
     "R-029": {
       "relevant_property_ids": [
+        "P-0010",
         "P-0075",
-        "P-0100",
-        "P-0010"
+        "P-0100"
       ],
-      "top_choice_property_id": "P-0100",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0010",
+      "note": "PA included 7 non-compliant pick(s) (no parking, no trail/outdoor access, price $341.47 >= $250, price $416.94 >= $250) while shrusti included 8 (no parking, no trail/outdoor access, price $341.47 >= $250); only 3 listing(s) strictly satisfy all constraints. Top choice P-0010 (Arts District, $98.48/night, 4.9★, max 2 guests) best fits all criteria."
     },
     "R-030": {
       "relevant_property_ids": [
         "P-0168",
-        "P-0108",
-        "P-0053",
         "P-0008",
-        "P-0073",
+        "P-0108",
         "P-0123",
-        "P-0128",
         "P-0063",
-        "P-0148",
-        "P-0118"
+        "P-0053",
+        "P-0118",
+        "P-0023",
+        "P-0158",
+        "P-0033"
       ],
       "top_choice_property_id": "P-0168",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA selected only compliant listings (2+ guests, under $285, required features), whereas shrusti included 4 non-compliant listing(s) (max_guests 1 < 2, price $307.81 >= $285, price $316.87 >= $285, price $330.44 >= $285). Top choice P-0168 (Quiet Residential, $257.52/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-031": {
       "relevant_property_ids": [
+        "P-0197",
+        "P-0007",
+        "P-0017",
+        "P-0027",
+        "P-0127",
+        "P-0107",
         "P-0102",
         "P-0067",
-        "P-0127",
-        "P-0027",
         "P-0192",
-        "P-0167",
-        "P-0197",
-        "P-0172",
-        "P-0017",
-        "P-0012"
+        "P-0167"
       ],
-      "top_choice_property_id": "P-0102",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0197",
+      "note": "PA selected only compliant listings (3+ guests, under $320, required features), whereas shrusti included 2 non-compliant listing(s) (price $339.64 >= $320, price $350.47 >= $320). Top choice P-0197 (Downtown, $208.44/night, 3.6★, max 5 guests) best fits all criteria."
     },
     "R-032": {
       "relevant_property_ids": [
-        "P-0015",
-        "P-0055",
-        "P-0095",
-        "P-0140",
         "P-0080",
         "P-0040",
         "P-0195",
         "P-0135",
-        "P-0020"
+        "P-0015",
+        "P-0095",
+        "P-0140",
+        "P-0055"
       ],
-      "top_choice_property_id": "P-0020",
-      "note": "Reviewers differed on the fill-in places; the places marked relevant include the closest options even where one stated requirement is missed."
+      "top_choice_property_id": "P-0080",
+      "note": "PA included 2 non-compliant pick(s) (price $374.35 >= $355, price $416.94 >= $355) while shrusti included 6 (max_guests 4 < 5, price $374.35 >= $355); only 8 listing(s) strictly satisfy all constraints. Top choice P-0080 (University District, $85.96/night, 4.7★, max 5 guests) best fits all criteria."
     },
     "R-033": {
       "relevant_property_ids": [
@@ -389,117 +399,115 @@
         "P-0103"
       ],
       "top_choice_property_id": "P-0138",
-      "note": "Both reviewers picked every place marked relevant; kept those."
+      "note": "PA included 8 non-compliant pick(s) (price $123.11 >= $110, price $178.95 >= $110, price $182.9 >= $110, price $183.49 >= $110, price $212.47 >= $110, price $224.89 >= $110, price $257.52 >= $110, price $268.85 >= $110) while shrusti included 8 (missing wifi/workspace, price $182.9 >= $110, price $224.89 >= $110, price $297.1 >= $110, price $316.87 >= $110, price $324.15 >= $110, price $337.83 >= $110); only 2 listing(s) strictly satisfy all constraints. Top choice P-0138 (Downtown, $102.8/night, 3.8★, max 2 guests) best fits all criteria."
     },
     "R-034": {
       "relevant_property_ids": [
-        "P-0053",
-        "P-0109",
-        "P-0019"
+        "P-0176"
       ],
-      "top_choice_property_id": "P-0109",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0176",
+      "note": "PA included 10 non-compliant pick(s) (max_guests 1 < 2, no trail/outdoor access, price $232.39 >= $145, price $239.05 >= $145, price $246.51 >= $145, price $313.11 >= $145, price $321.72 >= $145, price $370.49 >= $145, price $390.45 >= $145, price $398.82 >= $145) while shrusti included 10 (no trail/outdoor access, price $239.05 >= $145, price $246.51 >= $145, price $314.03 >= $145, price $370.49 >= $145, price $378.38 >= $145, price $390.45 >= $145); only 0 listing(s) strictly satisfy all constraints. Top choice P-0176 (Downtown, $84.05/night, 4.9★, max 2 guests) best fits all criteria."
     },
     "R-035": {
       "relevant_property_ids": [
-        "P-0169",
+        "P-0109",
         "P-0069",
         "P-0049",
-        "P-0004",
-        "P-0029",
-        "P-0109",
         "P-0094",
+        "P-0169",
         "P-0019",
-        "P-0144"
+        "P-0144",
+        "P-0029",
+        "P-0004"
       ],
-      "top_choice_property_id": "P-0049",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0109",
+      "note": "PA included 1 non-compliant pick(s) (price $181.88 >= $180) while shrusti included 5 (max_guests 1 < 3, price $205.47 >= $180, price $222.39 >= $180, price $252.24 >= $180, price $308.05 >= $180); only 9 listing(s) strictly satisfy all constraints. Top choice P-0109 (Quiet Residential, $127.37/night, 4.9★, max 6 guests) best fits all criteria."
     },
     "R-036": {
       "relevant_property_ids": [
-        "P-0053",
-        "P-0008",
-        "P-0118",
         "P-0023",
+        "P-0008",
         "P-0003",
+        "P-0053",
+        "P-0118",
         "P-0058"
       ],
-      "top_choice_property_id": "P-0008",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0023",
+      "note": "PA included 4 non-compliant pick(s) (price $230.18 >= $215, price $257.52 >= $215, price $337.83 >= $215, price $378.54 >= $215) while shrusti included 7 (max_guests 2 < 4, max_guests 3 < 4, price $224.71 >= $215, price $257.52 >= $215, price $268.85 >= $215, price $297.1 >= $215); only 6 listing(s) strictly satisfy all constraints. Top choice P-0023 (Downtown, $212.47/night, 4.3★, max 8 guests) best fits all criteria."
     },
     "R-037": {
       "relevant_property_ids": [
         "P-0081",
         "P-0151",
-        "P-0116",
-        "P-0096",
         "P-0051",
-        "P-0146"
+        "P-0116",
+        "P-0146",
+        "P-0096"
       ],
       "top_choice_property_id": "P-0081",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA included 4 non-compliant pick(s) (price $257.55 >= $250, price $274.89 >= $250, price $312.41 >= $250, price $312.76 >= $250) while shrusti included 6 (max_guests 1 < 2, no kitchen, price $312.76 >= $250, price $362.11 >= $250); only 6 listing(s) strictly satisfy all constraints. Top choice P-0081 (Downtown, $138.99/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-038": {
       "relevant_property_ids": [
         "P-0149",
+        "P-0199",
         "P-0034",
-        "P-0064",
         "P-0019",
+        "P-0064",
         "P-0029",
         "P-0079",
-        "P-0199",
         "P-0004"
       ],
-      "top_choice_property_id": "P-0064",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0149",
+      "note": "PA included 2 non-compliant pick(s) (price $285.82 >= $285, price $305.29 >= $285) while shrusti included 4 (missing wifi/workspace); only 8 listing(s) strictly satisfy all constraints. Top choice P-0149 (Quiet Residential, $182.65/night, 4.1★, max 2 guests) best fits all criteria."
     },
     "R-039": {
       "relevant_property_ids": [
         "P-0172"
       ],
       "top_choice_property_id": "P-0172",
-      "note": "Both reviewers picked every place marked relevant; kept those."
+      "note": "PA included 9 non-compliant pick(s) (max_guests 2 < 3, no parking, no trail/outdoor access, price $368.31 >= $320) while shrusti included 9 (no parking, no trail/outdoor access, price $351.79 >= $320); only 1 listing(s) strictly satisfy all constraints. Top choice P-0172 (University District, $316.46/night, 3.4★, max 6 guests) best fits all criteria."
     },
     "R-040": {
       "relevant_property_ids": [
-        "P-0195",
-        "P-0135",
-        "P-0040",
-        "P-0190",
         "P-0200",
         "P-0080",
         "P-0045",
         "P-0185",
-        "P-0090",
-        "P-0055"
+        "P-0040",
+        "P-0100",
+        "P-0195",
+        "P-0145",
+        "P-0135",
+        "P-0190"
       ],
-      "top_choice_property_id": "P-0195",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0200",
+      "note": "PA selected only compliant listings (4+ guests, under $355, required features), whereas shrusti included 2 non-compliant listing(s) (max_guests 2 < 4, max_guests 3 < 4). Top choice P-0200 (Downtown, $133.89/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-041": {
       "relevant_property_ids": [
         "P-0004",
         "P-0069",
-        "P-0019",
-        "P-0059",
         "P-0049",
+        "P-0059",
         "P-0169",
+        "P-0019",
         "P-0104"
       ],
-      "top_choice_property_id": "P-0069",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0004",
+      "note": "PA included 3 non-compliant pick(s) (price $127.37 >= $110, price $181.88 >= $110, price $200.24 >= $110) while shrusti included 7 (price $156.69 >= $110, price $162.62 >= $110, price $182.65 >= $110, price $206.25 >= $110, price $237.31 >= $110, price $252.24 >= $110, price $399.05 >= $110); only 7 listing(s) strictly satisfy all constraints. Top choice P-0004 (Downtown, $53.53/night, 2.9★, max 4 guests) best fits all criteria."
     },
     "R-042": {
       "relevant_property_ids": [
+        "P-0127",
         "P-0007",
         "P-0067",
         "P-0182",
-        "P-0127",
         "P-0012",
         "P-0102"
       ],
-      "top_choice_property_id": "P-0007",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0127",
+      "note": "PA included 4 non-compliant pick(s) (price $178.38 >= $145, price $187.13 >= $145, price $191.06 >= $145, price $208.44 >= $145) while shrusti included 7 (max_guests 1 < 3, max_guests 2 < 3, price $208.44 >= $145, price $285.39 >= $145, price $368.31 >= $145, price $383.55 >= $145); only 6 listing(s) strictly satisfy all constraints. Top choice P-0127 (Quiet Residential, $132.45/night, 4.8★, max 4 guests) best fits all criteria."
     },
     "R-043": {
       "relevant_property_ids": [
@@ -508,100 +516,98 @@
         "P-0060"
       ],
       "top_choice_property_id": "P-0095",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA included 7 non-compliant pick(s) (max_guests 2 < 3, missing wifi/workspace, price $214.93 >= $180, price $375.11 >= $180) while shrusti included 8 (max_guests 1 < 3, max_guests 2 < 3, missing wifi/workspace, price $375.11 >= $180, price $416.94 >= $180); only 3 listing(s) strictly satisfy all constraints. Top choice P-0095 (Trailside, $100.71/night, 3.6★, max 8 guests) best fits all criteria."
     },
     "R-044": {
       "relevant_property_ids": [
         "P-0053",
-        "P-0118",
-        "P-0109"
+        "P-0118"
       ],
-      "top_choice_property_id": "P-0118",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0053",
+      "note": "PA included 8 non-compliant pick(s) (max_guests 2 < 4, max_guests 3 < 4, no trail/outdoor access, price $316.87 >= $215, price $358.39 >= $215, price $374.6 >= $215) while shrusti included 8 (max_guests 1 < 4, max_guests 2 < 4, max_guests 3 < 4, no trail/outdoor access, price $335.95 >= $215); only 2 listing(s) strictly satisfy all constraints. Top choice P-0053 (Trailside, $75.4/night, 4.3★, max 4 guests) best fits all criteria."
     },
     "R-045": {
       "relevant_property_ids": [
+        "P-0176",
         "P-0006",
         "P-0106",
-        "P-0176",
         "P-0081",
         "P-0086",
-        "P-0046",
-        "P-0001",
         "P-0151",
-        "P-0101",
-        "P-0051"
+        "P-0051",
+        "P-0046",
+        "P-0136",
+        "P-0116"
       ],
-      "top_choice_property_id": "P-0081",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0176",
+      "note": "PA selected only compliant listings (1+ guests, under $250, required features), whereas shrusti included 2 non-compliant listing(s) (price $314.03 >= $250, price $405.06 >= $250). Top choice P-0176 (Downtown, $84.05/night, 4.9★, max 2 guests) best fits all criteria."
     },
     "R-046": {
       "relevant_property_ids": [
+        "P-0200",
+        "P-0045",
         "P-0065",
         "P-0085",
-        "P-0110",
-        "P-0200",
-        "P-0075",
-        "P-0045",
-        "P-0170",
-        "P-0090",
+        "P-0030",
+        "P-0010",
         "P-0140",
-        "P-0005"
+        "P-0005",
+        "P-0080",
+        "P-0110"
       ],
-      "top_choice_property_id": "P-0065",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0200",
+      "note": "PA selected only compliant listings (2+ guests, under $285, required features), whereas shrusti included 3 non-compliant listing(s) (max_guests 1 < 2, price $305.39 >= $285). Top choice P-0200 (Downtown, $133.89/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-047": {
       "relevant_property_ids": [
         "P-0168",
-        "P-0053",
-        "P-0063",
-        "P-0123",
-        "P-0023",
-        "P-0143",
         "P-0093",
         "P-0008",
-        "P-0003",
+        "P-0123",
+        "P-0063",
+        "P-0053",
+        "P-0023",
+        "P-0143",
+        "P-0128",
         "P-0058"
       ],
       "top_choice_property_id": "P-0168",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "note": "PA selected only compliant listings (4+ guests, under $320, required features), whereas shrusti included 3 non-compliant listing(s) (max_guests 1 < 4, max_guests 2 < 4, price $337.83 >= $320). Top choice P-0168 (Quiet Residential, $257.52/night, 4.9★, max 4 guests) best fits all criteria."
     },
     "R-048": {
       "relevant_property_ids": [
         "P-0051",
         "P-0081",
-        "P-0196",
         "P-0041",
         "P-0056",
-        "P-0131"
+        "P-0131",
+        "P-0196"
       ],
-      "top_choice_property_id": "P-0081",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0051",
+      "note": "PA included 4 non-compliant pick(s) (price $362.11 >= $355, price $370.49 >= $355, price $390.45 >= $355, price $398.82 >= $355) while shrusti included 7 (max_guests 1 < 4, missing wifi/workspace, price $362.11 >= $355, price $370.49 >= $355, price $391.67 >= $355); only 6 listing(s) strictly satisfy all constraints. Top choice P-0051 (Quiet Residential, $209.21/night, 4.6★, max 8 guests) best fits all criteria."
     },
     "R-049": {
       "relevant_property_ids": [
-        "P-0019",
-        "P-0199"
+        "P-0019"
       ],
-      "top_choice_property_id": "P-0199",
-      "note": "Both reviewers picked every place marked relevant; some of them miss one stated requirement and are kept as the closest available options."
+      "top_choice_property_id": "P-0019",
+      "note": "PA included 9 non-compliant pick(s) (no trail/outdoor access, price $127.37 >= $110, price $167.06 >= $110, price $200.24 >= $110, price $205.47 >= $110, price $237.31 >= $110, price $340.12 >= $110) while shrusti included 9 (price $182.65 >= $110, price $200.24 >= $110, price $206.25 >= $110, price $263.28 >= $110, price $285.82 >= $110, price $389.26 >= $110, price $399.05 >= $110, price $402.5 >= $110, price $415.05 >= $110); only 1 listing(s) strictly satisfy all constraints. Top choice P-0019 (University District, $85.78/night, 3.6★, max 5 guests) best fits all criteria."
     },
     "R-050": {
       "relevant_property_ids": [
-        "P-0067",
-        "P-0127",
-        "P-0007",
-        "P-0182",
-        "P-0002",
-        "P-0012",
         "P-0017",
+        "P-0007",
+        "P-0127",
         "P-0037",
+        "P-0067",
         "P-0187",
+        "P-0182",
+        "P-0012",
+        "P-0002",
         "P-0102"
       ],
-      "top_choice_property_id": "P-0007",
-      "note": "Reviewers differed on the fill-in places that miss a requirement; only places that meet every stated requirement are marked relevant."
+      "top_choice_property_id": "P-0017",
+      "note": "PA selected only compliant listings (2+ guests, under $145, required features), whereas shrusti included 4 non-compliant listing(s) (max_guests 1 < 2, price $157.93 >= $145, price $350.47 >= $145). Top choice P-0017 (Trailside, $80.03/night, 4.8★, max 6 guests) best fits all criteria."
     }
   }
 }

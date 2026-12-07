@@ -1,0 +1,70 @@
+{
+  "reflection_on": {
+    "mode": "on",
+    "label": "main",
+    "run_started_at": "2026-12-06T23:59:00Z",
+    "requests": 50,
+    "errors": 0,
+    "latency_ms": {
+      "median": 194.5,
+      "p95": 368.0,
+      "mean": 218.3,
+      "max": 382.0
+    },
+    "reflection_actions": {
+      "matcher": {
+        "KEEP": 50
+      },
+      "risk": {
+        "KEEP": 50
+      }
+    },
+    "outcomes": {
+      "CONSENSUS": 50
+    },
+    "approval_check": {
+      "passed": 50,
+      "of": 50,
+      "rate": 1.0
+    }
+  },
+  "reflection_off": {
+    "mode": "off",
+    "label": "reflection-off",
+    "run_started_at": "2026-12-07T00:00:54Z",
+    "requests": 50,
+    "errors": 0,
+    "latency_ms": {
+      "median": 196.5,
+      "p95": 339.0,
+      "mean": 215.7,
+      "max": 432.0
+    },
+    "reflection_actions": {
+      "matcher": {
+        "KEEP": 50
+      },
+      "risk": {
+        "KEEP": 50
+      }
+    },
+    "outcomes": {
+      "CONSENSUS": 50
+    },
+    "approval_check": {
+      "passed": 50,
+      "of": 50,
+      "rate": 1.0
+    }
+  },
+  "difference": {
+    "requests_compared": 50,
+    "recommendation_changed": [],
+    "ranking_changed": {
+      "filter_count_baseline": [],
+      "single_agent_matching": [],
+      "full_debate_without_auditor": [],
+      "full_debate_with_auditor": []
+    }
+  }
+}
