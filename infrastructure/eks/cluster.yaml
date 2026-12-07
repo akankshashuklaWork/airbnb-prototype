@@ -1,0 +1,32 @@
+# eksctl cluster definition: `eksctl create cluster -f infrastructure/eks/cluster.yaml` (up.sh runs it).
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: airbnb-prototype
+  region: us-east-2          # the only Region the project account allows
+
+iam:
+  withOIDC: true             # lets the EBS CSI driver get its own narrow IAM role (IRSA)
+
+vpc:
+  nat:
+    gateway: Disable         # nodes sit in public subnets; a NAT gateway would add ~$32/month for nothing here
+
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
+  - name: aws-ebs-csi-driver # PersistentVolumes on EBS for Kafka, MySQL, MongoDB and the Qwen model
+    wellKnownPolicies:
+      ebsCSIController: true
+
+managedNodeGroups:
+  - name: workers
+    instanceType: t3.xlarge  # 4 vCPU / 16 GB each: Qwen alone needs ~6 GB
+    desiredCapacity: 2
+    minSize: 0               # scale to 0 when idle: only the control plane is billed then
+    maxSize: 3
+    volumeSize: 60
+    # One AZ: an EBS volume lives in one AZ, so a stateful pod must always land in the AZ its disk is in.
+    availabilityZones: ["us-east-2a"]
+    privateNetworking: false

@@ -1,0 +1,226 @@
+# Stateful infrastructure in namespace `airbnb`: storage class, shared config, Kafka, MySQL, MongoDB, Redis, Ollama.
+# Passwords live in the Secret `app-secrets` (deploy.sh generates it once; never in git). Database init scripts come from
+# the ConfigMaps `mysql-init` and `mongo-init`, built by deploy.sh from databases/ so there is one copy of the schema.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+provisioner: ebs.csi.aws.com
+parameters: { type: gp3 }
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: app-config, namespace: airbnb }
+data:
+  # Every address the code reads (each has a localhost default for laptops): here they are Kubernetes Service names.
+  KAFKA_BOOTSTRAP: "kafka:9092"
+  MYSQL_HOST: "mysql"
+  MYSQL_PORT: "3306"
+  MONGO_URL: "mongodb://mongo:27017"
+  MONGO_URI: "mongodb://mongo:27017"
+  MONGO_DB: "rental_mongo"
+  REDIS_URL: "redis://redis:6379/0"
+  PRESENCE_REDIS_URL: "redis://redis:6379/0"
+  USER_URL: "http://user-service:8001"
+  PROPERTY_SERVICE_URL: "http://property-service:8002"
+  PROPERTY_BASE_URL: "http://property-service:8002"
+  PROPERTY_URL: "http://property-service:8002"
+  BOOKING_BASE_URL: "http://booking-service:8003"
+  BOOKING_URL: "http://booking-service:8003"
+  REVIEW_URL: "http://review-service:8005"
+  OLLAMA_URL: "http://ollama:11434"
+  OLLAMA_MODEL: "qwen3:8b"
+  STEP_LOG_MONGO: "1"
+  # ALLOWED_ORIGINS (the realtime gateway's WebSocket origin check) is added by deploy.sh once the load balancer has an
+  # address. It is deliberately not listed here: `kubectl apply` would reset it on every deploy.
+---
+# Kafka 3.8, KRaft, one broker (ADR-002). Advertised as kafka:9092, the Service below, so every pod reaches it by name.
+apiVersion: v1
+kind: Service
+metadata: { name: kafka, namespace: airbnb }
+spec:
+  selector: { app: kafka }
+  ports: [{ name: kafka, port: 9092 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: kafka, namespace: airbnb }
+spec:
+  serviceName: kafka
+  replicas: 1
+  selector: { matchLabels: { app: kafka } }
+  template:
+    metadata: { labels: { app: kafka } }
+    spec:
+      securityContext: { fsGroup: 1000 }   # the image runs as uid 1000; a fresh EBS volume is root-owned
+      containers:
+        - name: kafka
+          image: apache/kafka:3.8.0
+          ports: [{ containerPort: 9092 }]
+          env:
+            - { name: KAFKA_NODE_ID, value: "1" }
+            - { name: KAFKA_PROCESS_ROLES, value: "broker,controller" }
+            - { name: KAFKA_LISTENERS, value: "PLAINTEXT://:9092,CONTROLLER://:9093" }
+            - { name: KAFKA_ADVERTISED_LISTENERS, value: "PLAINTEXT://kafka:9092" }
+            - { name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP, value: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT" }
+            - { name: KAFKA_CONTROLLER_QUORUM_VOTERS, value: "1@localhost:9093" }
+            - { name: KAFKA_CONTROLLER_LISTENER_NAMES, value: "CONTROLLER" }
+            - { name: KAFKA_INTER_BROKER_LISTENER_NAME, value: "PLAINTEXT" }
+            - { name: KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR, value: "1" }
+            - { name: KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR, value: "1" }
+            - { name: KAFKA_TRANSACTION_STATE_LOG_MIN_ISR, value: "1" }
+            - { name: KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS, value: "0" }
+            - { name: KAFKA_AUTO_CREATE_TOPICS_ENABLE, value: "false" }   # ADR-002: topic typos must fail loudly
+            - { name: KAFKA_NUM_PARTITIONS, value: "3" }
+            - { name: KAFKA_HEAP_OPTS, value: "-Xms512m -Xmx512m" }
+            - { name: KAFKA_LOG_DIRS, value: "/var/lib/kafka/data/logs" }  # a subfolder: the volume root holds lost+found
+          readinessProbe: { tcpSocket: { port: 9092 }, initialDelaySeconds: 10, periodSeconds: 5 }
+          resources: { requests: { cpu: 250m, memory: 1Gi }, limits: { memory: 1536Mi } }
+          volumeMounts: [{ name: data, mountPath: /var/lib/kafka/data }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec: { accessModes: [ReadWriteOnce], storageClassName: gp3, resources: { requests: { storage: 10Gi } } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: mysql, namespace: airbnb }
+spec:
+  selector: { app: mysql }
+  ports: [{ name: mysql, port: 3306 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: mysql, namespace: airbnb }
+spec:
+  serviceName: mysql
+  replicas: 1
+  selector: { matchLabels: { app: mysql } }
+  template:
+    metadata: { labels: { app: mysql } }
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          args: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+          ports: [{ containerPort: 3306 }]
+          envFrom: [{ secretRef: { name: app-secrets } }]   # MYSQL_ROOT_PASSWORD and the three service passwords
+          readinessProbe:
+            exec: { command: ["sh", "-c", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$MYSQL_ROOT_PASSWORD\" --silent"] }
+            initialDelaySeconds: 20
+            periodSeconds: 5
+          resources: { requests: { cpu: 250m, memory: 768Mi }, limits: { memory: 1Gi } }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/mysql, subPath: mysql }   # MySQL refuses a non-empty data dir (lost+found)
+            - { name: init, mountPath: /docker-entrypoint-initdb.d }
+      volumes: [{ name: init, configMap: { name: mysql-init } }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec: { accessModes: [ReadWriteOnce], storageClassName: gp3, resources: { requests: { storage: 10Gi } } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: mongo, namespace: airbnb }
+spec:
+  selector: { app: mongo }
+  ports: [{ name: mongo, port: 27017 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: mongo, namespace: airbnb }
+spec:
+  serviceName: mongo
+  replicas: 1
+  selector: { matchLabels: { app: mongo } }
+  template:
+    metadata: { labels: { app: mongo } }
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:7
+          env: [{ name: MONGO_INITDB_DATABASE, value: rental_mongo }]
+          ports: [{ containerPort: 27017 }]
+          readinessProbe:
+            exec: { command: ["mongosh", "--quiet", "--eval", "db.adminCommand({ping:1}).ok"] }
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources: { requests: { cpu: 250m, memory: 768Mi }, limits: { memory: 1Gi } }
+          volumeMounts:
+            - { name: data, mountPath: /data/db, subPath: db }
+            - { name: init, mountPath: /docker-entrypoint-initdb.d }
+      volumes: [{ name: init, configMap: { name: mongo-init } }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec: { accessModes: [ReadWriteOnce], storageClassName: gp3, resources: { requests: { storage: 10Gi } } }
+---
+# Redis holds only the search cache and presence: nothing to keep across restarts, so a Deployment without a volume.
+apiVersion: v1
+kind: Service
+metadata: { name: redis, namespace: airbnb }
+spec:
+  selector: { app: redis }
+  ports: [{ name: redis, port: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: redis, namespace: airbnb }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: redis } }
+  template:
+    metadata: { labels: { app: redis } }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports: [{ containerPort: 6379 }]
+          readinessProbe: { exec: { command: ["redis-cli", "ping"] }, periodSeconds: 5 }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
+---
+# Ollama serves qwen3:8b on CPU. The model (~5 GB) sits on its own volume, so a restarted pod does not download it again.
+apiVersion: v1
+kind: Service
+metadata: { name: ollama, namespace: airbnb }
+spec:
+  selector: { app: ollama }
+  ports: [{ name: http, port: 11434 }]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: ollama-models, namespace: airbnb }
+spec: { accessModes: [ReadWriteOnce], storageClassName: gp3, resources: { requests: { storage: 20Gi } } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ollama, namespace: airbnb }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }   # the model volume can be attached to one pod at a time
+  selector: { matchLabels: { app: ollama } }
+  template:
+    metadata: { labels: { app: ollama } }
+    spec:
+      containers:
+        - name: ollama
+          image: ollama/ollama:latest
+          ports: [{ containerPort: 11434 }]
+          readinessProbe: { httpGet: { path: /api/version, port: 11434 }, periodSeconds: 5 }
+          resources: { requests: { cpu: "1", memory: 6Gi }, limits: { memory: 10Gi } }
+          volumeMounts: [{ name: models, mountPath: /root/.ollama }]
+      volumes: [{ name: models, persistentVolumeClaim: { claimName: ollama-models } }]
+---
+# One-off: download the models into Ollama. Retries until Ollama answers; does nothing once they are present.
+apiVersion: batch/v1
+kind: Job
+metadata: { name: ollama-pull-models, namespace: airbnb }
+spec:
+  backoffLimit: 20
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: pull
+          image: ollama/ollama:latest
+          env: [{ name: OLLAMA_HOST, value: "http://ollama:11434" }]
+          command: ["sh", "-c", "ollama pull qwen3:8b && ollama pull nomic-embed-text"]

@@ -1,0 +1,12 @@
+# Keep image build contexts small and secrets out of images.
+.env
+.git
+.venv
+.run
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+docs
+evaluation
+tests
