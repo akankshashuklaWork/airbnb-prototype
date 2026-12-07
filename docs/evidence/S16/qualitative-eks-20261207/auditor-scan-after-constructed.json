@@ -1,0 +1,42 @@
+{
+  "debates_checked": 153,
+  "skipped": [],
+  "auditor_changed_recommendation": [
+    {
+      "task_id": "task-d410f784-d2fe-4f7a-afdb-31e42f39532b",
+      "trace_id": "trace-227af86b-92a7-4a92-bb30-ba2cecd8e9b6",
+      "replayed_with_auditor": {
+        "outcome": "RESOLVED_BY_RULE",
+        "recommended_property_id": "property-d45109ca-35e2-45a4-ae4c-f596be8bbe9f",
+        "runner_up_property_id": null,
+        "decision_rule_applied": "The written rule shortlisted candidates within 0.05 of the top score, excluded safety below 0.5, then selected the highest safety score and lowest price.",
+        "missing_agents": []
+      },
+      "replayed_without_auditor": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "property-de701b0a-d214-4a74-961c-bc0548e926e8",
+        "runner_up_property_id": "property-d45109ca-35e2-45a4-ae4c-f596be8bbe9f",
+        "decision_rule_applied": "A strict majority (2 of 3 non-abstaining votes) selected property-de701b0a-d214-4a74-961c-bc0548e926e8.",
+        "missing_agents": []
+      }
+    },
+    {
+      "task_id": "task-57dad3e4-939d-456d-96de-e1463f78041b",
+      "trace_id": "trace-881423d4-9fa9-4374-bc98-7f4bc9438da5",
+      "replayed_with_auditor": {
+        "outcome": "NO_MATCH",
+        "recommended_property_id": null,
+        "runner_up_property_id": null,
+        "decision_rule_applied": "The written rule found no shortlisted candidate with documented safety of at least 0.5.",
+        "missing_agents": []
+      },
+      "replayed_without_auditor": {
+        "outcome": "CONSENSUS",
+        "recommended_property_id": "property-08b22b38-221a-4086-8b4d-64a94978fbfe",
+        "runner_up_property_id": "property-238328f5-8d66-4c65-828b-071a627f5dfd",
+        "decision_rule_applied": "A strict majority (2 of 3 non-abstaining votes) selected property-08b22b38-221a-4086-8b4d-64a94978fbfe.",
+        "missing_agents": []
+      }
+    }
+  ]
+}

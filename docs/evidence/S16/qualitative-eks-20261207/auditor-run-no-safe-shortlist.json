@@ -1,0 +1,71 @@
+{
+  "run_id": "20261207T102036Z",
+  "setup": "no-safe-shortlist",
+  "request_text": "Looking for a place in Selwyn Zluaru for 2 guests from 2027-06-05 to 2027-06-08 under $200 per night with wifi",
+  "state": "AWAITING_APPROVAL",
+  "listings": {
+    "leader": "property-08b22b38-221a-4086-8b4d-64a94978fbfe",
+    "rival": "property-238328f5-8d66-4c65-828b-071a627f5dfd"
+  },
+  "listing_facts": {
+    "leader": {
+      "nightly_price": 170,
+      "rating": 5.0,
+      "review_count": 20,
+      "amenities": [
+        "kitchen",
+        "pool",
+        "wifi",
+        "workspace"
+      ],
+      "host": {
+        "host_cancel_rate": 0.2,
+        "cleanliness_complaint_rate": 0.3,
+        "response_rate": 60.0,
+        "response_time": 2000
+      }
+    },
+    "rival": {
+      "nightly_price": 130,
+      "rating": 0.0,
+      "review_count": 0,
+      "amenities": [
+        "kitchen",
+        "parking",
+        "wifi",
+        "workspace"
+      ],
+      "host": {
+        "host_cancel_rate": 0.02,
+        "cleanliness_complaint_rate": 0.01,
+        "response_rate": 97.0,
+        "response_time": 60
+      }
+    }
+  },
+  "task_id": "task-57dad3e4-939d-456d-96de-e1463f78041b",
+  "trace_id": "trace-881423d4-9fa9-4374-bc98-7f4bc9438da5",
+  "stored": {
+    "outcome": "NO_MATCH",
+    "recommended_property_id": null,
+    "runner_up_property_id": null,
+    "decision_rule_applied": "The written rule found no shortlisted candidate with documented safety of at least 0.5.",
+    "missing_agents": []
+  },
+  "replayed_with_auditor": {
+    "outcome": "NO_MATCH",
+    "recommended_property_id": null,
+    "runner_up_property_id": null,
+    "decision_rule_applied": "The written rule found no shortlisted candidate with documented safety of at least 0.5.",
+    "missing_agents": []
+  },
+  "replayed_without_auditor": {
+    "outcome": "CONSENSUS",
+    "recommended_property_id": "property-08b22b38-221a-4086-8b4d-64a94978fbfe",
+    "runner_up_property_id": "property-238328f5-8d66-4c65-828b-071a627f5dfd",
+    "decision_rule_applied": "A strict majority (2 of 3 non-abstaining votes) selected property-08b22b38-221a-4086-8b4d-64a94978fbfe.",
+    "missing_agents": []
+  },
+  "replay_matches_stored": true,
+  "auditor_changed_recommendation": true
+}

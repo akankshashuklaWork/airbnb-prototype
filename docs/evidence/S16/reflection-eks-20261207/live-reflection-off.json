@@ -1,0 +1,113 @@
+{
+  "label": "live-reflection-off",
+  "request_text": "A house in Reflectville DIJBD for 2 guests from Mar 5, 2027 to Mar 7, 2027, under $300 per night with wifi and a kitchen",
+  "task_id": "task-30ea1f26-c13e-42c6-9845-6f0622c83d03",
+  "trace_id": "trace-4bf70f22-f5e4-4862-8be5-e5a51d869198",
+  "state": "AWAITING_APPROVAL",
+  "requirements": {
+    "city": "Reflectville DIJBD",
+    "check_in": "2027-03-05",
+    "check_out": "2027-03-07",
+    "nights": 2,
+    "guests": 2,
+    "max_price_per_night": 300.0,
+    "min_rating": null,
+    "required_amenities": [
+      "wifi",
+      "kitchen"
+    ],
+    "property_types": [
+      "HOUSE"
+    ],
+    "soft_preferences": []
+  },
+  "warnings": [
+    "AI parsing was unavailable; deterministic rules were used."
+  ],
+  "final": {
+    "outcome": "CONSENSUS",
+    "recommended_property_id": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "runner_up_property_id": "property-52c0e4d4-284c-4a24-8c41-0b7e7fb272ac",
+    "confidence": 0.383333
+  },
+  "pool": {
+    "size": 3,
+    "types": {
+      "APARTMENT": 1,
+      "CONDO": 1,
+      "HOUSE": 1
+    }
+  },
+  "recommended_type": "HOUSE",
+  "matcher": {
+    "message_seq": 4,
+    "agent_version": "matcher-v1",
+    "top1": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "top1_type": "HOUSE",
+    "ranked": 1,
+    "ranked_types": [
+      "HOUSE"
+    ],
+    "reflection": {
+      "cycles": 0,
+      "action": "KEEP",
+      "reason": null,
+      "first_pass": [
+        {
+          "check": "weighted_factors_sum_to_score",
+          "passed": true,
+          "note": "The rounded contributions sum to each ranking score."
+        }
+      ],
+      "revision": null
+    }
+  },
+  "risk": {
+    "message_seq": 5,
+    "agent_version": "risk-v1",
+    "top1": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "top1_type": "HOUSE",
+    "ranked": 3,
+    "ranked_types": [
+      "HOUSE",
+      "CONDO",
+      "APARTMENT"
+    ],
+    "reflection": {
+      "cycles": 0,
+      "action": "KEEP",
+      "reason": null,
+      "first_pass": [
+        {
+          "check": "risk_flags_match_signal_status",
+          "passed": true,
+          "note": "Every flag in the ranking is a signal whose status is FLAGGED, and no flagged signal is missing."
+        }
+      ],
+      "revision": null
+    }
+  },
+  "value": {
+    "message_seq": 3,
+    "agent_version": "value-v1",
+    "top1": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "top1_type": "HOUSE",
+    "ranked": 1,
+    "ranked_types": [
+      "HOUSE"
+    ],
+    "reflection": {
+      "cycles": 0,
+      "action": "KEEP",
+      "reason": null,
+      "first_pass": [
+        {
+          "check": "weighted_factors_sum_to_score",
+          "passed": true,
+          "note": "The rounded contributions sum to each ranking score."
+        }
+      ],
+      "revision": null
+    }
+  }
+}

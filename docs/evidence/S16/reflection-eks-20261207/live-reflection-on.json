@@ -1,0 +1,183 @@
+{
+  "label": "live-reflection-on",
+  "request_text": "A house in Reflectville DIJBD for 2 guests from Mar 5, 2027 to Mar 7, 2027, under $300 per night with wifi and a kitchen",
+  "task_id": "task-42cf14bc-3aca-4fa3-b9e2-423eabd6ba71",
+  "trace_id": "trace-e8886733-1421-4721-aa5c-79e6cd45c336",
+  "state": "AWAITING_APPROVAL",
+  "requirements": {
+    "city": "Reflectville DIJBD",
+    "check_in": "2027-03-05",
+    "check_out": "2027-03-07",
+    "nights": 2,
+    "guests": 2,
+    "max_price_per_night": 300.0,
+    "min_rating": null,
+    "required_amenities": [
+      "wifi",
+      "kitchen"
+    ],
+    "property_types": [
+      "HOUSE"
+    ],
+    "soft_preferences": []
+  },
+  "warnings": [
+    "AI parsing was unavailable; deterministic rules were used."
+  ],
+  "final": {
+    "outcome": "CONSENSUS",
+    "recommended_property_id": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "runner_up_property_id": null,
+    "confidence": 0.383333
+  },
+  "pool": {
+    "size": 3,
+    "types": {
+      "APARTMENT": 1,
+      "CONDO": 1,
+      "HOUSE": 1
+    }
+  },
+  "recommended_type": "HOUSE",
+  "matcher": {
+    "message_seq": 4,
+    "agent_version": "matcher-v1",
+    "top1": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "top1_type": "HOUSE",
+    "ranked": 1,
+    "ranked_types": [
+      "HOUSE"
+    ],
+    "reflection": {
+      "cycles": 1,
+      "action": "KEEP",
+      "reason": "All five checks passed on the first pass.",
+      "first_pass": [
+        {
+          "check": "constraint",
+          "passed": true,
+          "note": "Every ranked property meets the city, guest count, property type and minimum rating."
+        },
+        {
+          "check": "evidence",
+          "passed": true,
+          "note": "Every score is the sum of its weighted price, amenity and rating factors."
+        },
+        {
+          "check": "risk",
+          "passed": true,
+          "note": "The top choice is within the budget, or no ranked property is."
+        },
+        {
+          "check": "conflict",
+          "passed": true,
+          "note": "Each property is ranked once and the order follows the scores."
+        },
+        {
+          "check": "action",
+          "passed": true,
+          "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+        }
+      ],
+      "revision": null
+    }
+  },
+  "risk": {
+    "message_seq": 3,
+    "agent_version": "risk-v1",
+    "top1": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "top1_type": "HOUSE",
+    "ranked": 1,
+    "ranked_types": [
+      "HOUSE"
+    ],
+    "reflection": {
+      "cycles": 1,
+      "action": "REVISE",
+      "reason": "Failed constraint; dropped property-52c0e4d4-284c-4a24-8c41-0b7e7fb272ac, property-b8c12fcd-3467-49d1-a41c-20aeae153cfa and all five checks passed.",
+      "first_pass": [
+        {
+          "check": "constraint",
+          "passed": false,
+          "note": "These ranked properties break a hard requirement: property-52c0e4d4-284c-4a24-8c41-0b7e7fb272ac, property-b8c12fcd-3467-49d1-a41c-20aeae153cfa."
+        },
+        {
+          "check": "evidence",
+          "passed": true,
+          "note": "Every score comes from the assessed signals, and each signal has its evidence."
+        },
+        {
+          "check": "risk",
+          "passed": true,
+          "note": "Flags match the signal results and no flagged property ranks above one with no flags."
+        },
+        {
+          "check": "conflict",
+          "passed": true,
+          "note": "Each property is ranked once and the order follows the scores."
+        },
+        {
+          "check": "action",
+          "passed": true,
+          "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+        }
+      ],
+      "revision": {
+        "dropped": [
+          "property-52c0e4d4-284c-4a24-8c41-0b7e7fb272ac",
+          "property-b8c12fcd-3467-49d1-a41c-20aeae153cfa"
+        ],
+        "checks": [
+          {
+            "name": "constraint",
+            "passed": true,
+            "note": "Every ranked property meets the city, guest count, property type and minimum rating."
+          },
+          {
+            "name": "evidence",
+            "passed": true,
+            "note": "Every score comes from the assessed signals, and each signal has its evidence."
+          },
+          {
+            "name": "risk",
+            "passed": true,
+            "note": "Flags match the signal results and no flagged property ranks above one with no flags."
+          },
+          {
+            "name": "conflict",
+            "passed": true,
+            "note": "Each property is ranked once and the order follows the scores."
+          },
+          {
+            "name": "action",
+            "passed": true,
+            "note": "The output is a ranking of this task's pool only; booking needs a human approval."
+          }
+        ]
+      }
+    }
+  },
+  "value": {
+    "message_seq": 5,
+    "agent_version": "value-v1",
+    "top1": "property-026913ad-a6ee-41eb-951f-fb85503408fd",
+    "top1_type": "HOUSE",
+    "ranked": 1,
+    "ranked_types": [
+      "HOUSE"
+    ],
+    "reflection": {
+      "cycles": 0,
+      "action": "KEEP",
+      "reason": null,
+      "first_pass": [
+        {
+          "check": "weighted_factors_sum_to_score",
+          "passed": true,
+          "note": "The rounded contributions sum to each ranking score."
+        }
+      ],
+      "revision": null
+    }
+  }
+}
