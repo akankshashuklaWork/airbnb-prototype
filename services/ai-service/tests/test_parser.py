@@ -553,3 +553,16 @@ def test_property_service_refusal_or_invalid_response_is_permanent(response):
     )
     with pytest.raises(PermanentError):
         HttpPropertySearch("http://property", client=client).search(Requirements(city="Rome", guests=2))
+
+
+def test_ollama_request_turns_model_thinking_off():
+    """qwen3 thinks before answering unless told not to; the parser uses only the JSON, so thinking is pure latency."""
+    sent = {}
+
+    def answer(request):
+        sent.update(json.loads(request.content))
+        return httpx.Response(200, json={"response": json.dumps({"city": None})})
+
+    client = httpx.Client(base_url="http://ollama", transport=httpx.MockTransport(answer))
+    OllamaParser("http://ollama", "qwen-test", client=client).parse("A room in Austin for 2")
+    assert sent["think"] is False and sent["stream"] is False
