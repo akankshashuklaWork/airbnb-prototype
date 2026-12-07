@@ -32,6 +32,16 @@ Team: Akanksha Shukla, Kshitija Shinde, Pragnaya Priyadarshini, Pragya Apurva, S
 | E1 Waitlist with auto-offer (US-10) | Akanksha Shukla | #101, #107 |
 | E2 "Why not this property?" (US-32) | Kshitija Shinde | #120 |
 
+## Evaluation labels (US-37)
+
+| Part | Person | Key pull requests |
+|---|---|---|
+| Second reviewer: independent human pass over the 50 requests (`reviewer_a.json`, id `PA`, 2026-12-06) | Pragya Apurva | #222, #223 |
+| Reviewer B (`reviewer_b.json`) | Shrusti Shetty | #187 |
+| Adjudication (`adjudication.json`, 2026-12-06), labeling tool, benchmark rerun against these labels | Akanksha Shukla | #221, #223 |
+
+Who made each label file and how is in `evaluation/labels/README.md`.
+
 ## User interface and property detail
 
 | Area | Stories | Owner | Key pull requests |
