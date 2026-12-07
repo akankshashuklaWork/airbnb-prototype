@@ -1,63 +1,65 @@
 # Qualitative cases (brief 7.3.3)
 
-The brief asks for three cases where the system was wrong, three where the fairness auditor changed the outcome, and one deadlock that forced resolution. This document has all seven, from real debates on the local stack: cases 1 to 3 from the 50-request benchmark run, case 4 found in the stored debates, cases 5 and 6 and the deadlock constructed on purpose. Cases 1 to 3 are judged against the committed adjudication (D1), whose labels are not yet two independent human passes (see below).
+The brief asks for three cases where the system was wrong, three where the fairness auditor changed the outcome, and one deadlock that forced resolution. This document has all seven, from real debates on the local stack: cases 1 to 3 from the 50-request benchmark run, case 4 found in the stored debates, cases 5 and 6 and the deadlock constructed on purpose. Cases 1 to 3 are judged against the committed adjudication (2026-12-06, by a team member, with human labels from team members; who made each file and what can and cannot be said about independence is in `evaluation/labels/README.md`).
 
 Every case names its `task_id` and `trace_id`. The full stored messages are in `docs/evidence/S16/b5/`. Property ids are shortened to their last six characters where a table would otherwise be unreadable; the JSON files have the full ids.
 
 ## Cases 1 to 3: the system was wrong
 
-Taken from the benchmark run `docs/evidence/S16/benchmark-final/runs/main` (reflection on, value-v1, every agent present), scored against `evaluation/labels/adjudication.json` (adjudicated 2026-11-30T16:52Z, before the run). "Wrong" means the recommendation is not in the request's relevant set. That happened in 13 of 50 requests. The labels are not final (reviewer A's file is AI-assisted and the adjudicator is also reviewer B), and some of the 13 are label problems: in R-009 and R-034 the adjudicated top choice is in another city, and in 5 of the 13 (R-004, R-008, R-011, R-014, R-034) the recommendation is in both reviewers' own top-10 lists but not in the adjudicated relevant set (in R-008 and R-034 it is reviewer A's first choice). The three below are ones where the stored messages show a fault in the system, each for a different reason. Their stored messages are in `docs/evidence/S16/benchmark-final/b5-cases-1-3.json`.
+Taken from the benchmark run `docs/evidence/S16/benchmark-independent-labels-20261206/runs/main` (reflection on, value-v1, every agent present, started 2026-12-06T23:59:00Z), scored against `evaluation/labels/adjudication.json` (adjudicator `akanksha shukla`, 2026-12-06T23:52:13Z, before the run). "Wrong" means the recommendation is not in the request's relevant set. That happened in 8 of 50 requests: R-004, R-009, R-014, R-015, R-024, R-034, R-039 and R-049. Seven of the eight are "outdoors" requests that ask for trail access. In five of them (R-004, R-014, R-024, R-039, R-049) the adjudicated top choice has outdoor access, a requirement the system never sees (the parser does not extract it and the property database has no column for it); case 2 is the example. In the other two (R-009, R-034) the pool holds one listing; case 3 is the example. The eighth, R-015, is case 1. Their stored messages are in `docs/evidence/S16/benchmark-independent-labels-20261206/cases-1-3.json`.
 
-### Case 1: "best-rated" was never read, and the best-rated listing was cut from two agents' lists
+These replace the cases chosen against the earlier adjudication (R-015, R-014 and R-046, in `docs/evidence/S16/benchmark-final/b5-cases-1-3.json`). R-015 and R-014 are still wrong under the new labels and are the same requests run again (new task ids, same behaviour). R-046 is not wrong any more: its recommendation (P-0030) is in the new relevant set, though it is not the top choice. Case 3 is now R-009.
 
-R-015, `task-fc866499-b325-410d-8583-2f7ad1ca10f4`, `trace-eba32c12-d3d2-45ee-af73-9f1df6e31fde`. "I'm on a tight budget in Denver for 3 guest(s). Find the best-rated stay you can under $320 per night."
+### Case 1: "best-rated" was never read, and the listing the labels prefer was missing from one agent's list
 
-Recommended P-0075 ($90.47, rating 3.6, 102 reviews). The adjudicated top choice is P-0100 ($214.93, rating 4.4, 109 reviews), reviewer B's first choice and reviewer A's sixth. 17 properties in the pool.
+R-015, `task-7ef25173-85de-45bc-833d-a1bde4c7966b`, `trace-1f697044-e082-4e15-a3da-9e2fbf1995ed`. "I'm on a tight budget in Denver for 3 guest(s). Find the best-rated stay you can under $320 per night."
+
+Recommended P-0075 ($90.47, rating 3.6, 102 reviews, Trailside). The adjudicated top choice is P-0200 ($133.89, rating 4.9, 132 reviews, Downtown); the relevant set has 10 listings and P-0075 is not one of them (it is in neither reviewer's top ten). 17 properties in the pool.
 
 | Message | What happened |
 |---|---|
-| 2, parsed request | budget $320, no required amenities, `soft_preferences` empty: the request's main point, "best-rated", was not recorded |
-| 3 to 5, round 0 | value's first choice P-0045, matcher's P-0200 (P-0100 sixth, 0.97), risk's P-0015. P-0100 is not in the value or risk agent's top 10. P-0075 is first for none of them (value fifth, matcher tenth, risk second) |
-| 6 to 9, round 1 | the chair challenges the matcher, risk and value agents over the disagreement with its consolidated leader P-0075, and the auditor |
-| 11, 13, 15, round 2 | matcher, risk and value all KEEP P-0075: "the safety and score thresholds for switching were not both met" |
+| 2, parsed request | budget $320, no minimum rating, no required amenities, `soft_preferences` empty: the request's main point, "best-rated", was not recorded |
+| 3 to 5, round 0 | matcher: P-0200 first (0.995), P-0075 tenth (0.93). Value: P-0045 first, P-0075 fifth, P-0200 sixth. Risk: P-0015 first, P-0075 second, P-0200 not in its top 10. P-0075 is first for none of them |
+| 6 to 9, round 1 | the chair challenges the matcher, risk and value agents over the disagreement (score 0.77) with its consolidated leader P-0075, and the auditor |
+| 10 to 15, round 2 | matcher, risk and value all KEEP P-0075: "the safety and score thresholds for switching were not both met" |
 | 17, auditor | ABSTAIN: the evidence is inconclusive |
-| 18, final | CONSENSUS P-0075, confidence 0.968 |
+| 18, final | CONSENSUS P-0075, 3 of 3 non-abstaining votes, confidence 0.968 |
 
-Flawed messages: 2, because the parser dropped the rating preference so no agent ranked by it; the consolidation in the chair's challenge, because it counts a property an agent did not list as 0, so P-0100, listed only by the matcher, ended thirteenth; and 11 to 15, where each agent voted to keep a leader that none of them had first. The unanimous vote and the 0.968 confidence are the default rule, not three agents agreeing.
+Flawed messages: 2, because the parser dropped the rating preference so no agent ranked by it; the consolidation in the chair's challenge (6 to 9), because it counts a property an agent did not list as 0, so P-0200, first for the matcher but missing from the risk agent's top ten, lost to P-0075, which all three list; and 10 to 15, where each agent voted to keep a leader that none of them had first. The unanimous vote and the 0.968 confidence come from the default rule, not from three agents agreeing.
 
 ### Case 2: "trail access" never reached the agents, and a 4.8 rating from three reviews led
 
-R-014, `task-492b61c2-0b3c-4d96-84df-35ba5039602e`, `trace-f6229e5b-5d0a-45ed-9108-46a3340ea2cf`. "I'm planning an outdoor weekend near San Francisco for 2 guests. Please find trail access and parking for less than $285 a night."
+R-014, `task-dc2fca57-84f2-46fa-b8c6-c9c6bbbeda87`, `trace-81a0084c-1695-4512-8d90-99fe26d7fcf5`. "I'm planning an outdoor weekend near San Francisco for 2 guests. Please find trail access and parking for less than $285 a night."
 
-Recommended P-0107 ($191.06, rating 4.8 from 3 reviews, Quiet Residential, no outdoor access, parking). The adjudicated relevant set is P-0017 ($80.03, 4.8 from 205 reviews, Trailside, outdoor access, no parking; the adjudicated top choice) and P-0092 ($249.59, 4.0 from 59 reviews, Trailside, outdoor access). 5 properties in the pool; P-0017 is not among them because it has no parking.
+Recommended P-0107 ($191.06, rating 4.8 from 3 reviews, Quiet Residential, no outdoor access, parking). The adjudicated relevant set is one listing, the top choice P-0092 ($249.59, rating 4.0 from 59 reviews, Trailside, outdoor access, parking). 5 properties in the pool, P-0092 among them.
 
 | Message | What happened |
 |---|---|
 | 2, parsed request | `required_amenities: ["parking"]`; "trail access" was not recorded (the dataset's constraint is `outdoor_access`, which the parser does not extract and the property database has no column for) |
-| 3 to 5, round 0 | matcher: P-0107 first (0.99), P-0092 second (0.95). Risk: P-0107 first (1.0), P-0092 fourth (0.75). Value: P-0067 first, P-0092 fifth. Consolidated: P-0107 first, P-0092 fifth |
-| 11, 13, 15, round 2 | matcher, risk and value KEEP P-0107 |
-| 17, auditor | SWITCH to P-0167 ("stored evidence supports a fairness objection"); P-0167 is not in the adjudicated set either |
+| 3 to 5, round 0 | matcher: P-0107 first (0.99), P-0092 second (0.95), P-0167 third. Risk: P-0107 first (1.0), P-0167 second, P-0092 fourth. Value: P-0067 first, P-0107 fourth, P-0092 fifth |
+| 10, 12, 14, round 2 | matcher, risk and value KEEP P-0107 |
+| 16 and 17, auditor | SWITCH to P-0167 ("stored evidence supports a fairness objection"); P-0167 is not in the relevant set either |
 | 18, final | CONSENSUS P-0107, 3 of 4 votes, confidence 0.709 |
 
-Flawed messages: 2, because the one thing that set the trip apart, trail access, was dropped, so nothing could prefer the trailside P-0092; and 3, because the matcher scored P-0107 0.99 although its 4.8 rating rests on three reviews (the value agent weighs review count; the matcher does not). The auditor's one objection went to a property that is not the trailside one, so no agent addressed the missing requirement.
+Flawed messages: 2, because the one thing that set the trip apart, trail access, was dropped, so nothing could prefer the trailside P-0092; and 3, because the matcher scored P-0107 0.99 although its 4.8 rating rests on three reviews (the value agent weighs review count; the matcher does not). The auditor's one objection went to a property that is not the trailside one, so no agent addressed the missing requirement. The same cause is likely in R-004, R-024, R-039 and R-049 (each has an adjudicated top choice with outdoor access and the parser records no outdoor requirement), but their messages were not read.
 
-### Case 3: "prefer somewhere near Downtown" was recorded, but no agent could score it
+### Case 3: a pool of one: the debate had nothing to decide, and nothing told the guest that trail access was not checked
 
-R-046, `task-ba5f45f2-b71d-40cc-a9d9-a637d9b4af95`, `trace-a595576b-68b0-40ca-aa83-f49d58c33fdf`. "I'm visiting Denver for museums and restaurants with 2 guests. Keep it under $285 a night and prefer somewhere near Downtown."
+R-009, `task-ba18354a-4b1a-4973-991a-448ed06242ff`, `trace-81005d57-b901-46f1-a9e3-7e15e26555a5`. "I'm planning an outdoor weekend near San Jose for 1 guests. Please find trail access and parking for less than $110 a night."
 
-Recommended P-0030 ($135.86, rating 4.9, 101 reviews, Arts District). The adjudicated top choice is P-0065 ($271.24, rating 4.2, 125 reviews, Downtown). 25 properties in the pool; relevant set of 10.
+Recommended P-0101 ($59.32, rating 2.8 from 39 reviews, Downtown, parking, no outdoor access). The adjudicated relevant set is one listing, P-0176 ($84.05, rating 4.9 from 192 reviews, Downtown, **no parking and no outdoor access**). The pool held one listing, P-0101: it is the only San Jose listing that meets the budget, the guest count and the parking ask. R-034 is the same situation.
 
 | Message | What happened |
 |---|---|
-| 2, parsed request | `soft_preferences: ["downtown"]` recorded |
-| 3 to 5, round 0 | value's first choice P-0045, matcher's P-0010, risk's P-0015. P-0030 is second for the matcher and the risk agent and tenth for value. P-0065 is the matcher's ninth and is not in the value or risk agent's top 10 |
-| 11, 13, 15, round 2 | matcher, risk and value KEEP P-0030 (the consolidated leader, first for none of them) |
-| 17, auditor | SWITCH to P-0090 |
-| 18, final | CONSENSUS P-0030, 3 of 4 votes, confidence 0.689 |
+| 2, parsed request | `required_amenities: ["parking"]`; "trail access" not recorded |
+| 3 to 5, round 0 | value, matcher and risk each rank the one candidate, P-0101 |
+| 6 to 9, round 1 | disagreement score 0.0; the chair asks each agent to defend its leader "against the strongest available alternative when no alternative exists" |
+| 10 to 17, round 2 | all four, including the auditor, KEEP P-0101 |
+| 18 and 19, final and explanation | CONSENSUS P-0101, 4 of 4 votes, confidence 0.816. The explanation says "It offers the amenities you asked for: parking", names a remaining risk about host cancellation history, and says nothing about trail access or about the 2.8 rating being low |
 
-Flawed messages: 2 to 5. The preference reached the pool request but not the scores: a property's neighborhood is not a column in the property database (the benchmark writes it into the title and description, which no agent reads), so no agent could prefer Downtown, and the explanation does not tell the guest that the preference was not used. The same property, P-0030, is also recommended in R-021, where the adjudicated top choice is again a Downtown listing (P-0045).
+This one is partly a label problem: the adjudicator chose a listing that has none of the parking and trail access the guest asked for, because nothing in the pool met every ask, and the system cannot return it because the pool is filtered by the guest's amenities. The system's fault is in the messages: with one candidate the four-vote unanimity and 0.816 confidence carry no information, the trail ask was dropped at message 2, and the explanation does not say that part of the request was not checked.
 
-Pattern across the three: the parser or the data hides a requirement from the agents (cases 1 to 3), the chair's average punishes properties only one agent lists (cases 1 and 3), and the round 2 vote follows the chair's leader by default, so a unanimous vote does not show agreement.
+Pattern across the three: the parser or the data hides a requirement from the agents (cases 1 to 3), the chair's average punishes properties that fewer agents list (case 1), the round 2 vote follows the chair's leader by default, so a unanimous vote does not show agreement (cases 1 to 3), and the guest is not told which asks were not checked (cases 2 and 3).
 
 ## How "the auditor changed the outcome" is measured
 
@@ -164,4 +166,4 @@ Dissent note stored in the final result (`dissent`, vote tally KEEP 0, SWITCH 0,
 
 Did the rule give the right answer? Yes, as far as the evidence goes: the two listings are identical in price, amenities and every score, so neither choice is better, and the rule makes the arbitrary step visible instead of hiding it. Two weaknesses: the id tie-break is arbitrary, so the guest should be told that twin-b is just as good (the runner-up field does this); and the outcome stored for this run is `PARTIAL`, not `DEADLOCK_FORCED`, because at the time a missing agent overrode the outcome label, so a dashboard that counts outcomes did not count this deadlock. Since #213 a tie broken by the written rule is stored as `DEADLOCK_FORCED` even when an agent is missing (the missing agent still appears in `missing_agents` and the limitations); this stored run was not repeated, so its file still says `PARTIAL`.
 
-When D1's adjudication exists, cases 1 to 3 are checked again against it; the three flaws they show are in the stored messages and do not depend on the labels.
+Cases 1 to 3 were re-selected on 2026-12-07 against the 2026-12-06 adjudication; the flaws they show are in the stored messages and do not depend on the labels, but which requests count as wrong does.

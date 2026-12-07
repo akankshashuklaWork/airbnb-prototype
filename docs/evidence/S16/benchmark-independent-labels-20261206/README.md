@@ -46,7 +46,7 @@ All five rows moved a lot against `benchmark-final` (baseline precision 0.492 to
 
 - Reviewer, adjudicator and system builders are all members of the project team. The two reviewers and the adjudicator worked from different files, but this is not an outside evaluation.
 - The adjudication file's notes mostly share one wording and its relevant sets mostly equal the stated-limits rule (see `evaluation/labels/README.md`). The adjudicator states the judgment is theirs.
-- One run of each setting on one laptop, parser on its rules. Cases 1 to 3 in `docs/qualitative-cases.md` were chosen against the previous adjudication and are being re-selected against this one.
+- One run of each setting on one laptop, parser on its rules. Cases 1 to 3 in `docs/qualitative-cases.md` were re-selected against this adjudication (R-015, R-014, R-009; stored messages in `cases-1-3.json`).
 
 ## Files
 
