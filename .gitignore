@@ -27,6 +27,13 @@ dist/
 *.tmp
 tmp/
 
+# Saved JMeter dashboards use compiled assets, not the vendor build sources/tooling.
+docs/evidence/perf/**/sbadmin2-1.0.7/**/*.less
+docs/evidence/perf/**/sbadmin2-1.0.7/**/*.scss
+docs/evidence/perf/**/sbadmin2-1.0.7/**/.travis.yml
+docs/evidence/perf/**/sbadmin2-1.0.7/**/.npmignore
+docs/evidence/perf/**/sbadmin2-1.0.7/**/Makefile
+
 # local Claude app settings (machine-specific)
 .claude/
 

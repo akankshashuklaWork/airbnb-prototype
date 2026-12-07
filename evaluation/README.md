@@ -115,15 +115,17 @@ What the run adds to or cannot carry from the pool:
 - Since #165 search returns only the properties that meet the guest's budget, required amenities and minimum rating, so all four configurations rank the same set and differ only in order, and 33 of the 50 requests have fewer than ten such properties in the pool (between 1 and 27 per request). The labels were made against the whole pool, so a labeled property over budget cannot be returned and counts as a miss.
 - When Ollama is not running the parser uses its rules. On these 50 prompts with the stay appended, the rules read the city, guests, budget, required amenities and dates exactly as the dataset's `constraints` in all 50.
 
-## Not part of this change
+## Current results and dataset scope
 
-- The wider seed of REQ-DB-04 (hosts, guests, reservations and reviews, deterministic, with tension cases). This change is the property pool and the 50 requests only.
-- The labels, the adjudication and the four system runs (people and the agents that do not exist on `main` yet: matching, value, risk and fairness).
-- The 50 requests come from five templates (ten each) and none has dates. That meets the requirement but shows little of what the debate adds; a few harder requests with competing constraints would help. Changing them changes the dataset id, so do it before the label sheets are handed out.
+The current labels and adjudication are in [`labels/`](labels/); their provenance and limitations are recorded in
+[`labels/README.md`](labels/README.md). The live benchmark was rerun against them on 2026-12-06. Its rankings are in
+[`raw-runs/`](raw-runs/) and scored tables in [`results/`](results/). The complete runs, comparisons and analysis are in
+[`benchmark-independent-labels-20261206`](../docs/evidence/S16/benchmark-independent-labels-20261206/).
+Earlier labels and benchmark runs remain as historical evidence; use the current results for the project report.
 
-## Current completion boundary
-
-The code and generated dataset are ready for team labeling. The benchmark results are intentionally not present until two people complete the independent labels, an adjudicator resolves them, and all four real system configurations produce timestamped rankings. Those human tasks and live system runs are not completed by generating this tooling.
+This dataset covers the property pool and 50 requests, not the wider host, guest, reservation and review seed.
+The requests use five templates and have no dates; the live runner appends the stay described above. Changing the pool
+or requests changes the dataset ID and requires a new labeling pass before another benchmark.
 
 ## US-40 fixture evaluation
 
@@ -141,7 +143,7 @@ The AI service stores owner-submitted feedback with its task trace, recommendati
 
 The matcher and value agents read their ACTIVE record from `agent_versions` for every new request, so a promote or rollback takes effect on the next debate without a restart. A usable record has a `weights` object with exactly the agent's factor names (matcher: `price_fit`, `amenity_fit`, `rating_fit`; value: `rating_price_ratio`, `amenity_extras`, `review_confidence`), each a number from 0 to 1, adding up to 1. When there is no ACTIVE record, or the record is not usable, the agent uses its fixed weights and records `matcher-v1` or `value-v1`, and a record that is not usable is logged as a warning. Each round 0 opinion stores the version it used in `agent_version`. On startup each agent inserts its fixed weights as `matcher-v1` or `value-v1` with status ACTIVE when the agent has no ACTIVE version and that record does not exist yet, so the first promote has a previous version to roll back to. `python -m app.harness.version_check` (run from `services/ai-service` with the stack up and `AI_REVIEWER_TOKEN` set) with `--agent matcher` or `--agent value` runs one request before a promote, after it, and after the rollback, and checks the recorded version and the agent ranking each time. For the value agent it sets test ratings on its own two listings, because new listings have no ratings.
 
-The fixtures do not replace the pending human labels, adjudication, real agent runs, or the real reflection hook. The current base branch does not contain the matcher, value, and risk agents needed to measure their performance or apply fairness revisions to production ranking behavior. Candidate creation from a completed real benchmark is also not wired to an API endpoint.
+The fixtures test algorithms in isolation; use the live benchmark and reflection checks for measurements of the agents. Candidate creation from a completed real benchmark is not wired to an API endpoint.
 
 To measure a candidate before it is promoted, start the stack with `AI_EVALUATE_VERSION=PATH` pointing at a version file such as `evaluation/versions/value-v2.json` (`agent`, `version_id`, `weights`). The agent it names uses those weights instead of its ACTIVE version and records that `version_id` in every opinion; the file is checked like a registry record and a bad file stops the agent. Run `app.harness.benchmark_run` once without the setting and once with it, then `python -m app.harness.version_compare --before FOLDER --after FOLDER`. B4's run is in `docs/evidence/S16/b4/`.
 

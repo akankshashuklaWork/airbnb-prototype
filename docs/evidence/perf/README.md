@@ -23,6 +23,9 @@ Python scripts. Those results are kept as history; the numbers presented in the 
 | `search/`, `index/`, `kafka/`, `ai/` | US-38 (2026-11-24): search load, index impact, Kafka consumer scaling, AI stream latency | `search_load.py`, `index_impact.py`, `consumer_scaling.py`, `ai_stream_latency.py` |
 | `ai-debate-real-20261205/` | 10 real debates: time to first opinion, challenge, verdict, explanation; WebSocket delivery of 180 live messages (PERF-03, R-9.3) | `ai_debate_real_timing.py` |
 
+Stored HTML dashboards retain their report data, scripts, styles, fonts and images. Vendor Sass/Less build sources,
+vendor CI configuration and build-only files are omitted; they are not used to view the saved reports.
+
 ## charts/
 
 | File | Shows | Source data |
