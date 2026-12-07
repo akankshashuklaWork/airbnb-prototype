@@ -46,3 +46,17 @@ One run per configuration: no repeats, so no variance figure.
 `ai_intake_summary.csv`, `metadata.json`, `request_texts.txt` (the 24 texts in rotation), `warm-cache-*.json`,
 `*-roundtrips.jtl` (one line per finished round trip), `*-jmeter.log`, `raw/*.jtl.gz` (every HTTP sample, gzipped),
 `dashboards/`, `driver.log`.
+
+## Caveat found afterwards: MongoDB indexes
+
+`databases/mongodb/001_init.js` creates its indexes in `rental_mongo` only, so this run's database `rental_benchmark`
+had no `task_id`/`trace_id` indexes on `ai_tasks`: every agent lookup scanned the collection, and it grew with every
+configuration (later configurations ran against more tasks). The numbers above were measured that way. Two 120 s B+S
+(new code) runs, same settings, at about 7,900 tasks in the collection (`index-check/`):
+
+| When | Indexes | Successes | Failures | per second | p50 | p95 |
+|---|---|---|---|---|---|---|
+| 18:47Z | missing | 185 | 188 | 1.56 | 32.7 s | 41.0 s |
+| 18:59Z | applied (`run.sh indexes`) | 903 | 0 | 7.58 | 11.3 s | 24.8 s |
+
+All 188 failures were "round-zero opinion quorum was not met before its deadline".
