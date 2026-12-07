@@ -5,6 +5,7 @@ import { actionInFlight, definitive, performAction, readPending, type Action, ty
 import { ApiError } from "../lib/api";
 import { Button, EmptyState, RESERVATION_SPECS, StatusPill, TextField, useToast, type ReservationStatus } from "../ui";
 import { money, onPropertyChanged, Pagination, QueryError, shortDate, useHostQuery } from "./data";
+import { uuid } from "../lib/uuid";
 
 const PAGE_SIZE = 10;
 interface Reservation {
@@ -34,7 +35,7 @@ export function Reservations({ propertyId }: { propertyId: string }) {
     setDecision(current => current?.attempted ? saved : current);
     setBusy(actionInFlight(saved));
   }), [propertyId, storageKey]);
-  const choose = (reservation: Reservation, action: Action) => { setError(null); setNotApplied(false); setDecision({ reservation: { reservation_id: reservation.reservation_id, row_version: reservation.row_version, check_in: reservation.check_in, check_out: reservation.check_out }, action, reason: "", key: crypto.randomUUID(), attempted: false }); };
+  const choose = (reservation: Reservation, action: Action) => { setError(null); setNotApplied(false); setDecision({ reservation: { reservation_id: reservation.reservation_id, row_version: reservation.row_version, check_in: reservation.check_in, check_out: reservation.check_out }, action, reason: "", key: uuid(), attempted: false }); };
   const submit = async () => {
     if (!decision || submitting.current || (decision.action === "cancel" && !decision.reason.trim())) return;
     submitting.current = true;
@@ -54,7 +55,7 @@ export function Reservations({ propertyId }: { propertyId: string }) {
         setError(failure);
         if (attempt.action === "approve" && failure.status === 503 && failure.code === "DEPENDENCY_UNAVAILABLE") setNotApplied(true);
         // A network/5xx response may hide a committed action: retain its exact body and key for retry.
-        if (definitive(failure) || failure.code === "STORAGE_UNAVAILABLE") setDecision({ ...attempt, attempted: false, key: crypto.randomUUID() });
+        if (definitive(failure) || failure.code === "STORAGE_UNAVAILABLE") setDecision({ ...attempt, attempted: false, key: uuid() });
       }
     } finally { submitting.current = false; setBusy(false); }
   };

@@ -3,6 +3,7 @@ import { ApiError } from "../lib/api";
 import { Button } from "../ui";
 import { postWithDeadline } from "./api";
 import { formatDate, type Reservation } from "./booking";
+import { uuid } from "../lib/uuid";
 
 export const CANCELLATION_WINDOW_HOURS = 48;
 
@@ -96,7 +97,7 @@ export function GuestCancel({ reservation, guestId, now = () => new Date(), onCa
     </div>}
     {pending ? <Button className="mt-3" variant="danger" loading={busy} onClick={() => void send(pending)}>Finish cancelling</Button>
       : closed ? <p className="mt-2 text-small text-ink-2">Free cancellation ended on {deadlineText(deadline)}, {CANCELLATION_WINDOW_HOURS} hours before check-in on {formatDate(reservation.check_in)}. Please message your host if your plans change.</p>
-      : open ? <form className="mt-3 space-y-3" onSubmit={event => { event.preventDefault(); void send({ key: crypto.randomUUID(), reason: reason.trim() }); }}>
+      : open ? <form className="mt-3 space-y-3" onSubmit={event => { event.preventDefault(); void send({ key: uuid(), reason: reason.trim() }); }}>
         <p className="text-small text-ink-2">{confirmed ? `You can cancel until ${deadlineText(deadline)}. The nights are released for other guests.` : "The host will no longer see this request."}</p>
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-reason`} className="text-small font-medium text-ink">Reason (optional)</label>

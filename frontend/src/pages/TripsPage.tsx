@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthContext";
 import { ApiError, post } from "../lib/api";
 import { gatewayUrl, useWebSocket } from "../lib/useWebSocket";
 import { Button } from "../ui";
+import { uuid } from "../lib/uuid";
 
 type WaitlistEntry = {
   waitlist_id: string;
@@ -114,7 +115,7 @@ export function TripsPage() {
       await post(
         "/waitlist/accept",
         { waitlist_id: entry.waitlist_id },
-        { idempotencyKey: window.crypto.randomUUID() },
+        { idempotencyKey: uuid() },
       );
       await load();
     } catch (error) {

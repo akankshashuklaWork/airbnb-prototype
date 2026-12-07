@@ -10,6 +10,7 @@ import { estimatePrice, formatDate, nightsBetween, readAttempt, saveAttempt, tod
 import { PriceSummary } from "./PriceSummary";
 import { postWithDeadline } from "./api";
 import { ViewerCount } from "../presence/ViewerCount";
+import { uuid } from "../lib/uuid";
 
 const STEPS = [
   { label: "Review trip", heading: "Review your trip" },
@@ -66,7 +67,7 @@ function BookingFlow({ propertyId, guestId }: { propertyId: string; guestId: str
     if (busy.current) return;
     const problem = attempt ? null : validateTrip(trip, listing!.capacity);
     if (problem) { setValidation(problem); setStep(0); return; }
-    const current: Attempt = attempt ?? { key: crypto.randomUUID(), request: { ...trip, guest_message: trip.guest_message?.trim() || undefined } };
+    const current: Attempt = attempt ?? { key: uuid(), request: { ...trip, guest_message: trip.guest_message?.trim() || undefined } };
     busy.current = true; setSending(true); setError(null); setAttempt(current);
     // Save before sending: a lost response or refresh must reuse the exact request and key.
     saveAttempt(guestId, propertyId, current);

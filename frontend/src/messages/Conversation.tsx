@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { post } from "../lib/api";
 import { Button, ErrorState } from "../ui";
 import { dateLabel, mergeMessages, problem, useLoad, useThreadLabels, type Message, type Thread } from "./data";
+import { uuid } from "../lib/uuid";
 
 export function Conversation({ id, ownId, revision, onInboxChange, onRefresh }: { id: string; ownId: string; revision: number; onInboxChange: () => void; onRefresh: () => void }) {
   const load = useCallback((signal: AbortSignal) => post<Thread>("/threads/get", { thread_id: id }, { signal }), [id, revision]);
@@ -72,7 +73,7 @@ function Chat({ thread, ownId, revision, onInboxChange, onRefresh }: { thread: T
     inFlight.current = true;
     setSending(true);
     setSendError(null);
-    if (attempt.current?.text !== text) attempt.current = { text, key: crypto.randomUUID() };
+    if (attempt.current?.text !== text) attempt.current = { text, key: uuid() };
     try {
       const { data } = await post<Message>("/messages/send", { thread_id: thread.thread_id, message_text: text, client_message_id: attempt.current.key });
       nearBottom.current = true;
