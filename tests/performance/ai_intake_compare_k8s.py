@@ -1,17 +1,18 @@
 """The four-configuration AI intake comparison (B, B+S, B+S+K, B+S+K+Other) on Kubernetes, in its own namespace.
 
     AWS_PROFILE=airbnb-prototype python tests/performance/ai_intake_compare_k8s.py --out ~/perf-results/k8s-four-configs \
-        --namespace airbnb-bench --parser-image REGISTRY/airbnb-prototype/backend:TAG [--only B,BS --seconds 300]
+        --namespace airbnb-bench --before-image REGISTRY/...backend:OLD --after-image REGISTRY/...backend:NEW [--only B,Bn]
 
 Same workload and summary as `ai_intake_compare.py` (JMeter plan `jmeter/ai_intake_load.jmx`, 100 users, 24 texts, a
 round trip ends when the parser stage ends), but every configuration is set with kubectl instead of local processes:
 
   B        1 parser replica, no semantic cache, 1 recorder
-  BS       SEMANTIC_CACHE=1, a miss waits for the model (SEMANTIC_MISS=wait, the behaviour before the change)
+  BS       SEMANTIC_CACHE=1
   BSK      BS with 3 parser replicas in one consumer group (ai.requests has 3 partitions)
   BSKO     BSK with 3 recorder replicas (the "Other" of the 2026-11-30 run)
-  BSr, BSKr, BSKOr   the same three with SEMANTIC_MISS=rules: a miss gets the rules at once and the model fills the
-                     cache in the background, so a slow model call no longer holds the hits behind it
+Each runs twice: with the parser code before the change (--before-image: the model thinks before answering, a cache miss
+waits for the model) and after it (--after-image, ids ending in n: thinking off, SEMANTIC_MISS=rules so a miss gets the
+rules at once and the model fills the cache in the background).
 
 Every cached configuration starts from the same cache: the 8 distinct requests are parsed by the model once, saved, and
 restored before each run (the old script warmed once and later runs inherited a bigger cache). JMeter runs in a pod of its
@@ -33,15 +34,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from ai_intake_compare import BASE, PLAN, REWORDED, round_trips, summarize  # noqa: E402
 
-CONFIGS = [
+_SHAPES = [
     ("B", "Baseline", {"semantic": False, "parsers": 1, "recorders": 1}),
-    ("BS", "SemanticCache", {"semantic": True, "miss": "wait", "parsers": 1, "recorders": 1}),
-    ("BSK", "ThreeConsumers", {"semantic": True, "miss": "wait", "parsers": 3, "recorders": 1}),
-    ("BSKO", "ThreeRecorders", {"semantic": True, "miss": "wait", "parsers": 3, "recorders": 3}),
-    ("BSr", "SemanticCacheRulesOnMiss", {"semantic": True, "miss": "rules", "parsers": 1, "recorders": 1}),
-    ("BSKr", "ThreeConsumersRulesOnMiss", {"semantic": True, "miss": "rules", "parsers": 3, "recorders": 1}),
-    ("BSKOr", "ThreeRecordersRulesOnMiss", {"semantic": True, "miss": "rules", "parsers": 3, "recorders": 3}),
+    ("BS", "SemanticCache", {"semantic": True, "parsers": 1, "recorders": 1}),
+    ("BSK", "ThreeConsumers", {"semantic": True, "parsers": 3, "recorders": 1}),
+    ("BSKO", "ThreeRecorders", {"semantic": True, "parsers": 3, "recorders": 3}),
 ]
+CONFIGS = ([(cid, label, {**cfg, "code": "before", "miss": None}) for cid, label, cfg in _SHAPES]
+           + [(cid + "n", label + "New", {**cfg, "code": "after", "miss": "rules" if cfg["semantic"] else None})
+              for cid, label, cfg in _SHAPES])
 JMETER_POD = "jmeter"
 JMETER_IMAGE = "eclipse-temurin:21-jre"
 JMETER_URL = "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz"
@@ -116,7 +117,7 @@ def apply(k: Cluster, cfg: dict, parser_image: str) -> None:
 
 def warm_cache(k: Cluster, tok: str, parser_image: str, snapshot: Path) -> int:
     """Parse the 8 distinct requests with the model (miss mode wait) and keep the cache entries they make."""
-    apply(k, {"semantic": True, "miss": "wait", "parsers": 1, "recorders": 1}, parser_image)
+    apply(k, {"semantic": True, "miss": None, "parsers": 1, "recorders": 1}, parser_image)
     k.mongo("db.semantic_cache.deleteMany({})")
     done = k.py("import httpx, time, json\n"
                 f"texts = {json.dumps(BASE)}\n"
@@ -195,7 +196,8 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--context", default="airbnb-prototype")
     ap.add_argument("--namespace", default="airbnb-bench")
-    ap.add_argument("--parser-image", required=True)
+    ap.add_argument("--before-image", required=True, help="backend image with the parser before the change")
+    ap.add_argument("--after-image", required=True, help="backend image with the changed parser")
     ap.add_argument("--users", type=int, default=100)
     ap.add_argument("--seconds", type=int, default=300)
     ap.add_argument("--rampup", type=int, default=10)
@@ -216,18 +218,19 @@ def main() -> None:
     k.run("rollout", "status", "deploy/ai-watchdog", "--timeout=300s")
     tok = token(k)
     warm_model(k)
-    snapshot = out / "warm-cache.json"
-    warmed = None
+    images = {"before": a.before_image, "after": a.after_image}
+    warmed: dict[str, int] = {}
     summary = []
     try:
         for cid, label, cfg in CONFIGS:
             if wanted and cid not in wanted:
                 continue
             print(f"== {cid} {label}", flush=True)
-            if cfg["semantic"] and warmed is None:
-                warmed = warm_cache(k, tok, a.parser_image, snapshot)
-                print(f"   warm-up: {warmed} of {len(BASE)} distinct requests parsed by the model", flush=True)
-            apply(k, cfg, a.parser_image)
+            image, snapshot = images[cfg["code"]], out / f"warm-cache-{cfg['code']}.json"
+            if cfg["semantic"] and cfg["code"] not in warmed:
+                warmed[cfg["code"]] = warm_cache(k, tok, image, snapshot)
+                print(f"   warm-up ({cfg['code']}): {warmed[cfg['code']]} of {len(BASE)} parsed by the model", flush=True)
+            apply(k, cfg, image)
             entries = restore_cache(k, snapshot) if cfg["semantic"] else None
             warm_model(k)
             started = datetime.now(UTC).isoformat(timespec="seconds")
@@ -236,8 +239,9 @@ def main() -> None:
             trips = out / f"{name}-roundtrips.jtl"
             round_trips(jtl, trips)
             after = int(k.mongo("print(db.semantic_cache.countDocuments({}))").strip()) if cfg["semantic"] else None
-            row = {"config": cid, "label": label, "users": a.users, "parsers": cfg["parsers"], "recorders": cfg["recorders"],
-                   "semantic_cache": cfg["semantic"], "miss_mode": cfg.get("miss"), "started": started, **summarize(trips),
+            row = {"config": cid, "label": label, "parser_code": cfg["code"], "users": a.users, "parsers": cfg["parsers"],
+                   "recorders": cfg["recorders"], "semantic_cache": cfg["semantic"], "miss_mode": cfg.get("miss") or "wait",
+                   "started": started, **summarize(trips),
                    "cache_entries_at_start": entries, "model_answers_stored_in_window": after - entries if cfg["semantic"] else None,
                    **{f"tasks_{key}": value for key, value in parser_stats(k, started).items()}}
             summary.append(row)
@@ -250,7 +254,8 @@ def main() -> None:
         writer.writerows(summary)
     (out / "metadata.json").write_text(json.dumps({
         "when": datetime.now(UTC).isoformat(timespec="seconds"), "users": a.users, "seconds": a.seconds,
-        "rampup_s": a.rampup, "namespace": a.namespace, "parser_image": a.parser_image.rsplit("/", 1)[-1],
+        "rampup_s": a.rampup, "namespace": a.namespace,
+        "images": {code: image.rsplit("/", 1)[-1] for code, image in images.items()},
         "distinct_requests": len(BASE), "texts_in_rotation": len(BASE) + len(REWORDED), "warm_up_parsed": warmed,
         "workload": "POST /ai/requests, poll until parser stage ends", "load_generator": f"JMeter 5.6.3 in a pod ({JMETER_IMAGE})",
         "note": "every cached configuration starts from the same 8 warmed cache entries"}, indent=2))
