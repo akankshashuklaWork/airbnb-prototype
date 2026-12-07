@@ -277,8 +277,9 @@ class MySQLPropertyRepository:
                 where.append(sql_part)
                 params.append(value)
         if c.amenities:  # the listing must have ALL requested amenities
-            where.append(f"(SELECT COUNT(*) FROM property_amenities a WHERE a.property_id = p.property_id"
-                         f" AND a.amenity IN ({', '.join(['%s'] * len(c.amenities))})) = %s")
+            where.append(f"p.property_id IN (SELECT a.property_id FROM property_amenities a"
+                         f" WHERE a.amenity IN ({', '.join(['%s'] * len(c.amenities))})"
+                         f" GROUP BY a.property_id HAVING COUNT(*) = %s)")
             params += [*c.amenities, len(c.amenities)]
         if c.check_in is not None:  # no booked or blocked night in [check_in, check_out)
             where.append("NOT EXISTS (SELECT 1 FROM calendar_nights n WHERE n.property_id = p.property_id"
