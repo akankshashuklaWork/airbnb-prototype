@@ -21,6 +21,10 @@ How to repeat it: `infrastructure/eks/bench/run.sh full` (on the deploy branch; 
 | B+S+K | 3 parser consumers | 0 | **4.73** (1,414 OK, 292 failed; p50 17.0 s, p95 19.8 s) |
 | B+S+K+Other | 3 recorder consumers | 0 | **7.87** (2,351 OK, 6 failed; p50 10.8 s, p95 24.8 s) |
 
+**Latest B+S run (new code) with the MongoDB indexes applied** (18:59Z, 100 users, 120 s): 903 of 903 OK, **7.58 per
+second**, p50 11.3 s, p95 24.8 s, 0 failures. Dashboard: `index-check/demo-1859Z-with-indexes/dashboard/index.html`.
+See the caveat below.
+
 Source: `ai_intake_summary.csv`. Dashboards: `dashboards/<config>/index.html` (none for configurations with 0 round
 trips: there was nothing to chart).
 
@@ -52,11 +56,12 @@ One run per configuration: no repeats, so no variance figure.
 `databases/mongodb/001_init.js` creates its indexes in `rental_mongo` only, so this run's database `rental_benchmark`
 had no `task_id`/`trace_id` indexes on `ai_tasks`: every agent lookup scanned the collection, and it grew with every
 configuration (later configurations ran against more tasks). The numbers above were measured that way. Two 120 s B+S
-(new code) runs, same settings, at about 7,900 tasks in the collection (`index-check/`):
+(new code) runs, same settings, at about 7,900 tasks in the collection. Each folder in `index-check/` has the summary,
+metadata, JMeter log, round trips, raw samples (gzipped) and the HTML dashboard:
 
 | When | Indexes | Successes | Failures | per second | p50 | p95 |
 |---|---|---|---|---|---|---|
-| 18:47Z | missing | 185 | 188 | 1.56 | 32.7 s | 41.0 s |
-| 18:59Z | applied (`run.sh indexes`) | 903 | 0 | 7.58 | 11.3 s | 24.8 s |
+| 18:47Z (`demo-1847Z-no-indexes/`) | missing | 185 | 188 | 1.56 | 32.7 s | 41.0 s |
+| 18:59Z (`demo-1859Z-with-indexes/`) | applied (`run.sh indexes`) | 903 | 0 | 7.58 | 11.3 s | 24.8 s |
 
 All 188 failures were "round-zero opinion quorum was not met before its deadline".
