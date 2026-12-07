@@ -30,6 +30,7 @@ class MySQLIdempotencyRepository:
             conn = pymysql.connect(
                 host=s.mysql_host, port=s.mysql_port, user=s.mysql_user, password=s.mysql_password,
                 database=BOOKING_DB_NAME, charset="utf8mb4", cursorclass=DictCursor, autocommit=True, connect_timeout=3,
+                ssl_disabled=True,
             )
         except pymysql.err.OperationalError as exc:
             raise RepositoryUnavailable(str(exc)) from exc

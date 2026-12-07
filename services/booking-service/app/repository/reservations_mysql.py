@@ -44,6 +44,7 @@ class MySQLReservationRepository:
                 cursorclass=DictCursor,
                 autocommit=False,
                 connect_timeout=3,
+                ssl_disabled=True,
             )
         except pymysql.err.OperationalError as exc:
             raise RepositoryUnavailable(str(exc)) from exc

@@ -39,6 +39,7 @@ def connect() -> pymysql.connections.Connection:
     return pymysql.connect(
         host=env.get("MYSQL_HOST", "127.0.0.1"), port=int(env.get("MYSQL_PORT", "3307")), user="user_svc",
         password=env.get("USER_DB_PASSWORD", "dev_user_pw"), database="user_db", autocommit=False, connect_timeout=3,
+        ssl_disabled=True,
     )
 
 
