@@ -37,7 +37,7 @@ def connect() -> pymysql.connections.Connection:
     return pymysql.connect(
         host=os.getenv("MYSQL_HOST", "127.0.0.1"), port=int(os.getenv("MYSQL_PORT", "3307")),
         user="property_svc", password=os.getenv("PROPERTY_DB_PASSWORD", "dev_property_pw"),
-        database="property_db", autocommit=False, connect_timeout=3,
+        database="property_db", autocommit=False, connect_timeout=3, ssl_disabled=True,
     )
 
 

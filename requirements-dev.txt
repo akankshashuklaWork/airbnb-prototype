@@ -14,7 +14,7 @@ pydantic>=2.8
 # user-service (S1)
 bcrypt>=4.2
 PyJWT>=2.9
-PyMySQL>=1.1
+PyMySQL[rsa]>=1.1
 
 # property-service search cache (US-15)
 redis>=5.0
