@@ -1,9 +1,11 @@
-# eksctl cluster definition: `eksctl create cluster -f infrastructure/eks/cluster.yaml` (up.sh runs it).
+# eksctl cluster definition. Create once (about 20 minutes):
+#   AWS_PROFILE=airbnb-prototype eksctl create cluster -f infrastructure/eks/cluster.yaml
 apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
 metadata:
   name: airbnb-prototype
   region: us-east-2          # the only Region the project account allows
+  version: "1.37"            # pinned: what ran when the deployment was verified (2026-12-07)
 
 iam:
   withOIDC: true             # lets the EBS CSI driver get its own narrow IAM role (IRSA)
@@ -13,16 +15,25 @@ vpc:
     gateway: Disable         # nodes sit in public subnets; a NAT gateway would add ~$32/month for nothing here
 
 addons:
+  # Versions pinned to what ran when the deployment was verified (2026-12-07). eksctl would otherwise pick the newest.
   - name: vpc-cni
+    version: v1.22.4-eksbuild.14
   - name: coredns
+    version: v1.14.7-eksbuild.35
   - name: kube-proxy
+    version: v1.37.0-eksbuild.39
   - name: aws-ebs-csi-driver # PersistentVolumes on EBS for Kafka, MySQL, MongoDB and the Qwen model
+    version: v1.69.0-eksbuild.1
     wellKnownPolicies:
       ebsCSIController: true
+  - name: metrics-server     # eksctl adds it by default; listed so the file says everything that runs
+    version: v0.9.1-eksbuild.2
 
 managedNodeGroups:
   - name: workers
     instanceType: t3.xlarge  # 4 vCPU / 16 GB each: Qwen alone needs ~6 GB
+    amiFamily: AmazonLinux2023
+    releaseVersion: "1.37.1-20261119"   # the node image that ran when verified
     desiredCapacity: 2
     minSize: 0               # scale to 0 when idle: only the control plane is billed then
     maxSize: 3

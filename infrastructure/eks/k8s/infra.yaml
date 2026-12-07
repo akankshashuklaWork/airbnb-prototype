@@ -1,3 +1,5 @@
+# Images are pinned by digest to the exact builds that ran when the deployment was verified (2026-12-07): a restarted
+# pod gets the same software, never a newer tag. Change a digest on purpose and re-verify.
 # Stateful infrastructure in namespace `airbnb`: storage class, shared config, Kafka, MySQL, MongoDB, Redis, Ollama.
 # Passwords live in the Secret `app-secrets` (deploy.sh generates it once; never in git). Database init scripts come from
 # the ConfigMaps `mysql-init` and `mongo-init`, built by deploy.sh from databases/ so there is one copy of the schema.
@@ -33,6 +35,9 @@ data:
   OLLAMA_URL: "http://ollama:11434"
   OLLAMA_MODEL: "qwen3:8b"
   STEP_LOG_MONGO: "1"
+  # Lets a guest request carry inject_fault (invalid or delayed agent) for the 7.5.5 / 13.10 demo. Every AI process
+  # reads it from its own environment, so it lives here, not on single Deployments. Set "0" to switch it off.
+  AI_FAULT_INJECTION: "1"
   # ALLOWED_ORIGINS (the realtime gateway's WebSocket origin check) is added by deploy.sh once the load balancer has an
   # address. It is deliberately not listed here: `kubectl apply` would reset it on every deploy.
 ---
@@ -57,7 +62,7 @@ spec:
       securityContext: { fsGroup: 1000 }   # the image runs as uid 1000; a fresh EBS volume is root-owned
       containers:
         - name: kafka
-          image: apache/kafka:3.8.0
+          image: apache/kafka:3.8.0@sha256:c89f315cff967322c5d2021434b32271393cb193aa7ec1d43e97341924e57069
           ports: [{ containerPort: 9092 }]
           env:
             - { name: KAFKA_NODE_ID, value: "1" }
@@ -102,7 +107,7 @@ spec:
     spec:
       containers:
         - name: mysql
-          image: mysql:8.0
+          image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
           args: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
           ports: [{ containerPort: 3306 }]
           envFrom: [{ secretRef: { name: app-secrets } }]   # MYSQL_ROOT_PASSWORD and the three service passwords
@@ -138,7 +143,7 @@ spec:
     spec:
       containers:
         - name: mongo
-          image: mongo:7
+          image: mongo:7@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
           env: [{ name: MONGO_INITDB_DATABASE, value: rental_mongo }]
           ports: [{ containerPort: 27017 }]
           readinessProbe:
@@ -173,7 +178,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:7-alpine
+          image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
           ports: [{ containerPort: 6379 }]
           readinessProbe: { exec: { command: ["redis-cli", "ping"] }, periodSeconds: 5 }
           resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
@@ -203,7 +208,7 @@ spec:
     spec:
       containers:
         - name: ollama
-          image: ollama/ollama:latest
+          image: ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd  # 0.40.21
           ports: [{ containerPort: 11434 }]
           readinessProbe: { httpGet: { path: /api/version, port: 11434 }, periodSeconds: 5 }
           resources: { requests: { cpu: "1", memory: 6Gi }, limits: { memory: 10Gi } }
@@ -221,6 +226,6 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: pull
-          image: ollama/ollama:latest
+          image: ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd  # 0.40.21
           env: [{ name: OLLAMA_HOST, value: "http://ollama:11434" }]
           command: ["sh", "-c", "ollama pull qwen3:8b && ollama pull nomic-embed-text"]

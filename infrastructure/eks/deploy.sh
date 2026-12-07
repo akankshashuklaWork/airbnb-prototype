@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the two images, push them to ECR, and roll them out on the EKS cluster (create it first: up.sh).
+# Build the two images, push them to ECR, and roll them out on the EKS cluster (create it first: eksctl create cluster -f infrastructure/eks/cluster.yaml).
 # Run from your laptop again after every change. Ships the COMMITTED code: the image tag is the commit id.
 #
 #   infrastructure/eks/deploy.sh                      website open to your current IP only (default)
@@ -50,6 +50,7 @@ k create configmap mysql-init --dry-run=client -o yaml \
 k create configmap mongo-init --dry-run=client -o yaml --from-file=001_init.js=databases/mongodb/001_init.js | k apply -f -
 
 echo "== Infrastructure (Kafka, MySQL, MongoDB, Redis, Ollama)"
+k delete job ollama-pull-models --ignore-not-found >/dev/null   # a Job cannot change: recreate (a no-op pull once the models are there)
 kubectl --context "$CLUSTER" apply -f infrastructure/eks/k8s/infra.yaml
 
 echo "== Application ($TAG)"
