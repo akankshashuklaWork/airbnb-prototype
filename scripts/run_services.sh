@@ -55,6 +55,8 @@ review-service|services/review-service|-m uvicorn app.main:create_review_app --f
 property-rating-updater|workers/property-worker|property_rating.py|-
 review-reservation-facts|workers/review-worker|reservation_facts.py|-
 booking-worker|services/booking-service|-m app.worker.run|-
+booking-worker-2|services/booking-service|-m app.worker.run|-
+booking-worker-3|services/booking-service|-m app.worker.run|-
 waitlist-worker|services/booking-service|-m app.worker.waitlist_run|-
 booking-ai-approvals|services/booking-service|-m app.worker.ai_approvals_run|-
 booking-relay|services/booking-service|-m app.worker.relay|-
