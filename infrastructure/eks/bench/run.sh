@@ -6,6 +6,7 @@
 #   infrastructure/eks/bench/run.sh after            new parser code, all four configurations (about 30 minutes)
 #   infrastructure/eks/bench/run.sh full             old and new code, all eight, exactly as on 2026-12-07 (about 80 minutes)
 #   infrastructure/eks/bench/run.sh setup            recreate the namespace and the temporary node if they are gone
+#   infrastructure/eks/bench/run.sh indexes          apply the demo database's MongoDB indexes to rental_benchmark
 #
 # Results go to ~/perf-results/<mode>-<time>/ (summary CSV, metadata, JMeter results, HTML dashboards).
 set -euo pipefail
@@ -39,6 +40,8 @@ check() {
   done
   n=$(k exec mysql-0 -- sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -N property_db -e "SELECT COUNT(*) FROM properties WHERE host_id=\"host-perf\""' 2>/dev/null || echo 0)
   [ "${n:-0}" -ge 20000 ] && ok "$n perf listings in the benchmark MySQL" || no "20,000 perf listings (run.sh setup)"
+  [ "$(k exec mongo-0 -- mongosh -quiet rental_benchmark --eval 'print(db.ai_tasks.getIndexes().some(i=>i.key.task_id))' 2>/dev/null)" = "true" ] \
+    && ok "MongoDB indexes of the demo database in rental_benchmark" || no "MongoDB indexes (run.sh indexes)"
   [ "$(k get deploy -o jsonpath='{range .items[?(@.status.readyReplicas)]}{.metadata.name}{"\n"}{end}' | wc -l | tr -d ' ')" -ge 30 ] \
     && ok "deployments ready" || no "all deployments ready (k get deploy)"
   command -v jmeter >/dev/null && ok "jmeter on this machine (for the HTML dashboards)" || echo "  note  no local jmeter: no HTML dashboards"
@@ -54,6 +57,11 @@ run() {  # $1 = label, $2 = --only list (empty = all eight), $3 = seconds
   echo "== Results: $out/ai_intake_summary.csv; dashboards: $out/<config>/index.html"
 }
 
+indexes() {  # the demo's MongoDB init (collections, validators, 49 indexes) applied to rental_benchmark; adds only
+  k get configmap mongo-init -o jsonpath='{.data.001_init\.js}' | sed "s/'rental_mongo'/'rental_benchmark'/" \
+    | k exec -i mongo-0 -- sh -c 'cat > /tmp/bench-init.js && mongosh -quiet /tmp/bench-init.js'
+}
+
 setup() {
   aws eks describe-nodegroup --region $REGION --cluster-name $CLUSTER --nodegroup-name bench-ollama >/dev/null 2>&1 \
     || eksctl create nodegroup -f infrastructure/eks/bench/nodegroup.yaml
@@ -67,6 +75,7 @@ setup() {
   "$PY" infrastructure/eks/bench/make_bench.py "$BEFORE" | kubectl --context $CLUSTER apply -f -
   k rollout status deployment --timeout=15m
   k wait --for=condition=complete job/ollama-pull-models --timeout=20m
+  indexes
   # 20,000 perf listings, as in every JMeter run (idempotent: tops up to the count)
   k run seed-perf --rm -i --restart=Never --image="$BEFORE" --overrides='{"spec":{"containers":[{"name":"seed-perf",
     "image":"'"$BEFORE"'","stdin":true,"stdinOnce":true,"command":["python","-","--count","20000"],
@@ -81,5 +90,6 @@ case "${1:-}" in
   after) run after Bn,BSn,BSKn,BSKOn 300 ;;
   full) run full "" 300 ;;
   setup) setup ;;
-  *) sed -n '2,10p' "$0"; exit 2 ;;
+  indexes) indexes ;;
+  *) sed -n '2,11p' "$0"; exit 2 ;;
 esac

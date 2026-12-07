@@ -7,10 +7,11 @@ during the demo. It never touches the demo namespace `airbnb` (the driver refuse
 
 | Command | What it does | Time |
 |---|---|---|
-| `infrastructure/eks/bench/run.sh check` | Checks the node, Ollama placement, models, ECR images, 20,000 listings, deployments | ~20 s |
-| `infrastructure/eks/bench/run.sh demo` | New parser code, B+S only (`BSn`), 100 users, 120 s | ~4 min |
+| `infrastructure/eks/bench/run.sh check` | Checks the node, Ollama placement, models, ECR images, 20,000 listings, MongoDB indexes, deployments | ~20 s |
+| `infrastructure/eks/bench/run.sh demo` | New parser code, B+S only (`BSn`), 100 users, 120 s | ~7 min (cache warm-up included) |
 | `infrastructure/eks/bench/run.sh after` | New parser code, all four (`Bn,BSn,BSKn,BSKOn`), 300 s each | ~30 min |
 | `infrastructure/eks/bench/run.sh full` | Old and new code, all eight, exactly as on 2026-12-07 | ~80 min |
+| `infrastructure/eks/bench/run.sh indexes` | Applies the demo database's MongoDB init (49 indexes) to `rental_benchmark`; adds only, safe to repeat | ~5 s |
 | `infrastructure/eks/bench/run.sh setup` | Recreates the node group and namespace if they were removed, seeds 20,000 listings | ~25 min |
 
 Results: `~/perf-results/<mode>-<UTC time>/` with `ai_intake_summary.csv`, `metadata.json`, the `.jtl` files and an
@@ -40,6 +41,12 @@ Files: `nodegroup.yaml` (temporary node), `make_bench.py` (namespace manifests),
 - **Cost:** the `bench-ollama` node is about $0.70/hour while it has 1 node. Scale it to 0 between runs
   (`eksctl scale nodegroup --cluster airbnb-prototype --name bench-ollama --nodes 0`) and back to 1 before a run;
   Ollama comes back on it and the models stay on the PVC. Deleting it is a separate decision.
+- **Where it runs:** on AWS. JMeter runs in the pod `jmeter-load` inside the EKS cluster and calls the services of
+  `airbnb-bench` directly; the laptop only starts it (kubectl) and draws the HTML dashboards afterwards.
+- **MongoDB indexes:** `databases/mongodb/001_init.js` names `rental_mongo`, so `rental_benchmark` got none of its
+  indexes and `ai_tasks` was scanned in full on every lookup; each run made the next one slower (2026-12-07 18:47Z
+  demo test: 1.56 OK/s, 188 failed, at 7,862 tasks). Since 18:55Z the indexes are applied (`run.sh indexes`); the next
+  demo test gave 903 of 903 OK, 7.58 per second. The 2026-12-07 four-configuration numbers were measured before this.
 - **Recreating the namespace** with `setup` renders today's process list, which now includes `booking-worker-2` and
   `booking-worker-3` (PR #231). Those did not exist in the namespace on 2026-12-07; they do not take part in the AI
   intake path.
