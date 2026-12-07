@@ -41,7 +41,7 @@ Recommended P-0107 ($191.06, rating 4.8 from 3 reviews, Quiet Residential, no ou
 | 16 and 17, auditor | SWITCH to P-0167 ("stored evidence supports a fairness objection"); P-0167 is not in the relevant set either |
 | 18, final | CONSENSUS P-0107, 3 of 4 votes, confidence 0.709 |
 
-Flawed messages: 2, because the one thing that set the trip apart, trail access, was dropped, so nothing could prefer the trailside P-0092; and 3, because the matcher scored P-0107 0.99 although its 4.8 rating rests on three reviews (the value agent weighs review count; the matcher does not). The auditor's one objection went to a property that is not the trailside one, so no agent addressed the missing requirement. The same happens in R-004, R-024, R-039 and R-049.
+Flawed messages: 2, because the one thing that set the trip apart, trail access, was dropped, so nothing could prefer the trailside P-0092; and 3, because the matcher scored P-0107 0.99 although its 4.8 rating rests on three reviews (the value agent weighs review count; the matcher does not). The auditor's one objection went to a property that is not the trailside one, so no agent addressed the missing requirement. The same cause is likely in R-004, R-024, R-039 and R-049 (each has an adjudicated top choice with outdoor access and the parser records no outdoor requirement), but their messages were not read.
 
 ### Case 3: a pool of one: the debate had nothing to decide, and nothing told the guest that trail access was not checked
 
