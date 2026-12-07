@@ -1,0 +1,16 @@
+# Temporary: one 16-vCPU node for the benchmark namespace's Ollama only. Delete with
+#   eksctl delete nodegroup --cluster airbnb-prototype --region us-east-2 --name bench-ollama
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata: { name: airbnb-prototype, region: us-east-2 }
+managedNodeGroups:
+  - name: bench-ollama
+    instanceType: c7i.4xlarge
+    amiFamily: AmazonLinux2023
+    desiredCapacity: 1
+    minSize: 0
+    maxSize: 1
+    volumeSize: 60
+    availabilityZones: ["us-east-2a"]
+    labels: { role: bench-ollama }
+    taints: [{ key: bench-ollama, value: "true", effect: NoSchedule }]
