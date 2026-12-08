@@ -1,0 +1,54 @@
+
+===== 1. ASYNC: the API answered 202; the worker did the write. Step log for trace-e245f1c8-f63f-43a8-b140-9360701e8507 =====
+09:22:21.174 booking.requested      booking-worker     PROCESSED          attempts=1 
+09:22:21.207 booking.pending        realtime-gateway   PROCESSED          attempts=1 
+09:22:21.211 booking.pending        ai-features        PROCESSED          attempts=1 
+09:22:22.789 booking.approved       realtime-gateway   PROCESSED          attempts=1 
+09:22:22.791 booking.approved       review-worker      PROCESSED          attempts=1 
+09:22:22.793 booking.approved       ai-features        PROCESSED          attempts=1 
++-----------------------------+
+| reservations_for_this_trace |
++-----------------------------+
+|                           1 |
++-----------------------------+
+
+===== 2. DUPLICATE: re-send the exact same booking.requested message (same key, same idempotency_key) =====
+property-9457e071-80d2-4b4d-8d56-80c83e4ba53d|{"event_type":"booking.requested","trace_id":"trace-e245f1c8-f63f-43a8-b140-9360701e8507","timestamp":"2026-12-07T09:22:21.015Z","actor_id":"guest-2800c54
+sent. waiting 6 s for the worker...
+
+===== 2b. DUPLICATE result: the worker skipped it, still ONE reservation =====
+09:22:21.174 booking.requested      booking-worker     PROCESSED          attempts=1 
+01:10:33.468 booking.requested      booking-worker     DUPLICATE_SKIPPED  attempts=undefined 
++-----------------------------+
+| reservations_for_this_trace |
++-----------------------------+
+|                           1 |
++-----------------------------+
+
+===== 3. MALFORMED: send a broken message to booking.requested =====
+DLQ before: booking.requested.dlq:0:36
+sent. waiting 6 s...
+DLQ after:  booking.requested.dlq:0:37
+
+===== 3b. MALFORMED result: rejected and dead-lettered, never written to MySQL =====
+01:10:48.723 booking.requested      booking-worker     REJECTED_ENVELOPE  attempts=undefined ENVELOPE_NOT_JSON
+09:19:41.524 booking.requested      booking-worker     REJECTED_ENVELOPE  attempts=undefined PAYLOAD_INVALID
+09:19:41.521 booking.requested      booking-worker     REJECTED_ENVELOPE  attempts=undefined ENVELOPE_NOT_JSON
+--- newest message in booking.requested.dlq:
+{"event_type":"booking.requested.dlq","trace_id":"trace-unknown-c56d0ac3-ea03-4585-82fb-e9307cb1e5a6","timestamp":"2026-12-08T01:10:48.718Z","actor_id":"svc-booking-worker","entity":{"entity_type":"dead_letter","entity_id":"booking.requested-0-337"},"payload":{"source_topic":"booking.requested","source_partition":0,"source_offset":337,"consumer_group":"booking-worker","attempts":1,"failure_class":
+
+===== 4. OFFSETS: the worker moved past both messages (LAG 0), nothing is stuck =====
+                                                                 
+GROUP            TOPIC                PARTITION CURRENT-OFFSET LOG-END-OFFSET LAG 
+booking-worker   booking.requested    0    338      338      0   
+booking-worker   booking.requested    1    413      413      0   
+booking-worker   booking.requested    2    396      396      0   
+
+===== 5. RETRY: retries recorded on this cluster (ATTEMPT_FAILED = retried, DLQ_TRANSIENT_EXHAUSTED = gave up after 3) =====
+DLQ_TRANSIENT_EXHAUSTED    53
+DLQ_PERMANENT              18
+DUPLICATE_SKIPPED          194
+ATTEMPT_FAILED             162
+REJECTED_ENVELOPE          26
+
+Done: duplicate skipped, malformed dead-lettered, one reservation, LAG 0.

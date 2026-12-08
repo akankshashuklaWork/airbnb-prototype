@@ -9,7 +9,7 @@ k() { kubectl --context airbnb-prototype -n airbnb "$@"; }
 kb() { k exec "$@"; }
 bs="--bootstrap-server localhost:9092"
 sql() { k exec mysql-0 -- sh -c "mysql -uroot -p\"\$MYSQL_ROOT_PASSWORD\" -t -e \"$1\"" 2>&1 | grep -v Warning; }
-steps() { k exec mongo-0 -- mongosh rental_mongo --quiet --eval "$1.forEach(s=>print(s.timestamp.toISOString().slice(11,23), String(s.event_type).padEnd(22), String(s.service).padEnd(18), String(s.status).padEnd(18), 'attempts='+s.attempts, (s.error||'')))"; }
+steps() { k exec mongo-0 -- mongosh rental_mongo --quiet --eval "$1.forEach(s=>print(s.timestamp.toISOString().slice(11,23), String(s.event_type).padEnd(22), String(s.service).padEnd(18), String(s.status).padEnd(18), (s.attempts!=null?'attempts='+s.attempts:''), (s.error||'')))"; }
 step() { printf '\n\033[1;36m===== %s =====\033[0m\n' "$1"; read -r -p "(Enter) " _; }
 count() { sql "SELECT COUNT(*) AS reservations_for_this_trace FROM booking_db.reservations WHERE trace_id='$T';"; }
 
