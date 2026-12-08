@@ -1,0 +1,30 @@
+{
+  "run": "277a6a39",
+  "base": "http://a3dddfeb9d97e410f9966c9282d766a4-1360890810.us-east-2.elb.amazonaws.com",
+  "guests": 10,
+  "property_id": "property-87d4322d-5982-4bef-b266-8c5b1d8a8812",
+  "dates": {
+    "check_in": "2027-10-03",
+    "check_out": "2027-10-06"
+  },
+  "request_statuses": {
+    "202": 10
+  },
+  "request_seconds": 3.51,
+  "after_requests": {
+    "PENDING": 10
+  },
+  "approve_seconds": 1.36,
+  "approve_results": {
+    "409 DATES_UNAVAILABLE": 9,
+    "200 OK": 1
+  },
+  "winner": [
+    "reservation-1458c8d3-1116-551f-a74c-cc56465064dd"
+  ],
+  "final_statuses": {
+    "CONFIRMED": 1,
+    "DECLINED": 9
+  },
+  "passed": true
+}
