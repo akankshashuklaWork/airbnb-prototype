@@ -1,0 +1,22 @@
+# MySQL on the EKS deployment (pod mysql-0), right after run 277a6a39, 2026-12-07
+# kubectl exec mysql-0 -- mysql ... (queries below)
+
+SELECT status, COUNT(*) FROM booking_db.reservations
+ WHERE property_id="property-87d4322d-5982-4bef-b266-8c5b1d8a8812" GROUP BY status;
++-----------+----------+
+| status    | COUNT(*) |
++-----------+----------+
+| CONFIRMED |        1 |
+| DECLINED  |        9 |
++-----------+----------+
+
+SELECT b.reservation_id, n.night FROM property_db.calendar_nights n
+  JOIN property_db.availability_blocks b ON b.availability_id=n.availability_id
+ WHERE n.property_id="property-87d4322d-5982-4bef-b266-8c5b1d8a8812" ORDER BY n.night;
++--------------------------------------------------+------------+
+| reservation_id                                   | night      |
++--------------------------------------------------+------------+
+| reservation-1458c8d3-1116-551f-a74c-cc56465064dd | 2027-10-03 |
+| reservation-1458c8d3-1116-551f-a74c-cc56465064dd | 2027-10-04 |
+| reservation-1458c8d3-1116-551f-a74c-cc56465064dd | 2027-10-05 |
++--------------------------------------------------+------------+
