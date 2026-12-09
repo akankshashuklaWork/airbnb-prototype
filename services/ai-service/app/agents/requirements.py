@@ -109,7 +109,9 @@ def _city(text: str) -> str | None:
         r"\s+([A-Za-z][A-Za-z .'-]{1,58}?)(?=\s+(?:for|with|from|on|during|under|below|less than|at|starting|"
         r"between|and|check[\s-]?in|check[\s-]?out|"
         # a time or place word ends the city: "Rome this weekend", "Austin in July", "New York tomorrow", "Tahoe by the lake"
-        r"in|next|this|last|over|until|till|through|by|before|after|while|tomorrow|today|tonight|early|late|mid)\b"
+        r"in|next|this|last|over|until|till|through|by|before|after|while|tomorrow|today|tonight|early|late|mid|"
+        + _MONTH
+        + r")\b"
         r"|[,;.!?]|$)",
         text,
         re.I,
@@ -142,7 +144,7 @@ def _leading_city(text: str) -> str | None:
 
 
 def _guests(text: str) -> tuple[int | None, str | None]:
-    people = r"(?:adults?|grown[- ]?ups?|guests?|people|persons?)"
+    people = r"(?:adults?|grown[- ]?ups?|guests?|people|persons?|friends?|travell?ers?)"
     children = r"(?:children|child|kids?|infants?|babies)"
     mixed_party = re.search(
         rf"\b({_NUMBER})\s+{people}\s+(?:and|,)\s+({_NUMBER})\s+{children}\b",
@@ -162,6 +164,10 @@ def _guests(text: str) -> tuple[int | None, str | None]:
                 re.I,
             )
         if not explicit:
+            if re.search(r"\b(?:a|as a|for a|me and my)\s+(?:couple|partner|wife|husband|girlfriend|boyfriend)\b(?!\s+of)", text, re.I):
+                return 2, None
+            if re.search(r"\b(?:solo|just me|by myself|only me)\b", text, re.I):
+                return 1, None
             return None, None
         value = _number(explicit.group(1))
     if not 1 <= value <= 16:
@@ -304,9 +310,13 @@ def _amenity_requested(text: str, phrases: tuple[str, ...]) -> bool:
 _NO_CITY = "Please include a destination city."
 _NO_NIGHTLY = 'No price limit was applied because the price was not given per night, for example "under $250 per night".'
 _LEADING_CITY = re.compile(
-    rf"\s*(?P<city>[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){{0,3}})\s*,\s*(?=(?i:{_NUMBER}\s+(?:guests?|people|persons?|adults?))\b)"
+    rf"\s*(?P<city>[A-Z][A-Za-z.'-]*(?:\s+[A-Z][A-Za-z.'-]*){{0,3}}?)"
+    rf"(?:\s*,\s*(?=(?i:{_NUMBER}\s+(?:guests?|people|persons?|adults?|friends?|travell?ers?))\b)"
+    rf"|\s+(?=(?i:for|with|under|from|between|on|at)\b))"
 )
-_NOT_A_CITY = frozenset({"a", "an", "the", "i", "we", "hi", "hello", "please", "find", "need", "looking", "stay", "trip"})
+_NOT_A_CITY = frozenset({"a", "an", "the", "i", "we", "hi", "hello", "please", "find", "need", "looking", "stay", "trip",
+                         "family", "weekend", "cheap", "work", "book", "show", "suggest", "recommend", "any", "something",
+                         "somewhere", "place", "room", "house", "home", "apartment", "condo", "cabin", "hotel", "budget"})
 _UNSPECIFIED_PRICE = re.compile(
     r"\b(?:under|below|less than|up to|max(?:imum)?(?: of)?|budget(?: of)?)\s*(?:\$|USD\s*)\s*\d", re.I
 )
